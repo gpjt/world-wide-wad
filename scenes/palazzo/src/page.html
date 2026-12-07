@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Palazzo Lariano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+:root {
+  /* One visual world by choice (an evening on the lake), so no light/dark pair.
+     Layout: full-bleed 3D view; a quiet HUD pinned to the corners; one panel of words before you walk. */
+  --ink: #08242c;
+  --glass: rgba(8, 36, 44, 0.62);
+  --paper: #f3f0e8;
+  --mist: rgba(243, 240, 232, 0.74);
+  --line: rgba(243, 240, 232, 0.24);
+  --lemon: #f2cf52;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html, body { height: 100%; margin: 0; }
+body { background: linear-gradient(#274a63 0%, #7d9db6 38%, #d8c3a0 56%, #1a4450 58%, #08242c 100%); color: var(--paper); font: 400 15px/1.45 var(--body); overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; opacity: 0; transition: opacity 1.2s ease; }
+body[data-ready] #view { opacity: 1; }
+.veil { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(4, 20, 26, 0.38) 100%); }
+#fade { position: fixed; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; transition: opacity 0.26s ease; }
+#fade.on { opacity: 1; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--lemon); outline-offset: 2px; }
+[data-ui="0"] .ui { display: none !important; }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Walkable 3D view of a lakeside palace"></canvas>
+<div class="veil"></div>
+
+<style>
+#intro { position: fixed; left: 0; right: 0; bottom: 0; padding: 20px 20px 26px; display: grid; gap: 12px; justify-items: start;
+  background: linear-gradient(transparent, rgba(4, 22, 28, 0.78) 46%); }
+#intro h1 { font: italic 500 clamp(2.4rem, 9vw, 4.4rem)/0.98 var(--display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; text-shadow: 0 2px 24px rgba(4, 20, 26, 0.5); }
+#intro p { margin: 0; max-width: 34rem; color: var(--mist); text-wrap: pretty; }
+#enter { border: 0; border-radius: 999px; padding: 12px 22px; background: var(--lemon); color: var(--ink); font-weight: 600; margin-top: 4px; }
+#enter:disabled { background: var(--line); color: var(--mist); cursor: progress; }
+#status { min-height: 1.4em; color: var(--mist); font-size: 13px; font-variant-numeric: tabular-nums; }
+body[data-mode="walk"] #intro { display: none; }
+@media (min-width: 760px) { #intro { padding: 36px 44px 40px; } }
+</style>
+<section id="intro" class="ui">
+  <h1>Palazzo Lariano</h1>
+  <p>An imagined palace on a promontory in a lake that borrows freely from Como. Walk through the hall, down the double stair and out to the quay. The page draws all of it when it opens, with no photographs or model files.</p>
+  <button id="enter" type="button" disabled>Walk the grounds</button>
+  <div id="status" role="status">Preparing the view</div>
+</section>
+
+<style>
+.hud { position: fixed; display: none; }
+body[data-mode="walk"] .hud { display: flex; }
+#mark { top: 14px; left: 16px; font: italic 500 1.25rem/1 var(--display); text-shadow: 0 1px 12px rgba(4, 20, 26, 0.6); pointer-events: none; }
+#tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: 14px; }
+#places { position: fixed; top: 54px; right: 12px; display: grid; min-width: 13rem; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+#places[hidden] { display: none; }
+#places button { text-align: left; border: 0; background: none; padding: 9px 12px; border-radius: 9px; }
+#places button:hover { background: rgba(243, 240, 232, 0.12); }
+#places button.alt { color: var(--lemon); border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; margin-top: 4px; }
+#hint { left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 8px 14px; border-radius: 999px; background: var(--glass); color: var(--mist); font-size: 13px; text-align: center; pointer-events: none; transition: opacity 0.8s ease; }
+#hint.gone { opacity: 0; }
+#joy { position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 1px solid var(--line); background: rgba(8, 36, 44, 0.28); display: none; pointer-events: none; }
+#joy.on { display: block; }
+#knob { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; border-radius: 50%; background: rgba(243, 240, 232, 0.7); transform: translate(-50%, -50%); }
+</style>
+<div id="mark" class="hud ui">Palazzo Lariano</div>
+<div id="tools" class="hud ui">
+  <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
+  <button id="fsBtn" class="chip" type="button">Full screen</button>
+</div>
+<nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
+<div id="hint" class="hud ui"></div>
+<div id="joy" class="ui"><div id="knob"></div></div>
+<div id="fade"></div>
+
+<script type="module">
+/*__CODE__*/
+</script>
+</body>
+</html>

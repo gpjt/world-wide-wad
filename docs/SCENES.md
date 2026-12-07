@@ -1,0 +1,132 @@
+# The two scenes: how they are built and tested
+
+Both scenes were written in a chat session and published as single pages.
+They share an approach and a walking controller that was copied from the
+palace to the street and then adapted. They do not share code.
+
+| | Palazzo Lariano | Amagasa Street |
+|---|---|---|
+| Folder | `scenes/palazzo` | `scenes/amagasa` |
+| Setting | Idealised lakeside palace, daylight | Rain-wet neon backstreet, night |
+| Script size | about 100 KB | about 230 KB |
+| Lighting | Real lights: a sun with shadows, one point light | None at runtime; baked into vertex colours |
+| Materials | Stock three.js, one custom shader, the stock `Water` | 17 custom shader materials |
+| Post-processing | None | Bloom, colour grade, FXAA or MSAA |
+| Test flag | `window.__PALAZZO_TEST__` | `window.__SCENE_TEST__` |
+
+## Build
+
+`build.mjs` joins `src/*.js` in file-name order into one inline
+`<script type="module">`, replacing `/*__CODE__*/` in `src/page.html`.
+Output: `dist/index.html` (the page) and `dist/app.mjs` (for `node --check`).
+The files are plain scripts sharing one scope, not ES modules; the numeric
+prefixes set the order and later files use names defined in earlier ones.
+
+three.js 0.185.1 loads from jsDelivr through an import map in `page.html`.
+There are no image, model or sound files: every texture is painted on a
+canvas at load, and the rain sound is synthesised.
+
+## What both scenes have in common
+
+- **Batched static geometry.** Builders add geometry to a per-material list;
+  everything is merged into a few meshes at the end.
+- **Explicit collision data.** `colliders` holds boxes
+  `{x0,x1,z0,z1,y0,y1}` and posts `{cx,cz,r,y0,y1}`. `floors` holds walkable
+  surfaces `{x0,x1,z0,z1,y}` where `y` may be a function for ramps and
+  stairs. Where there is no floor you cannot walk. A bot can use the same
+  lists.
+- **Walking controller** (`src/90-player.js`): a body with a radius, a step
+  height and a refusal to walk off drops. Keyboard, mouse look with pointer
+  lock, a touch joystick on the left of the screen and drag-to-look on the
+  right. A "Places" menu jumps to named spots (`PLACES`: name, x, z, heading,
+  pitch). These are natural arrival points.
+- **A title card** with an Enter button. Pointer lock and audio start only
+  from click handlers.
+- **Debug hooks.** When the test flag is set the page exposes `window.__dbg`
+  (move the camera, walk a route, read stats) and `window.__ready`.
+
+## Palazzo Lariano, file by file
+
+- `00-core.js` renderer, camera, quality settings, helpers
+- `10-textures.js` painted textures; UVs are in metres
+- `30-builders.js` geometry builders, `colliders`, `floors`
+- `40-terrain.js` one height function from the quay to the far mountains
+- `50-sky-water.js` sky, sun and the lake
+- `60-palace.js` central block with great hall and loggia, two wings
+- `70-grounds.js` terrace, forecourt, double stair, parterre, quay, tempietto
+- `80-plants.js` instanced plants
+- `90-player.js` walking, input, Places, frame loop, debug hooks
+
+## Amagasa Street, file by file
+
+- `00-core.js` renderer, quality settings (`Q`), fog, camera, seeded random
+- `10-paint.js` sign atlas; Japanese signage with a Latin fallback (`HAS_JP`)
+- `12-surfaces.js` surface textures, facade painter, shop-front atlas
+- `20-bake.js` the lighting model and shaders; `colliders`, `floors`
+- `30-kit.js` the building kit: quads, boxes, signs, cables, holograms
+- `40-city.js` street grid, buildings, towers; calls the place builders
+- `45-places.js` avenue and maglev viaduct, noodle bar, arcade, shrine alley,
+  drinking alley, catwalk, plaza
+- `46-future.js` rooftop clutter, skybridges, market, holograms
+- `47-people.js` instanced figures; walkers on lanes
+- `48-flyers.js` drones and a patrol craft with searchlights
+- `50-fx.js` sky, wet ground, rain, steam, train, koi, big screen, post chain
+- `90-player.js` walking, input, Places, sound, quality tuner, frame loop
+
+Things to know before editing the street:
+
+- **There are no lights.** Each sign, window and lantern calls
+  `lamp(x, y, z, colour, power, reach)`. When geometry is merged, `lightAt`
+  bakes those lamps into vertex colours. Adding a bright thing without a
+  lamp leaves its surroundings dark; adding geometry after `flushBatches()`
+  leaves it unlit.
+- **Layout is seeded random** (`rand`, seed 20261207). Adding or removing a
+  call that draws from it re-rolls everything placed afterwards. After any
+  such change, re-run the route tests and look at every Place.
+- **Layer 1 is detail** that the wet-street mirror skips.
+- **The page tunes itself.** `giveUp()` sheds quality in steps when frames
+  are slow: pixel ratio, MSAA, FXAA, mirror refresh rate, bloom.
+- **Fallbacks exist** for no float render targets, no Japanese font, and
+  WebGL or the library failing to load (`window.__fail`).
+- The koi path, the people lanes and the drone loops are hand-tuned to avoid
+  each other and the signs.
+
+## Tests
+
+Tests drive a headless Chromium with software WebGL through Playwright.
+They intercept the jsDelivr requests and serve three.js from `node_modules`,
+and serve `dist/index.html` at a fake origin, so they need no network.
+Set `CHROME_PATH` to use an installed Chrome instead of Playwright's own.
+
+Run them from the repo root after `npm run build`:
+
+```
+node scenes/amagasa/test/prod.cjs desktop      # the page as published, real input
+node scenes/amagasa/test/prod.cjs touch
+node scenes/amagasa/test/live.cjs desktop      # frame loop, input, places
+node scenes/amagasa/test/robust.cjs            # resize, fallbacks, tuner
+node scenes/amagasa/test/fail.cjs              # failure messages
+node scenes/amagasa/test/shot.cjs "$(cat scenes/amagasa/test/routes.json)"
+node scenes/palazzo/test/live.cjs
+node scenes/palazzo/test/shot.cjs "$(cat scenes/palazzo/test/walk.json)"
+```
+
+`shot.cjs` takes a JSON spec: viewport (`w`, `h`, `dpr`, `touch`, `mobile`),
+a test config (`cfg`), `shots` to save as images, and `eval` expressions to
+run in the page. Screenshots go to `scenes/<name>/shots/`. Read a few of the
+existing specs and the top of `shot.cjs` before writing new ones.
+
+Software rendering runs at a few frames per second. It proves that the page
+works; it says nothing about speed on a real GPU.
+
+## What was and was not verified
+
+- Shown by test in headless Chrome: both pages load without errors at
+  desktop and phone sizes; every Place is a valid standing spot; the walking
+  routes behave; keyboard, mouse and touch input work; the street's quality
+  ladder, fallbacks and failure messages work.
+- Reported by Giles on his phone: both scenes run well.
+- After the move into this repo, the test rigs were made portable and
+  `prod.cjs desktop`, palazzo `live.cjs` and palazzo `walk.json` were re-run
+  and passed. The other tests were not re-run after the move.
+- Never measured: frame rate on any particular device.

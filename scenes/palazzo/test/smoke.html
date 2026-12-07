@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>smoke</title>
+<style>html,body{margin:0;height:100%}canvas{display:block;width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { Water } from 'three/addons/objects/Water.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+renderer.setSize(innerWidth, innerHeight, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+const gl = renderer.getContext();
+const dbgInfo = gl.getExtension('WEBGL_debug_renderer_info');
+console.log('renderer:', dbgInfo ? gl.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL) : 'n/a', 'webgl2:', renderer.capabilities.isWebGL2, 'maxTex:', renderer.capabilities.maxTextureSize, 'halfFloatRT:', renderer.extensions.has('EXT_color_buffer_float'));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x88aacc);
+const cam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 1000); cam.position.set(6, 4, 8); cam.lookAt(0, 1, 0);
+const sun = new THREE.DirectionalLight(0xffffff, 3); sun.position.set(5, 8, 3); sun.castShadow = true; scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x445566, 1));
+const g = mergeGeometries([new THREE.BoxGeometry(1, 2, 1).translate(0, 1, 0), new THREE.BoxGeometry(1, 1, 1).translate(2, 0.5, 0)]);
+const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xddaa66 })); m.castShadow = true; scene.add(m);
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ color: 0x999999 })); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.01, 0); fl.receiveShadow = true; scene.add(fl);
+const data = new Uint8Array(4 * 16 * 16); for (let i = 0; i < data.length; i += 4) { data[i] = 128 + Math.random() * 20; data[i + 1] = 128 + Math.random() * 20; data[i + 2] = 255; data[i + 3] = 255; }
+const nt = new THREE.DataTexture(data, 16, 16); nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.needsUpdate = true;
+const water = new Water(new THREE.PlaneGeometry(200, 200), { textureWidth: 256, textureHeight: 256, waterNormals: nt, sunDirection: sun.position.clone().normalize(), waterColor: 0x0a3a48 });
+water.rotation.x = -Math.PI / 2; scene.add(water);
+const t = performance.now(); renderer.render(scene, cam); renderer.render(scene, cam);
+console.log('2 frames in', (performance.now() - t).toFixed(0), 'ms');
+window.__dbg = { view: () => { renderer.render(scene, cam); return renderer.info.render; } };
+window.__ready = true;
+</script></body></html>
