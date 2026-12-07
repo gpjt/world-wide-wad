@@ -95,25 +95,39 @@ Things to know before editing the street:
 
 Tests drive a headless Chromium with software WebGL through Playwright.
 They intercept the jsDelivr requests and serve three.js from `node_modules`,
-and serve `dist/index.html` at a fake origin, so they need no network.
+and serve `dist/index.html` at a fake origin. The one thing they fetch from
+the network is the pages' web fonts from Google Fonts, so that the interface
+is checked as visitors see it. Set `NO_FONTS=1` to block those requests and
+exercise the fallback fonts; the tests then need no network at all.
 Set `CHROME_PATH` to use an installed Chrome instead of Playwright's own.
 
-Run them from the repo root after `npm run build`:
+`npm test` builds and then runs all of them, one after another. To run one
+alone, from the repo root after `npm run build`:
 
 ```
 node scenes/amagasa/test/prod.cjs desktop      # the page as published, real input
 node scenes/amagasa/test/prod.cjs touch
 node scenes/amagasa/test/live.cjs desktop      # frame loop, input, places
+node scenes/amagasa/test/live.cjs touch
 node scenes/amagasa/test/robust.cjs            # resize, fallbacks, tuner
 node scenes/amagasa/test/fail.cjs              # failure messages
-node scenes/amagasa/test/shot.cjs "$(cat scenes/amagasa/test/routes.json)"
-node scenes/palazzo/test/live.cjs
-node scenes/palazzo/test/shot.cjs "$(cat scenes/palazzo/test/walk.json)"
+node scenes/amagasa/test/shot.cjs scenes/amagasa/test/routes.json
+node scenes/amagasa/test/shot.cjs scenes/amagasa/test/routes2.json
+node scenes/palazzo/test/live.cjs desktop
+node scenes/palazzo/test/live.cjs touch
+node scenes/palazzo/test/shot.cjs scenes/palazzo/test/walk.json
 ```
 
-`shot.cjs` takes a JSON spec: viewport (`w`, `h`, `dpr`, `touch`, `mobile`),
-a test config (`cfg`), `shots` to save as images, and `eval` expressions to
-run in the page. Screenshots go to `scenes/<name>/shots/`. Read a few of the
+Every script exits with code 1 if a check fails. The scripts check behaviour
+(modes, movement, pointer lock, sizes, messages, where a walk ends); none of
+them judges how the scene looks.
+
+`shot.cjs` takes a JSON spec, as a file or inline: viewport (`w`, `h`, `dpr`,
+`touch`, `mobile`), a test config (`cfg`), `shots` to save as images, and
+`eval` entries to run in the page. An entry is a JS string, or
+`{js, expect}` to assert on the result; numbers match within `tol` (default
+0.15). `RECORD=1` with a spec file rewrites its expectations from what the
+page does now. Screenshots go to `scenes/<name>/shots/`. Read a few of the
 existing specs and the top of `shot.cjs` before writing new ones.
 
 Software rendering runs at a few frames per second. It proves that the page
@@ -126,7 +140,20 @@ works; it says nothing about speed on a real GPU.
   routes behave; keyboard, mouse and touch input work; the street's quality
   ladder, fallbacks and failure messages work.
 - Reported by Giles on his phone: both scenes run well.
-- After the move into this repo, the test rigs were made portable and
-  `prod.cjs desktop`, palazzo `live.cjs` and palazzo `walk.json` were re-run
-  and passed. The other tests were not re-run after the move.
+- After the move into this repo, the test rigs were made portable. On
+  7 December 2026 every command listed above was re-run
+  with Playwright's Chromium, web fonts and a Japanese system font. All ran to completion with
+  no page errors, and the output was read by eye.
+- The tests now assert, and `npm test` passed in full on that date. The
+  route expectations are a recording of what each scene did then. For the
+  palace they agree with the intent written in each route's label. For the
+  street nothing states the intent, so they guard against change but do not
+  prove that every blocked leg was meant to be blocked.
+- The street's signage depends on a Japanese font installed on the device
+  (`HAS_JP`), not on the web fonts. The test machine needs one for the
+  Japanese signs to be drawn; pass `"cfg": {"noJP": true}` to `shot.cjs` to
+  see the Latin wording instead.
+- On narrow phones the title used to sit under the buttons (the street's
+  Latin name-plate below about 480 px, the palace title below about 380 px).
+  It now drops below them. Shown by screenshots at 320, 360 and 390 px.
 - Never measured: frame rate on any particular device.

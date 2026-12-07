@@ -28,5 +28,5 @@ To run the headless checks:
 
 ```
 npx playwright install chromium
-npm run smoke
+npm test
 ```

@@ -44,6 +44,10 @@ and they find each other on the other side.
    Google sign-in was the suggestion for a first version.
 8. **Something working beats something complete.** Get presence and chat
    running on one scene before anything else.
+9. **The server is written in Python.** Giles may need to read the server
+   code and is unlikely to spend much time in the client code, so the server
+   should favour plain, readable Python over cleverness.
+10. **The licence is Apache 2.0** (see `LICENSE`).
 
 ## Not in scope for now
 
@@ -109,9 +113,8 @@ Notes for whoever builds it:
 ## The pieces to build
 
 - **`server/`**: the presence and chat relay. One process serves one or more
-  places. Language is the implementer's choice with Giles's agreement; he is
-  most at home in Python. It also serves the sign-in flow and may serve the
-  static pages.
+  places. Written in Python (decided, item 9). It also serves the sign-in
+  flow and may serve the static pages.
 - **`client/`**: a small library with no rendering in it. It connects, signs
   in, sends the local position, and emits events (`join`, `move`, `say`,
   `leave`) that the site turns into figures and chat. Sites include it; it
@@ -165,8 +168,8 @@ Notes for whoever builds it:
   provider is a possible bridge later.
 - **Chat history.** Does someone arriving see what was said before they came?
   Proposed: no; chat is live only and nothing is stored.
-- **Server language and hosting.** Not discussed.
-- **Licence**, and whether the repo is public.
+- **Hosting.** Not discussed.
+- **Whether the repo is public.**
 
 ## Known consequences of these choices
 
