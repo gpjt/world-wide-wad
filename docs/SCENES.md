@@ -117,7 +117,10 @@ While present:
   and the walking routes are the same with or without them.
 - Their name is an HTML label placed over their head every frame, with what
   they last said shown above it for seven seconds. Labels are not hidden by
-  walls; they fade out between 25 m and 45 m.
+  walls; they fade out between 25 m and 45 m. A label is scaled as if its
+  lettering were 13 cm high where the figure stands, so it keeps its size
+  against the figure at any window size, within limits (0.8 to 2.6 times
+  its CSS size) that keep it readable far off and modest close up.
 - Chat is a button and the last few lines, bottom left. Enter or T opens the
   text box on a keyboard; the button does on a phone. Sending closes it
   again so that the keys, or the thumbs, go back to walking.

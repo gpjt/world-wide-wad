@@ -101,6 +101,12 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_sees_desktop.jpg'), type: 'jpeg', quality: 88 });
   await desk.evaluate(() => __dbg.view({ walk: [0.6, 50], yaw: 180, pitch: 2 })); await desk.waitForTimeout(2500);
   await desk.screenshot({ path: path.join(SHOTS, 'presence_desktop_sees_phone.jpg'), type: 'jpeg', quality: 88 });
+  // A name is drawn to scale with its owner: 13 cm lettering, 12.5 px in the CSS, so its size on screen follows the distance and the height of the view.
+  const tagScale = (page) => page.evaluate(() => { const nm = document.querySelector('#labels .nm'), v = __dbg.visitors()[0], c = __dbg.camera;
+    const depth = Math.hypot(v.at[0] - c.position.x, v.at[2] - c.position.z), want = 0.13 * c.projectionMatrix.elements[5] * innerHeight / 2 / depth / 12.5;
+    return { got: +(nm.getBoundingClientRect().height / nm.offsetHeight).toFixed(2), want: +Math.min(2.6, Math.max(0.8, want)).toFixed(2), depth: +depth.toFixed(1) }; });
+  const ds = await tagScale(desk), ps = await tagScale(phone);
+  check('names are sized to scale with the figure under them', Math.abs(ds.got - ds.want) < 0.12 && Math.abs(ps.got - ps.want) < 0.12 && ds.got !== 1 && ps.got !== ds.got, { desktop: ds, phone: ps });
 
   console.log('--- talking, from a keyboard');
   await desk.focus('#view');
