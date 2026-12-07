@@ -71,7 +71,8 @@ canvas at load, and the rain sound is synthesised.
 - `45-places.js` avenue and maglev viaduct, noodle bar, arcade, shrine alley,
   drinking alley, catwalk, plaza
 - `46-future.js` rooftop clutter, skybridges, market, holograms
-- `47-people.js` instanced figures; walkers on lanes
+- `47-people.js` the instanced figure a visitor is drawn as (the street has
+  no people of its own)
 - `48-flyers.js` drones and a patrol craft with searchlights
 - `50-fx.js` sky, wet ground, rain, steam, train, koi, big screen, post chain
 - `60-visitors.js` other people from the network: figures, names, chat
@@ -92,7 +93,7 @@ Things to know before editing the street:
   are slow: pixel ratio, MSAA, FXAA, mirror refresh rate, bloom.
 - **Fallbacks exist** for no float render targets, no Japanese font, and
   WebGL or the library failing to load (`window.__fail`).
-- The koi path, the people lanes and the drone loops are hand-tuned to avoid
+- The koi path and the drone loops are hand-tuned to avoid
   each other and the signs.
 
 ## Other visitors (Amagasa only)

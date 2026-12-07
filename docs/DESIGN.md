@@ -57,6 +57,9 @@ and they find each other on the other side.
     card. The browser remembers it. Nothing verifies it.
 14. **Desktop browsers and phones both count** for every feature, and the
     tests cover both.
+15. **Scenes have no built-in characters.** Amagasa Street's walkers and
+    bystanders were removed on 7 December 2026. If a place is to have
+    inhabitants, they are bots: clients of the server like anyone else (see 5).
 
 ## Not in scope for now
 
