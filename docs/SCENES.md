@@ -75,6 +75,8 @@ canvas at load, and the rain sound is synthesised.
 - `47-people.js` the instanced figure a visitor is drawn as (the street has
   no people of its own)
 - `48-flyers.js` drones and a patrol craft with searchlights
+- `49-portal.js` the gate to the palace at the north end of the catwalk
+  (so far only its looks: walking into it does nothing yet)
 - `50-fx.js` sky, wet ground, rain, steam, train, koi, big screen, post chain
 - `60-visitors.js` other people from the network: figures, names, and the
   hooks that stop walking while the shared chat box is open
