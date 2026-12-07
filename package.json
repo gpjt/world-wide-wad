@@ -7,7 +7,7 @@
     "check": "npm run build && node --check scenes/palazzo/dist/app.mjs && node --check scenes/amagasa/dist/app.mjs",
     "smoke": "npm run build && node scenes/amagasa/test/prod.cjs desktop && node scenes/palazzo/test/live.cjs",
     "test:amagasa": "cd scenes/amagasa/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node robust.cjs && node fail.cjs && node shot.cjs routes.json && node shot.cjs routes2.json",
-    "test:palazzo": "cd scenes/palazzo/test && node live.cjs desktop && node live.cjs touch && node shot.cjs walk.json",
+    "test:palazzo": "cd scenes/palazzo/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node shot.cjs walk.json",
     "test": "npm run check && npm run test:amagasa && npm run test:palazzo"
   },
   "dependencies": { "three": "0.185.1" },

@@ -113,6 +113,8 @@ node scenes/amagasa/test/robust.cjs            # resize, fallbacks, tuner
 node scenes/amagasa/test/fail.cjs              # failure messages
 node scenes/amagasa/test/shot.cjs scenes/amagasa/test/routes.json
 node scenes/amagasa/test/shot.cjs scenes/amagasa/test/routes2.json
+node scenes/palazzo/test/prod.cjs desktop      # the page as published, real input
+node scenes/palazzo/test/prod.cjs touch
 node scenes/palazzo/test/live.cjs desktop
 node scenes/palazzo/test/live.cjs touch
 node scenes/palazzo/test/shot.cjs scenes/palazzo/test/walk.json

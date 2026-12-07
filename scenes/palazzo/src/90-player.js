@@ -57,7 +57,7 @@ function placeAt(x, z, yawDeg, pitchDeg = 0) {
 // --- input --------------------------------------------------------------------------
 const keys = new Set();
 const input = { mx: 0, mz: 0, run: false, moved: false };
-const stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look = { id: -1, x: 0, y: 0 };
+const stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look = { id: -1, x: 0, y: 0, mouse: false, travel: 0 };
 let mode = 'intro';                                      // 'intro' (drifting overview) or 'walk'
 const $ = (id) => document.getElementById(id);
 
@@ -76,12 +76,11 @@ function bindInput() {
     if (mode !== 'walk') return;
     canvas.focus({ preventScroll: true }); closePlaces();
     if (e.pointerType === 'mouse') {
-      look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY;
-      if (canvas.requestPointerLock && !TEST) { try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (err) { /* frame may refuse */ } }
+      look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; look.mouse = true; look.travel = 0;
     } else if (e.clientX < innerWidth * 0.45 && stick.id < 0) {
       stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0;
       joy.style.left = e.clientX + 'px'; joy.style.top = e.clientY + 'px'; joy.classList.add('on'); knob.style.transform = 'translate(-50%,-50%)';
-    } else if (look.id < 0) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; }
+    } else if (look.id < 0) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; look.mouse = false; }
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
     e.preventDefault();
   });
@@ -93,6 +92,7 @@ function bindInput() {
       if (d > R) { dx *= R / d; dy *= R / d; }
       stick.x = dx / R; stick.y = dy / R; knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
     } else if (e.pointerId === look.id) {
+      look.travel += Math.abs(e.clientX - look.x) + Math.abs(e.clientY - look.y);
       turn(e.clientX - look.x, e.clientY - look.y, e.pointerType === 'mouse' ? 0.0032 : 0.0046); look.x = e.clientX; look.y = e.clientY;
     }
   });
@@ -101,6 +101,10 @@ function bindInput() {
     if (e.pointerId === look.id) look.id = -1;
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('click', () => {                 // a plain mouse click (not the end of a drag) captures the pointer for free looking; Esc lets go
+    if (mode !== 'walk' || !look.mouse || look.travel > 6 || TEST || !canvas.requestPointerLock || document.pointerLockElement === canvas) return;
+    try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (err) { /* frame may refuse */ }
+  });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 function turn(dx, dy, k) { P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.35, 1.35); input.moved = true; }
@@ -129,7 +133,7 @@ function bindUI() {
   const fs = $('fsBtn');
   if (!document.fullscreenEnabled) fs.hidden = true;
   fs.addEventListener('click', () => { try { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (err) { /* frame may refuse */ } });
-  $('hint').textContent = TOUCH ? 'Left thumb walks, right thumb looks' : 'W A S D or arrows to walk, drag to look, Shift to hurry';
+  $('hint').textContent = TOUCH ? 'Left thumb walks, right thumb looks' : 'W A S D or arrows to walk, drag to look (or click to hold the view), Shift to hurry';
 }
 
 // --- frame loop ------------------------------------------------------------------------
