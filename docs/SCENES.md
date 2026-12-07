@@ -2,7 +2,9 @@
 
 Both scenes were written in a chat session and published as single pages.
 They share an approach and a walking controller that was copied from the
-palace to the street and then adapted. They do not share code.
+palace to the street and then adapted. They do not share scene code. The
+street also includes the shared network client, `client/wwwad.js`; see
+"Other visitors" below.
 
 | | Palazzo Lariano | Amagasa Street |
 |---|---|---|
@@ -18,6 +20,7 @@ palace to the street and then adapted. They do not share code.
 
 `build.mjs` joins `src/*.js` in file-name order into one inline
 `<script type="module">`, replacing `/*__CODE__*/` in `src/page.html`.
+The street's build puts `client/wwwad.js` in ahead of its own files.
 Output: `dist/index.html` (the page) and `dist/app.mjs` (for `node --check`).
 The files are plain scripts sharing one scope, not ES modules; the numeric
 prefixes set the order and later files use names defined in earlier ones.
@@ -71,6 +74,7 @@ canvas at load, and the rain sound is synthesised.
 - `47-people.js` instanced figures; walkers on lanes
 - `48-flyers.js` drones and a patrol craft with searchlights
 - `50-fx.js` sky, wet ground, rain, steam, train, koi, big screen, post chain
+- `60-visitors.js` other people from the network: figures, names, chat
 - `90-player.js` walking, input, Places, sound, quality tuner, frame loop
 
 Things to know before editing the street:
@@ -91,6 +95,39 @@ Things to know before editing the street:
 - The koi path, the people lanes and the drone loops are hand-tuned to avoid
   each other and the signs.
 
+## Other visitors (Amagasa only)
+
+The page carries a `<meta name="wwwad-server" content="ws">` tag: the
+address of this site's server, relative to the page. On load the client
+opens a WebSocket there. What follows depends on whether anything answers.
+
+- **No server** (a static copy of the page, a file opened from disk, the
+  server down): after three tries the client stops. No name box, no chat,
+  nobody else. The street is exactly the single-player scene.
+- **A server answers**: the title card gains a name box and six umbrella
+  colours. Walking in sends `hello`; going back to the title leaves.
+
+While present:
+
+- Each other visitor is a figure from a pool of 32 spares made in
+  `buildPeople` (`47-people.js`): the street's hooded figure under a
+  hard-light umbrella of their colour, visor lit to match. They are not
+  colliders and draw nothing from the seeded random, so the street's layout
+  and the walking routes are the same with or without them.
+- Their name is an HTML label placed over their head every frame, with what
+  they last said shown above it for seven seconds. Labels are not hidden by
+  walls; they fade out between 25 m and 45 m.
+- Chat is a button and the last few lines, bottom left. Enter or T opens the
+  text box on a keyboard; the button does on a phone. Sending closes it
+  again so that the keys, or the thumbs, go back to walking.
+- An arrival steps up to a metre aside from the exact spot, so that two
+  people arriving at one place do not stand inside each other.
+- If the server goes away, everyone vanishes and the chat goes; walking
+  carries on. The client keeps trying and rejoins without a reload.
+
+The test flag accepts `server`: a WebSocket URL to use instead of the meta
+tag, or `false` for none.
+
 ## Tests
 
 Tests drive a headless Chromium with software WebGL through Playwright.
@@ -101,10 +138,12 @@ is checked as visitors see it. Set `NO_FONTS=1` to block those requests and
 exercise the fallback fonts; the tests then need no network at all.
 Set `CHROME_PATH` to use an installed Chrome instead of Playwright's own.
 
-`npm test` builds and then runs all of them, one after another. To run one
-alone, from the repo root after `npm run build`:
+`npm test` builds and then runs all of them, one after another, along with
+the server's and the client's own tests. To run one alone, from the repo
+root after `npm run build`:
 
 ```
+node test/presence.cjs                         # two browsers and the real server: presence and chat
 node scenes/amagasa/test/prod.cjs desktop      # the page as published, real input
 node scenes/amagasa/test/prod.cjs touch
 node scenes/amagasa/test/live.cjs desktop      # frame loop, input, places
@@ -119,6 +158,13 @@ node scenes/palazzo/test/live.cjs desktop
 node scenes/palazzo/test/live.cjs touch
 node scenes/palazzo/test/shot.cjs scenes/palazzo/test/walk.json
 ```
+
+`test/presence.cjs` starts the Python server, which serves the built street,
+and opens it in two browsers: one desktop-sized with keyboard and mouse,
+one phone-sized with touch. It checks arriving, moving, the name labels,
+chat from each kind of device, a Places jump, leaving, and the server
+stopping and coming back. The other street tests run with no server, so
+they also show that the page works alone.
 
 Every script exits with code 1 if a check fails. The scripts check behaviour
 (modes, movement, pointer lock, sizes, messages, where a walk ends); none of
@@ -158,4 +204,8 @@ works; it says nothing about speed on a real GPU.
 - On narrow phones the title used to sit under the buttons (the street's
   Latin name-plate below about 480 px, the palace title below about 380 px).
   It now drops below them. Shown by screenshots at 320, 360 and 390 px.
+- Presence and chat (added 7 December 2026) are shown by test in headless
+  Chromium only. Not yet tried: two people on real devices, a real phone's
+  on-screen keyboard (the chat box is meant to sit above it), any browser
+  other than Chromium, and more than two visitors in a browser at once.
 - Never measured: frame rate on any particular device.

@@ -10,10 +10,18 @@ decided, what is deliberately out of scope, and what is still open.
 
 ## State of the repo
 
-- `scenes/palazzo/` and `scenes/amagasa/`: two finished single-player scenes.
-  They work and have been checked on desktop and phones. Nothing else exists
-  yet: no server, no protocol code, no client library.
-- The next job is Milestone 1 in `docs/DESIGN.md`.
+- `scenes/palazzo/` and `scenes/amagasa/`: two finished scenes, checked on
+  desktop and phones.
+- `server/`: the presence and chat relay, in Python. Giles reads this code:
+  keep it plain, commented where a reason is not obvious, and split as it
+  is now (`protocol.py` checks messages, `room.py` holds the rules and does
+  no I/O, `app.py` is the network).
+- `client/wwwad.js`: the shared client library. No rendering, no
+  dependencies; it must keep working in Node as well as in a browser.
+- `test/`: the two-browser end-to-end test and the helper that starts the
+  server for tests.
+- Milestone 1 (presence and chat on Amagasa Street) is built. The palace is
+  still single-player. The next job is Milestone 2 in `docs/DESIGN.md`.
 
 ## Commands
 
@@ -22,8 +30,16 @@ npm install
 npx playwright install chromium     # again after any Playwright upgrade; or set CHROME_PATH
 npm run check                       # build both scenes + syntax check
 npm run smoke                       # build, then two quick headless checks
-npm test                            # build, then every test for both scenes (about 5 minutes)
+npm test                            # build, then every test there is (about 7 minutes)
+npm run serve                       # build, then serve the street with presence and chat on http://127.0.0.1:8765/
 ```
+
+The server needs `uv` (https://docs.astral.sh/uv/); `uv` fetches the rest.
+`npm test` is `check`, then `test:server` (pytest), `test:client` (the
+library against the real server, in Node), `test:presence` (two browsers
+against the real server), then `test:amagasa` and `test:palazzo`. Each can
+be run alone. To try the street from a phone on the same network, add
+`-- --host 0.0.0.0` to `npm run serve` and open the computer's address.
 
 The tests need two things from the machine they run on:
 
@@ -60,7 +76,13 @@ Each scene builds to `scenes/<name>/dist/index.html`, one self-contained page.
   is shared is the protocol and a small client library (see the design note).
 - **Names and chat are untrusted text.** Never put them into `innerHTML`, a
   shader, or a URL without escaping. Draw them with `textContent` or canvas
-  `fillText`.
+  `fillText`. The server cleans them, and the page must not rely on that:
+  another site's server may not.
+- **A change to the protocol is a design decision.** It is written down in
+  `docs/DESIGN.md` and at the top of `server/wwwad_server/protocol.py`;
+  keep the two, the server, the client and their tests in step.
+- **If the street's Places change, change `scenes/amagasa/place.json` too.**
+  The server uses that list to tell a menu jump from an impossible move.
 - **No real brands, people or copied artwork** in scene content. All signage is
   invented and all textures are painted in code.
 - The scenes have one required runtime dependency: three.js 0.185.1 from

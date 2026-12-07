@@ -1,9 +1,10 @@
 # World-wide WAD: design note
 
-Status: agreed in discussion on 7 December 2026. Nothing networked has been
-built or tested yet. Items under "Decided" are settled; items under "Proposed"
-are a starting point that the implementer may improve, with reasons; items
-under "Open" need Giles.
+Status: agreed in discussion on 7 December 2026. Milestone 1 (presence and
+text chat on Amagasa Street) was built and tested the same day; nothing
+later has been started. Items under "Decided" are settled; items marked
+"proposed" are a starting point that the implementer may improve, with
+reasons; items under "Open" need Giles.
 
 ## The idea
 
@@ -48,6 +49,14 @@ and they find each other on the other side.
    code and is unlikely to spend much time in the client code, so the server
    should favour plain, readable Python over cleverness.
 10. **The licence is Apache 2.0** (see `LICENSE`).
+11. **Server tooling**: the `websockets` package on `asyncio` as the only
+    runtime dependency, `uv` with a `pyproject.toml`, and `pytest`.
+12. **Chat is live only.** Nothing said is stored, and someone arriving does
+    not see what was said before they came.
+13. **Until there is sign-in, a visitor types a display name** on the title
+    card. The browser remembers it. Nothing verifies it.
+14. **Desktop browsers and phones both count** for every feature, and the
+    tests cover both.
 
 ## Not in scope for now
 
@@ -62,77 +71,115 @@ and they find each other on the other side.
 ## Conventions every site follows (proposed)
 
 - Units are metres. +Y is up. Eye height is about 1.66 m.
-- A position is `[x, y, z]` of the feet, plus `yaw` in degrees.
+- A position is `[x, y, z]` of the feet, plus `yaw` in degrees. Yaw 0 looks
+  along −Z and positive yaw turns left, seen from above (the three.js
+  camera convention).
 - A site publishes its **arrival points**: named spots where a visitor may
-  appear. One is the default.
+  appear. One is the default. As built, they live in a small JSON file
+  beside the scene (`scenes/amagasa/place.json`) which the server reads;
+  the Places menu in the scene must list the same spots, and a test checks
+  that it does.
 - A portal link may name an arrival point at the destination in the URL
   fragment, for example `https://palazzo.example/#arrive=quay`. A fragment
   never reaches the server and an unknown name falls back to the default.
-  This also makes any spot in a world shareable as a link.
+  This also makes any spot in a world shareable as a link. (Not built yet;
+  it belongs to Milestone 2.)
 - A site should show where a portal leads (its host name at least) before the
   visitor steps through, as a browser shows a link target.
 
-## Protocol (proposed sketch)
+## Protocol (version 1, as built for Milestone 1)
 
-One WebSocket per visitor per site, JSON text frames. Version it from day one.
+One WebSocket per visitor per site, at `/ws`, JSON text frames. The
+authoritative description is the top of `server/wwwad_server/protocol.py`.
 
 Client to server:
 
-| type    | fields                                   | notes |
-|---------|------------------------------------------|-------|
-| `hello` | `v`, `appearance {name, colour}`, `at`   | sent once, after sign-in |
-| `move`  | `p [x,y,z]`, `yaw`                       | at most ~10 per second, only when changed |
-| `say`   | `text`                                   | length-capped, rate-limited |
+| type    | fields                                         | notes |
+|---------|------------------------------------------------|-------|
+| `hello` | `v`, `appearance {name, colour}`, `at {p, yaw}` | sent once, when the visitor walks in |
+| `move`  | `p [x,y,z]`, `yaw`                             | at most about 10 per second, only when changed |
+| `say`   | `text`                                         | length-capped, rate-limited |
 
 Server to client:
 
-| type      | fields                               | notes |
-|-----------|--------------------------------------|-------|
-| `welcome` | `v`, `you` (id), `people [...]`      | the current room |
-| `join`    | `id`, `appearance`, `p`, `yaw`       | |
-| `move`    | `id`, `p`, `yaw`                     | batched per tick is fine |
-| `say`     | `id`, `text`, `t`                    | |
-| `leave`   | `id`                                 | |
-| `error`   | `code`, `message`                    | |
+| type      | fields                                    | notes |
+|-----------|-------------------------------------------|-------|
+| `welcome` | `v`, `you` (id), `p`, `yaw`, `people [...]` | the current room, and where the server put you |
+| `join`    | `id`, `appearance`, `p`, `yaw`            | |
+| `move`    | `id`, `p`, `yaw`                          | not sent back to the mover |
+| `say`     | `id`, `text`, `t`                         | sent to everyone, the speaker included |
+| `leave`   | `id`                                      | |
+| `error`   | `code`, `message`                         | only to the sender |
 
-Notes for whoever builds it:
+How it behaves:
 
-- Ids are assigned by the server per connection. A client never states its
-  own id or anyone else's.
-- The server validates everything: message size, rate, numeric ranges, text
-  length. It should also reject positions that are impossible (far outside
-  the world, or a jump faster than walking speed), but need not check walls.
-- Clients interpolate other people's positions; do not snap.
-- Unknown message types and unknown fields are ignored, so old and new
-  clients can coexist.
-- `appearance` is opaque to the server beyond size limits. A site that does
-  not understand a value draws its default figure.
-- Proximity chat (only hearing people nearby) is a later refinement; start
-  with everyone in the place hearing everything.
+- Ids are assigned by the server per connection and never reused while it
+  runs. A client never states its own id or anyone else's.
+- **A connection that has not said hello is invisible and hears nothing.**
+  The page opens its socket on the title card, which is how it knows there
+  is a server and whether to offer a name box. It says hello when the
+  visitor walks in. Going back to the title drops the connection and opens
+  a fresh one.
+- The server validates everything: frame size (4096 bytes), JSON shape,
+  finite numbers, name length (24), chat length (280), appearance size
+  (512 bytes). Control characters, line breaks and text-direction overrides
+  are removed from names and chat. Markup is not touched: escaping is the
+  job of whoever displays the text.
+- `appearance` is passed through uninterpreted, except that `name` is
+  cleaned and `colour` is kept only if it is a plain `#rrggbb`. A site that
+  does not understand a value draws its default figure.
+- **Positions.** A move outside the place's bounding box is refused. So is a
+  jump faster than one and a half times the place's running speed, with
+  2 m of slack for messages that arrive bunched, *unless it lands within
+  1.5 m of an arrival point*. That exception exists because a site's
+  "go to a place" menu is a legitimate jump. Height is not checked, and
+  walls are not known to the server.
+- Rate limits per connection: moves above 20 a second are dropped silently;
+  chat allows five messages at once and then one every two seconds. A
+  connection that draws 30 errors is closed. A place holds 50 people.
+- Moves are relayed one by one, not batched per tick. At tens of people
+  this is simpler and cheap enough.
+- A browser's `Origin` header must match the host the page was served from,
+  or be listed with `--allow-origin`. Clients that send no `Origin` (bots,
+  tests) are accepted.
+- Clients ease other people's positions toward the last one heard; a change
+  of more than 6 m is treated as a jump and shown at once.
+- Unknown message types and unknown fields are ignored by both sides, so
+  old and new clients can coexist. A `hello` with a different `v` is
+  refused with `bad_version`.
+- Error codes: `bad_message`, `bad_version`, `not_here` (move or say before
+  hello), `already_here`, `full`, `out_of_bounds`, `too_fast`, `slow_down`.
+- Proximity chat (only hearing people nearby) is a later refinement;
+  everyone in the place hears everything.
 
 ## The pieces to build
 
-- **`server/`**: the presence and chat relay. One process serves one or more
-  places. Written in Python (decided, item 9). It also serves the sign-in
-  flow and may serve the static pages.
-- **`client/`**: a small library with no rendering in it. It connects, signs
-  in, sends the local position, and emits events (`join`, `move`, `say`,
-  `leave`) that the site turns into figures and chat. Sites include it; it
-  must not assume three.js.
+- **`server/`** (built): the presence and chat relay, in Python. One process
+  serves one place and its page. Serving several places from one process,
+  and the sign-in flow, are still to do.
+- **`client/`** (built): `client/wwwad.js`, a small library with no rendering
+  in it. It connects, sends the local position, and emits events (`join`,
+  `move`, `say`, `leave`) that the site turns into figures and chat. It
+  reconnects by itself, and gives up quietly if there was never a server.
+  A site's build includes it; it does not assume three.js, and it runs in
+  Node for bots. Sign-in is still to do.
 - **Per site**: code that draws other people, a chat box that works on a
-  phone, and portals. Amagasa already has instanced hooded figures with
-  umbrellas (`scenes/amagasa/src/47-people.js`), so a remote visitor there
-  can be one more instance driven by the network. The palace has no figures
-  yet and needs a simple one.
+  phone, and portals. Amagasa has the first two
+  (`scenes/amagasa/src/60-visitors.js`): a visitor is one of the street's
+  hooded figures under a hard-light umbrella of their chosen colour, with
+  their name overhead. The palace has no figures yet and needs a simple
+  one. Neither has portals.
 - **A reference kit** (optional, later): the walking controller and a default
   figure, for sites that want them. The two scenes each carry their own copy
   of the walking code today; do not unify them as a first step.
 
 ## Milestones
 
-1. **Presence and text chat on Amagasa Street, one server.** Two browser
-   windows see each other move and can talk. No sign-in yet; run it locally.
-   A headless test should open two pages and assert that each sees the other.
+1. **Presence and text chat on Amagasa Street, one server.** Done, 7 December
+   2026. Two browser windows see each other move and can talk. No sign-in
+   yet; run it locally with `npm run serve`. `test/presence.cjs` drives a
+   desktop page and a phone page against the real server and asserts that
+   each sees the other. Not yet tried by two people on real devices.
 2. **The palace as a second site, with a portal each way.** Served from a
    different origin, even if only a different port or subdomain, so that the
    "everything stops at the door" behaviour is real. Arrival points work.
@@ -166,8 +213,9 @@ Notes for whoever builds it:
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
   provider is a possible bridge later.
-- **Chat history.** Does someone arriving see what was said before they came?
-  Proposed: no; chat is live only and nothing is stored.
+- **Names over heads show through walls.** The labels are drawn over the
+  3D view, so a visitor behind a building still has a visible name within
+  45 m. Simple, and it helps people find each other; is it wanted?
 - **Hosting.** Not discussed.
 - **Whether the repo is public.**
 

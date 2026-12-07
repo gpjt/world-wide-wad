@@ -8,7 +8,11 @@
     "smoke": "npm run build && node scenes/amagasa/test/prod.cjs desktop && node scenes/palazzo/test/live.cjs",
     "test:amagasa": "cd scenes/amagasa/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node robust.cjs && node fail.cjs && node shot.cjs routes.json && node shot.cjs routes2.json",
     "test:palazzo": "cd scenes/palazzo/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node shot.cjs walk.json",
-    "test": "npm run check && npm run test:amagasa && npm run test:palazzo"
+    "serve": "npm run build && uv run --project server wwwad-server --place scenes/amagasa/place.json --page scenes/amagasa/dist/index.html",
+    "test:server": "cd server && uv run pytest -q",
+    "test:client": "node --test client/test/client.test.cjs",
+    "test:presence": "node test/presence.cjs",
+    "test": "npm run check && npm run test:server && npm run test:client && npm run test:presence && npm run test:amagasa && npm run test:palazzo"
   },
   "dependencies": { "three": "0.185.1" },
   "devDependencies": { "playwright": "^1.50.0" }
