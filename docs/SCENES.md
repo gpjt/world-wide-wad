@@ -20,7 +20,8 @@ street also includes the shared network client, `client/wwwad.js`; see
 
 `build.mjs` joins `src/*.js` in file-name order into one inline
 `<script type="module">`, replacing `/*__CODE__*/` in `src/page.html`.
-The street's build puts `client/wwwad.js` in ahead of its own files.
+The street's build puts `client/wwwad.js` and `client/wwwad-chat.js` in
+ahead of its own files.
 Output: `dist/index.html` (the page) and `dist/app.mjs` (for `node --check`).
 The files are plain scripts sharing one scope, not ES modules; the numeric
 prefixes set the order and later files use names defined in earlier ones.
@@ -75,7 +76,8 @@ canvas at load, and the rain sound is synthesised.
   no people of its own)
 - `48-flyers.js` drones and a patrol craft with searchlights
 - `50-fx.js` sky, wet ground, rain, steam, train, koi, big screen, post chain
-- `60-visitors.js` other people from the network: figures, names, chat
+- `60-visitors.js` other people from the network: figures, names, and the
+  hooks that stop walking while the shared chat box is open
 - `90-player.js` walking, input, Places, sound, quality tuner, frame loop
 
 Things to know before editing the street:

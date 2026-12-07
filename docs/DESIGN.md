@@ -60,6 +60,15 @@ and they find each other on the other side.
 15. **Scenes have no built-in characters.** Amagasa Street's walkers and
     bystanders were removed on 7 December 2026. If a place is to have
     inhabitants, they are bots: clients of the server like anyone else (see 5).
+16. **Two shared libraries in the long run, extracted late.** One is for
+    comms: the server, the client and the chat box, which together are what
+    someone needs to build a site, even a plain page with chat and no scene.
+    The other is optional: walking controls and the like, which most scenes
+    will share and a site with its own controls or physics can ignore. Until
+    a third scene exists, scene code is copied freely between the street and
+    the palace, and tidied afterwards (three strikes, then refactor). The
+    exception is code that puts untrusted text on a page: where it can be
+    shared now, it is (the chat box).
 
 ## Not in scope for now
 
@@ -165,16 +174,18 @@ How it behaves:
   `move`, `say`, `leave`) that the site turns into figures and chat. It
   reconnects by itself, and gives up quietly if there was never a server.
   A site's build includes it; it does not assume three.js, and it runs in
-  Node for bots. Sign-in is still to do.
-- **Per site**: code that draws other people, a chat box that works on a
-  phone, and portals. Amagasa has the first two
-  (`scenes/amagasa/src/60-visitors.js`): a visitor is one of the street's
+  Node for bots. Sign-in is still to do. Beside it, `client/wwwad-chat.js`
+  is the chat box: it needs a page and the client and no scene, cleans and
+  shows everything as text, and takes its colours from CSS variables.
+- **Per site**: code that draws other people and their names, and portals.
+  Amagasa has the first (`scenes/amagasa/src/60-visitors.js`): a visitor is one of the street's
   hooded figures under a hard-light umbrella of their chosen colour, with
   their name overhead. The palace has no figures yet and needs a simple
   one. Neither has portals.
-- **A reference kit** (optional, later): the walking controller and a default
-  figure, for sites that want them. The two scenes each carry their own copy
-  of the walking code today; do not unify them as a first step.
+- **A walking library** (optional, later; see decision 16): the walking
+  controller and perhaps a default figure, for sites that want them. The two
+  scenes each carry their own copy of the walking code today; it is
+  extracted once a third scene shows what is common.
 
 ## Milestones
 

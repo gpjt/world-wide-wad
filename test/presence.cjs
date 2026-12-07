@@ -42,7 +42,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   // What one page knows: where it is, and who else it can see.
   const see = (page) => page.evaluate(() => ({ mode: document.body.dataset.mode, net: document.body.dataset.net, me: [+__dbg.P.x.toFixed(2), +__dbg.P.z.toFixed(2)], others: __dbg.visitors(), drawn: __dbg.net.drawn,
     chatShown: getComputedStyle(document.getElementById('chat')).display !== 'none', chatOpen: document.getElementById('chat').classList.contains('open'),
-    lines: [...document.querySelectorAll('#chatLog .line')].map((l) => l.textContent), focus: document.activeElement && document.activeElement.id }));
+    lines: [...document.querySelectorAll('#chat .wwwad-line')].map((l) => l.textContent), focus: document.activeElement && (document.activeElement.id || document.activeElement.className) }));
   const until = (page, js, ms = 20000) => page.waitForFunction(js, null, { timeout: ms }).then(() => true, () => false);
   const fire = (page, type, id, x, y) => page.evaluate(([type, id, x, y]) => { document.getElementById('view').dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true, isPrimary: true })); }, [type, id, x, y]);
 
@@ -78,7 +78,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('a figure is drawn for the other on each page', (await until(desk, '__dbg.net.drawn === 1')) && (await until(phone, '__dbg.net.drawn === 1')), { desktop: (await see(desk)).drawn, phone: (await see(phone)).drawn });
 
   console.log('--- a hostile name is only ever text');
-  const hostile = await desk.evaluate(() => ({ xss: window.__xss, tags: document.querySelectorAll('#labels img, #chatLog img, #labels script, #chatLog script').length, label: document.querySelector('#labels .nm').textContent }));
+  const hostile = await desk.evaluate(() => ({ xss: window.__xss, tags: document.querySelectorAll('#labels img, #chat .wwwad-log img, #labels script, #chat .wwwad-log script').length, label: document.querySelector('#labels .nm').textContent }));
   check('the name is shown as text, cut to 24 characters, and nothing in it ran', hostile.xss === undefined && hostile.tags === 0 && hostile.label === HOSTILE_NAME.slice(0, 24), hostile);
 
   console.log('--- moving');
@@ -113,13 +113,13 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const before = (await see(desk)).me;
   await desk.keyboard.press('Enter');
   d = await see(desk);
-  check('desktop: Enter opens the chat box and puts the cursor in it', d.chatOpen && d.focus === 'chatInput', d);
+  check('desktop: Enter opens the chat box and puts the cursor in it', d.chatOpen && d.focus === 'wwwad-input', d);
   await desk.keyboard.type(LINE + ' wasd', { delay: 15 });
   await desk.waitForTimeout(600);
   check('desktop: typing W A S D into the chat does not walk', near((await see(desk)).me, before, 0.01), { before, after: (await see(desk)).me });
   await desk.keyboard.press('Enter');
-  check('phone hears it', await until(phone, `[...document.querySelectorAll('#chatLog .line')].some((l) => l.textContent === ${JSON.stringify('Ada' + LINE + ' wasd')})`));
-  check('desktop sees its own line come back', await until(desk, `[...document.querySelectorAll('#chatLog .line')].some((l) => l.textContent === ${JSON.stringify('Ada' + LINE + ' wasd')})`));
+  check('phone hears it', await until(phone, `[...document.querySelectorAll('#chat .wwwad-line')].some((l) => l.textContent === ${JSON.stringify('Ada' + LINE + ' wasd')})`));
+  check('desktop sees its own line come back', await until(desk, `[...document.querySelectorAll('#chat .wwwad-line')].some((l) => l.textContent === ${JSON.stringify('Ada' + LINE + ' wasd')})`));
   d = await see(desk);
   check('desktop: sending closes the chat box and hands the keys back to walking', !d.chatOpen && d.focus === 'view', d);
   check("phone: what she said shows over the desktop visitor's head", (await phone.evaluate(() => document.querySelector('#labels .say').textContent)) === LINE + ' wasd');
@@ -128,15 +128,15 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('desktop: W walks again after chatting', !near((await see(desk)).me, before, 0.05));
 
   console.log('--- talking, from a phone');
-  await phone.tap('#chatBtn');
+  await phone.tap('#chat .wwwad-button');
   p = await see(phone);
-  check('phone: the Chat button opens the text box', p.chatOpen && p.focus === 'chatInput', p);
+  check('phone: the Chat button opens the text box', p.chatOpen && p.focus === 'wwwad-input', p);
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_chat_open.jpg'), type: 'jpeg', quality: 88 });
-  await phone.fill('#chatInput', '<b>sure</b> & see you there');
-  await phone.tap('#chatSend');
+  await phone.fill('#chat .wwwad-input', '<b>sure</b> & see you there');
+  await phone.tap('#chat .wwwad-send');
   const reply = HOSTILE_NAME.slice(0, 24) + '<b>sure</b> & see you there';
-  check('desktop hears the phone, markup and all, as plain text', await until(desk, `[...document.querySelectorAll('#chatLog .line')].some((l) => l.textContent === ${JSON.stringify(reply)})`), (await see(desk)).lines);
-  check('nothing typed into chat became an element', (await desk.evaluate(() => document.querySelectorAll('#chatLog .line b').length === document.querySelectorAll('#chatLog .line:not(.sys)').length && window.__xss === undefined)));
+  check('desktop hears the phone, markup and all, as plain text', await until(desk, `[...document.querySelectorAll('#chat .wwwad-line')].some((l) => l.textContent === ${JSON.stringify(reply)})`), (await see(desk)).lines);
+  check('nothing typed into chat became an element', (await desk.evaluate(() => document.querySelectorAll('#chat .wwwad-line b').length === document.querySelectorAll('#chat .wwwad-line:not(.sys)').length && window.__xss === undefined)));
   check('phone: sending closes the text box', !(await see(phone)).chatOpen);
 
   console.log('--- the Places menu');

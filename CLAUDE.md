@@ -16,6 +16,8 @@ decided, what is deliberately out of scope, and what is still open.
   keep it plain, commented where a reason is not obvious, and split as it
   is now (`protocol.py` checks messages, `room.py` holds the rules and does
   no I/O, `app.py` is the network).
+- `client/wwwad-chat.js`: the shared chat box. It needs a page and the
+  client, but no scene; sites style it with CSS variables.
 - `client/wwwad.js`: the shared client library. No rendering, no
   dependencies; it must keep working in Node as well as in a browser.
 - `test/`: the two-browser end-to-end test and the helper that starts the
@@ -73,7 +75,12 @@ Each scene builds to `scenes/<name>/dist/index.html`, one self-contained page.
 - **Keep each scene a page that works alone.** A scene with the server
   unreachable must still load and be walkable, just empty of other people.
 - **Do not fuse the scenes into one engine.** Sites own their rendering. What
-  is shared is the protocol and a small client library (see the design note).
+  is shared is the protocol, the client library and the chat box. Scene code
+  may be copied freely between the street and the palace for now; keep the
+  copies recognisably parallel, because a shared walking library is to be
+  extracted once there is a third scene (decision 16 in the design note).
+- **Use the shared helpers for untrusted text**: `wwwadCleanName`,
+  `wwwadCleanText` and `wwwadCleanColour` in `client/wwwad.js`.
 - **Names and chat are untrusted text.** Never put them into `innerHTML`, a
   shader, or a URL without escaping. Draw them with `textContent` or canvas
   `fillText`. The server cleans them, and the page must not rely on that:
