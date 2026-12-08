@@ -14,8 +14,8 @@
 // (npm run serve). When a site has an address of its own, write that here instead.
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
-  { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || ':8766/', arrive: 'tempietto', back: 'Lariano gate' },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || ':8765/', arrive: 'drinking-alley', back: 'Barrow chamber' },
+  { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || ':8766/', arrive: 'hainmoor-door', back: 'Lariano gate' },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || ':8765/', arrive: 'hainmoor-gate', back: 'Barrow chamber' },
 ];
 const GATE = { x: 0, z: -HENGE.inner, w: HENGE.gate.w, h: HENGE.gate.top };            // the arch of the great trilithon
 const DOOR = { x: BARROW.end + 0.12, z: BARROW.cz, w: 1.5, h: 2.15 };                   // the doorway in the chamber's end wall

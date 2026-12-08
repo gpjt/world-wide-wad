@@ -7,7 +7,11 @@ const client = ['wwwad.js', 'wwwad-chat.js', 'wwwad-links.js'].map((f) => fs.rea
 // The view through the portal to the street: a small picture of that scene, carried in the page. To remake it after the street changes:
 //   cd scenes/amagasa/test && node shot.cjs '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
 // and copy shots/portal_view.jpg over src/portal-amagasa.jpg here.
-const picture = `const PORTAL_PICTURE = 'data:image/jpeg;base64,${fs.readFileSync(path.join(root, 'src', 'portal-amagasa.jpg')).toString('base64')}';`;
+// The view through the door to the moor is made the same way. To remake it after the moor changes:
+//   cd scenes/hainmoor/test && node shot.cjs '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[-0.5,27],"yaw":0,"pitch":8}]}'
+// and copy shots/portal_view.jpg over src/portal-hainmoor.jpg here.
+const data = (f) => `'data:image/jpeg;base64,${fs.readFileSync(path.join(root, 'src', f)).toString('base64')}'`;
+const picture = `const PICTURE_AMAGASA = ${data('portal-amagasa.jpg')};\nconst PICTURE_HAINMOOR = ${data('portal-hainmoor.jpg')};`;
 const code = client + '\n' + picture + '\n' + parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8')).join('\n');
 const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8');
 if (!page.includes('/*__CODE__*/')) throw new Error('placeholder missing');

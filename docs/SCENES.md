@@ -30,11 +30,10 @@ prefixes set the order and later files use names defined in earlier ones.
 
 three.js 0.185.1 loads from jsDelivr through an import map in `page.html`.
 There are no model or sound files: textures are painted on a canvas at load
-and the rain sound is synthesised. The exceptions are the two pictures seen
-through the portals, each a small rendering of the other scene that the
-build puts into the page: `scenes/amagasa/src/portal-palazzo.jpg` and
-`scenes/palazzo/src/portal-amagasa.jpg`. Each scene's `build.mjs` says how
-to remake its picture.
+and the rain sound is synthesised. The exceptions are the pictures seen
+through the portals, each a small rendering of another scene that the
+build puts into the page: `portal-<place>.jpg` in each scene's `src`
+(two per scene). Each scene's `build.mjs` says how to remake its pictures.
 
 ## What both scenes have in common
 
@@ -64,9 +63,10 @@ to remake its picture.
 - `50-sky-water.js` sky, sun and the lake
 - `60-palace.js` central block with great hall and loggia, two wings
 - `70-grounds.js` terrace, forecourt, double stair, parterre, quay, tempietto
-- `75-portal.js` the way to Amagasa Street, in the archway under the stair
-  landing: its looks, the link it follows (`PORTAL_LINK`), and the label
-  that names the destination
+- `75-portal.js` the two stone doorways: to Amagasa Street in the archway
+  under the stair landing, and to Hainmoor in the middle of the tempietto.
+  Their looks (one door shader, coloured for each), the links they follow
+  (`PORTALS`), and the label that names the destination
 - `80-plants.js` instanced plants
 - `85-visitors.js` other people from the network: a copy of the street's
   `60-visitors.js` with the palace's own figure
@@ -132,9 +132,11 @@ Things to know before editing it:
 - `47-people.js` the instanced figure a visitor is drawn as (the street has
   no people of its own)
 - `48-flyers.js` drones and a patrol craft with searchlights
-- `49-portal.js` the gate to the palace at the north end of the catwalk:
-  its looks, the link it follows (`PORTAL_LINK`), and the label that names
-  the destination as the visitor comes up to it
+- `49-portal.js` the two gates of hard light: to the palace at the north
+  end of the catwalk, and to Hainmoor across the dead end of the drinking
+  alley. `GATES` holds each one's position, the way it faces, its colours
+  and its link; one set of code draws both, and names the destination as
+  the visitor comes up
 - `50-fx.js` sky, wet ground, rain, steam, train, koi, big screen, post chain
 - `60-visitors.js` other people from the network: figures, names, and the
   hooks that stop walking while the shared chat box is open
@@ -220,7 +222,7 @@ root after `npm run build`:
 node test/presence.cjs                         # two browsers and the real server: presence and chat on the street
 node test/presence.cjs palazzo                 # the same at the palace (thinned out: two software-rendered palaces are slow)
 node test/presence.cjs hainmoor                # the same on the moor
-node test/portal.cjs                           # two servers, one browser: through the street's gate to the palace
+node test/portal.cjs                           # three servers, one browser: through every portal
 node scenes/amagasa/test/prod.cjs desktop      # the page as published, real input
 node scenes/amagasa/test/prod.cjs touch
 node scenes/amagasa/test/live.cjs desktop      # frame loop, input, places

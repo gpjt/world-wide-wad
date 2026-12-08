@@ -14,8 +14,7 @@ decided, what is deliberately out of scope, and what is still open.
   desktop and phones.
 - `scenes/hainmoor/`: the third scene, a henge and a barrow on a moor in
   fog, built from copies of the palace's code. Checked in headless Chromium
-  only. It has portals out to the other two; the portals leading to it are
-  not built yet.
+  only. Every scene has a portal to each of the other two.
 - `server/`: the presence and chat relay, in Python. Giles reads this code:
   keep it plain, commented where a reason is not obvious, and split as it
   is now (`protocol.py` checks messages, `room.py` holds the rules and does
@@ -26,8 +25,8 @@ decided, what is deliberately out of scope, and what is still open.
   that brought a visitor (arrival point, where from, name and colour).
 - `client/wwwad.js`: the shared client library. No rendering, no
   dependencies; it must keep working in Node as well as in a browser.
-- `test/`: the end-to-end tests (two browsers on the street; one browser
-  walking through the portal between two servers) and the helper that
+- `test/`: the end-to-end tests (two browsers in one scene; one browser
+  walking through the portals between three servers) and the helper that
   starts a server for tests.
 - `scripts/serve.cjs`: runs both sites locally, one server process each.
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
@@ -53,8 +52,8 @@ npm run serve                       # build, then serve the street on http://127
 The server needs `uv` (https://docs.astral.sh/uv/); `uv` fetches the rest.
 `npm test` is `check`, then `test:server` (pytest), `test:client` (the
 library against the real server, in Node), `test:presence` (two browsers
-against the real server, once for each scene), `test:portal` (walking from the street to the
-palace, two servers), then `test:amagasa`, `test:palazzo` and `test:hainmoor`. Each can
+against the real server, once for each scene), `test:portal` (walking through every portal,
+three servers), then `test:amagasa`, `test:palazzo` and `test:hainmoor`. Each can
 be run alone. To try the street from a phone on the same network, add
 `-- --host 0.0.0.0` to `npm run serve` and open the computer's address.
 

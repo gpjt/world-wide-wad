@@ -5,9 +5,8 @@ renders its own walkable 3D scene, visitors on the same page can see each
 other and chat, and portals between worlds are plain links.
 
 Today this repo holds three scenes, a small Python server and a client
-library. In every scene visitors see each other and can chat. The street
-and the palace each have a portal to the other; the moor has one to each
-of them, and the ways back to it are still to be built.
+library. In every scene visitors see each other and can chat. Each has a
+portal to each of the other two.
 
 - `docs/DESIGN.md` what is being built, what has been decided, what is open
 - `docs/SCENES.md` how the scenes work and how to test them
@@ -40,7 +39,7 @@ npm run serve
 Then open http://127.0.0.1:8765/ in two browser windows, give each a name,
 and step in. The same command serves the palace on port 8766 and the moor
 on 8767, as separate sites; the gate at the end of the street's catwalk
-leads to the palace.
+leads to the palace, and the far end of its drinking alley to the moor.
 
 To run the headless checks:
 

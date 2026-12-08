@@ -214,8 +214,7 @@ How it behaves:
   their name overhead. The palace has a copy (`scenes/palazzo/src/85-visitors.js`)
   with a figure in a linen coat under a parasol, and Hainmoor another
   (`scenes/hainmoor/src/85-visitors.js`) with a cloaked figure carrying a
-  lantern. The street and the palace each have one portal, to the other;
-  Hainmoor has one to each of them, and nothing leads to it yet.
+  lantern. Every site has a portal to each of the other two.
 - **A walking library** (optional, later; see decision 16): the walking
   controller and perhaps a default figure, for sites that want them. The
   three scenes each carry their own copy of the walking code today; it is
@@ -251,10 +250,14 @@ How it behaves:
    at the end of the passage inside the barrow. Visitors are cloaked
    figures carrying lanterns in their colour.
    Built so far: the scene as its own site on port 8767, made from copies
-   of the palace's code, with presence, chat and its two portals out.
-   Still to do: the portals that lead to it (in the palace's tempietto, and
-   at the far end of the street's drinking alley), the portal test for
-   three sites, and then the refactor.
+   of the palace's code, with presence, chat and its two portals out; and
+   the two portals that lead to it. In the palace it is a stone doorway
+   standing in the middle of the tempietto, in the manner of the one under
+   the stairs but silver, with the moor's fog on the temple floor. On the
+   street it is a gate like the catwalk's across the dead end of the
+   drinking alley, with fog creeping out of it. `test/portal.cjs` runs
+   three servers and walks through all six portals. Done in headless
+   Chromium on 8 December 2026. Still to do: the refactor.
 4. **Sign-in and limits**, then deploy somewhere friends can reach.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
