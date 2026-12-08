@@ -114,6 +114,7 @@ const PLACES = [   // name, x, z, heading (180 = out over the lake, smaller = to
   ['Terrace', 0, 3.5, 152, -3], ['Loggia', 0, -12.8, 180, -1], ['Great hall', 0, -27.2, 180, 0], ['Stair landing', 0, 12.6, 160, -6],
   ['Fountain garden', 0, 34.5, 0, 9], ['Quay', -1.5, 46.8, 143, -2], ['Tempietto', 27.6, 53.4, 118, 0], ['Forecourt', 0, -57, 180, 6],
 ];
+let startPlace = 0;                                        // where Enter puts you: the first place, unless the page's link names another
 function goTo(i) {
   const fade = $('fade'); fade.classList.add('on');
   setTimeout(() => {
@@ -129,7 +130,7 @@ function bindUI() {
   PLACES.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p[0]; b.addEventListener('click', () => goTo(i)); menu.appendChild(b); });
   const over = document.createElement('button'); over.type = 'button'; over.textContent = 'Overview from the lake'; over.className = 'alt'; over.addEventListener('click', () => goTo(-1)); menu.appendChild(over);
   $('placesBtn').addEventListener('click', () => { menu.hidden = !menu.hidden; $('placesBtn').setAttribute('aria-expanded', String(!menu.hidden)); });
-  $('enter').addEventListener('click', () => { goTo(0); canvas.focus({ preventScroll: true }); });
+  $('enter').addEventListener('click', () => { goTo(startPlace); canvas.focus({ preventScroll: true }); });
   const fs = $('fsBtn');
   if (!document.fullscreenEnabled) fs.hidden = true;
   const showFs = () => fs.setAttribute('aria-pressed', String(!!document.fullscreenElement)); showFs();      // the button stays lit while the page is full screen, however it got there or left
@@ -237,6 +238,10 @@ async function main() {
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   document.body.dataset.ready = '1'; document.body.dataset.mode = 'intro';
   status.textContent = ''; $('enter').disabled = false;
+  const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (client/wwwad-links.js)
+  startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
+  try { if (arrival.name) localStorage.setItem('wwwad.name', arrival.name); if (arrival.colour) localStorage.setItem('wwwad.colour', arrival.colour); } catch (err) { /* private mode: nothing is kept */ }       // kept for when the palace has other visitors, and to hand on at its own portal
+  if (arrival.from) { goTo(startPlace); canvas.focus({ preventScroll: true }); }       // they walked here through a portal: no title card, straight in
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame_(t); });
@@ -262,7 +267,7 @@ function installDebug() {                                  // hooks for the head
     },
     passTris() { water.visible = false; renderer.render(scene, camera); const main = renderer.info.render.triangles, calls = renderer.info.render.calls; water.visible = true; return { main, calls }; },
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
-    P, THREE, scene, camera, renderer,
+    P, PLACES, THREE, scene, camera, renderer,
   };
 }
 

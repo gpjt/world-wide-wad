@@ -18,12 +18,17 @@ decided, what is deliberately out of scope, and what is still open.
   no I/O, `app.py` is the network).
 - `client/wwwad-chat.js`: the shared chat box. It needs a page and the
   client, but no scene; sites style it with CSS variables.
+- `client/wwwad-links.js`: portal links: building one, and reading the one
+  that brought a visitor (arrival point, where from, name and colour).
 - `client/wwwad.js`: the shared client library. No rendering, no
   dependencies; it must keep working in Node as well as in a browser.
-- `test/`: the two-browser end-to-end test and the helper that starts the
-  server for tests.
-- Milestone 1 (presence and chat on Amagasa Street) is built. The palace is
-  still single-player. The next job is Milestone 2 in `docs/DESIGN.md`.
+- `test/`: the end-to-end tests (two browsers on the street; one browser
+  walking through the portal between two servers) and the helper that
+  starts a server for tests.
+- `scripts/serve.cjs`: runs both sites locally, one server process each.
+- Milestone 1 (presence and chat on Amagasa Street) is built. Milestone 2 is
+  under way: the street's gate leads to the palace. Still to do: a portal
+  back from the palace, then presence and chat there (it is single-player).
 
 ## Commands
 
@@ -33,13 +38,14 @@ npx playwright install chromium     # again after any Playwright upgrade; or set
 npm run check                       # build both scenes + syntax check
 npm run smoke                       # build, then two quick headless checks
 npm test                            # build, then every test there is (about 7 minutes)
-npm run serve                       # build, then serve the street with presence and chat on http://127.0.0.1:8765/
+npm run serve                       # build, then serve the street on http://127.0.0.1:8765/ and the palace on :8766
 ```
 
 The server needs `uv` (https://docs.astral.sh/uv/); `uv` fetches the rest.
 `npm test` is `check`, then `test:server` (pytest), `test:client` (the
 library against the real server, in Node), `test:presence` (two browsers
-against the real server), then `test:amagasa` and `test:palazzo`. Each can
+against the real server), `test:portal` (walking from the street to the
+palace, two servers), then `test:amagasa` and `test:palazzo`. Each can
 be run alone. To try the street from a phone on the same network, add
 `-- --host 0.0.0.0` to `npm run serve` and open the computer's address.
 

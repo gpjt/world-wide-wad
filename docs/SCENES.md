@@ -78,8 +78,9 @@ page; `build.mjs` says how to remake it.
 - `47-people.js` the instanced figure a visitor is drawn as (the street has
   no people of its own)
 - `48-flyers.js` drones and a patrol craft with searchlights
-- `49-portal.js` the gate to the palace at the north end of the catwalk
-  (so far only its looks: walking into it does nothing yet)
+- `49-portal.js` the gate to the palace at the north end of the catwalk:
+  its looks, the link it follows (`PORTAL_LINK`), and the label that names
+  the destination as the visitor comes up to it
 - `50-fx.js` sky, wet ground, rain, steam, train, koi, big screen, post chain
 - `60-visitors.js` other people from the network: figures, names, and the
   hooks that stop walking while the shared chat box is open
@@ -155,6 +156,7 @@ root after `npm run build`:
 
 ```
 node test/presence.cjs                         # two browsers and the real server: presence and chat
+node test/portal.cjs                           # two servers, one browser: through the street's gate to the palace
 node scenes/amagasa/test/prod.cjs desktop      # the page as published, real input
 node scenes/amagasa/test/prod.cjs touch
 node scenes/amagasa/test/live.cjs desktop      # frame loop, input, places

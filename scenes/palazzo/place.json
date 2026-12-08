@@ -1,0 +1,15 @@
+{
+  "name": "The Palazzo",
+  "bounds": {"min": [-160, -10, -130], "max": [160, 80, 170]},
+  "max_speed": 5.6,
+  "arrivals": [
+    {"name": "Terrace", "p": [0, 7, 3.5], "yaw": 152},
+    {"name": "Loggia", "p": [0, 7.6, -12.8], "yaw": 180},
+    {"name": "Great hall", "p": [0, 7.6, -27.2], "yaw": 180},
+    {"name": "Stair landing", "p": [0, 7, 12.6], "yaw": 160},
+    {"name": "Fountain garden", "p": [0, 1.4, 34.5], "yaw": 0},
+    {"name": "Quay", "p": [-1.5, 1.4, 46.8], "yaw": 143},
+    {"name": "Tempietto", "p": [27.6, 1.85, 53.4], "yaw": 118},
+    {"name": "Forecourt", "p": [0, 7, -57], "yaw": 180}
+  ]
+}

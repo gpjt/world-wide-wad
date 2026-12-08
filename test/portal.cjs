@@ -1,0 +1,91 @@
+// End-to-end test of the portal from the street to the palace: two real servers on two ports, as two sites, and one
+// browser that walks from one to the other. Also what each site does with the link that brought a visitor to it.
+// Run with: node test/portal.cjs
+const path = require('path'), fs = require('fs');
+const { chromium } = require('playwright');
+const { startServer, REPO } = require('./server.cjs');
+
+const THREE_DIR = path.resolve(path.dirname(require.resolve('three')), '..'), CDN = 'https://cdn.jsdelivr.net/npm/three@0.185.1/';
+const HOSTILE_NAME = '<img src=x onerror="window.__xss=1">';
+
+const fails = [];
+const check = (name, ok, detail) => { console.log(ok ? '  ok  ' : '  FAIL', name, ok ? '' : JSON.stringify(detail === undefined ? '' : detail)); if (!ok) fails.push(name); };
+const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
+
+(async () => {
+  const street = await startServer({ place: 'scenes/amagasa/place.json', page: 'scenes/amagasa/dist/index.html' });
+  const palace = await startServer({ place: 'scenes/palazzo/place.json', page: 'scenes/palazzo/dist/index.html' });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: true, args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+  const page = await (await browser.newContext({ viewport: { width: 900, height: 520 } })).newPage(), errs = [];
+  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { const t = m.text(); if (!/GPU stall|ERR_FAILED|Failed to load resource|WebSocket connection to/.test(t)) errs.push(m.type() + ': ' + t); } });
+  page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
+  await page.route('**/*', (route) => { const url = route.request().url();
+    if (url.startsWith(CDN)) return route.fulfill({ path: path.join(THREE_DIR, url.slice(CDN.length)), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
+    if (process.env.NO_FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url)) return route.abort();
+    return route.continue(); });
+  // The street's gate is told which port the palace is on for this run; in the built page it is 8766.
+  await page.addInitScript((port) => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 }, portals: true, portalHref: ':' + port + '/' }; window.__PALAZZO_TEST__ = { manual: false }; }, palace.port);
+  const ready = () => page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
+  const until = (js, ms = 20000) => page.waitForFunction(js, null, { timeout: ms }).then(() => true, () => false);
+  const where = () => page.evaluate(() => ({ mode: document.body.dataset.mode, me: [+__dbg.P.x.toFixed(2), +__dbg.P.z.toFixed(2)], y: +__dbg.P.gy.toFixed(2), hash: location.hash, port: location.port, faded: document.getElementById('fade').classList.contains('on') }));
+  const fresh = async (url) => { await page.goto('about:blank'); await page.goto(url); await ready(); };       // a change of fragment alone does not reload a page
+
+  // --- the palace's place file ---
+  await fresh(palace.http);
+  const arrivals = JSON.parse(fs.readFileSync(path.join(REPO, 'scenes/palazzo/place.json'), 'utf8')).arrivals;
+  const places = await page.evaluate(() => __dbg.PLACES.map((p, i) => { __dbg.view({ place: i }); return { name: p[0], x: p[1], z: p[2], y: +__dbg.P.gy.toFixed(2), yaw: p[3] }; }));
+  check("the palace's place.json lists the same arrival points as its Places menu", arrivals.length === places.length && arrivals.every((a, i) => a.name === places[i].name && a.p[0] === places[i].x && a.p[2] === places[i].z && Math.abs(a.p[1] - places[i].y) < 0.05 && a.yaw === places[i].yaw), { arrivals, places });
+
+  // --- walking from the street to the palace ---
+  await fresh(street.http);
+  check('the street offers a name box', await until('!document.getElementById("who").hidden'));
+  await page.fill('#name', 'Ada'); await page.click('#swatches button:nth-child(2)');
+  await page.click('#enter'); await until('document.body.dataset.mode === "walk"');
+  await page.evaluate(() => __dbg.view({ place: __dbg.PLACES.findIndex((p) => p[0] === 'Catwalk'), yaw: 180, pitch: 0 })); await page.waitForTimeout(600);
+  check('far from the gate, nothing says where it leads', await page.evaluate(() => !document.getElementById('door').classList.contains('on')));
+  await page.evaluate(() => document.getElementById('view').focus());
+  await page.keyboard.down('KeyW');
+  check('coming up to the gate, the page says where it leads', await until('document.getElementById("door").classList.contains("on")', 30000));
+  const sign = await page.evaluate(() => document.getElementById('door').textContent);
+  check('and names the site, as a browser shows a link', sign === 'To the Palazzo · 127.0.0.1:' + palace.port, sign);
+  await page.screenshot({ path: path.join(REPO, 'scenes/amagasa/shots/portal_approach.jpg'), type: 'jpeg', quality: 88 });
+  const arrived = await page.waitForURL((url) => url.port === String(palace.port), { timeout: 60000 }).then(() => true, () => false);
+  await page.keyboard.up('KeyW');
+  check('walking into the gate takes the browser to the palace', arrived, page.url());
+  if (arrived) {
+    await ready(); await page.waitForTimeout(800);
+    const p = await where();
+    check('arriving through a portal skips the title card', p.mode === 'walk', p);
+    check("at the palace's default arrival point", near(p.me, [0, 3.5], 0.5), p);
+    check('the address keeps nothing of who walked in', p.hash === '', p);
+    const kept = await page.evaluate(() => [localStorage.getItem('wwwad.name'), localStorage.getItem('wwwad.colour')]);
+    check('the name and colour came along', kept[0] === 'Ada' && kept[1] === '#ff2e88', kept);
+    await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_arrived.jpg'), type: 'jpeg', quality: 88 });
+    await page.goBack(); await ready(); await page.waitForTimeout(800);
+    const back = await where();
+    check('the Back button returns to the street, and it is usable', back.port === String(street.port) && !back.faded && (back.mode === 'intro' || back.mode === 'walk'), back);
+  }
+
+  // --- what a site does with the link that brought the visitor ---
+  await fresh(palace.http + '#arrive=quay');
+  let p = await where();
+  check('a link that only names a spot still shows the title card', p.mode === 'intro', p);
+  await page.click('#enter'); await until('document.body.dataset.mode === "walk"'); p = await where();
+  check('and Enter then goes to that spot', near(p.me, [-1.5, 46.8], 0.5) && p.hash === '#arrive=quay', p);
+  await fresh(palace.http + '#arrive=the-moon');
+  await page.click('#enter'); await until('document.body.dataset.mode === "walk"'); p = await where();
+  check('an unknown spot falls back to the default', near(p.me, [0, 3.5], 0.5), p);
+
+  await fresh(street.http + '#arrive=catwalk&from=evil.example&name=' + encodeURIComponent(HOSTILE_NAME) + '&colour=' + encodeURIComponent('red;background:url(//evil.example)'));
+  await until('document.body.dataset.mode === "walk" && __dbg.net.present'); p = await where();
+  check('the street, reached through a portal link, starts walking at the named spot', p.mode === 'walk' && near(p.me, [-3.6, 62.5], 1.3) && Math.abs(p.y - 4.4) < 0.1, p);
+  const who = await page.evaluate(() => ({ name: __dbg.net.name, colour: __dbg.net.colour, xss: window.__xss, made: document.querySelectorAll('img[src="x"]').length, hash: location.hash }));
+  check('a hostile name in the link is kept as text, cut to 24 characters, and nothing in it runs', who.name === HOSTILE_NAME.slice(0, 24) && who.xss === undefined && who.made === 0, who);
+  check('a colour that is not a colour is ignored', /^#[0-9a-f]{6}$/.test(who.colour), who);
+  check('the address is tidied to the spot alone', who.hash === '#arrive=catwalk', who);
+
+  check('no page errors or warnings', errs.length === 0, errs);
+  await browser.close(); await street.stop(); await palace.stop();
+  console.log(fails.length ? fails.length + ' FAILED: ' + fails.join('; ') : 'all checks passed');
+  process.exit(fails.length ? 1 : 0);
+})().catch((err) => { console.error(err); process.exit(1); });

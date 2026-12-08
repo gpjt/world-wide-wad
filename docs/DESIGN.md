@@ -105,11 +105,26 @@ and they find each other on the other side.
   beside the scene (`scenes/amagasa/place.json`) which the server reads;
   the Places menu in the scene must list the same spots, and a test checks
   that it does.
-- A portal link may name an arrival point at the destination in the URL
-  fragment, for example `https://palazzo.example/#arrive=quay`. A fragment
-  never reaches the server and an unknown name falls back to the default.
-  This also makes any spot in a world shareable as a link. (Not built yet;
-  it belongs to Milestone 2.)
+- A portal link carries what it needs in the URL fragment, which never
+  reaches a server (built in `client/wwwad-links.js`):
+  `https://palazzo.example/#arrive=quay&from=amagasa.example&name=Ada&colour=%23ff2e88`
+  - `arrive` names an arrival point: a place's name in lower case with
+    hyphens. Missing or unknown means the default. A link with only this
+    makes any spot shareable; the visitor still sees the title card.
+  - `from` is the host the visitor walked from. Its presence means "came
+    through a portal", and the site skips its title card.
+  - `name` and `colour` are who the visitor was at the last site. They are
+    carried this way only until there is sign-in (Milestone 3), because
+    browsers keep what a site remembers separate for each site.
+  All of it is untrusted, since anyone can type a link; the arriving site
+  cleans every field. After reading it the site removes everything but
+  `arrive` from the address bar.
+- A portal's target is written once in the scene's source, like a link in a
+  page. It is an ordinary URL, or `:8766/` meaning "this host, that port"
+  for sites served side by side from one machine while they are built (the
+  street is on 8765 and the palace on 8766). A deployed site is linked by
+  its real address, also from a copy of the linking site that is running
+  locally.
 - A site should show where a portal leads (its host name at least) before the
   visitor steps through, as a browser shows a link target.
 
@@ -211,6 +226,11 @@ How it behaves:
 2. **The palace as a second site, with a portal each way.** Served from a
    different origin, even if only a different port or subdomain, so that the
    "everything stops at the door" behaviour is real. Arrival points work.
+   Built so far (8 December 2026): the street's gate takes the browser to
+   the palace, which is served by its own server process on its own port;
+   both sites read `#arrive=`; `test/portal.cjs` walks through. Still to
+   do: a portal back, and presence and chat in the palace. For now the
+   gate leads to the palace's default arrival point.
 3. **Sign-in and limits**, then deploy somewhere friends can reach.
 4. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and

@@ -36,7 +36,8 @@ npm run serve
 ```
 
 Then open http://127.0.0.1:8765/ in two browser windows, give each a name,
-and step in.
+and step in. The same command serves the palace on port 8766, as a second
+site; the gate at the end of the street's catwalk leads there.
 
 To run the headless checks:
 
