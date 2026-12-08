@@ -21,8 +21,9 @@ decided, what is deliberately out of scope, and what is still open.
   no I/O, `app.py` is the network).
 - `client/wwwad-chat.js`: the shared chat box. It needs a page and the
   client, but no scene; sites style it with CSS variables.
-- `client/wwwad-visitors.js`: other people, apart from how they look: the
-  name box, who is here, names over heads, the chat box's wiring. A scene
+- `client/wwwad-visitors.js`: other people, apart from how they look:
+  joining in (a visitor is a watcher until then; decision 19 in the design
+  note), who is here, names over heads, the chat box's wiring. A scene
   gives it a camera and a function that draws the list.
 - `client/wwwad-links.js`: portal links: building one, reading the one
   that brought a visitor (arrival point, where from, name and colour), and

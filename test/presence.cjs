@@ -53,28 +53,62 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const phone = await visitor('phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: AT.phoneDensity });
 
   console.log('--- the title card');
-  check('desktop: the name box appears because a server answered', await until(desk, '!document.getElementById("who").hidden'));
-  check('phone: the name box appears because a server answered', await until(phone, '!document.getElementById("who").hidden'));
+  check('desktop: a server answered, and nothing asks for a name yet', (await until(desk, 'document.body.dataset.net === "watch"')) && (await desk.evaluate(() => document.getElementById('who').hidden)));
+  check('phone: a server answered, and nothing asks for a name yet', (await until(phone, 'document.body.dataset.net === "watch"')) && (await phone.evaluate(() => document.getElementById('who').hidden)));
   const arrivals = JSON.parse(fs.readFileSync(path.join(REPO, PLACE), 'utf8')).arrivals;
   const places = await desk.evaluate(() => __dbg.PLACES.map((p) => ({ name: p[0], x: p[1], z: p[2], yaw: p[3], y: __dbg.floorAt(p[1], p[2], p[5] === undefined ? 1e9 : p[5]) })));       // p[5]: for a place under a roof (the moor's barrow), the height to look for the floor below
   check('place.json lists the same arrival points as the Places menu', arrivals.length === places.length && arrivals.every((a, i) => a.name === places[i].name && a.p[0] === places[i].x && a.p[2] === places[i].z && Math.abs(a.p[1] - places[i].y) < 0.05 && a.yaw === places[i].yaw), { arrivals, places });
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_title.jpg'), type: 'jpeg', quality: 85 });
 
-  console.log('--- arriving');
-  await desk.fill('#name', 'Ada'); await desk.click('#swatches button:nth-child(2)');
-  await desk.press('#name', 'Enter');                       // Enter in the name box walks in
-  check('desktop: Enter in the name box starts walking', await until(desk, 'document.body.dataset.mode === "walk" && document.body.dataset.net === "on"'));
-  let d = await see(desk);
-  check('desktop: alone at first, and told so', d.others.length === 0 && d.lines.includes('Nobody else is here yet.'), d);
+  console.log('--- watching');
+  // What a watcher's page shows: the buttons by the chat, and whether the panel that asks for a name is up.
+  const shown = (page, sel) => page.evaluate((sel) => { const el = document.querySelector(sel); return !!el && el.getClientRects().length > 0; }, sel);
+  await desk.click('#enter'); await phone.tap('#enter');
+  check('both walk in as watchers', (await until(desk, 'document.body.dataset.mode === "walk"')) && (await until(phone, 'document.body.dataset.mode === "walk"')) && (await see(desk)).net === 'watch' && (await see(phone)).net === 'watch');
+  check('a watcher is offered Join in, and no Chat button', (await shown(desk, '#chat .wwwad-join')) && !(await shown(desk, '#chat .wwwad-button')) && !(await shown(desk, '#who')));
+  check('two watchers do not see each other', (await see(desk)).others.length === 0 && (await see(phone)).others.length === 0);
+  await desk.focus('#view'); await desk.keyboard.press('Enter');
+  check('desktop: Enter does not open a chat box for a watcher', !(await see(desk)).chatOpen);
 
+  console.log('--- joining in');
+  await desk.click('#chat .wwwad-join');
+  let d = await see(desk);
+  check('desktop: Join in asks for a name, with the cursor in the box', (await shown(desk, '#who')) && d.focus === 'name' && !(await shown(desk, '#chat .wwwad-join')), d);
+  const stood = d.me;
+  await desk.keyboard.type('wasd', { delay: 15 }); await desk.waitForTimeout(500);
+  check('desktop: typing W A S D into the name box does not walk', near((await see(desk)).me, stood, 0.01));
+  await desk.fill('#name', 'Ada'); await desk.click('#swatches button:nth-child(2)');
+  await desk.press('#name', 'Enter');                       // Enter in the name box joins
+  check('desktop: Enter in the name box joins in', await until(desk, 'document.body.dataset.net === "on"'));
+  d = await see(desk);
+  check('desktop: alone at first, and told so', d.others.length === 0 && d.lines.includes('Nobody else is here yet.'), d);
+  check('desktop: the panel has gone, there is a Chat button, and the keys are back with the view', !(await shown(desk, '#who')) && (await shown(desk, '#chat .wwwad-button')) && !(await shown(desk, '#chat .wwwad-join')) && d.focus === 'view', d);
+  check('desktop is told one is watching', await until(desk, 'document.querySelector("#chat .wwwad-watchers").textContent === "1 watcher"'), await desk.evaluate(() => document.querySelector('#chat .wwwad-watchers').textContent));
+
+  console.log('--- what a watcher is shown of a denizen');
+  check('phone sees a figure arrive', (await until(phone, '__dbg.visitors().length === 1')) && (await until(phone, '__dbg.net.drawn === 1')));
+  let p = await see(phone);
+  check('phone is not told her name', /^Denizen [1-9][0-9]{0,2}$/.test(p.others[0].name) && !JSON.stringify(p).includes('Ada'), p);
+  check('phone sees her where she is', near(p.others[0].target.filter((_, i) => i !== 1), (await see(desk)).me, 0.05), p.others);
+  await desk.evaluate(() => __dbg.net.client.say('a secret'));
+  check('phone sees that something was said, and not what', await until(phone, `[...document.querySelectorAll('#chat .wwwad-line')].some((l) => l.textContent === __dbg.visitors()[0].name + '…')`), (await see(phone)).lines);
+  check('phone: and over her head', (await phone.evaluate(() => document.querySelector('#labels .wwwad-said').textContent)) === '…');
+  check('phone: nothing of what was said reached the page', !(await phone.evaluate(() => document.body.textContent.includes('secret'))));
+  check('phone: a watcher cannot speak', (await phone.evaluate(() => __dbg.net.client.say('hello?'))) === false && !(await shown(phone, '#chat .wwwad-button')));
+  await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_watching.jpg'), type: 'jpeg', quality: 88 });
+
+  console.log('--- the phone joins in');
+  await phone.tap('#chat .wwwad-join');
+  await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_join.jpg'), type: 'jpeg', quality: 88 });
   await phone.fill('#name', HOSTILE_NAME); await phone.tap('#swatches button:nth-child(4)');
-  await phone.tap('#enter');
-  check('phone: Enter starts walking and joins', await until(phone, 'document.body.dataset.mode === "walk" && document.body.dataset.net === "on"'));
+  await phone.tap('#who .wwwad-go');
+  check('phone: the button joins in', await until(phone, 'document.body.dataset.net === "on"'));
+  check('desktop: no one is watching any more', await until(desk, 'document.querySelector("#chat .wwwad-watchers").textContent === ""'));
   check('desktop sees the phone arrive', await until(desk, '__dbg.visitors().length === 1'));
-  check('phone sees the desktop already there', await until(phone, '__dbg.visitors().length === 1'));
-  d = await see(desk); let p = await see(phone);
+  check('phone sees the desktop as she is', await until(phone, '__dbg.visitors().length === 1 && __dbg.visitors()[0].name === "Ada"'));
+  d = await see(desk); p = await see(phone);
   check('phone knows the desktop as Ada, in the colour she chose', p.others[0].name === 'Ada' && p.others[0].colour === '#ff2e88', p.others);
-  check('phone is told one other person is here', p.lines.includes('One other person is here.'), p.lines);
+  check('phone is told one other person is here, and not that a figure left', p.lines.includes('One other person is here.') && !p.lines.some((l) => l.endsWith(' left')), p.lines);
   check('desktop is told who arrived', d.lines.some((l) => l.endsWith(' arrived')), d.lines);
   check('each sees the other where the other says it is', near(d.others[0].target.filter((_, i) => i !== 1), p.me, 0.05) && near(p.others[0].target.filter((_, i) => i !== 1), d.me, 0.05), { d, p });
   check('the two did not arrive on exactly the same spot', !near(d.me, p.me, 0.02), { desktop: d.me, phone: p.me });       // each steps aside at random, so now and then they land close: only the very same spot is a failure

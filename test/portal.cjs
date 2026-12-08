@@ -39,9 +39,10 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
 
   // --- walking from the street to the palace ---
   await fresh(street.http);
-  check('the street offers a name box', await until('!document.getElementById("who").hidden'));
-  await page.fill('#name', 'Ada'); await page.click('#swatches button:nth-child(2)');
   await page.click('#enter'); await until('document.body.dataset.mode === "walk"');
+  check('the street offers a watcher a way to join in', await until('document.body.dataset.net === "watch" && !document.querySelector("#chat .wwwad-join").hidden'));
+  await page.click('#chat .wwwad-join'); await page.fill('#name', 'Ada'); await page.click('#swatches button:nth-child(2)'); await page.click('#who .wwwad-go');
+  check('and she joins in as Ada', await until('document.body.dataset.net === "on"'));
   await page.evaluate(() => __dbg.view({ place: __dbg.PLACES.findIndex((p) => p[0] === 'Catwalk'), yaw: 180, pitch: 0 })); await page.waitForTimeout(600);
   check('far from the gate, nothing says where it leads', await page.evaluate(() => !document.getElementById('door').classList.contains('on')));
   await page.evaluate(() => document.getElementById('view').focus());
@@ -128,6 +129,9 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   await page.click('#enter'); await until('document.body.dataset.mode === "walk"'); p = await where();
   check('an unknown spot falls back to the default', near(p.me, [0, 3.5], 1.3), p);
 
+  await fresh(street.http + '#arrive=catwalk&from=somewhere.example');
+  check('a watcher who walks through a portal arrives walking, and still a watcher', (await until('document.body.dataset.mode === "walk" && document.body.dataset.net === "watch"')) && (await page.evaluate(() => !__dbg.net.joined && !document.querySelector('#chat .wwwad-join').hidden)));
+  check('and a watcher carries no name or colour onward', await page.evaluate(() => JSON.stringify(__dbg.net.identity()) === '{}'));
   await fresh(street.http + '#arrive=catwalk&from=evil.example&name=' + encodeURIComponent(HOSTILE_NAME) + '&colour=' + encodeURIComponent('red;background:url(//evil.example)'));
   await until('document.body.dataset.mode === "walk" && __dbg.net.present'); p = await where();
   check('the street, reached through a portal link, starts walking at the named spot', p.mode === 'walk' && near(p.me, [-3.6, 62.5], 1.3) && Math.abs(p.y - 4.4) < 0.1, p);

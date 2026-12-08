@@ -81,7 +81,7 @@ body[data-mode="walk"] .hud { display: flex; }
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"], #soundBtn[aria-pressed="true"] { border-color: var(--lemon); }
 /* The Places menu, the hint, the fade and the joystick are laid out by walk/wwwad-walk.js. */
-body[data-net="on"] #hint { bottom: 62px; }
+body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
 /* Other visitors' names, placed over their heads by the script. */
 /* Names over heads come from client/wwwad-visitors.js, which brings their layout. Here: the colours of what is said, and only while walking. */
 #labels { display: none; --wwwad-bubble: rgba(241, 240, 234, 0.94); --wwwad-bubble-text: var(--ink); }

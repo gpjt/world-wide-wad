@@ -12,8 +12,12 @@
 //   });
 //   chat.open(); chat.close(); chat.isOpen; chat.line('a line from the site itself');
 //
-// The box shows only while the client is 'present'. It reports arrivals,
-// departures and what is said, by itself.
+// It reports arrivals, departures and what is said, by itself. While the
+// client is 'present' (a denizen) there is a Chat button, and beside it the
+// number of watchers when there are any. While it is only 'open' (a watcher)
+// the lines still show, as the server gives them to a watcher ("Denizen 21 …"),
+// and there is nothing to type into. chat.foot is the row the Chat button is
+// in, for a site to add a button of its own to.
 //
 // Everything said, and every name, is untrusted: it may come from a hostile
 // visitor, or from a hostile server. All of it is cleaned (wwwadCleanText) and
@@ -33,7 +37,10 @@
 const WWWAD_CHAT_CSS = `
 :where(.wwwad-chat) { position: fixed; left: 12px; bottom: calc(12px + var(--wwwad-keyboard, 0px)); width: min(26rem, calc(100% - 24px)); z-index: 1;
   display: none; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; color: var(--wwwad-text, #f4f4f4); }
-:where(.wwwad-chat.present) { display: flex; }
+:where(.wwwad-chat.present, .wwwad-chat.watching) { display: flex; }
+:where(.wwwad-chat) .wwwad-foot { display: flex; align-items: center; gap: 10px; }
+:where(.wwwad-chat:not(.present)) .wwwad-button, :where(.wwwad-chat:not(.present)) .wwwad-watchers, :where(.wwwad-chat.open) .wwwad-watchers, :where(.wwwad-chat) .wwwad-watchers:empty { display: none; }
+:where(.wwwad-chat) .wwwad-watchers { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--wwwad-panel, rgba(20, 20, 24, 0.72)); color: var(--wwwad-dim, rgba(244, 244, 244, 0.75)); }
 :where(.wwwad-chat) .wwwad-log { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; max-height: min(40vh, 15rem); overflow: hidden; }
 :where(.wwwad-chat.open) .wwwad-log { overflow-y: auto; pointer-events: auto; }
 :where(.wwwad-chat) .wwwad-line { flex: none; max-width: 100%; box-sizing: border-box; padding: 4px 10px; border-radius: 12px; background: var(--wwwad-panel, rgba(20, 20, 24, 0.72));
@@ -65,10 +72,13 @@ function wwwadChat(options) {
   input.setAttribute('enterkeyhint', 'send'); input.setAttribute('autocapitalize', 'sentences');
   const buttonClass = options.buttonClass || 'wwwad-plain';
   const send = make('button', 'wwwad-send ' + buttonClass, form); send.type = 'submit'; send.textContent = 'Send';
-  const button = make('button', 'wwwad-button ' + buttonClass, root); button.type = 'button'; button.textContent = 'Chat';
+  const foot = make('div', 'wwwad-foot', root);
+  const button = make('button', 'wwwad-button ' + buttonClass, foot); button.type = 'button'; button.textContent = 'Chat';
+  const watchers = make('span', 'wwwad-watchers', foot);
 
   let present = client.state === 'present', quiet = false;
-  root.classList.toggle('present', present);
+  root.classList.toggle('present', present); root.classList.toggle('watching', client.state === 'open');
+  const hush = () => { quiet = true; setTimeout(() => { quiet = false; }, 0); };      // the people already here are not "arriving"
 
   // One line in the log. who is a person from the client, or null for a line from the place itself.
   function line(who, text) {
@@ -115,22 +125,24 @@ function wwwadChat(options) {
 
   client.on('status', ({ state }) => {
     present = state === 'present';
-    root.classList.toggle('present', present);
+    root.classList.toggle('present', present); root.classList.toggle('watching', state === 'open');
     if (!present) close(false);
   });
+  client.on('watching', hush);
+  client.on('watchers', ({ n }) => { watchers.textContent = n > 0 ? (n === 1 ? '1 watcher' : Math.floor(n) + ' watchers') : ''; });
   client.on('welcome', ({ people }) => {
-    quiet = true; setTimeout(() => { quiet = false; }, 0);                // the people already here are not "arriving"
+    hush();
     line(null, people.length === 0 ? 'Nobody else is here yet.' : people.length === 1 ? 'One other person is here.' : people.length + ' other people are here.');
   });
   client.on('join', (person) => { if (!quiet) line(null, wwwadCleanName(person.appearance.name) + ' arrived'); });
-  client.on('leave', (person) => { if (present) line(null, wwwadCleanName(person.appearance.name) + ' left'); });       // when we leave, or lose the server, everyone "leaves" at once: say nothing
+  client.on('leave', (person) => { if (!client.clearing) line(null, wwwadCleanName(person.appearance.name) + ' left'); });       // when we leave, join in, or lose the server, everyone "leaves" at once: say nothing
   client.on('say', ({ person, text }) => line(person, text));
   client.on('error', ({ code }) => {
     if (code === 'slow_down') line(null, 'That was not sent: you are talking too fast. Wait a moment.');
     else if (code === 'full') line(null, 'This place is full at the moment.');
   });
 
-  return { open, close: () => close(false), get isOpen() { return root.classList.contains('open'); }, line: (text) => line(null, String(text)), input };
+  return { open, close: () => close(false), get isOpen() { return root.classList.contains('open'); }, line: (text) => line(null, String(text)), input, foot };
 }
 
 if (typeof module === 'object' && module.exports) module.exports = { wwwadChat };

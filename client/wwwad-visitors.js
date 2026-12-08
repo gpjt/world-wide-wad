@@ -1,9 +1,15 @@
 // ===========================================================================
 // World-wide WAD visitors: everything about the other people in a place except
-// how they look. It asks for a name and a colour on the site's title card,
-// connects to the site's server (wwwad.js), keeps the list of who is here,
-// eases each of them toward where they were last seen, puts a name and what
-// they last said over each head, and runs the shared chat box (wwwad-chat.js).
+// how they look. It connects to the site's server (wwwad.js), keeps the list
+// of who is here, eases each of them toward where they were last seen, puts a
+// name and what they last said over each head, and runs the shared chat box
+// (wwwad-chat.js).
+//
+// A visitor starts as a watcher: they see figures move, each called "Denizen
+// 21" or the like, and that things are being said but not what. A "Join in"
+// button beside the chat asks for a name and a colour, and makes them a
+// denizen: seen by the others, and able to hear and speak. (The name and
+// colour stand in for signing in, which is still to be built.)
 //
 // The site draws the people. Each frame it is handed the list and draws a
 // figure of its own for each: that is all it has to supply, with where the
@@ -16,16 +22,18 @@
 //     draw: (list) => howManyWereDrawn,     // draw these people; called with [] when there is no one
 //     headHeight: 2.36,                     // metres from the ground to where a name goes, for a figure of scale 1
 //     dress(v, n) { v.coat = ... },         // optional: add what your figure needs to a new visitor; n is a number that stays the same for one person
-//     labels, who, nameBox, swatchRow, enterButton, chat,       // elements of the page: see "The page" below
+//     labels, who, nameBox, swatchRow, chat,                    // elements of the page: see "The page" below
+//     joinLabel: 'Join in',                 // optional: the words on the button
 //     chatOptions: { buttonClass, onOpen, onClose },            // passed to wwwadChat
 //     onStatus(state) { ... },              // optional: the client's state changed
+//     onJoin() { ... },                     // optional: they are about to become a denizen where they stand (step aside from anyone there)
 //   });
 //   net.bind();                             // fill in the name box and colours, and connect
-//   net.arrive(wwwadArrival(...));          // optional: who they were at the site they walked here from
-//   net.enter(); net.leave();               // on starting and stopping walking
+//   net.arrive(wwwadArrival(...));          // optional: who they were at the site they walked here from; a denizen there is one here
+//   net.enter(); net.leave();               // on starting and stopping walking; enter() does nothing until they have joined in
 //   net.frame(dt);                          // every frame while walking
-//   net.identity()                          // { name, colour } to hand on through a portal
-//   net.present, net.name, net.colour, net.chat, net.client, net.visitors (a Map), net.drawn
+//   net.identity()                          // { name, colour } to hand on through a portal, or {} for a watcher
+//   net.joined, net.present, net.name, net.colour, net.chat, net.client, net.visitors (a Map), net.drawn
 //
 // One visitor in the list: { id, name, colour, x, y, z, yaw (radians, the way
 // their camera looks), bob (metres, as they step), s and tall (so that not
@@ -36,11 +44,12 @@
 // projectionMatrix.elements will do.
 //
 // The page: `labels` is an empty element for the names; it gets the class
-// "wwwad-labels". `who` is the part of the title card that asks for a name; it
-// is unhidden when a server answers. `nameBox` is a text input, `swatchRow` an
-// empty element that is filled with one button per colour, and `enterButton`
-// the button that Enter in the name box presses. `chat` is the chat box's
-// container. document.body.dataset.net is "on" while present, else "off".
+// "wwwad-labels". `who` is a hidden element that asks for a name: it holds a
+// label, `nameBox` (a text input) and `swatchRow` (an empty element that is
+// filled with one button per colour). It is moved into the chat box, given the
+// class "wwwad-who" and two buttons, and shown when "Join in" is pressed.
+// `chat` is the chat box's container. document.body.dataset.net is "on" for a
+// denizen, "watch" for a watcher, and "off" when there is no server.
 //
 // Everything said, and every name, is untrusted: it may come from a hostile
 // visitor, a hostile server, or a hostile link. All of it is cleaned
@@ -49,7 +58,7 @@
 // wwwadCleanColour.
 //
 // Looks: the defaults are written with :where(), so any rule of your own wins.
-//   --wwwad-panel        background of a name
+//   --wwwad-panel        background of a name, and of the panel that asks for one
 //   --wwwad-edge         border of a name whose owner has no colour
 //   --wwwad-bubble       background of what someone said
 //   --wwwad-bubble-text  its text
@@ -64,6 +73,8 @@ const WWWAD_VISITORS_CSS = `
 :where(.wwwad-tag) .wwwad-said { max-width: 15rem; white-space: normal; text-align: center; font-size: 13px; line-height: 1.35; padding: 4px 10px; border-radius: 12px; background: var(--wwwad-bubble, rgba(244, 244, 244, 0.94)); color: var(--wwwad-bubble-text, #16161a);
   overflow-wrap: anywhere; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
 :where(.wwwad-tag) .wwwad-said:empty { display: none; }
+:where(.wwwad-who) { box-sizing: border-box; max-width: 100%; pointer-events: auto; padding: 12px 14px; border-radius: 14px; background: var(--wwwad-panel, rgba(20, 20, 24, 0.72)); border: 1px solid var(--wwwad-edge, rgba(244, 244, 244, 0.25)); }
+:where(.wwwad-who) .wwwad-who-buttons { display: flex; gap: 6px; margin-top: 2px; }
 `;
 
 // The address of this site's server, from <meta name="wwwad-server" content="/ws">: ws(s)://this-host/ws. Null means there is none
@@ -80,7 +91,7 @@ function wwwadVisitors(o) {
   const SEEN_TO = 45;                                      // metres: further off than this, no name is shown
   const swatches = o.swatches || WWWAD_SWATCHES;
   const visitors = new Map();                              // id -> what is drawn for one other person
-  const net = { client: null, chat: null, state: 'closed', present: false, wantIn: false, name: '', colour: swatches[0], drawn: 0, visitors, url: o.url || null };
+  const net = { client: null, chat: null, state: 'closed', present: false, joined: false, wantIn: false, name: '', colour: swatches[0], drawn: 0, visitors, url: o.url || null };
   const now = () => performance.now() / 1000, clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const remember = (key, value) => { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (err) { /* private mode: nothing is kept */ } return null; };
   const typedName = () => wwwadCleanText(o.nameBox.value, WWWAD_NAME_LENGTH);
@@ -144,15 +155,15 @@ function wwwadVisitors(o) {
   };
 
   // --- arriving and leaving ourselves ------------------------------------------------
-  // Who the visitor is, to hand on to the next site through a portal: the name they are known by here, or the one they last typed.
-  net.identity = () => ({ name: net.wantIn ? net.name : typedName(), colour: net.colour });
-  // Who they were at the site they walked here from (already cleaned by wwwadArrival).
+  // Who the visitor is, to hand on to the next site through a portal. A watcher is nobody, and arrives at the next site as a watcher.
+  net.identity = () => (net.joined ? { name: net.name || typedName(), colour: net.colour } : {});
+  // Who they were at the site they walked here from (already cleaned by wwwadArrival). Someone who comes with a name was a denizen there, and is one here.
   net.arrive = (arrival) => {
-    if (arrival.name) o.nameBox.value = arrival.name;
+    if (arrival.name) { o.nameBox.value = arrival.name; net.joined = true; }
     if (arrival.colour) { net.colour = arrival.colour; for (const b of o.swatchRow.children) b.setAttribute('aria-checked', String(b.dataset.colour === arrival.colour)); }
   };
   net.enter = () => {
-    if (!net.client || net.wantIn) return;
+    if (!net.client || net.wantIn || !net.joined) return;
     net.wantIn = true;
     net.name = typedName() || 'Guest ' + (100 + Math.floor(Math.random() * 900));
     remember('wwwad.name', typedName()); remember('wwwad.colour', net.colour);
@@ -176,16 +187,33 @@ function wwwadVisitors(o) {
       b.addEventListener('click', () => { net.colour = c; for (const other of row.children) other.setAttribute('aria-checked', String(other === b)); });
       row.appendChild(b);
     });
-    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !o.enterButton.disabled) { e.preventDefault(); box.blur(); o.enterButton.click(); } });
 
     if (!net.url) return;
     net.client = wwwadConnect({ url: net.url });
-    net.chat = wwwadChat(Object.assign({ client: net.client, container: o.chat }, o.chatOptions || {}));
+    const chatOptions = o.chatOptions || {};
+    net.chat = wwwadChat(Object.assign({ client: net.client, container: o.chat }, chatOptions));
+
+    // Joining in: a button beside the chat, and the panel it opens, which asks for a name and a colour.
+    const button = (text, parent) => { const b = document.createElement('button'); b.type = 'button'; b.className = chatOptions.buttonClass || 'wwwad-plain'; b.textContent = text; parent.appendChild(b); return b; };
+    const who = o.who, joinBtn = button(o.joinLabel || 'Join in', net.chat.foot);
+    joinBtn.classList.add('wwwad-join'); who.classList.add('wwwad-who'); who.hidden = true; o.chat.appendChild(who);
+    const buttons = document.createElement('div'); buttons.className = 'wwwad-who-buttons'; who.appendChild(buttons);
+    const goBtn = button(o.joinLabel || 'Join in', buttons), cancelBtn = button('Not now', buttons);
+    goBtn.classList.add('wwwad-go');
+    const offer = () => { joinBtn.hidden = !(net.state === 'open' && !net.wantIn && who.hidden); };
+    const openJoin = () => { if (chatOptions.onOpen) chatOptions.onOpen(); who.hidden = false; offer(); box.focus({ preventScroll: true }); box.select(); };
+    const closeJoin = (byUser) => { if (who.hidden) return; who.hidden = true; offer(); if (document.activeElement === box) box.blur(); if (chatOptions.onClose) chatOptions.onClose(!!byUser); };
+    const joinIn = () => { net.joined = true; closeJoin(true); if (o.onJoin) o.onJoin(); net.enter(); offer(); };
+    joinBtn.addEventListener('click', openJoin); goBtn.addEventListener('click', joinIn); cancelBtn.addEventListener('click', () => closeJoin(true));
+    box.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); joinIn(); } else if (e.key === 'Escape') { e.preventDefault(); closeJoin(true); } });      // what is typed here is not for the page's own keys
+    box.addEventListener('keyup', (e) => e.stopPropagation());
+    offer();
+
     net.client.on('status', ({ state }) => {
       net.state = state; net.present = state === 'present';
-      document.body.dataset.net = net.present ? 'on' : 'off';
-      if (state === 'open' || state === 'present') o.who.hidden = false;       // there is a server: offer a name
-      if (state === 'closed') { o.who.hidden = true; net.drawn = o.draw([]); }
+      document.body.dataset.net = net.present ? 'on' : state === 'open' ? 'watch' : 'off';
+      if (state === 'closed') { closeJoin(false); net.drawn = o.draw([]); }
+      offer();
       if (o.onStatus) o.onStatus(state);
     });
     net.client.on('join', join);

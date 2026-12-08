@@ -54,8 +54,8 @@ and they find each other on the other side.
     runtime dependency, `uv` with a `pyproject.toml`, and `pytest`.
 12. **Chat is live only.** Nothing said is stored, and someone arriving does
     not see what was said before they came.
-13. **Until there is sign-in, a visitor types a display name** on the title
-    card. The browser remembers it. Nothing verifies it.
+13. **Until there is sign-in, a visitor types a display name** when they
+    join in (decision 19). The browser remembers it. Nothing verifies it.
 14. **Desktop browsers and phones both count** for every feature, and the
     tests cover both.
 15. **Scenes have no built-in characters.** Amagasa Street's walkers and
@@ -94,6 +94,38 @@ and they find each other on the other side.
     for fetching a preview from the destination. A site that wants to be
     linked to with a particular picture can publish one with a suitable
     licence; otherwise the linking site picks something sensible.
+
+19. **Watchers and denizens** (decided 8 December 2026; a first cut is
+    built). A *visitor* is anyone on a site's page. A visitor who has not
+    signed in is a *watcher*: they may walk anywhere and use portals, and
+    they see the denizens moving about, but they are told nobody's name or
+    words, cannot speak, are shown to nobody, and the server is never told
+    where they are. A visitor who has signed in is a *denizen*: a figure,
+    a name, a position the server relays, and chat both ways. Sign-in is
+    there to keep out spam and griefing, so it gates only what can be
+    abused.
+    - Everyone starts as a watcher.
+    - A watcher sees each denizen as "Denizen 21": a number from 1 to 999
+      that the server draws at random each time someone becomes a denizen,
+      so that a watcher cannot follow a person from one visit to the next.
+    - A watcher sees that something was said, and by which figure, as "…"
+      over the head and in the chat lines. The server sends exactly that;
+      the words never reach a watcher's browser.
+    - Denizens are told how many watchers there are, and nothing else
+      about them. Watchers are not told.
+    - Watchers have their own limit, apart from the limit on denizens.
+      Both numbers are placeholders until the server is measured.
+    - **In the first cut "signing in" is the old name box**: a "Join in"
+      button beside the chat asks for a name and a colour. Nothing is
+      verified. It is there to find the bugs before real sign-in is built.
+    Choices made while building it, for Giles to confirm or change:
+    watchers are shown a colour the server draws at random with the
+    number, and not the denizen's own (which could be followed from visit
+    to visit); a denizen who walks through a portal arrives a denizen,
+    because the name still travels in the link, while a watcher arrives a
+    watcher; going back to the title makes a denizen a watcher until they
+    walk in again; there is no button for a denizen to go back to
+    watching; the button says "Join in".
 
 ## Not in scope for now
 
@@ -156,7 +188,9 @@ Server to client:
 
 | type      | fields                                    | notes |
 |-----------|-------------------------------------------|-------|
-| `welcome` | `v`, `you` (id), `p`, `yaw`, `people [...]` | the current room, and where the server put you |
+| `watching`| `v`, `people [...]`                       | on connecting: who is here, as a watcher is shown them |
+| `welcome` | `v`, `you` (id), `p`, `yaw`, `people [...]`, `watchers` | the current room, and where the server put you |
+| `watchers`| `n`                                       | how many are watching; only to denizens |
 | `join`    | `id`, `appearance`, `p`, `yaw`            | |
 | `move`    | `id`, `p`, `yaw`                          | not sent back to the mover |
 | `say`     | `id`, `text`, `t`                         | sent to everyone, the speaker included |
@@ -167,11 +201,18 @@ How it behaves:
 
 - Ids are assigned by the server per connection and never reused while it
   runs. A client never states its own id or anyone else's.
-- **A connection that has not said hello is invisible and hears nothing.**
-  The page opens its socket on the title card, which is how it knows there
-  is a server and whether to offer a name box. It says hello when the
-  visitor walks in. Going back to the title drops the connection and opens
-  a fresh one.
+- **A connection that has not said hello is a watcher** (decision 19). It
+  is invisible, and may send nothing but `hello`. It is sent `watching`
+  when it connects, and then every `join`, `move` and `leave`. Each person
+  is described to it with the appearance `{name: "Denizen 21", number: 21,
+  colour}`, the number and colour drawn by the server at that person's
+  hello. Every `say` reaches it with the text `…`. The page opens its
+  socket on the title card and says hello when the visitor joins in. Going
+  back to the title drops the connection and opens a fresh one.
+- Saying hello makes a watcher a denizen. `welcome` lists everyone as they
+  really are; the client forgets the figures it was shown as a watcher.
+- Denizens get `watchers` whenever the count changes. A place holds 150
+  watchers; past that, new connections are refused with HTTP 503.
 - The server validates everything: frame size (4096 bytes), JSON shape,
   finite numbers, name length (24), chat length (280), appearance size
   (512 bytes). Control characters, line breaks and text-direction overrides
@@ -218,7 +259,7 @@ How it behaves:
   is the chat box: it needs a page and the client and no scene, cleans and
   shows everything as text, and takes its colours from CSS variables.
   `client/wwwad-visitors.js` is everything about other people except how
-  they look: the name box, who is here, easing them toward where they were
+  they look: joining in (the name box), who is here, easing them toward where they were
   last seen, names and speech over heads, and the chat box's wiring. It
   needs a camera to place the names, and does not load three.js.
 - **Per site**: code that draws other people, and portals. On the street a
@@ -288,6 +329,9 @@ below on what each milestone was checked with are from when it was built.
    `walk/wwwad-walk.js`). The refactor was finished on 8 December 2026,
    checked in headless Chromium only.
 4. **Sign-in and limits**, then deploy somewhere friends can reach.
+   Begun on 8 December 2026 with watchers and denizens (decision 19):
+   built in the server, the client and all three scenes, with joining in
+   standing in for sign-in. Shown by test in headless Chromium only.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
@@ -320,6 +364,10 @@ below on what each milestone was checked with are from when it was built.
 - **Names over heads show through walls.** The labels are drawn over the
   3D view, so a visitor behind a building still has a visible name within
   45 m. Simple, and it helps people find each other; is it wanted?
+- **Watchers (decision 19).** The choices listed at the end of that
+  decision. And the limits: 150 watchers and 50 denizens a place are
+  guesses, there is no limit per address yet, and while watchers are at
+  their limit nobody new can join in, since everyone starts as one.
 - **Hosting.** Not discussed.
 - **Whether the repo is public.**
 

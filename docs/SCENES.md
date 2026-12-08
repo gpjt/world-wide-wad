@@ -180,11 +180,18 @@ opens a WebSocket there. What follows depends on whether anything answers.
 - **No server** (a static copy of the page, a file opened from disk, the
   server down): after three tries the client stops. No name box, no chat,
   nobody else. The scene is exactly as it is single-player.
-- **A server answers**: the title card gains a name box and six colours
+- **A server answers**: the visitor walks in as a watcher (decision 19 in
+  the design note). They see the denizens as figures named "Denizen 21"
+  and the like, and "…" where something is said. A "Join in" button
+  beside the chat lines opens a panel with a name box and six colours
   (for an umbrella on the street, a parasol at the palace, a lantern on
-  the moor). Walking in sends `hello`; going back to the title leaves.
+  the moor). Joining sends `hello` and makes them a denizen, with a Chat
+  button and, when there are any, the number of watchers beside it. Going
+  back to the title leaves; walking in again rejoins without asking.
+  The panel is each page's `#who` element, which the shared code moves
+  into the chat box.
 
-While present:
+While a server answers:
 
 - Each other visitor is a figure from a pool of 32 spares. On the street
   (`buildPeople` in `47-people.js`) it is a hooded figure under a
@@ -258,8 +265,9 @@ why, and keep its Enter button disabled.
 
 `test/presence.cjs` starts the Python server, which serves the built street,
 and opens it in two browsers: one desktop-sized with keyboard and mouse,
-one phone-sized with touch. It checks arriving, moving, the name labels,
-chat from each kind of device, a Places jump, leaving, and the server
+one phone-sized with touch. It checks watching (what a watcher is and is
+not shown), joining in, moving, the name labels, chat from each kind of
+device, a Places jump, leaving, and the server
 stopping and coming back. The other street tests run with no server, so
 they also show that the page works alone.
 
