@@ -21,6 +21,9 @@ decided, what is deliberately out of scope, and what is still open.
   no I/O, `app.py` is the network).
 - `client/wwwad-chat.js`: the shared chat box. It needs a page and the
   client, but no scene; sites style it with CSS variables.
+- `client/wwwad-visitors.js`: other people, apart from how they look: the
+  name box, who is here, names over heads, the chat box's wiring. A scene
+  gives it a camera and a function that draws the list.
 - `client/wwwad-links.js`: portal links: building one, and reading the one
   that brought a visitor (arrival point, where from, name and colour).
 - `client/wwwad.js`: the shared client library. No rendering, no
@@ -33,10 +36,11 @@ decided, what is deliberately out of scope, and what is still open.
   served as its own site, with a portal each way. Not yet tried by people
   on real devices. Milestone 3 (Hainmoor, then the refactor into shared
   libraries) is under way; `docs/DESIGN.md` says what is left.
-- `scenes/palazzo/src/85-visitors.js` is a copy of the street's
-  `60-visitors.js` with a different figure, and so is
-  `scenes/hainmoor/src/85-visitors.js`. A fix to one belongs in all three.
-  Hainmoor's `90-player.js` is likewise a copy of the palace's.
+- The refactor into shared libraries is in progress (decision 16 in the
+  design note). Done: other visitors. Still copies of one another, so a
+  fix to one belongs in all three: what happens on walking into a portal
+  (the end of each scene's portal file), and `90-player.js` (Hainmoor's is
+  a copy of the palace's).
 
 ## Commands
 

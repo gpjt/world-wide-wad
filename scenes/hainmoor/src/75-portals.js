@@ -128,14 +128,14 @@ function portalFrame() {
   if (through) stepThrough(through);
 }
 function stepThrough(portal) {
-  const who = netIdentity(), url = wwwadPortalUrl(portal.href, { arrive: portal.arrive, name: who.name, colour: who.colour });
+  const who = net.identity(), url = wwwadPortalUrl(portal.href, { arrive: portal.arrive, name: who.name, colour: who.colour });
   if (!url) return;                                         // this page was opened from a file: there is no other site to go to
   portalLeaving = portal;
   if (TEST) window.__dbg.portalTaken = url.href;
   if (TEST && !TEST.portals) return;                        // under test, only go when the test asks for it
   $('fade').classList.add('on');
   if (document.pointerLockElement) document.exitPointerLock();
-  netLeave();
+  net.leave();
   setTimeout(() => location.assign(url.href), 280);
 }
 // Coming back with the browser's Back button can bring this page back exactly as it was left: faded out, in the portal.

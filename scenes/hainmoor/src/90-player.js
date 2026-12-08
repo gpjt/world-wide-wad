@@ -125,8 +125,8 @@ let startPlace = 0;                                        // where Enter puts y
 function goTo(i) {
   const fade = $('fade'); fade.classList.add('on');
   setTimeout(() => {
-    if (i < 0) { mode = 'intro'; document.body.dataset.mode = 'intro'; if (document.pointerLockElement) document.exitPointerLock(); netLeave(); }
-    else { const p = PLACES[i]; placeAt(p[1], p[2], p[3], p[4], p[5]); standAside(); mode = 'walk'; document.body.dataset.mode = 'walk'; netEnter(); }
+    if (i < 0) { mode = 'intro'; document.body.dataset.mode = 'intro'; if (document.pointerLockElement) document.exitPointerLock(); net.leave(); }
+    else { const p = PLACES[i]; placeAt(p[1], p[2], p[3], p[4], p[5]); standAside(); mode = 'walk'; document.body.dataset.mode = 'walk'; net.enter(); }
     resize(); fade.classList.remove('on');
   }, TEST ? 0 : 260);
   closePlaces();
@@ -224,7 +224,7 @@ function update(dt) {
   camera.rotation.set(P.pitch, P.yaw, 0);
   if (input.moved && !hintGone) { hintGone = true; $('hint').classList.add('gone'); }
   fogFrame();
-  visitorsFrame(dt);
+  net.frame(dt);
   portalFrame();
 }
 function frame_(t) {
@@ -270,14 +270,14 @@ async function main() {
   await stage('Heaping the barrow', () => { buildBarrow(); buildPortals(); });
   await stage('Waiting for the fog', () => { flushBatches(); buildVisitors(); });
   scene.updateMatrixWorld(true);
-  bindInput(); bindUI(); bindNet();
+  bindInput(); bindUI(); net.bind();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   document.body.dataset.ready = '1'; document.body.dataset.mode = 'intro';
   status.textContent = ''; $('enter').disabled = false;
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (client/wwwad-links.js)
   startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
-  netArrive(arrival);
+  net.arrive(arrival);
   if (arrival.from) { goTo(startPlace); canvas.focus({ preventScroll: true }); }       // they walked here through a portal: no title card, straight in
 
   if (TEST) installDebug();
@@ -304,7 +304,7 @@ function installDebug() {                                  // hooks for the head
     },
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
     P, PLACES, THREE, scene, camera, renderer, net, floorAt: groundAt, BY, terrainHeight, portalReset() { portalLeaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
-    visitors: () => [...visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
+    visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };
 }
 

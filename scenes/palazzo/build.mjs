@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const parts = fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).sort();
-const client = ['wwwad.js', 'wwwad-chat.js', 'wwwad-links.js'].map((f) => fs.readFileSync(path.join(root, '..', '..', 'client', f), 'utf8')).join('\n');     // the shared client, chat box and portal links
+const client = ['wwwad.js', 'wwwad-chat.js', 'wwwad-visitors.js', 'wwwad-links.js'].map((f) => fs.readFileSync(path.join(root, '..', '..', 'client', f), 'utf8')).join('\n');     // the shared client, chat box and portal links
 // The view through the portal to the street: a small picture of that scene, carried in the page. To remake it after the street changes:
 //   cd scenes/amagasa/test && node shot.cjs '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
 // and copy shots/portal_view.jpg over src/portal-amagasa.jpg here.

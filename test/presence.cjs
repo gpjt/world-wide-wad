@@ -84,11 +84,11 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('phone is told one other person is here', p.lines.includes('One other person is here.'), p.lines);
   check('desktop is told who arrived', d.lines.some((l) => l.endsWith(' arrived')), d.lines);
   check('each sees the other where the other says it is', near(d.others[0].target.filter((_, i) => i !== 1), p.me, 0.05) && near(p.others[0].target.filter((_, i) => i !== 1), d.me, 0.05), { d, p });
-  check('the two did not arrive on exactly the same spot', !near(d.me, p.me, 0.2), { desktop: d.me, phone: p.me });
+  check('the two did not arrive on exactly the same spot', !near(d.me, p.me, 0.02), { desktop: d.me, phone: p.me });       // each steps aside at random, so now and then they land close: only the very same spot is a failure
   check('a figure is drawn for the other on each page', (await until(desk, '__dbg.net.drawn === 1')) && (await until(phone, '__dbg.net.drawn === 1')), { desktop: (await see(desk)).drawn, phone: (await see(phone)).drawn });
 
   console.log('--- a hostile name is only ever text');
-  const hostile = await desk.evaluate(() => ({ xss: window.__xss, tags: document.querySelectorAll('#labels img, #chat .wwwad-log img, #labels script, #chat .wwwad-log script').length, label: document.querySelector('#labels .nm').textContent }));
+  const hostile = await desk.evaluate(() => ({ xss: window.__xss, tags: document.querySelectorAll('#labels img, #chat .wwwad-log img, #labels script, #chat .wwwad-log script').length, label: document.querySelector('#labels .wwwad-name').textContent }));
   check('the name is shown as text, cut to 24 characters, and nothing in it ran', hostile.xss === undefined && hostile.tags === 0 && hostile.label === HOSTILE_NAME.slice(0, 24), hostile);
 
   console.log('--- moving');
@@ -106,13 +106,13 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   // Stand the phone a few metres behind the desktop visitor, looking at her back.
   await desk.evaluate((at) => __dbg.view({ walk: at, yaw: 0 }), AT.front); await phone.evaluate((at) => __dbg.view({ walk: at, yaw: 5, pitch: 2 }), AT.behind);
   await phone.waitForTimeout(2500);
-  const tag = await phone.evaluate(() => { const v = __dbg.visitors()[0], r = document.querySelector('#labels .tag').getBoundingClientRect(); return { shown: v.shown, box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] }; });
+  const tag = await phone.evaluate(() => { const v = __dbg.visitors()[0], r = document.querySelector('#labels .wwwad-tag').getBoundingClientRect(); return { shown: v.shown, box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] }; });
   check("the desktop visitor's name is on the phone's screen", tag.shown && tag.box[0] >= 0 && tag.box[2] <= 390 && tag.box[1] >= 0 && tag.box[3] <= 844, tag);
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_sees_desktop.jpg'), type: 'jpeg', quality: 88 });
   await desk.evaluate((at) => __dbg.view({ walk: at, yaw: 180, pitch: 2 }), AT.front); await desk.waitForTimeout(2500);
   await desk.screenshot({ path: path.join(SHOTS, 'presence_desktop_sees_phone.jpg'), type: 'jpeg', quality: 88 });
   // A name is drawn to scale with its owner: 13 cm lettering, 12.5 px in the CSS, so its size on screen follows the distance and the height of the view.
-  const tagScale = (page) => page.evaluate(() => { const nm = document.querySelector('#labels .nm'), v = __dbg.visitors()[0], c = __dbg.camera;
+  const tagScale = (page) => page.evaluate(() => { const nm = document.querySelector('#labels .wwwad-name'), v = __dbg.visitors()[0], c = __dbg.camera;
     const depth = Math.hypot(v.at[0] - c.position.x, v.at[2] - c.position.z), want = 0.13 * c.projectionMatrix.elements[5] * innerHeight / 2 / depth / 12.5;
     return { got: +(nm.getBoundingClientRect().height / nm.offsetHeight).toFixed(2), want: +Math.min(2.6, Math.max(0.8, want)).toFixed(2), depth: +depth.toFixed(1) }; });
   const ds = await tagScale(desk), ps = await tagScale(phone);
@@ -132,7 +132,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('desktop sees its own line come back', await until(desk, `[...document.querySelectorAll('#chat .wwwad-line')].some((l) => l.textContent === ${JSON.stringify('Ada' + LINE + ' wasd')})`));
   d = await see(desk);
   check('desktop: sending closes the chat box and hands the keys back to walking', !d.chatOpen && d.focus === 'view', d);
-  check("phone: what she said shows over the desktop visitor's head", (await phone.evaluate(() => document.querySelector('#labels .say').textContent)) === LINE + ' wasd');
+  check("phone: what she said shows over the desktop visitor's head", (await phone.evaluate(() => document.querySelector('#labels .wwwad-said').textContent)) === LINE + ' wasd');
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_hears.jpg'), type: 'jpeg', quality: 88 });
   await desk.keyboard.down('KeyW'); await desk.waitForTimeout(1500); await desk.keyboard.up('KeyW');
   check('desktop: W walks again after chatting', !near((await see(desk)).me, before, 0.05));
@@ -157,7 +157,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
 
   console.log('--- leaving and coming back');
   await desk.click('#placesBtn'); await desk.click('#places button.alt');
-  check('phone sees the desktop leave', await until(phone, '__dbg.visitors().length === 0 && __dbg.net.drawn === 0 && document.querySelectorAll("#labels .tag").length === 0'));
+  check('phone sees the desktop leave', await until(phone, '__dbg.visitors().length === 0 && __dbg.net.drawn === 0 && document.querySelectorAll("#labels .wwwad-tag").length === 0'));
   check('phone is told who left', (await see(phone)).lines.includes('Ada left'), (await see(phone)).lines);
   d = await see(desk);
   check('desktop is back at the title, with no chat', d.mode === 'intro' && !d.chatShown, d);

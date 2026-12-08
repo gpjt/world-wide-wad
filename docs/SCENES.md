@@ -22,8 +22,7 @@ links); see "Other visitors" below.
 
 `build.mjs` joins `src/*.js` in file-name order into one inline
 `<script type="module">`, replacing `/*__CODE__*/` in `src/page.html`.
-The street's build puts `client/wwwad.js` and `client/wwwad-chat.js` in
-ahead of its own files.
+Each build puts the shared files from `client/` in ahead of the scene's own.
 Output: `dist/index.html` (the page) and `dist/app.mjs` (for `node --check`).
 The files are plain scripts sharing one scope, not ES modules; the numeric
 prefixes set the order and later files use names defined in earlier ones.
@@ -68,8 +67,8 @@ build puts into the page: `portal-<place>.jpg` in each scene's `src`
   Their looks (one door shader, coloured for each), the links they follow
   (`PORTALS`), and the label that names the destination
 - `80-plants.js` instanced plants
-- `85-visitors.js` other people from the network: a copy of the street's
-  `60-visitors.js` with the palace's own figure
+- `85-visitors.js` other people from the network: the palace's figure, and
+  what the shared `client/wwwad-visitors.js` needs to know about the palace
 - `90-player.js` walking, input, Places, frame loop, debug hooks
 
 ## Hainmoor, file by file
@@ -89,8 +88,8 @@ weak directional, no shadows), no post-processing.
 - `60-stones.js` henge, barrow (front, passage, chamber), ring stones
 - `75-portals.js` both portals: the palace in the arch of the great
   trilithon, the street in the doorway at the end of the barrow
-- `85-visitors.js` other people: a copy of the street's `60-visitors.js`
-  with a cloaked figure carrying a lantern
+- `85-visitors.js` other people: a cloaked figure carrying a lantern, and
+  what the shared `client/wwwad-visitors.js` needs to know about the moor
 - `90-player.js` a copy of the palace's, plus wind sound
 
 Things to know before editing it:
@@ -138,8 +137,10 @@ Things to know before editing it:
   and its link; one set of code draws both, and names the destination as
   the visitor comes up
 - `50-fx.js` sky, wet ground, rain, steam, train, koi, big screen, post chain
-- `60-visitors.js` other people from the network: figures, names, and the
-  hooks that stop walking while the shared chat box is open
+- `60-visitors.js` other people from the network: what the shared
+  `client/wwwad-visitors.js` needs to know about the street, with the hooks
+  that stop walking while the chat box is open (the figure is in
+  `47-people.js`)
 - `90-player.js` walking, input, Places, sound, quality tuner, frame loop
 
 Things to know before editing the street:
@@ -161,6 +162,9 @@ Things to know before editing the street:
   each other and the signs.
 
 ## Other visitors
+
+The code is `client/wwwad-visitors.js`, shared by the three scenes; each
+scene supplies only its figure (a function that draws a list of people).
 
 The page carries a `<meta name="wwwad-server" content="ws">` tag: the
 address of this site's server, relative to the page. On load the client

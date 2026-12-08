@@ -72,6 +72,15 @@ and they find each other on the other side.
     the refactor follows it. The
     exception is code that puts untrusted text on a page: where it can be
     shared now, it is (the chat box).
+    Settled on 8 December 2026, for the refactor: the walking library
+    lives in a folder of its own (`walk/`), not in `client/`, and for now
+    it holds the Places menu and the HUD as well as movement and input.
+    Within the comms library there are two layers, transport (`wwwad.js`)
+    and utilities that need a page (the chat box, names over heads, portal
+    links). They share `client/` for now; the page-side utilities may move
+    out later so that the layers are separate, and nothing should be done
+    that makes that harder. The scenes' test tools are made common as part
+    of the same refactor.
 17. **Textures are painted in code by default, and images are allowed.**
     Painting in code keeps the origin of everything clear, the pages small
     and the look consistent, so it stays the first choice. An image is used
@@ -208,13 +217,16 @@ How it behaves:
   Node for bots. Sign-in is still to do. Beside it, `client/wwwad-chat.js`
   is the chat box: it needs a page and the client and no scene, cleans and
   shows everything as text, and takes its colours from CSS variables.
-- **Per site**: code that draws other people and their names, and portals.
-  Amagasa has the first (`scenes/amagasa/src/60-visitors.js`): a visitor is one of the street's
-  hooded figures under a hard-light umbrella of their chosen colour, with
-  their name overhead. The palace has a copy (`scenes/palazzo/src/85-visitors.js`)
-  with a figure in a linen coat under a parasol, and Hainmoor another
-  (`scenes/hainmoor/src/85-visitors.js`) with a cloaked figure carrying a
-  lantern. Every site has a portal to each of the other two.
+  `client/wwwad-visitors.js` is everything about other people except how
+  they look: the name box, who is here, easing them toward where they were
+  last seen, names and speech over heads, and the chat box's wiring. It
+  needs a camera to place the names, and does not load three.js.
+- **Per site**: code that draws other people, and portals. On the street a
+  visitor is a hooded figure under a hard-light umbrella of their chosen
+  colour; at the palace a figure in a linen coat under a parasol; on
+  Hainmoor a cloaked figure carrying a lantern. Each scene's
+  `*-visitors.js` hands the shared code a function that draws the list.
+  Every site has a portal to each of the other two.
 - **A walking library** (optional, later; see decision 16): the walking
   controller and perhaps a default figure, for sites that want them. The
   three scenes each carry their own copy of the walking code today; it is
@@ -257,7 +269,9 @@ How it behaves:
    street it is a gate like the catwalk's across the dead end of the
    drinking alley, with fog creeping out of it. `test/portal.cjs` runs
    three servers and walks through all six portals. Done in headless
-   Chromium on 8 December 2026. Still to do: the refactor.
+   Chromium on 8 December 2026. The refactor, in order: visitors (done:
+   `client/wwwad-visitors.js`), what portals do when walked into, the
+   scenes' test tools, then walking.
 4. **Sign-in and limits**, then deploy somewhere friends can reach.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
