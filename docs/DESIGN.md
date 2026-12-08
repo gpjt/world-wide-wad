@@ -1,8 +1,8 @@
 # World-wide WAD: design note
 
 Status: agreed in discussion on 7 December 2026. Milestones 1 and 2 are
-built and Milestone 3 (a third scene, Hainmoor) is under way; see
-"Milestones" for what stands. Items under "Decided" are settled; items marked
+built, and so is Milestone 3 (a third scene, Hainmoor, and the refactor
+into shared libraries); see "Milestones" for what stands. Items under "Decided" are settled; items marked
 "proposed" are a starting point that the implementer may improve, with
 reasons; items under "Open" need Giles.
 
@@ -237,6 +237,14 @@ How it behaves:
   figure for other visitors is not in it; each scene draws its own.
 
 ## Milestones
+
+Giles tried it on real devices on 8 December 2026, alone: two sessions
+in desktop Chrome (one of them Incognito) and one in Brave on his phone,
+each with its own name and colour. Chat, seeing the other sessions and
+walking between sites all worked, and on the phone the chat box sat above
+the on-screen keyboard. That is a
+sanity check, not an exhaustive one, and not yet two people. The notes
+below on what each milestone was checked with are from when it was built.
 
 1. **Presence and text chat on Amagasa Street, one server.** Done, 7 December
    2026. Two browser windows see each other move and can talk. No sign-in

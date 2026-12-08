@@ -38,9 +38,11 @@ decided, what is deliberately out of scope, and what is still open.
   own `test/` folder holds only its route files.
 - `scripts/serve.cjs`: runs both sites locally, one server process each.
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
-  served as its own site, with a portal each way. Not yet tried by people
-  on real devices. Milestone 3 (Hainmoor, then the refactor into shared
-  libraries) is built, and checked in headless Chromium only.
+  served as its own site, with a portal each way. Milestone 3 (Hainmoor,
+  then the refactor into shared libraries) is built. The tests run in
+  headless Chromium only. Giles has tried chat, seeing other sessions and
+  walking between sites himself, from desktop Chrome and Brave on his phone
+  (8 December 2026): a sanity check, not exhaustive, and not yet two people.
 - `walk/wwwad-walk.js`: the shared walking library: the body and its
   collisions, input, the Places menu and the controls round the view. No
   network, no three.js. A scene gives it colliders, floors, its ground

@@ -302,9 +302,12 @@ works; it says nothing about speed on a real GPU.
   Latin name-plate below about 480 px, the palace title below about 380 px).
   It now drops below them. Shown by screenshots at 320, 360 and 390 px.
 - Presence and chat (added 7 December 2026) are shown by test in headless
-  Chromium only. Not yet tried: two people on real devices, a real phone's
-  on-screen keyboard (the chat box is meant to sit above it), any browser
-  other than Chromium, and more than two visitors in a browser at once.
+  Chromium. Giles also tried them himself on 8 December 2026, with two
+  sessions in desktop Chrome and one in Brave on his phone, each with its
+  own name and colour: chat, seeing the other sessions and walking
+  between sites worked, and the chat box sat above the phone's on-screen
+  keyboard. Not yet tried: two people, any browser not built on Chromium,
+  and more than two visitors in a browser test at once.
 - Hainmoor (8 December 2026) is shown by test in headless Chromium only:
   it loads at desktop and phone sizes, its routes behave as their labels
   say, both portals take their links, and two browsers see each other. Its
