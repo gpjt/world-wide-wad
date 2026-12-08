@@ -1,61 +1,86 @@
 
 // ===========================================================================
-// The way to Amagasa Street: in the archway under the stair landing, where a
-// wall fountain used to be, a sheet of something like standing water. Through
-// it, and through the mist on it, the street: night, rain and neon. That is a
-// small picture of the other scene, built into the page (see build.mjs).
+// The way to Amagasa Street: a doorway in the back of the archway under the
+// stair landing, where a wall fountain used to be. A plain stone surround, and
+// in it, through a slow mist, the street: night, rain and neon. That is a small
+// picture of the other scene, built into the page (see build.mjs). Light runs
+// round the edge of the door, and motes of it drift up through the archway.
 //
-// Walking into the archway navigates the browser to the street's site, as
+// Walking up to the door navigates the browser to the street's site, as
 // clicking a link would (client/wwwad-links.js). The link is written once, here.
 // ===========================================================================
 
-const PORTAL = { x: 0, w: 3.2, h: 3.9, y: GY, face: 14.4, z: 12.87 };     // the archway: 3.2 m wide in the wall face at z = 14.4, the sheet at the back of it
+const PORTAL = { x: 0, w: 1.3, h: 2.5, y: GY, face: 14.4, back: 12.8 };     // the door: 1.3 m by 2.5 m with a round head, in the back wall (z = 12.8) of an archway whose mouth is at z = 14.4
 // Where it leads. ":8765/" means "this host, port 8765": the street served beside the palace on one machine, which is how
 // both are run for now (npm run serve). When the street has an address of its own, write that here instead.
 const PORTAL_LINK = { label: 'Amagasa Street', href: (TEST && TEST.portalHref) || ':8765/', arrive: 'catwalk' };       // out by the gate that leads back here
 
 function buildPortal() {
-  const { x, w, h, y, face, z } = PORTAL;
+  const { x, w, h, y, face, back } = PORTAL, r = w / 2, spring = h - r, PW = w + 1.0, PH = h + 0.6;
+  // the surround: two jambs, a round head and a step
+  for (const s of [-1, 1]) slab('stone', x + s * r - (s < 0 ? 0.17 : 0), x + s * r + (s > 0 ? 0.17 : 0), y, y + spring, back, back + 0.13, { d: true });
+  addGeo('stone', new THREE.TorusGeometry(r + 0.085, 0.085, 6, 22, PI).scale(1, 1, 0.76).translate(x, y + spring, back + 0.065), { d: true });
+  slab('stone', x - r - 0.3, x + r + 0.3, y, y + 0.07, back, back + 0.42, { d: true });
+
+  // the door itself: the street through mist, light running round its edge, a star here and there
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uPic: { value: null }, uHas: { value: 0 }, uSize: { value: new THREE.Vector2(w, h) } },
+    uniforms: { uTime: { value: 0 }, uPic: { value: null }, uHas: { value: 0 }, uSize: { value: new THREE.Vector2(PW, PH) }, uDoor: { value: new THREE.Vector2(r, spring) } },
+    transparent: true, depthWrite: false,
     vertexShader: /* glsl */`
       varying vec2 vUv;
       void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: /* glsl */`
-      uniform float uTime; uniform float uHas; uniform vec2 uSize; uniform sampler2D uPic; varying vec2 vUv;
+      uniform float uTime; uniform float uHas; uniform vec2 uSize; uniform vec2 uDoor; uniform sampler2D uPic; varying vec2 vUv;
       #include <common>
       float hashP(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float mistP(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hashP(i), hashP(i + vec2(1.0, 0.0)), f.x), mix(hashP(i + vec2(0.0, 1.0)), hashP(i + vec2(1.0, 1.0)), f.x), f.y); }
       void main() {
         vec2 d = vec2((vUv.x - 0.5) * uSize.x, vUv.y * uSize.y);                 // metres from the middle of the sill
-        float r = uSize.x * 0.5, spring = uSize.y - r;
-        float sd = d.y > spring ? length(d - vec2(0.0, spring)) - r : max(abs(d.x) - r, -d.y);       // how far inside the arch (negative inside)
-        float ring = sin(length(d - vec2(0.0, 1.5)) * 7.0 - uTime * 1.6);        // slow rings on the water, out from its middle
-        vec2 ripple = (vec2(sin(d.y * 5.0 + uTime * 1.1), cos(d.x * 6.0 + uTime * 0.9)) + ring) * 0.0035;
-        vec3 pic = texture2D(uPic, clamp(vUv + ripple, 0.004, 0.996)).rgb * 1.9;
-        float mist = mistP(d * 1.3 + vec2(uTime * 0.06, -uTime * 0.1)) * 0.6 + mistP(d * 3.0 - vec2(uTime * 0.13, uTime * 0.04)) * 0.4;       // mist drifting over it,
-        mist = clamp(mist * mist * 0.6 + smoothstep(-0.75, 0.0, sd) * 0.75, 0.0, 1.0);                                                  // thickest at the stone
-        const vec3 veil = vec3(0.42, 0.4, 0.75);
-        vec3 col = mix(veil * 0.7, mix(pic, veil * 0.55, mist * 0.7), uHas);     // until the picture has loaded, only the veil
-        col += veil * (0.06 * ring + 0.1) * smoothstep(-0.5, 0.0, sd);           // a little light on the water itself
-        gl_FragColor = vec4(col, 1.0);
+        float r = uDoor.x, spring = uDoor.y, h = spring + r;
+        float sd = d.y > spring ? length(d - vec2(0.0, spring)) - r : max(abs(d.x) - r, -d.y);       // distance from the edge of the door, negative inside it
+        const vec3 gold = vec3(1.0, 0.8, 0.45), violet = vec3(0.55, 0.42, 0.95);
+        // inside: the picture, its middle part, swimming a little as if seen through moving air
+        vec2 c = d - vec2(0.0, h * 0.5); float turn = 0.03 * sin(uTime * 0.31), cs = cos(turn), sn = sin(turn);
+        vec2 q = mat2(cs, -sn, sn, cs) * c + vec2(sin(d.y * 3.0 + uTime * 0.8), cos(d.x * 4.0 + uTime * 0.7)) * 0.008;
+        vec3 pic = texture2D(uPic, clamp(vec2(0.5 + q.x / (h * 0.82), 0.5 + q.y / h), 0.004, 0.996)).rgb * 1.7;
+        float mist = mistP(d * 1.6 + vec2(uTime * 0.05, -uTime * 0.09)) * 0.6 + mistP(d * 3.6 - vec2(uTime * 0.11, uTime * 0.04)) * 0.4;       // mist drifting over it,
+        mist = clamp(mist * mist * 0.6 + smoothstep(-0.3, 0.0, sd) * 0.7, 0.0, 1.0);                                                  // thickest at the edge
+        vec3 col = mix(violet * 0.5, mix(pic, mix(violet, gold, 0.35) * 0.55, mist * 0.58), uHas);                                        // until the picture has loaded, only the mist
+        vec2 cell = floor(d * 9.0); float star = hashP(cell), tw = max(0.0, sin(uTime * (0.6 + star * 1.4) + star * 40.0));              // a star here and there, coming and going
+        col += gold * step(0.86, star) * pow(tw, 6.0) * smoothstep(0.34, 0.0, length(fract(d * 9.0) - 0.5)) * 1.6;
+        // the edge: light that runs slowly round the door, and its glow on the wall
+        float along = d.y > spring ? atan(d.x, d.y - spring) * r : sign(d.x) * (1.5708 * r + spring - d.y);                           // distance round the frame from the top of the arch, one way and the other
+        float run = 0.55 + 0.45 * sin(along * 5.0 - uTime * 1.3) * sin(along * 1.7 + uTime * 0.6);
+        float edge = exp(-abs(sd + 0.045) * 30.0), glow = exp(-max(sd, 0.0) * 5.5);       // just inside the stone, where it can be seen
+        vec3 light = mix(gold, violet, 0.5 + 0.5 * sin(along * 1.3 + uTime * 0.4)) * (edge * (0.7 + 0.9 * run) + glow * 0.22);
+        float inside = smoothstep(0.012, -0.012, sd);
+        gl_FragColor = vec4(mix(light, col + light, inside), max(inside, clamp(edge + glow * 0.5, 0.0, 1.0)));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   });
   const pic = new THREE.TextureLoader().load(PORTAL_PICTURE, () => { mat.uniforms.uHas.value = 1; });
   pic.colorSpace = THREE.SRGBColorSpace; mat.uniforms.uPic.value = pic;
-  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(x, y + h / 2, z), mat); sheet.layers.set(1); scene.add(sheet);       // the wall hides its square corners
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH).translate(x, y + PH / 2, back + 0.02), mat); sheet.layers.set(1); sheet.renderOrder = 2; scene.add(sheet);
 
-  // Its light on the paving in front of it: the one cold light in a warm garden.
-  const spillMat = new THREE.ShaderMaterial({ uniforms: { uTime: mat.uniforms.uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  // Motes of light that rise through the archway and wander out of it.
+  const N = 70, seed = new Float32Array(N * 4), pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const a = (i * 0.618034) % 1, b = (i * 0.754877) % 1; seed.set([x + (a - 0.5) * 2.7, back + 0.15 + b * b * 3.4, (i * 0.381966) % 1, 0.035 + ((i * 7) % 11) * 0.004], i * 4); }
+  const moteGeo = new THREE.BufferGeometry(); moteGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); moteGeo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
+  const moteMat = new THREE.ShaderMaterial({ uniforms: { uTime: mat.uniforms.uTime, uY: { value: y }, uScale: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`
+      attribute vec4 aSeed; uniform float uTime; uniform float uY; uniform float uScale; varying float vA;
+      void main() {
+        float t = fract(aSeed.z + uTime * aSeed.w), ph = aSeed.z * 50.0;        // each one's slow climb, over and over
+        vec3 p = vec3(aSeed.x + sin(uTime * 0.5 + ph) * 0.22, uY + 0.1 + t * 3.5, aSeed.y + cos(uTime * 0.4 + ph * 1.3) * 0.18);
+        vA = sin(t * 3.14159) * (0.45 + 0.55 * sin(uTime * (1.5 + aSeed.z * 2.0) + ph));
+        vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = uScale * (0.045 + 0.03 * aSeed.z) / max(0.3, -mv.z);
+      }`,
     fragmentShader: /* glsl */`
-      uniform float uTime; varying vec2 vUv;
-      void main() { vec2 q = vec2((vUv.x - 0.5) * 2.0, 1.0 - vUv.y); float a = smoothstep(1.0, 0.0, length(q * vec2(1.0, 0.9))) * (0.85 + 0.15 * sin(uTime * 1.6));
-        gl_FragColor = vec4(vec3(0.3, 0.26, 0.6) * a * a * 0.5, 1.0); }` });
-  const spill = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3.6).rotateX(-PI / 2).translate(x, y + 0.02, z + 1.8), spillMat); spill.layers.set(1); spill.renderOrder = 2; scene.add(spill);
-  animated.push((t) => { mat.uniforms.uTime.value = t; });
+      varying float vA;
+      void main() { float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(1.0, 0.82, 0.5) * smoothstep(0.5, 0.0, d) * max(vA, 0.0) * 1.3, 1.0); }` });
+  const motes = new THREE.Points(moteGeo, moteMat); motes.frustumCulled = false; motes.layers.set(1); motes.renderOrder = 3; scene.add(motes);
+  animated.push((t) => { mat.uniforms.uTime.value = t; moteMat.uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(camera.fov * PI / 360)); });       // so a mote is the same size in the world on any screen
 
   // The name of the place, cut into a tablet over the keystone.
   const tablet = canvasTex(512, 96, (g, cw, ch) => {
@@ -75,14 +100,14 @@ function buildPortal() {
 let portalLeaving = false, portalUrl;
 function portalFrame() {
   if (portalLeaving) return;
-  const { x, w, y, face } = PORTAL, garden = Math.abs(P.gy - y) < 0.3, out = P.z - face;      // out: how far in front of the wall; negative is inside the archway
+  const { x, w, y, face, back } = PORTAL, garden = Math.abs(P.gy - y) < 0.3, out = P.z - face;      // out: how far in front of the wall; negative is inside the archway
   const door = $('door'), close = garden && out < 7 && Math.abs(P.x - x) < 4 + out * 0.4;
   if (close !== door.classList.contains('on')) {
     if (portalUrl === undefined) portalUrl = wwwadPortalUrl(PORTAL_LINK.href, {});
     door.textContent = portalUrl ? 'To ' + PORTAL_LINK.label + ' · ' + portalUrl.host : 'The way to ' + PORTAL_LINK.label + ' is closed';       // as a browser shows where a link goes
     door.classList.toggle('on', close);
   }
-  if (garden && out < -0.55 && Math.abs(P.x - x) < w / 2) stepThrough();
+  if (garden && P.z < back + 0.75 && Math.abs(P.x - x) < w / 2 + 0.1) stepThrough();       // right up to the door, at the back of the archway
 }
 function stepThrough() {
   let name = null, colour = null;                           // who they were at the last site, if they came from one: handed on, since the palace does not ask
@@ -96,5 +121,5 @@ function stepThrough() {
   if (document.pointerLockElement) document.exitPointerLock();
   setTimeout(() => location.assign(url.href), 280);
 }
-// Coming back with the browser's Back button can bring this page back exactly as it was left: faded out, in the archway.
+// Coming back with the browser's Back button can bring this page back exactly as it was left: faded out, at the door.
 addEventListener('pageshow', (e) => { if (e.persisted && portalLeaving) { portalLeaving = false; $('fade').classList.remove('on'); goTo(PLACES.findIndex((p) => p[0] === 'Fountain garden')); } });

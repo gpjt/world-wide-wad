@@ -78,6 +78,10 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const sign2 = await page.evaluate(() => document.getElementById('door').textContent);
   check('and names the site', sign2 === 'To Amagasa Street \u00b7 127.0.0.1:' + street.port, sign2);
   await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_approach.jpg'), type: 'jpeg', quality: 88 });
+  await page.waitForFunction(() => __dbg.P.z < 17, null, { timeout: 30000 }).catch(() => {});
+  await page.keyboard.up('KeyW'); await page.waitForTimeout(700);                 // stand still for the picture, so the page does not change under it
+  await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_door.jpg'), type: 'jpeg', quality: 88 });
+  await page.keyboard.down('KeyW');
   const home = await page.waitForURL((url) => url.port === String(street.port), { timeout: 60000 }).then(() => true, () => false);
   await page.keyboard.up('KeyW');
   check('walking into the archway takes the browser to the street', home, page.url());
