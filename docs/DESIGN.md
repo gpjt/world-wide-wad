@@ -227,10 +227,14 @@ How it behaves:
   Hainmoor a cloaked figure carrying a lantern. Each scene's
   `*-visitors.js` hands the shared code a function that draws the list.
   Every site has a portal to each of the other two.
-- **A walking library** (optional, later; see decision 16): the walking
-  controller and perhaps a default figure, for sites that want them. The
-  three scenes each carry their own copy of the walking code today; it is
-  extracted now that the third shows what is common (Milestone 3).
+- **A walking library** (built; optional; see decision 16):
+  `walk/wwwad-walk.js`. The first-person body (collision with boxes and
+  posts, steps, slides, no walking off drops), keyboard, mouse and touch
+  input, the Places menu, the Enter and Full screen buttons, the hint and
+  the joystick, with their layout. A scene gives it colliders, floors, a
+  rule for what the ground is and where one may not go, and its places. It
+  knows nothing of the network and does not load three.js. A default
+  figure for other visitors is not in it; each scene draws its own.
 
 ## Milestones
 
@@ -272,7 +276,9 @@ How it behaves:
    Chromium on 8 December 2026. The refactor, in order: visitors (done:
    `client/wwwad-visitors.js`), what portals do when walked into (done:
    `wwwadPortals` in `client/wwwad-links.js`), the scenes' test tools (done: one
-   copy of each in `test/`, taking a scene's name), then walking.
+   copy of each in `test/`, taking a scene's name), then walking (done:
+   `walk/wwwad-walk.js`). The refactor was finished on 8 December 2026,
+   checked in headless Chromium only.
 4. **Sign-in and limits**, then deploy somewhere friends can reach.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and

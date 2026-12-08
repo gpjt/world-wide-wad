@@ -15,7 +15,10 @@ portal to each of the other two.
 - `scenes/amagasa` Amagasa Street, a rain-wet neon backstreet
 - `scenes/hainmoor` Hainmoor, standing stones on a moor in fog
 - `server` the presence and chat relay (Python)
-- `client` the client library that pages and bots use to talk to it
+- `client` the client library that pages and bots use to talk to it, with
+  the chat box, other visitors and portal links for pages
+- `walk` the walking controls the scenes share (optional for a site)
+- `test` the browser tests
 
 ## Quick start
 

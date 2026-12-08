@@ -28,8 +28,6 @@ body { background: linear-gradient(#274a63 0%, #7d9db6 38%, #d8c3a0 56%, #1a4450
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; opacity: 0; transition: opacity 1.2s ease; }
 body[data-ready] #view { opacity: 1; }
 .veil { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(4, 20, 26, 0.38) 100%); }
-#fade { position: fixed; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; transition: opacity 0.26s ease; }
-#fade.on { opacity: 1; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--lemon); outline-offset: 2px; }
 [data-ui="0"] .ui { display: none !important; }
@@ -72,6 +70,9 @@ body[data-mode="walk"] #intro { display: none; }
 </section>
 
 <style>
+/* The colours of everything the shared code draws (chat box, names, Places menu, hint, joystick). */
+body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var(--mist); --wwwad-edge: var(--line); --wwwad-accent: var(--lemon);
+  --wwwad-hover: rgba(243, 240, 232, 0.12); --wwwad-fade: var(--ink); --wwwad-joy: rgba(8, 36, 44, 0.28); --wwwad-knob: rgba(243, 240, 232, 0.7); }
 .hud { position: fixed; display: none; }
 body[data-mode="walk"] .hud { display: flex; }
 #mark { top: 14px; left: 16px; font: italic 500 1.25rem/1 var(--display); text-shadow: 0 1px 12px rgba(4, 20, 26, 0.6); pointer-events: none; }
@@ -79,28 +80,18 @@ body[data-mode="walk"] .hud { display: flex; }
 @media (max-width: 380px) { #mark { top: 56px; } } /* on a narrow screen the title drops below the buttons */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"] { border-color: var(--lemon); }
-#places { position: fixed; top: 54px; right: 12px; display: grid; min-width: 13rem; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-#places[hidden] { display: none; }
-#places button { text-align: left; border: 0; background: none; padding: 9px 12px; border-radius: 9px; }
-#places button:hover { background: rgba(243, 240, 232, 0.12); }
-#places button.alt { color: var(--lemon); border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; margin-top: 4px; }
-#hint { left: 50%; bottom: 18px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 8px 14px; border-radius: 999px; background: var(--glass); color: var(--mist); font-size: 13px; text-align: center; pointer-events: none; transition: opacity 0.8s ease; }
-#hint.gone { opacity: 0; }
+/* The Places menu, the hint, the fade and the joystick are laid out by walk/wwwad-walk.js. */
 body[data-net="on"] #hint { bottom: 62px; }
 /* Other visitors' names, placed over their heads by the script. */
-/* Names over heads come from client/wwwad-visitors.js, which brings their layout. Here: the palace's colours, and only while walking. */
-#labels { display: none; --wwwad-panel: var(--glass); --wwwad-edge: var(--line); --wwwad-bubble: rgba(243, 240, 232, 0.94); --wwwad-bubble-text: var(--ink); }
+/* Names over heads come from client/wwwad-visitors.js, which brings their layout. Here: the colours of what is said, and only while walking. */
+#labels { display: none; --wwwad-bubble: rgba(243, 240, 232, 0.94); --wwwad-bubble-text: var(--ink); }
 body[data-mode="walk"] #labels { display: block; }
-/* Chat is the shared box from client/wwwad-chat.js, which brings its own layout. Here: the palace's colours, and only while walking. */
-#chat { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var(--mist); --wwwad-edge: var(--line); --wwwad-accent: var(--lemon); }
+/* Chat is the shared box from client/wwwad-chat.js, which brings its own layout. Here: only while walking. */
 body:not([data-mode="walk"]) #chat { display: none; }
 /* Where the archway under the stairs leads, shown as the visitor comes up to it. */
 #door { position: fixed; left: 50%; top: 62px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 7px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--lemon); font-size: 13px; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
 #door.on { opacity: 1; }
 body:not([data-mode="walk"]) #door { display: none; }
-#joy { position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 1px solid var(--line); background: rgba(8, 36, 44, 0.28); display: none; pointer-events: none; }
-#joy.on { display: block; }
-#knob { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; border-radius: 50%; background: rgba(243, 240, 232, 0.7); transform: translate(-50%, -50%); }
 </style>
 <div id="mark" class="hud ui">Palazzo Lariano</div>
 <div id="tools" class="hud ui">

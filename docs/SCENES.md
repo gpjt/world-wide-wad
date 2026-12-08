@@ -43,11 +43,15 @@ build puts into the page: `portal-<place>.jpg` in each scene's `src`
   surfaces `{x0,x1,z0,z1,y}` where `y` may be a function for ramps and
   stairs. Where there is no floor you cannot walk. A bot can use the same
   lists.
-- **Walking controller** (`src/90-player.js`): a body with a radius, a step
+- **Walking controller** (`walk/wwwad-walk.js`, shared by the three scenes):
+  a body with a radius, a step
   height and a refusal to walk off drops. Keyboard, mouse look with pointer
   lock, a touch joystick on the left of the screen and drag-to-look on the
   right. A "Places" menu jumps to named spots (`PLACES`: name, x, z, heading,
-  pitch). These are natural arrival points.
+  pitch). These are natural arrival points. Each scene's `src/90-player.js`
+  gives the shared code its places and its rule for what the ground is:
+  floors only on the street; floors over land, but not the lake, at the
+  palace; land everywhere and floors under the barrow on the moor.
 - **A title card** with an Enter button. Pointer lock and audio start only
   from click handlers.
 - **Debug hooks.** When the test flag is set the page exposes `window.__dbg`
@@ -69,7 +73,8 @@ build puts into the page: `portal-<place>.jpg` in each scene's `src`
 - `80-plants.js` instanced plants
 - `85-visitors.js` other people from the network: the palace's figure, and
   what the shared `client/wwwad-visitors.js` needs to know about the palace
-- `90-player.js` walking, input, Places, frame loop, debug hooks
+- `90-player.js` what the shared walking code needs (places, the ground
+  rule), then the frame loop, resolution tuner, start-up and debug hooks
 
 ## Hainmoor, file by file
 
@@ -90,7 +95,8 @@ weak directional, no shadows), no post-processing.
   trilithon, the street in the doorway at the end of the barrow
 - `85-visitors.js` other people: a cloaked figure carrying a lantern, and
   what the shared `client/wwwad-visitors.js` needs to know about the moor
-- `90-player.js` a copy of the palace's, plus wind sound
+- `90-player.js` as the palace's, with the moor's ground rule and edge,
+  plus wind sound
 
 Things to know before editing it:
 
@@ -141,7 +147,8 @@ Things to know before editing it:
   `client/wwwad-visitors.js` needs to know about the street, with the hooks
   that stop walking while the chat box is open (the figure is in
   `47-people.js`)
-- `90-player.js` walking, input, Places, sound, quality tuner, frame loop
+- `90-player.js` what the shared walking code needs (places, the ground
+  rule), then sound, quality tuner, frame loop, start-up and debug hooks
 
 Things to know before editing the street:
 

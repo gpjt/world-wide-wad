@@ -40,11 +40,14 @@ decided, what is deliberately out of scope, and what is still open.
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
   served as its own site, with a portal each way. Not yet tried by people
   on real devices. Milestone 3 (Hainmoor, then the refactor into shared
-  libraries) is under way; `docs/DESIGN.md` says what is left.
-- The refactor into shared libraries is in progress (decision 16 in the
-  design note). Done: other visitors, what happens on walking
-  into a portal, and the test tools. Still copies of one another, so a fix to one belongs in
-  all three: `90-player.js` (Hainmoor's is a copy of the palace's).
+  libraries) is built, and checked in headless Chromium only.
+- `walk/wwwad-walk.js`: the shared walking library: the body and its
+  collisions, input, the Places menu and the controls round the view. No
+  network, no three.js. A scene gives it colliders, floors, its ground
+  rule and its places.
+- What is still alike in each scene's `90-player.js` and was left there on
+  purpose: the frame loop, the resolution tuner, start-up and the debug
+  hooks, which are tied to how each scene renders.
 
 ## Commands
 
@@ -97,10 +100,10 @@ Each scene builds to `scenes/<name>/dist/index.html`, one self-contained page.
 - **Keep each scene a page that works alone.** A scene with the server
   unreachable must still load and be walkable, just empty of other people.
 - **Do not fuse the scenes into one engine.** Sites own their rendering. What
-  is shared is the protocol, the client library and the chat box. Scene code
-  may be copied freely between the street and the palace for now; keep the
-  copies recognisably parallel, because a shared walking library is to be
-  extracted once there is a third scene (decision 16 in the design note).
+  is shared is the protocol, the code in `client/` and, for scenes that
+  want it, the walking library in `walk/` (decision 16 in the design
+  note). Keep `walk/` free of the network and `client/` free of walking.
+  Rendering code may still be copied between scenes.
 - **Use the shared helpers for untrusted text**: `wwwadCleanName`,
   `wwwadCleanText` and `wwwadCleanColour` in `client/wwwad.js`.
 - **Names and chat are untrusted text.** Never put them into `innerHTML`, a
