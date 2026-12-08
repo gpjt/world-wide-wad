@@ -90,8 +90,14 @@ Each scene builds to `scenes/<name>/dist/index.html`, one self-contained page.
   keep the two, the server, the client and their tests in step.
 - **If the street's Places change, change `scenes/amagasa/place.json` too.**
   The server uses that list to tell a menu jump from an impossible move.
-- **No real brands, people or copied artwork** in scene content. All signage is
-  invented and all textures are painted in code.
+- **No real brands, people or copied artwork** in scene content. All signage
+  is invented.
+- **Paint textures in code by default.** An image file is allowed when code
+  cannot reasonably make the thing (the first is the view of the palace in
+  the street's gate). Each one needs: the reason, stated where it is used;
+  a known origin (rendered from our own scenes, or made by Giles) with how
+  to remake it written down; and to be small and built into the page, so
+  that a scene stays one file that works alone.
 - The scenes have one required runtime dependency: three.js 0.185.1 from
   jsDelivr. They also request web fonts from Google Fonts for the interface
   text (Zen Maru Gothic on the street; Bodoni Moda and Figtree at the

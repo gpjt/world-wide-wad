@@ -27,8 +27,11 @@ The files are plain scripts sharing one scope, not ES modules; the numeric
 prefixes set the order and later files use names defined in earlier ones.
 
 three.js 0.185.1 loads from jsDelivr through an import map in `page.html`.
-There are no image, model or sound files: every texture is painted on a
-canvas at load, and the rain sound is synthesised.
+There are no model or sound files, and one image: textures are painted on a
+canvas at load and the rain sound is synthesised. The exception is the view
+of the palace in the street's gate (`scenes/amagasa/src/portal-palazzo.jpg`),
+a small rendering of the palace scene that the street's build puts into the
+page; `build.mjs` says how to remake it.
 
 ## What both scenes have in common
 

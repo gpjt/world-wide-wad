@@ -34,8 +34,9 @@ and they find each other on the other side.
    that speaks it, and a few conventions (below).
 3. **Portals are links.** A portal is a place in the scene bound to a URL.
    Walking into it navigates the browser. No cross-site connections, no
-   seamless transitions, no seeing through a portal. Everything, including
-   the connection to the old site, stops at the door.
+   seamless transitions, no live view through a portal. Everything,
+   including the connection to the old site, stops at the door. A portal may
+   show a still picture of where it leads (see 18).
 4. **Text chat first.** Voice comes later, if at all.
 5. **Bots are ordinary clients** of the same protocol. No special bot API.
 6. **Avatars are parameters for now**: a display name and a colour, carried in
@@ -69,6 +70,19 @@ and they find each other on the other side.
     the palace, and tidied afterwards (three strikes, then refactor). The
     exception is code that puts untrusted text on a page: where it can be
     shared now, it is (the chat box).
+17. **Textures are painted in code by default, and images are allowed.**
+    Painting in code keeps the origin of everything clear, the pages small
+    and the look consistent, so it stays the first choice. An image is used
+    when code cannot reasonably make the thing, and then it has a known
+    origin, a note of how to remake it, and is small and built into the
+    page. (This replaces the earlier rule that every texture is painted in
+    code.)
+18. **How a portal looks is the linking site's business**, as link text is
+    on the web. The site with the portal chooses any picture or sign for it
+    and is responsible for having the right to use it. There is no protocol
+    for fetching a preview from the destination. A site that wants to be
+    linked to with a particular picture can publish one with a suitable
+    licence; otherwise the linking site picks something sensible.
 
 ## Not in scope for now
 
