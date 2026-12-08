@@ -1,6 +1,8 @@
-# The two scenes: how they are built and tested
+# The scenes: how they are built and tested
 
-Both scenes were written in a chat session and published as single pages.
+The palace and the street were written in a chat session and published as single pages.
+Hainmoor, the third, was built in this repo from copies of the palace's code; it has
+its own section below, and the table and the notes that follow are about the first two.
 They share an approach and a walking controller that was copied from the
 palace to the street and then adapted. They do not share scene code. Both
 include the shared files in `client/` (network client, chat box, portal
@@ -70,6 +72,52 @@ to remake its picture.
   `60-visitors.js` with the palace's own figure
 - `90-player.js` walking, input, Places, frame loop, debug hooks
 
+## Hainmoor, file by file
+
+A rise on a moor in fog: a henge on the crown, a barrow to the east, a ring
+of small stones 72 m out. Test flag `window.__HAINMOOR_TEST__`; served on
+port 8767. Stock three.js materials and lights (one hemisphere light, one
+weak directional, no shadows), no post-processing.
+
+- `00-core.js` renderer, quality settings, helpers, the fog (copied helpers)
+- `10-textures.js` painted grass, stone and tussock textures; materials
+- `30-builders.js` batching, `colliders`, `floors`, and `megalith()`, which
+  makes every stone from a rounded, roughened box
+- `40-terrain.js` the height function (the rise, and the barrow's mound),
+  the ground mesh, and the instanced tussocks that sway
+- `50-sky.js` the dome, the lights, and `fogFrame()`
+- `60-stones.js` henge, barrow (front, passage, chamber), ring stones
+- `75-portals.js` both portals: the palace in the arch of the great
+  trilithon, the street in the doorway at the end of the barrow
+- `85-visitors.js` other people: a copy of the street's `60-visitors.js`
+  with a cloaked figure carrying a lantern
+- `90-player.js` a copy of the palace's, plus wind sound
+
+Things to know before editing it:
+
+- **The fog is the edge.** Density is set every frame by `fogFrame()`. Past
+  the ring of stones (`RING`) it thickens; at `EDGE` (86 m) `tryMove`
+  refuses any step that goes further out. There is no wall.
+- **The ground is `terrainHeight`, everywhere.** Unlike the palace, where
+  floors replace the terrain, here `groundAt` takes the highest of the land
+  and any floor that a step could reach. That is what lets a visitor walk
+  over the barrow's mound and also along the passage beneath it. A place
+  under the mound carries a sixth value in `PLACES`: the height to look for
+  the floor below.
+- **Inside the barrow nothing is lit by the lights.** Its stones use an
+  unlit material and carry their light in vertex colours, set once by
+  `caveLight()`: daylight fading from the door, neon from the far end.
+  Colliders there stop at head height so that they do not catch someone
+  walking over the mound above.
+- **Custom shaders mix the fog in themselves** (the sky, the portals, the
+  lantern glows), using `fogNow` and `FOG_SEEN`, and write screen colours
+  directly. A lantern's glow is fogged less than its bearer, on purpose.
+- **The portal pictures are copies** of the two that the street and the
+  palace show of each other. Remake them there and copy them across.
+- Stone shapes come from a seed passed to `megalith()`; the ring stones and
+  tussocks from their own seeded random streams. Changing a seed or a count
+  moves things, so re-run `walk.json` afterwards.
+
 ## Amagasa Street, file by file
 
 - `00-core.js` renderer, quality settings (`Q`), fog, camera, seeded random
@@ -120,7 +168,8 @@ opens a WebSocket there. What follows depends on whether anything answers.
   server down): after three tries the client stops. No name box, no chat,
   nobody else. The scene is exactly as it is single-player.
 - **A server answers**: the title card gains a name box and six colours
-  (for an umbrella on the street, a parasol at the palace). Walking in sends `hello`; going back to the title leaves.
+  (for an umbrella on the street, a parasol at the palace, a lantern on
+  the moor). Walking in sends `hello`; going back to the title leaves.
 
 While present:
 
@@ -130,7 +179,10 @@ While present:
   (`buildVisitors` in `85-visitors.js`) it is a figure in a long linen
   coat under a parasol of their colour, lit by the scene's sun, with a
   patch of shade at its feet; it casts no real shadow, because the palace
-  draws its shadow map once. In both, visitors are not colliders and draw
+  draws its shadow map once. On the moor it is a hooded,
+  cloaked figure holding out a lantern of their colour, whose glow is drawn
+  to show through the fog from further off than the figure does. In all
+  three, visitors are not colliders and draw
   nothing from the seeded random, so layout and walking routes are the
   same with or without them.
 - Their name is an HTML label placed over their head every frame, with what
@@ -167,6 +219,7 @@ root after `npm run build`:
 ```
 node test/presence.cjs                         # two browsers and the real server: presence and chat on the street
 node test/presence.cjs palazzo                 # the same at the palace (thinned out: two software-rendered palaces are slow)
+node test/presence.cjs hainmoor                # the same on the moor
 node test/portal.cjs                           # two servers, one browser: through the street's gate to the palace
 node scenes/amagasa/test/prod.cjs desktop      # the page as published, real input
 node scenes/amagasa/test/prod.cjs touch
@@ -181,6 +234,11 @@ node scenes/palazzo/test/prod.cjs touch
 node scenes/palazzo/test/live.cjs desktop
 node scenes/palazzo/test/live.cjs touch
 node scenes/palazzo/test/shot.cjs scenes/palazzo/test/walk.json
+node scenes/hainmoor/test/prod.cjs desktop     # and the same five for the moor
+node scenes/hainmoor/test/prod.cjs touch
+node scenes/hainmoor/test/live.cjs desktop
+node scenes/hainmoor/test/live.cjs touch
+node scenes/hainmoor/test/shot.cjs scenes/hainmoor/test/walk.json
 ```
 
 `test/presence.cjs` starts the Python server, which serves the built street,
@@ -232,4 +290,9 @@ works; it says nothing about speed on a real GPU.
   Chromium only. Not yet tried: two people on real devices, a real phone's
   on-screen keyboard (the chat box is meant to sit above it), any browser
   other than Chromium, and more than two visitors in a browser at once.
+- Hainmoor (8 December 2026) is shown by test in headless Chromium only:
+  it loads at desktop and phone sizes, its routes behave as their labels
+  say, both portals take their links, and two browsers see each other. Its
+  animation (grass, fog, motes, flicker) and its wind sound have not been
+  seen or heard by anyone; only stills were looked at.
 - Never measured: frame rate on any particular device.

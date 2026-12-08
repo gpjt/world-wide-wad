@@ -9,12 +9,13 @@ const { startServer, REPO } = require('./server.cjs');
 
 const THREE_DIR = path.resolve(path.dirname(require.resolve('three')), '..');
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.185.1/';
-// The same test runs against either scene: `node test/presence.cjs` for the street, `node test/presence.cjs palazzo` for the palace.
+// The same test runs against either scene: `node test/presence.cjs` for the street, `node test/presence.cjs palazzo` for the palace, `node test/presence.cjs hainmoor` for the moor.
 // What differs is only where things are: two spots a few metres apart on open floor (the first further along -Z, so that from
 // the second, heading 0 looks at it), and which place the third entry of the Places menu is.
 const SCENES = {
   amagasa: { front: [0.6, 50], behind: [1.0, 54.5], third: ['the market', [-14.6, 1.2]], phoneDensity: 2 },
   palazzo: { front: [0.6, -3], behind: [1.0, 1.5], third: ['the great hall', [0, -27.2]], phoneDensity: 1 },       // the palace at double density is more than software rendering can screenshot in time
+  hainmoor: { front: [0.6, 26], behind: [1.0, 30.5], third: ['the barrow', [38.5, -17.2]], phoneDensity: 2 },
 };
 const SCENE = process.argv[2] || 'amagasa', AT = SCENES[SCENE];
 if (!AT) { console.error('unknown scene: ' + SCENE); process.exit(1); }
@@ -43,7 +44,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
       if (url.startsWith(CDN)) return route.fulfill({ path: path.join(THREE_DIR, url.slice(CDN.length)), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
       if (process.env.NO_FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url)) return route.abort();
       return route.continue(); });
-    await page.addInitScript(() => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 } }; window.__PALAZZO_TEST__ = { manual: false, q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } }; });       // each scene reads its own; the palace is thinned out, since two software-rendered copies of all of it are too slow to test with
+    await page.addInitScript(() => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 } }; window.__HAINMOOR_TEST__ = { manual: false }; window.__PALAZZO_TEST__ = { manual: false, q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } }; });       // each scene reads its own; the palace is thinned out, since two software-rendered copies of all of it are too slow to test with
     await page.goto(server.http);
     await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
     return page;
@@ -62,7 +63,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('desktop: the name box appears because a server answered', await until(desk, '!document.getElementById("who").hidden'));
   check('phone: the name box appears because a server answered', await until(phone, '!document.getElementById("who").hidden'));
   const arrivals = JSON.parse(fs.readFileSync(path.join(REPO, PLACE), 'utf8')).arrivals;
-  const places = await desk.evaluate(() => __dbg.PLACES.map((p) => ({ name: p[0], x: p[1], z: p[2], yaw: p[3], y: __dbg.floorAt(p[1], p[2], 1e9) })));
+  const places = await desk.evaluate(() => __dbg.PLACES.map((p) => ({ name: p[0], x: p[1], z: p[2], yaw: p[3], y: __dbg.floorAt(p[1], p[2], p[5] === undefined ? 1e9 : p[5]) })));       // p[5]: for a place under a roof (the moor's barrow), the height to look for the floor below
   check('place.json lists the same arrival points as the Places menu', arrivals.length === places.length && arrivals.every((a, i) => a.name === places[i].name && a.p[0] === places[i].x && a.p[2] === places[i].z && Math.abs(a.p[1] - places[i].y) < 0.05 && a.yaw === places[i].yaw), { arrivals, places });
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_title.jpg'), type: 'jpeg', quality: 85 });
 

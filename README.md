@@ -4,15 +4,17 @@ A cheap-and-cheerful metaverse: every world is an ordinary web page that
 renders its own walkable 3D scene, visitors on the same page can see each
 other and chat, and portals between worlds are plain links.
 
-Today this repo holds two scenes, a small Python server and a client
-library. In both scenes visitors see each other and can chat, and a
-portal in each leads to the other.
+Today this repo holds three scenes, a small Python server and a client
+library. In every scene visitors see each other and can chat. The street
+and the palace each have a portal to the other; the moor has one to each
+of them, and the ways back to it are still to be built.
 
 - `docs/DESIGN.md` what is being built, what has been decided, what is open
-- `docs/SCENES.md` how the two scenes work and how to test them
+- `docs/SCENES.md` how the scenes work and how to test them
 - `CLAUDE.md` working rules for Claude Code
 - `scenes/palazzo` Palazzo Lariano, a lakeside palace
 - `scenes/amagasa` Amagasa Street, a rain-wet neon backstreet
+- `scenes/hainmoor` Hainmoor, standing stones on a moor in fog
 - `server` the presence and chat relay (Python)
 - `client` the client library that pages and bots use to talk to it
 
@@ -23,8 +25,8 @@ npm install
 npm run build
 ```
 
-Then open `scenes/palazzo/dist/index.html` or `scenes/amagasa/dist/index.html`
-in a browser, or serve the folder with any static file server. The page
+Then open `scenes/palazzo/dist/index.html`, `scenes/amagasa/dist/index.html`
+or `scenes/hainmoor/dist/index.html` in a browser, or serve the folder with any static file server. The page
 fetches three.js from jsDelivr, so it needs a network connection. Opened
 this way, each scene is single-player.
 
@@ -36,8 +38,9 @@ npm run serve
 ```
 
 Then open http://127.0.0.1:8765/ in two browser windows, give each a name,
-and step in. The same command serves the palace on port 8766, as a second
-site; the gate at the end of the street's catwalk leads there.
+and step in. The same command serves the palace on port 8766 and the moor
+on 8767, as separate sites; the gate at the end of the street's catwalk
+leads to the palace.
 
 To run the headless checks:
 

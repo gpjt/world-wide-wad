@@ -1,8 +1,8 @@
 # World-wide WAD: design note
 
-Status: agreed in discussion on 7 December 2026. Milestone 1 (presence and
-text chat on Amagasa Street) was built and tested the same day; nothing
-later has been started. Items under "Decided" are settled; items marked
+Status: agreed in discussion on 7 December 2026. Milestones 1 and 2 are
+built and Milestone 3 (a third scene, Hainmoor) is under way; see
+"Milestones" for what stands. Items under "Decided" are settled; items marked
 "proposed" are a starting point that the implementer may improve, with
 reasons; items under "Open" need Giles.
 
@@ -68,6 +68,8 @@ and they find each other on the other side.
     will share and a site with its own controls or physics can ignore. Until
     a third scene exists, scene code is copied freely between the street and
     the palace, and tidied afterwards (three strikes, then refactor). The
+    third scene is Hainmoor (Milestone 3), built the same way from copies;
+    the refactor follows it. The
     exception is code that puts untrusted text on a page: where it can be
     shared now, it is (the chat box).
 17. **Textures are painted in code by default, and images are allowed.**
@@ -114,7 +116,7 @@ and they find each other on the other side.
   - `from` is the host the visitor walked from. Its presence means "came
     through a portal", and the site skips its title card.
   - `name` and `colour` are who the visitor was at the last site. They are
-    carried this way only until there is sign-in (Milestone 3), because
+    carried this way only until there is sign-in (Milestone 4), because
     browsers keep what a site remembers separate for each site.
   All of it is untrusted, since anyone can type a link; the arriving site
   cleans every field. After reading it the site removes everything but
@@ -122,7 +124,7 @@ and they find each other on the other side.
 - A portal's target is written once in the scene's source, like a link in a
   page. It is an ordinary URL, or `:8766/` meaning "this host, that port"
   for sites served side by side from one machine while they are built (the
-  street is on 8765 and the palace on 8766). A deployed site is linked by
+  street is on 8765, the palace on 8766 and the moor on 8767). A deployed site is linked by
   its real address, also from a copy of the linking site that is running
   locally.
 - A site should show where a portal leads (its host name at least) before the
@@ -210,12 +212,14 @@ How it behaves:
   Amagasa has the first (`scenes/amagasa/src/60-visitors.js`): a visitor is one of the street's
   hooded figures under a hard-light umbrella of their chosen colour, with
   their name overhead. The palace has a copy (`scenes/palazzo/src/85-visitors.js`)
-  with a figure in a linen coat under a parasol. Each has one portal, to
-  the other.
+  with a figure in a linen coat under a parasol, and Hainmoor another
+  (`scenes/hainmoor/src/85-visitors.js`) with a cloaked figure carrying a
+  lantern. The street and the palace each have one portal, to the other;
+  Hainmoor has one to each of them, and nothing leads to it yet.
 - **A walking library** (optional, later; see decision 16): the walking
-  controller and perhaps a default figure, for sites that want them. The two
-  scenes each carry their own copy of the walking code today; it is
-  extracted once a third scene shows what is common.
+  controller and perhaps a default figure, for sites that want them. The
+  three scenes each carry their own copy of the walking code today; it is
+  extracted now that the third shows what is common (Milestone 3).
 
 ## Milestones
 
@@ -235,11 +239,27 @@ How it behaves:
    portal that leads back. The palace has presence and chat, copied from
    the street, with a figure under a parasol. Done in headless Chromium on
    8 December 2026; not yet tried by people on real devices.
-3. **Sign-in and limits**, then deploy somewhere friends can reach.
-4. **A bot**: a headless client that stands somewhere and answers when
+3. **A third scene, Hainmoor, and then the refactor.** Added on 8 December
+   2026, ahead of sign-in, for two reasons: three copies of the walking and
+   visitor code show what the shared libraries of decision 16 should hold,
+   and it gives Giles something more to show friends. Hainmoor is a slight
+   rise on a grassy moor in fog, with a henge on its crown and a barrow to
+   one side. Nothing shows beyond about 100 m. A ring of small stones marks
+   the limit; past it the fog closes in, and a little further on the
+   visitor can go no further. The way to the palace is in the arch of the
+   henge's great trilithon, pale and hard to see; the way to the street is
+   at the end of the passage inside the barrow. Visitors are cloaked
+   figures carrying lanterns in their colour.
+   Built so far: the scene as its own site on port 8767, made from copies
+   of the palace's code, with presence, chat and its two portals out.
+   Still to do: the portals that lead to it (in the palace's tempietto, and
+   at the far end of the street's drinking alley), the portal test for
+   three sites, and then the refactor.
+4. **Sign-in and limits**, then deploy somewhere friends can reach.
+5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
-5. Later, in no fixed order: proximity chat, voice, richer appearance,
+6. Later, in no fixed order: proximity chat, voice, richer appearance,
    remembering where you were, a list of who is where.
 
 ## Security and abuse (first version)

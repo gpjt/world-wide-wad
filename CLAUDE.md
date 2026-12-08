@@ -6,12 +6,16 @@ chat; portals between worlds are plain links.
 
 Read `docs/DESIGN.md` before changing anything. It records what has been
 decided, what is deliberately out of scope, and what is still open.
-`docs/SCENES.md` explains how the two existing scenes are built and tested.
+`docs/SCENES.md` explains how the existing scenes are built and tested.
 
 ## State of the repo
 
 - `scenes/palazzo/` and `scenes/amagasa/`: two finished scenes, checked on
   desktop and phones.
+- `scenes/hainmoor/`: the third scene, a henge and a barrow on a moor in
+  fog, built from copies of the palace's code. Checked in headless Chromium
+  only. It has portals out to the other two; the portals leading to it are
+  not built yet.
 - `server/`: the presence and chat relay, in Python. Giles reads this code:
   keep it plain, commented where a reason is not obvious, and split as it
   is now (`protocol.py` checks messages, `room.py` holds the rules and does
@@ -28,26 +32,29 @@ decided, what is deliberately out of scope, and what is still open.
 - `scripts/serve.cjs`: runs both sites locally, one server process each.
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
   served as its own site, with a portal each way. Not yet tried by people
-  on real devices. The next job is Milestone 3 in `docs/DESIGN.md`.
+  on real devices. Milestone 3 (Hainmoor, then the refactor into shared
+  libraries) is under way; `docs/DESIGN.md` says what is left.
 - `scenes/palazzo/src/85-visitors.js` is a copy of the street's
-  `60-visitors.js` with a different figure. A fix to one belongs in both.
+  `60-visitors.js` with a different figure, and so is
+  `scenes/hainmoor/src/85-visitors.js`. A fix to one belongs in all three.
+  Hainmoor's `90-player.js` is likewise a copy of the palace's.
 
 ## Commands
 
 ```
 npm install
 npx playwright install chromium     # again after any Playwright upgrade; or set CHROME_PATH
-npm run check                       # build both scenes + syntax check
+npm run check                       # build the scenes + syntax check
 npm run smoke                       # build, then two quick headless checks
-npm test                            # build, then every test there is (about 7 minutes)
-npm run serve                       # build, then serve the street on http://127.0.0.1:8765/ and the palace on :8766
+npm test                            # build, then every test there is (about 10 minutes)
+npm run serve                       # build, then serve the street on http://127.0.0.1:8765/, the palace on :8766 and the moor on :8767
 ```
 
 The server needs `uv` (https://docs.astral.sh/uv/); `uv` fetches the rest.
 `npm test` is `check`, then `test:server` (pytest), `test:client` (the
 library against the real server, in Node), `test:presence` (two browsers
 against the real server, once for each scene), `test:portal` (walking from the street to the
-palace, two servers), then `test:amagasa` and `test:palazzo`. Each can
+palace, two servers), then `test:amagasa`, `test:palazzo` and `test:hainmoor`. Each can
 be run alone. To try the street from a phone on the same network, add
 `-- --host 0.0.0.0` to `npm run serve` and open the computer's address.
 

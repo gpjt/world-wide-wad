@@ -3,17 +3,18 @@
   "private": true,
   "description": "A cheap-and-cheerful metaverse: walkable 3D web pages, shared presence, portals as links.",
   "scripts": {
-    "build": "node scenes/palazzo/build.mjs && node scenes/amagasa/build.mjs",
-    "check": "npm run build && node --check scenes/palazzo/dist/app.mjs && node --check scenes/amagasa/dist/app.mjs",
+    "build": "node scenes/palazzo/build.mjs && node scenes/amagasa/build.mjs && node scenes/hainmoor/build.mjs",
+    "check": "npm run build && node --check scenes/palazzo/dist/app.mjs && node --check scenes/amagasa/dist/app.mjs && node --check scenes/hainmoor/dist/app.mjs",
     "smoke": "npm run build && node scenes/amagasa/test/prod.cjs desktop && node scenes/palazzo/test/live.cjs",
     "test:amagasa": "cd scenes/amagasa/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node robust.cjs && node fail.cjs && node shot.cjs routes.json && node shot.cjs routes2.json",
     "test:palazzo": "cd scenes/palazzo/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node shot.cjs walk.json",
+    "test:hainmoor": "cd scenes/hainmoor/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node shot.cjs walk.json",
     "serve": "npm run build && node scripts/serve.cjs",
     "test:server": "cd server && uv run pytest -q",
     "test:client": "node --test client/test/client.test.cjs",
-    "test:presence": "node test/presence.cjs && node test/presence.cjs palazzo",
+    "test:presence": "node test/presence.cjs && node test/presence.cjs palazzo && node test/presence.cjs hainmoor",
     "test:portal": "node test/portal.cjs",
-    "test": "npm run check && npm run test:server && npm run test:client && npm run test:presence && npm run test:portal && npm run test:amagasa && npm run test:palazzo"
+    "test": "npm run check && npm run test:server && npm run test:client && npm run test:presence && npm run test:portal && npm run test:amagasa && npm run test:palazzo && npm run test:hainmoor"
   },
   "dependencies": { "three": "0.185.1" },
   "devDependencies": { "playwright": "^1.50.0" }

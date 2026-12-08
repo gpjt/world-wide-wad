@@ -1,0 +1,21 @@
+{"shots":[],"eval":[
+{"js":"['moor -> middle of the henge', __dbg.walk([0,40],[0,2])]","expect":["moor -> middle of the henge",{"x":0,"z":2.24,"y":5.39,"reached":true}]},
+{"js":"['past the leaning outlier, sliding round it', __dbg.walk([3.2,35],[3.2,26])]","expect":["past the leaning outlier, sliding round it",{"x":3.27,"z":26.19,"y":4.53,"reached":true}]},
+{"js":"['middle -> up to the gate', __dbg.walk([0,2],[0,-6.6])]","expect":["middle -> up to the gate",{"x":0,"z":-6.37,"y":5.35,"reached":true}]},
+{"js":"['into the gate from behind', __dbg.walk([0,-12],[0,-7.6])]","expect":["into the gate from behind",{"x":0,"z":-7.82,"y":5.32,"reached":true}]},
+{"js":"['into an upright of the gate (blocked near z=-6.3)', __dbg.walk([1.8,-3],[1.8,-9])]","expect":["into an upright of the gate (blocked near z=-6.3)",{"x":1.8,"z":-6.25,"y":5.35,"reached":false}]},
+{"js":"['outside the circle -> barrow door', __dbg.walk([15.5,-10],[43.5,-18])]","expect":["outside the circle -> barrow door",{"x":43.28,"z":-17.94,"y":2.98,"reached":true}]},
+{"js":"['door -> chamber', __dbg.walk([43.5,-18],[56,-18])]","expect":["door -> chamber",{"x":55.79,"z":-18,"y":3.01,"reached":true}]},
+{"js":"['chamber -> street doorway (stops at the end wall, x=58.2)', __dbg.walk([56,-18],[59.5,-18],2.7,4)]","expect":["chamber -> street doorway (stops at the end wall, x=58.2)",{"x":58.22,"z":-18,"y":3.01,"reached":false}]},
+{"js":"['passage wall (blocked near z=-17.6)', __dbg.walk([50,-18],[50,-15],2.7,4)]","expect":["passage wall (blocked near z=-17.6)",{"x":50,"z":-17.58,"y":3.01,"reached":false}]},
+{"js":"['chamber side wall (blocked near z=-16.5)', __dbg.walk([56,-18],[56,-14],2.7,4)]","expect":["chamber side wall (blocked near z=-16.5)",{"x":56,"z":-16.48,"y":3.01,"reached":false}]},
+{"js":"['the front of the barrow beside the door (blocked near x=43.7)', __dbg.walk([41,-21],[48,-21])]","expect":["the front of the barrow beside the door (blocked near x=43.7)",{"x":43.72,"z":-21,"y":2.98,"reached":false}]},
+{"js":"['up onto the mound from the north', __dbg.walk([56,-30],[56,-18])]","expect":["up onto the mound from the north",{"x":56,"z":-18.21,"y":8.18,"reached":true}]},
+{"js":"['along the top and no stepping off the front (stops near x=45, still up at y=5.4)', __dbg.walk([56,-18],[40,-18])]","expect":["along the top and no stepping off the front (stops near x=45, still up at y=5.4)",{"x":45.02,"z":-18,"y":5.4,"reached":false}]},
+{"js":"['out past the ring stones into the fog (stops at 86)', __dbg.walk([0,60],[0,99])]","expect":["out past the ring stones into the fog (stops at 86)",{"x":0,"z":85.97,"y":2.13,"reached":false}]},
+{"js":"['and back in again', __dbg.walk([0,86],[0,60])]","expect":["and back in again",{"x":0,"z":60.21,"y":3.46,"reached":true}]},
+{"js":"['every place can be stood on', __dbg.PLACES.map((p, i) => { __dbg.view({ place: i }); return [p[0], +__dbg.P.x.toFixed(1), +__dbg.P.gy.toFixed(2), +__dbg.P.z.toFixed(1)]; })]","expect":["every place can be stood on",[["The moor",0,3.59,40],["Henge",0,5.31,9],["Barrow",38.5,3.1,-17.2],["Ring stones",-44,2.44,49],["Lariano gate",0,5.38,-3.7],["Barrow chamber",56.2,3.01,-18]]]},
+{"js":"['walking into the gate takes the link to the palace', (__dbg.portalReset(), __dbg.view({walk:[0,-7.2]}), __dbg.portalTaken.split('&')[0])]","expect":["walking into the gate takes the link to the palace","https://hainmoor.test:8766/#arrive=tempietto"]},
+{"js":"['walking into the doorway in the chamber takes the link to the street', (__dbg.portalReset(), __dbg.view({walk:[58.2,-18],under:4}), __dbg.portalTaken.split('&')[0])]","expect":["walking into the doorway in the chamber takes the link to the street","https://hainmoor.test:8765/#arrive=drinking-alley"]},
+{"js":"['standing in the middle of the henge takes no link', (__dbg.portalReset(), __dbg.view({walk:[0,2]}), String(__dbg.portalTaken))]","expect":["standing in the middle of the henge takes no link","undefined"]}
+]}

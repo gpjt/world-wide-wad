@@ -1,0 +1,13 @@
+{
+  "name": "Hainmoor",
+  "bounds": {"min": [-100, -10, -100], "max": [100, 40, 100]},
+  "max_speed": 5.6,
+  "arrivals": [
+    {"name": "The moor", "p": [0, 3.59, 40], "yaw": 0},
+    {"name": "Henge", "p": [0, 5.31, 9], "yaw": 0},
+    {"name": "Barrow", "p": [38.5, 3.1, -17.2], "yaw": 272},
+    {"name": "Ring stones", "p": [-44, 2.44, 49], "yaw": 118},
+    {"name": "Lariano gate", "p": [0, 5.38, -3.7], "yaw": 180},
+    {"name": "Barrow chamber", "p": [56.2, 3.01, -18], "yaw": 90}
+  ]
+}
