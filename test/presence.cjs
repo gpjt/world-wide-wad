@@ -1,4 +1,4 @@
-// Milestone 1, end to end: the real server, and two real pages of Amagasa Street, one desktop-sized with keyboard
+// Presence and chat, end to end: the real server, and two real pages of one scene, one desktop-sized with keyboard
 // and mouse, one phone-sized with touch. Each must see the other arrive, move, talk and leave, and both must carry
 // on alone when the server goes away and find each other again when it comes back.
 //   npm run build && node test/presence.cjs
@@ -9,8 +9,17 @@ const { startServer, REPO } = require('./server.cjs');
 
 const THREE_DIR = path.resolve(path.dirname(require.resolve('three')), '..');
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.185.1/';
-const SHOTS = path.join(REPO, 'scenes/amagasa/shots');
-const PLACE = 'scenes/amagasa/place.json', PAGE = 'scenes/amagasa/dist/index.html';
+// The same test runs against either scene: `node test/presence.cjs` for the street, `node test/presence.cjs palazzo` for the palace.
+// What differs is only where things are: two spots a few metres apart on open floor (the first further along -Z, so that from
+// the second, heading 0 looks at it), and which place the third entry of the Places menu is.
+const SCENES = {
+  amagasa: { front: [0.6, 50], behind: [1.0, 54.5], third: ['the market', [-14.6, 1.2]], phoneDensity: 2 },
+  palazzo: { front: [0.6, -3], behind: [1.0, 1.5], third: ['the great hall', [0, -27.2]], phoneDensity: 1 },       // the palace at double density is more than software rendering can screenshot in time
+};
+const SCENE = process.argv[2] || 'amagasa', AT = SCENES[SCENE];
+if (!AT) { console.error('unknown scene: ' + SCENE); process.exit(1); }
+const PLACE = `scenes/${SCENE}/place.json`, PAGE = `scenes/${SCENE}/dist/index.html`;
+const SHOTS = path.join(REPO, `scenes/${SCENE}/shots`);
 const HOSTILE_NAME = '<img src=x onerror="window.__xss=1">';
 const LINE = "let's head over to the palazzo";
 
@@ -34,7 +43,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
       if (url.startsWith(CDN)) return route.fulfill({ path: path.join(THREE_DIR, url.slice(CDN.length)), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
       if (process.env.NO_FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url)) return route.abort();
       return route.continue(); });
-    await page.addInitScript(() => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 } }; });
+    await page.addInitScript(() => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 } }; window.__PALAZZO_TEST__ = { manual: false, q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } }; });       // each scene reads its own; the palace is thinned out, since two software-rendered copies of all of it are too slow to test with
     await page.goto(server.http);
     await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
     return page;
@@ -47,7 +56,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const fire = (page, type, id, x, y) => page.evaluate(([type, id, x, y]) => { document.getElementById('view').dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true, isPrimary: true })); }, [type, id, x, y]);
 
   const desk = await visitor('desktop', { viewport: { width: 1024, height: 576 } });
-  const phone = await visitor('phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  const phone = await visitor('phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: AT.phoneDensity });
 
   console.log('--- the title card');
   check('desktop: the name box appears because a server answered', await until(desk, '!document.getElementById("who").hidden'));
@@ -94,12 +103,12 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
 
   console.log('--- seeing each other');
   // Stand the phone a few metres behind the desktop visitor, looking at her back.
-  await desk.evaluate(() => __dbg.view({ walk: [0.6, 50], yaw: 0 })); await phone.evaluate(() => __dbg.view({ walk: [1.0, 54.5], yaw: 5, pitch: 2 }));
+  await desk.evaluate((at) => __dbg.view({ walk: at, yaw: 0 }), AT.front); await phone.evaluate((at) => __dbg.view({ walk: at, yaw: 5, pitch: 2 }), AT.behind);
   await phone.waitForTimeout(2500);
   const tag = await phone.evaluate(() => { const v = __dbg.visitors()[0], r = document.querySelector('#labels .tag').getBoundingClientRect(); return { shown: v.shown, box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] }; });
   check("the desktop visitor's name is on the phone's screen", tag.shown && tag.box[0] >= 0 && tag.box[2] <= 390 && tag.box[1] >= 0 && tag.box[3] <= 844, tag);
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_sees_desktop.jpg'), type: 'jpeg', quality: 88 });
-  await desk.evaluate(() => __dbg.view({ walk: [0.6, 50], yaw: 180, pitch: 2 })); await desk.waitForTimeout(2500);
+  await desk.evaluate((at) => __dbg.view({ walk: at, yaw: 180, pitch: 2 }), AT.front); await desk.waitForTimeout(2500);
   await desk.screenshot({ path: path.join(SHOTS, 'presence_desktop_sees_phone.jpg'), type: 'jpeg', quality: 88 });
   // A name is drawn to scale with its owner: 13 cm lettering, 12.5 px in the CSS, so its size on screen follows the distance and the height of the view.
   const tagScale = (page) => page.evaluate(() => { const nm = document.querySelector('#labels .nm'), v = __dbg.visitors()[0], c = __dbg.camera;
@@ -142,7 +151,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   console.log('--- the Places menu');
   await desk.click('#placesBtn'); await desk.click('#places button:nth-child(3)'); await desk.waitForTimeout(1500);
   d = await see(desk);
-  check('desktop jumped to the market', near(d.me, [-14.6, 1.2], 1.3), d.me);
+  check('desktop jumped to ' + AT.third[0], near(d.me, AT.third[1], 1.3), d.me);
   check('phone sees the desktop there: the server allowed the jump', await until(phone, `(() => { const t = __dbg.visitors()[0].target; return Math.hypot(t[0] - ${d.me[0]}, t[2] - ${d.me[1]}) < 0.1; })()`), (await see(phone)).others);
 
   console.log('--- leaving and coming back');

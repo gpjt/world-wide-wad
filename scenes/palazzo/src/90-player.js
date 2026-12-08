@@ -64,6 +64,7 @@ const $ = (id) => document.getElementById(id);
 function bindInput() {
   addEventListener('keydown', (e) => {
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (mode === 'walk' && net.present && !e.repeat && (e.code === 'Enter' || e.code === 'KeyT') && (e.target === canvas || e.target === document.body)) { e.preventDefault(); net.chat.open(); return; }
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     keys.add(e.code);
     if (e.code === 'Escape') closePlaces();
@@ -119,8 +120,8 @@ let startPlace = 0;                                        // where Enter puts y
 function goTo(i) {
   const fade = $('fade'); fade.classList.add('on');
   setTimeout(() => {
-    if (i < 0) { mode = 'intro'; document.body.dataset.mode = 'intro'; if (document.pointerLockElement) document.exitPointerLock(); }
-    else { const p = PLACES[i]; placeAt(p[1], p[2], p[3], p[4]); mode = 'walk'; document.body.dataset.mode = 'walk'; }
+    if (i < 0) { mode = 'intro'; document.body.dataset.mode = 'intro'; if (document.pointerLockElement) document.exitPointerLock(); netLeave(); }
+    else { const p = PLACES[i]; placeAt(p[1], p[2], p[3], p[4]); standAside(); mode = 'walk'; document.body.dataset.mode = 'walk'; netEnter(); }
     resize(); fade.classList.remove('on');
   }, TEST ? 0 : 260);
   closePlaces();
@@ -187,6 +188,7 @@ function update(dt) {
   camera.position.set(P.x, P.y + EYE + bob, P.z);
   camera.rotation.set(P.pitch, P.yaw, 0);
   if (input.moved && !hintGone) { hintGone = true; $('hint').classList.add('gone'); }
+  visitorsFrame(dt);
   portalFrame();
 }
 function frame_(t) {
@@ -232,17 +234,17 @@ async function main() {
   await stage('Filling the lake', () => { buildSky(); buildWater(); });
   await stage('Building the palace', buildPalace);
   await stage('Laying out the gardens', () => { buildGrounds(); buildPortal(); scatterTrees(); });
-  await stage('Planting', () => { flushBatches(); buildPlants(); });
+  await stage('Planting', () => { flushBatches(); buildPlants(); buildVisitors(); });
   scene.updateMatrixWorld(true);
   renderer.shadowMap.needsUpdate = true;
-  bindInput(); bindUI();
+  bindInput(); bindUI(); bindNet();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   document.body.dataset.ready = '1'; document.body.dataset.mode = 'intro';
   status.textContent = ''; $('enter').disabled = false;
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (client/wwwad-links.js)
   startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
-  try { if (arrival.name) localStorage.setItem('wwwad.name', arrival.name); if (arrival.colour) localStorage.setItem('wwwad.colour', arrival.colour); } catch (err) { /* private mode: nothing is kept */ }       // kept for when the palace has other visitors, and to hand on at its own portal
+  netArrive(arrival);
   if (arrival.from) { goTo(startPlace); canvas.focus({ preventScroll: true }); }       // they walked here through a portal: no title card, straight in
 
   if (TEST) installDebug();
@@ -269,7 +271,8 @@ function installDebug() {                                  // hooks for the head
     },
     passTris() { water.visible = false; renderer.render(scene, camera); const main = renderer.info.render.triangles, calls = renderer.info.render.calls; water.visible = true; return { main, calls }; },
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
-    P, PLACES, THREE, scene, camera, renderer,
+    P, PLACES, THREE, scene, camera, renderer, net, floorAt: groundAt, drawVisitors: (list) => drawVisitors(list),
+    visitors: () => [...visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };
 }
 

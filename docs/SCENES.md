@@ -2,9 +2,9 @@
 
 Both scenes were written in a chat session and published as single pages.
 They share an approach and a walking controller that was copied from the
-palace to the street and then adapted. They do not share scene code. The
-street also includes the shared network client, `client/wwwad.js`; see
-"Other visitors" below.
+palace to the street and then adapted. They do not share scene code. Both
+include the shared files in `client/` (network client, chat box, portal
+links); see "Other visitors" below.
 
 | | Palazzo Lariano | Amagasa Street |
 |---|---|---|
@@ -66,6 +66,8 @@ to remake its picture.
   landing: its looks, the link it follows (`PORTAL_LINK`), and the label
   that names the destination
 - `80-plants.js` instanced plants
+- `85-visitors.js` other people from the network: a copy of the street's
+  `60-visitors.js` with the palace's own figure
 - `90-player.js` walking, input, Places, frame loop, debug hooks
 
 ## Amagasa Street, file by file
@@ -108,7 +110,7 @@ Things to know before editing the street:
 - The koi path and the drone loops are hand-tuned to avoid
   each other and the signs.
 
-## Other visitors (Amagasa only)
+## Other visitors
 
 The page carries a `<meta name="wwwad-server" content="ws">` tag: the
 address of this site's server, relative to the page. On load the client
@@ -116,17 +118,21 @@ opens a WebSocket there. What follows depends on whether anything answers.
 
 - **No server** (a static copy of the page, a file opened from disk, the
   server down): after three tries the client stops. No name box, no chat,
-  nobody else. The street is exactly the single-player scene.
-- **A server answers**: the title card gains a name box and six umbrella
-  colours. Walking in sends `hello`; going back to the title leaves.
+  nobody else. The scene is exactly as it is single-player.
+- **A server answers**: the title card gains a name box and six colours
+  (for an umbrella on the street, a parasol at the palace). Walking in sends `hello`; going back to the title leaves.
 
 While present:
 
-- Each other visitor is a figure from a pool of 32 spares made in
-  `buildPeople` (`47-people.js`): the street's hooded figure under a
-  hard-light umbrella of their colour, visor lit to match. They are not
-  colliders and draw nothing from the seeded random, so the street's layout
-  and the walking routes are the same with or without them.
+- Each other visitor is a figure from a pool of 32 spares. On the street
+  (`buildPeople` in `47-people.js`) it is a hooded figure under a
+  hard-light umbrella of their colour, visor lit to match. At the palace
+  (`buildVisitors` in `85-visitors.js`) it is a figure in a long linen
+  coat under a parasol of their colour, lit by the scene's sun, with a
+  patch of shade at its feet; it casts no real shadow, because the palace
+  draws its shadow map once. In both, visitors are not colliders and draw
+  nothing from the seeded random, so layout and walking routes are the
+  same with or without them.
 - Their name is an HTML label placed over their head every frame, with what
   they last said shown above it for seven seconds. Labels are not hidden by
   walls; they fade out between 25 m and 45 m. A label is scaled as if its
@@ -159,7 +165,8 @@ the server's and the client's own tests. To run one alone, from the repo
 root after `npm run build`:
 
 ```
-node test/presence.cjs                         # two browsers and the real server: presence and chat
+node test/presence.cjs                         # two browsers and the real server: presence and chat on the street
+node test/presence.cjs palazzo                 # the same at the palace (thinned out: two software-rendered palaces are slow)
 node test/portal.cjs                           # two servers, one browser: through the street's gate to the palace
 node scenes/amagasa/test/prod.cjs desktop      # the page as published, real input
 node scenes/amagasa/test/prod.cjs touch

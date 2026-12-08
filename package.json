@@ -11,7 +11,7 @@
     "serve": "npm run build && node scripts/serve.cjs",
     "test:server": "cd server && uv run pytest -q",
     "test:client": "node --test client/test/client.test.cjs",
-    "test:presence": "node test/presence.cjs",
+    "test:presence": "node test/presence.cjs && node test/presence.cjs palazzo",
     "test:portal": "node test/portal.cjs",
     "test": "npm run check && npm run test:server && npm run test:client && npm run test:presence && npm run test:portal && npm run test:amagasa && npm run test:palazzo"
   },

@@ -209,8 +209,9 @@ How it behaves:
 - **Per site**: code that draws other people and their names, and portals.
   Amagasa has the first (`scenes/amagasa/src/60-visitors.js`): a visitor is one of the street's
   hooded figures under a hard-light umbrella of their chosen colour, with
-  their name overhead. The palace has no figures yet and needs a simple
-  one. Neither has portals.
+  their name overhead. The palace has a copy (`scenes/palazzo/src/85-visitors.js`)
+  with a figure in a linen coat under a parasol. Each has one portal, to
+  the other.
 - **A walking library** (optional, later; see decision 16): the walking
   controller and perhaps a default figure, for sites that want them. The two
   scenes each carry their own copy of the walking code today; it is
@@ -231,7 +232,9 @@ How it behaves:
    both sites read `#arrive=`; the archway under the palace's stair
    landing leads back to the street's catwalk; `test/portal.cjs` walks
    there and back, and each portal lands the visitor just outside the
-   portal that leads back. Still to do: presence and chat in the palace.
+   portal that leads back. The palace has presence and chat, copied from
+   the street, with a figure under a parasol. Done in headless Chromium on
+   8 December 2026; not yet tried by people on real devices.
 3. **Sign-in and limits**, then deploy somewhere friends can reach.
 4. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and

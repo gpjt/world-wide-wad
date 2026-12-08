@@ -110,15 +110,14 @@ function portalFrame() {
   if (garden && P.z < back + 0.75 && Math.abs(P.x - x) < w / 2 + 0.1) stepThrough();       // right up to the door, at the back of the archway
 }
 function stepThrough() {
-  let name = null, colour = null;                           // who they were at the last site, if they came from one: handed on, since the palace does not ask
-  try { name = localStorage.getItem('wwwad.name'); colour = localStorage.getItem('wwwad.colour'); } catch (err) { /* private mode: nothing was kept */ }
-  const url = wwwadPortalUrl(PORTAL_LINK.href, { arrive: PORTAL_LINK.arrive, name, colour });
+  const who = netIdentity(), url = wwwadPortalUrl(PORTAL_LINK.href, { arrive: PORTAL_LINK.arrive, name: who.name, colour: who.colour });
   if (!url) return;                                         // this page was opened from a file: there is no other site to go to
   portalLeaving = true;
   if (TEST) window.__dbg.portalTaken = url.href;
   if (TEST && !TEST.portals) return;                        // under test, only go when the test asks for it
   $('fade').classList.add('on');
   if (document.pointerLockElement) document.exitPointerLock();
+  netLeave();
   setTimeout(() => location.assign(url.href), 280);
 }
 // Coming back with the browser's Back button can bring this page back exactly as it was left: faded out, at the door.

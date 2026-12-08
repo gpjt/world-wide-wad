@@ -26,10 +26,11 @@ decided, what is deliberately out of scope, and what is still open.
   walking through the portal between two servers) and the helper that
   starts a server for tests.
 - `scripts/serve.cjs`: runs both sites locally, one server process each.
-- Milestone 1 (presence and chat on Amagasa Street) is built. Milestone 2 is
-  under way: the street's gate leads to the palace, and the archway under
-  the palace's stairs leads back. Still to do: presence and chat in the
-  palace (it is single-player).
+- Milestones 1 and 2 are built: presence and chat in both scenes, each
+  served as its own site, with a portal each way. Not yet tried by people
+  on real devices. The next job is Milestone 3 in `docs/DESIGN.md`.
+- `scenes/palazzo/src/85-visitors.js` is a copy of the street's
+  `60-visitors.js` with a different figure. A fix to one belongs in both.
 
 ## Commands
 
@@ -45,7 +46,7 @@ npm run serve                       # build, then serve the street on http://127
 The server needs `uv` (https://docs.astral.sh/uv/); `uv` fetches the rest.
 `npm test` is `check`, then `test:server` (pytest), `test:client` (the
 library against the real server, in Node), `test:presence` (two browsers
-against the real server), `test:portal` (walking from the street to the
+against the real server, once for each scene), `test:portal` (walking from the street to the
 palace, two servers), then `test:amagasa` and `test:palazzo`. Each can
 be run alone. To try the street from a phone on the same network, add
 `-- --host 0.0.0.0` to `npm run serve` and open the computer's address.

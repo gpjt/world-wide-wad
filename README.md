@@ -5,8 +5,8 @@ renders its own walkable 3D scene, visitors on the same page can see each
 other and chat, and portals between worlds are plain links.
 
 Today this repo holds two scenes, a small Python server and a client
-library. On Amagasa Street, visitors see each other and can chat; the
-palace is still single-player and there are no portals yet.
+library. In both scenes visitors see each other and can chat, and a
+portal in each leads to the other.
 
 - `docs/DESIGN.md` what is being built, what has been decided, what is open
 - `docs/SCENES.md` how the two scenes work and how to test them

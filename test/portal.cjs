@@ -14,6 +14,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
 
 (async () => {
   const street = await startServer({ place: 'scenes/amagasa/place.json', page: 'scenes/amagasa/dist/index.html' });
+  // An arrival steps up to a metre aside when a server answers, so that people do not stand inside each other: hence "within 1.3 m" below.
   const palace = await startServer({ place: 'scenes/palazzo/place.json', page: 'scenes/palazzo/dist/index.html' });
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: true, args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
   const page = await (await browser.newContext({ viewport: { width: 900, height: 520 } })).newPage(), errs = [];
@@ -57,10 +58,11 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
     await ready(); await page.waitForTimeout(800);
     const p = await where();
     check('arriving through a portal skips the title card', p.mode === 'walk', p);
-    check('just outside the door that leads back, facing away from it', near(p.me, [0, 18.5], 0.5) && Math.abs(p.y - 1.4) < 0.1 && await page.evaluate(() => Math.abs(Math.cos(__dbg.P.yaw) + 1) < 0.01), p);
+    check('just outside the door that leads back, facing away from it', near(p.me, [0, 18.5], 1.3) && Math.abs(p.y - 1.4) < 0.1 && await page.evaluate(() => Math.abs(Math.cos(__dbg.P.yaw) + 1) < 0.01), p);
     check('the address keeps the spot and nothing of who walked in', p.hash === '#arrive=amagasa-door', p);
-    const kept = await page.evaluate(() => [localStorage.getItem('wwwad.name'), localStorage.getItem('wwwad.colour')]);
-    check('the name and colour came along', kept[0] === 'Ada' && kept[1] === '#ff2e88', kept);
+    await until('__dbg.net.present');
+    const kept = await page.evaluate(() => [__dbg.net.name, __dbg.net.colour]);
+    check('and is present there under the same name and colour', kept[0] === 'Ada' && kept[1] === '#ff2e88', kept);
     await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_arrived.jpg'), type: 'jpeg', quality: 88 });
     await page.goBack(); await ready(); await page.waitForTimeout(800);
     const back = await where();
@@ -98,10 +100,10 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   let p = await where();
   check('a link that only names a spot still shows the title card', p.mode === 'intro', p);
   await page.click('#enter'); await until('document.body.dataset.mode === "walk"'); p = await where();
-  check('and Enter then goes to that spot', near(p.me, [-1.5, 46.8], 0.5) && p.hash === '#arrive=quay', p);
+  check('and Enter then goes to that spot', near(p.me, [-1.5, 46.8], 1.3) && p.hash === '#arrive=quay', p);
   await fresh(palace.http + '#arrive=the-moon');
   await page.click('#enter'); await until('document.body.dataset.mode === "walk"'); p = await where();
-  check('an unknown spot falls back to the default', near(p.me, [0, 3.5], 0.5), p);
+  check('an unknown spot falls back to the default', near(p.me, [0, 3.5], 1.3), p);
 
   await fresh(street.http + '#arrive=catwalk&from=evil.example&name=' + encodeURIComponent(HOSTILE_NAME) + '&colour=' + encodeURIComponent('red;background:url(//evil.example)'));
   await until('document.body.dataset.mode === "walk" && __dbg.net.present'); p = await where();
