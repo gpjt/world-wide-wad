@@ -331,7 +331,8 @@ below on what each milestone was checked with are from when it was built.
 4. **Sign-in and limits**, then deploy somewhere friends can reach.
    Begun on 8 December 2026 with watchers and denizens (decision 19):
    built in the server, the client and all three scenes, with joining in
-   standing in for sign-in. Shown by test in headless Chromium only.
+   standing in for sign-in. Shown by test in headless Chromium, and tried
+   by Giles with two desktop windows and his phone on the same day.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.

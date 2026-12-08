@@ -321,4 +321,18 @@ works; it says nothing about speed on a real GPU.
   say, both portals take their links, and two browsers see each other. Its
   animation (grass, fog, motes, flicker) and its wind sound have not been
   seen or heard by anyone; only stills were looked at.
-- Never measured: frame rate on any particular device.
+- Watchers and denizens (decision 19) are shown by test in headless
+  Chromium, and Giles tried them himself on 8 December 2026 with two
+  desktop windows and his phone.
+- The devices Giles tries things on, for when something is measured:
+  - Desktop: a Linux PC with an Intel Core i7-13700KF (16 cores), 64 GB
+    of DDR5-6000 memory, a GeForce RTX 3090 (24 GB), an NVMe drive and
+    10 Gb/s wired Ethernet. Browser: Chrome.
+  - Phone: a Samsung Galaxy Z Fold 6. Browser: Brave.
+  Both are fast devices: a scene that runs well on them may not on a
+  modest laptop or an older phone.
+  Planned: Giles has an older phone to try later, and once a site is
+  deployed his wife will try it on an iPhone. That will be the first
+  check in a browser not built on Chromium.
+- Never measured: frame rate on any particular device, or how many
+  watchers and denizens a server can carry.
