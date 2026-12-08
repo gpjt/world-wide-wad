@@ -106,7 +106,12 @@ body:not([data-mode="walk"]) #door { display: none; }
 <div id="chat" class="ui"></div>
 <div id="fade"></div>
 
-<script type="module">
+<script>
+// If the 3D view cannot start (no WebGL 2, or the library did not arrive), say so instead of waiting for ever.
+window.__fail = function (why) { var s = document.getElementById('status'); if (s && !document.body.dataset.ready) s.textContent = 'This device could not start the 3D view (' + String(why).replace(/^Uncaught (Error: )?/, '') + ').'; };
+addEventListener('error', function (e) { window.__fail(e && e.message ? e.message : 'script error'); });
+</script>
+<script type="module" onerror="window.__fail('the 3D library did not load')">
 /*__CODE__*/
 </script>
 </body>

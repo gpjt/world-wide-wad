@@ -167,7 +167,4 @@ function installDebug() {                                  // hooks for the head
   };
 }
 
-main().catch((err) => {
-  console.error(err);
-  const s = $('status'); if (s) s.textContent = 'This device could not start the 3D view (' + (err && err.message ? err.message : 'WebGL error') + ').';
-});
+main().catch((err) => { console.error(err); window.__fail(err && err.message ? err.message : 'WebGL error'); });

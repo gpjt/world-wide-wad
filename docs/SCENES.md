@@ -243,7 +243,7 @@ node test/shot.cjs amagasa routes2.json
 node test/shot.cjs palazzo walk.json
 node test/shot.cjs hainmoor walk.json
 node test/robust.cjs                           # the street only: resize, fallbacks, quality tuner
-node test/fail.cjs amagasa                     # failure messages (see below)
+node test/fail.cjs <scene>                     # failure messages (see below)
 ```
 
 `prod.cjs`, `live.cjs` and `shot.cjs` take the scene's name first and work
@@ -253,9 +253,8 @@ network, collecting errors) is in `test/scenes.cjs`. Each scene's own
 folder `scenes/<name>/test/` holds only its walking routes.
 
 `fail.cjs` checks what a page says when three.js does not arrive or there
-is no WebGL. The street passes. The palace and the moor do not: they stay
-on "Preparing the view" and never say why, so `npm test` runs it for the
-street only until they are given the street's message.
+is no WebGL: each scene must say that the 3D view could not start, and
+why, and keep its Enter button disabled.
 
 `test/presence.cjs` starts the Python server, which serves the built street,
 and opens it in two browsers: one desktop-sized with keyboard and mouse,
