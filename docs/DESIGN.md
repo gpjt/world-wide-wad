@@ -228,9 +228,10 @@ How it behaves:
    "everything stops at the door" behaviour is real. Arrival points work.
    Built so far (8 December 2026): the street's gate takes the browser to
    the palace, which is served by its own server process on its own port;
-   both sites read `#arrive=`; `test/portal.cjs` walks through. Still to
-   do: a portal back, and presence and chat in the palace. For now the
-   gate leads to the palace's default arrival point.
+   both sites read `#arrive=`; the archway under the palace's stair
+   landing leads back to the street's catwalk; `test/portal.cjs` walks
+   there and back. Still to do: presence and chat in the palace. For now
+   the gate leads to the palace's default arrival point.
 3. **Sign-in and limits**, then deploy somewhere friends can reach.
 4. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and

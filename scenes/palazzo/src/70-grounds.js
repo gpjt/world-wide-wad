@@ -87,18 +87,15 @@ function buildGrounds() {
   floorRect(-X, X, 10.0, 49.4, GY);
   collideBox(-X, X, 9.2, 10.0, GY - 1, TY - 0.1);                                                  // the retaining wall, seen from below
 
-  // ---- stair landing with a grotto niche beneath ----
+  // ---- stair landing, with an archway beneath that holds the way to Amagasa Street (75-portal.js) ----
   slab('dark', -5, 5, GY - 0.2, TY - 0.3, 10, 12.8);
   const FG = frame(-5, GY, 14.4, '+z');
   FG.wall('wallstone', 0, 0, 10, TY - 0.3 - GY, 1.6, [{ u: 5, v: 0, w: 3.2, h: 3.9, arch: true }], { seg: 14 });
   FG.archRing('stone', 5, 2.3, 1.6, 1.86, 0, 0.1, D); FG.box('stone', 4.8, 5.2, 3.85, 4.4, 0, 0.16, D);
   slab('paving', -5.08, 5.08, TY - 0.3, TY, 10, 14.5, { n: true });
   floorRect(-5, 5, 10, 14.4, TY);
-  collideBox(-5, 5, 10, 14.4, GY - 1, TY - 0.1);
-  addGeo('stone', lathe([[0, 0], [0.95, 0], [1.0, 0.1], [0.9, 0.62], [1.0, 0.7], [0.82, 0.74], [0.78, 0.6], [0, 0.6]], 20).translate(0, GY, 13.25), D);  // wall basin
-  addGeo('pool', new THREE.CircleGeometry(0.8, 20).rotateX(-PI / 2).translate(0, GY + 0.64, 13.25), { d: true, n: true });
-  slab('stone', -0.22, 0.22, GY + 1.9, GY + 2.3, 12.8, 13.0, D);
-  { const g = new THREE.PlaneGeometry(0.16, 1.45).translate(0, GY + 1.32, 13.02); const m = new THREE.Mesh(g, M.jet); m.layers.set(1); scene.add(m); }
+  collideBox(-5, 5, 10, 12.8, GY - 1, TY - 0.1);                                                    // the block under the landing, leaving the archway open to walk into
+  collideBox(-5, -1.6, 12.8, 14.4, GY - 1, TY - 0.1); collideBox(1.6, 5, 12.8, 14.4, GY - 1, TY - 0.1);
   balustrade(-5, 14.2, 5, 14.2, TY, { bay: 2.5 });
 
   // ---- the two flights along the wall ----

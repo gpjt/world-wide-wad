@@ -262,7 +262,7 @@ function buildMaterials() {
   M.bronze = std({ color: 0x5f6f58, roughness: 0.55, metalness: 0.5 });
   M.lead = std({ color: 0x8a9aa2, roughness: 0.5, metalness: 0.35 }); // tempietto dome
   M.pool = std({ color: 0x1f5a66, roughness: 0.05, metalness: 0.2, envMapIntensity: 1.6 });
-  M.dark = std({ color: 0x4a463e, map: T.stone });                     // grotto niche
+  M.dark = std({ color: 0x4a463e, map: T.stone });                     // the back of the archway under the stair landing
   // Interior versions take less sky light, so rooms read as rooms.
   M.plasterIn = std({ map: T.plasterFine, color: 0xf5e6c6, envMapIntensity: IN });
   M.stoneIn = std({ map: T.plasterFine, color: 0xe9dcc2, envMapIntensity: IN });

@@ -1,5 +1,5 @@
-// End-to-end test of the portal from the street to the palace: two real servers on two ports, as two sites, and one
-// browser that walks from one to the other. Also what each site does with the link that brought a visitor to it.
+// End-to-end test of the portals between the street and the palace: two real servers on two ports, as two sites, and
+// one browser that walks from one to the other and back. Also what each site does with the link that brought a visitor to it.
 // Run with: node test/portal.cjs
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
@@ -23,8 +23,9 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
     if (url.startsWith(CDN)) return route.fulfill({ path: path.join(THREE_DIR, url.slice(CDN.length)), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
     if (process.env.NO_FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url)) return route.abort();
     return route.continue(); });
-  // The street's gate is told which port the palace is on for this run; in the built page it is 8766.
-  await page.addInitScript((port) => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 }, portals: true, portalHref: ':' + port + '/' }; window.__PALAZZO_TEST__ = { manual: false }; }, palace.port);
+  // Each site's portal is told which port the other is on for this run; in the built pages they are 8765 and 8766.
+  await page.addInitScript(([toPalace, toStreet]) => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 }, portals: true, portalHref: ':' + toPalace + '/' };
+    window.__PALAZZO_TEST__ = { manual: false, portals: true, portalHref: ':' + toStreet + '/' }; }, [palace.port, street.port]);
   const ready = () => page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
   const until = (js, ms = 20000) => page.waitForFunction(js, null, { timeout: ms }).then(() => true, () => false);
   const where = () => page.evaluate(() => ({ mode: document.body.dataset.mode, me: [+__dbg.P.x.toFixed(2), +__dbg.P.z.toFixed(2)], y: +__dbg.P.gy.toFixed(2), hash: location.hash, port: location.port, faded: document.getElementById('fade').classList.contains('on') }));
@@ -64,6 +65,28 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
     await page.goBack(); await ready(); await page.waitForTimeout(800);
     const back = await where();
     check('the Back button returns to the street, and it is usable', back.port === String(street.port) && !back.faded && (back.mode === 'intro' || back.mode === 'walk'), back);
+  }
+
+  // --- and walking back, through the archway under the palace's stairs ---
+  await fresh(palace.http + '#from=somewhere.example&name=Ada&colour=%23ff2e88');
+  await until('document.body.dataset.mode === "walk"');
+  await page.evaluate(() => __dbg.view({ walk: [0.4, 24], yaw: 0, pitch: 0 })); await page.waitForTimeout(600);
+  check('far from the archway, nothing says where it leads', await page.evaluate(() => !document.getElementById('door').classList.contains('on')));
+  await page.evaluate(() => document.getElementById('view').focus());
+  await page.keyboard.down('KeyW');
+  check('coming up to the archway, the page says where it leads', await until('document.getElementById("door").classList.contains("on")', 30000));
+  const sign2 = await page.evaluate(() => document.getElementById('door').textContent);
+  check('and names the site', sign2 === 'To Amagasa Street \u00b7 127.0.0.1:' + street.port, sign2);
+  await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_approach.jpg'), type: 'jpeg', quality: 88 });
+  const home = await page.waitForURL((url) => url.port === String(street.port), { timeout: 60000 }).then(() => true, () => false);
+  await page.keyboard.up('KeyW');
+  check('walking into the archway takes the browser to the street', home, page.url());
+  if (home) {
+    await ready(); await until('document.body.dataset.mode === "walk" && __dbg.net.present');
+    const s = await where(), me = await page.evaluate(() => ({ name: __dbg.net.name, colour: __dbg.net.colour }));
+    check('arriving on the catwalk, by the gate, already walking', s.mode === 'walk' && near(s.me, [-3.6, 62.5], 1.3) && Math.abs(s.y - 4.4) < 0.1 && s.hash === '#arrive=catwalk', s);
+    check('under the same name and colour as before', me.name === 'Ada' && me.colour === '#ff2e88', me);
+    await page.screenshot({ path: path.join(REPO, 'scenes/amagasa/shots/portal_back.jpg'), type: 'jpeg', quality: 88 });
   }
 
   // --- what a site does with the link that brought the visitor ---

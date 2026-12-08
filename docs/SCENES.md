@@ -27,11 +27,12 @@ The files are plain scripts sharing one scope, not ES modules; the numeric
 prefixes set the order and later files use names defined in earlier ones.
 
 three.js 0.185.1 loads from jsDelivr through an import map in `page.html`.
-There are no model or sound files, and one image: textures are painted on a
-canvas at load and the rain sound is synthesised. The exception is the view
-of the palace in the street's gate (`scenes/amagasa/src/portal-palazzo.jpg`),
-a small rendering of the palace scene that the street's build puts into the
-page; `build.mjs` says how to remake it.
+There are no model or sound files: textures are painted on a canvas at load
+and the rain sound is synthesised. The exceptions are the two pictures seen
+through the portals, each a small rendering of the other scene that the
+build puts into the page: `scenes/amagasa/src/portal-palazzo.jpg` and
+`scenes/palazzo/src/portal-amagasa.jpg`. Each scene's `build.mjs` says how
+to remake its picture.
 
 ## What both scenes have in common
 
@@ -61,6 +62,9 @@ page; `build.mjs` says how to remake it.
 - `50-sky-water.js` sky, sun and the lake
 - `60-palace.js` central block with great hall and loggia, two wings
 - `70-grounds.js` terrace, forecourt, double stair, parterre, quay, tempietto
+- `75-portal.js` the way to Amagasa Street, in the archway under the stair
+  landing: its looks, the link it follows (`PORTAL_LINK`), and the label
+  that names the destination
 - `80-plants.js` instanced plants
 - `90-player.js` walking, input, Places, frame loop, debug hooks
 

@@ -186,6 +186,7 @@ function update(dt) {
   camera.position.set(P.x, P.y + EYE + bob, P.z);
   camera.rotation.set(P.pitch, P.yaw, 0);
   if (input.moved && !hintGone) { hintGone = true; $('hint').classList.add('gone'); }
+  portalFrame();
 }
 function frame_(t) {
   const dt = Math.min(0.1, (t - lastT) / 1000 || 0.016); lastT = t;
@@ -229,7 +230,7 @@ async function main() {
   await stage('Raising the mountains', () => { buildTerrain(); buildVillages(); });
   await stage('Filling the lake', () => { buildSky(); buildWater(); });
   await stage('Building the palace', buildPalace);
-  await stage('Laying out the gardens', () => { buildGrounds(); scatterTrees(); });
+  await stage('Laying out the gardens', () => { buildGrounds(); buildPortal(); scatterTrees(); });
   await stage('Planting', () => { flushBatches(); buildPlants(); });
   scene.updateMatrixWorld(true);
   renderer.shadowMap.needsUpdate = true;

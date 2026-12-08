@@ -27,8 +27,9 @@ decided, what is deliberately out of scope, and what is still open.
   starts a server for tests.
 - `scripts/serve.cjs`: runs both sites locally, one server process each.
 - Milestone 1 (presence and chat on Amagasa Street) is built. Milestone 2 is
-  under way: the street's gate leads to the palace. Still to do: a portal
-  back from the palace, then presence and chat there (it is single-player).
+  under way: the street's gate leads to the palace, and the archway under
+  the palace's stairs leads back. Still to do: presence and chat in the
+  palace (it is single-player).
 
 ## Commands
 
