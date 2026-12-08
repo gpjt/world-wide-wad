@@ -113,6 +113,7 @@ function turn(dx, dy, k) { P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1
 const PLACES = [   // name, x, z, heading (180 = out over the lake, smaller = toward the sun), pitch
   ['Terrace', 0, 3.5, 152, -3], ['Loggia', 0, -12.8, 180, -1], ['Great hall', 0, -27.2, 180, 0], ['Stair landing', 0, 12.6, 160, -6],
   ['Fountain garden', 0, 34.5, 0, 9], ['Quay', -1.5, 46.8, 143, -2], ['Tempietto', 27.6, 53.4, 118, 0], ['Forecourt', 0, -57, 180, 6],
+  ['Amagasa door', 0, 18.5, 180, 2],                       // just outside the archway that leads to the street, as if having stepped out of it
 ];
 let startPlace = 0;                                        // where Enter puts you: the first place, unless the page's link names another
 function goTo(i) {

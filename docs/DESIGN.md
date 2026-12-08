@@ -230,8 +230,8 @@ How it behaves:
    the palace, which is served by its own server process on its own port;
    both sites read `#arrive=`; the archway under the palace's stair
    landing leads back to the street's catwalk; `test/portal.cjs` walks
-   there and back. Still to do: presence and chat in the palace. For now
-   the gate leads to the palace's default arrival point.
+   there and back, and each portal lands the visitor just outside the
+   portal that leads back. Still to do: presence and chat in the palace.
 3. **Sign-in and limits**, then deploy somewhere friends can reach.
 4. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and

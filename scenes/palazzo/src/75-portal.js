@@ -101,7 +101,7 @@ let portalLeaving = false, portalUrl;
 function portalFrame() {
   if (portalLeaving) return;
   const { x, w, y, face, back } = PORTAL, garden = Math.abs(P.gy - y) < 0.3, out = P.z - face;      // out: how far in front of the wall; negative is inside the archway
-  const door = $('door'), close = garden && out < 7 && Math.abs(P.x - x) < 4 + out * 0.4;
+  const door = $('door'), close = garden && out < 7 && Math.abs(P.x - x) < 4 + out * 0.4 && Math.cos(P.yaw) > 0.2;       // near it and facing it, not with their back to it having just arrived
   if (close !== door.classList.contains('on')) {
     if (portalUrl === undefined) portalUrl = wwwadPortalUrl(PORTAL_LINK.href, {});
     door.textContent = portalUrl ? 'To ' + PORTAL_LINK.label + ' · ' + portalUrl.host : 'The way to ' + PORTAL_LINK.label + ' is closed';       // as a browser shows where a link goes

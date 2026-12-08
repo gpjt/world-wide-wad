@@ -10,6 +10,7 @@
     {"name": "Fountain garden", "p": [0, 1.4, 34.5], "yaw": 0},
     {"name": "Quay", "p": [-1.5, 1.4, 46.8], "yaw": 143},
     {"name": "Tempietto", "p": [27.6, 1.85, 53.4], "yaw": 118},
-    {"name": "Forecourt", "p": [0, 7, -57], "yaw": 180}
+    {"name": "Forecourt", "p": [0, 7, -57], "yaw": 180},
+    {"name": "Amagasa door", "p": [0, 1.4, 18.5], "yaw": 180}
   ]
 }
