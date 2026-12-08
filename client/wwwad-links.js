@@ -21,6 +21,24 @@
 //
 //   const url = wwwadPortalUrl(':8766/', { arrive: 'quay', name, colour });   // null if this page cannot link there
 //   const arrival = wwwadArrival();   // { arrive, from, name, colour } with null for whatever is missing
+//
+// What a site does with its portals, apart from how they look, is the same
+// everywhere, and is here too:
+//
+//   const ways = wwwadPortals({
+//     sign: document.getElementById('door'),      // an element for "To Hainmoor · hainmoor.example"; it gets the class "on" while it has something to say
+//     identity: () => ({ name, colour }),         // who the visitor is, to hand on to the next site
+//     onStep(portal, url) { ... },                // optional: the visitor walked in. Return false to stay (a test may)
+//     onLeave(portal) { ... },                    // about to go: fade the page out, leave the server
+//     onReturn(portal) { ... },                   // the Back button brought this page back as it was left: undo that, and stand the visitor outside the portal
+//   });
+//   ways.frame(near, through);                    // every frame while walking: the portal the visitor is coming up to, and the one they have walked into (or null)
+//   ways.leaving                                  // the portal being left through, or null
+//
+// A portal is { key, label, href, arrive }: a name of its own, what to call
+// the place it leads to, the link, and the arrival point to ask for there.
+// The site decides what "near" and "walked into" mean, since only it knows the
+// shape of its doorways.
 // ===========================================================================
 
 function wwwadSlug(name) { return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
@@ -53,4 +71,34 @@ function wwwadArrival() {
   return arrival;
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { wwwadSlug, wwwadPortalUrl, wwwadArrival };
+function wwwadPortals(o) {
+  const ways = { leaving: null }, urls = {}, sign = o.sign;
+  const LEAVE_MS = o.leaveMs === undefined ? 280 : o.leaveMs;       // time for the page to fade before the browser goes
+  ways.frame = (near, through) => {
+    if (ways.leaving) return;
+    const shown = sign.classList.contains('on') ? sign.dataset.to : '';
+    if ((near ? near.key : '') !== shown) {
+      if (near) {
+        if (urls[near.key] === undefined) urls[near.key] = wwwadPortalUrl(near.href, {});
+        const url = urls[near.key];
+        sign.textContent = url ? 'To ' + near.label + ' \u00b7 ' + url.host : 'The way to ' + near.label + ' is closed';       // as a browser shows where a link goes
+        sign.dataset.to = near.key;
+      }
+      sign.classList.toggle('on', !!near);
+    }
+    if (through) ways.step(through);
+  };
+  ways.step = (portal) => {
+    const who = o.identity(), url = wwwadPortalUrl(portal.href, { arrive: portal.arrive, name: who.name, colour: who.colour });
+    if (!url) return;                                       // this page was opened from a file: there is no other site to go to
+    ways.leaving = portal;
+    if (o.onStep && o.onStep(portal, url) === false) return;
+    if (o.onLeave) o.onLeave(portal);
+    setTimeout(() => location.assign(url.href), LEAVE_MS);
+  };
+  // Coming back with the browser's Back button can bring a page back exactly as it was left: faded out, in the portal.
+  addEventListener('pageshow', (e) => { if (e.persisted && ways.leaving) { const portal = ways.leaving; ways.leaving = null; if (o.onReturn) o.onReturn(portal); } });
+  return ways;
+}
+
+if (typeof module === 'object' && module.exports) module.exports = { wwwadSlug, wwwadPortalUrl, wwwadArrival, wwwadPortals };

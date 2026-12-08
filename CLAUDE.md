@@ -24,8 +24,10 @@ decided, what is deliberately out of scope, and what is still open.
 - `client/wwwad-visitors.js`: other people, apart from how they look: the
   name box, who is here, names over heads, the chat box's wiring. A scene
   gives it a camera and a function that draws the list.
-- `client/wwwad-links.js`: portal links: building one, and reading the one
-  that brought a visitor (arrival point, where from, name and colour).
+- `client/wwwad-links.js`: portal links: building one, reading the one
+  that brought a visitor (arrival point, where from, name and colour), and
+  what a site does when a visitor nears a portal or walks into it. A scene
+  keeps its portals' looks and says which one the visitor is at.
 - `client/wwwad.js`: the shared client library. No rendering, no
   dependencies; it must keep working in Node as well as in a browser.
 - `test/`: the end-to-end tests (two browsers in one scene; one browser
@@ -37,10 +39,9 @@ decided, what is deliberately out of scope, and what is still open.
   on real devices. Milestone 3 (Hainmoor, then the refactor into shared
   libraries) is under way; `docs/DESIGN.md` says what is left.
 - The refactor into shared libraries is in progress (decision 16 in the
-  design note). Done: other visitors. Still copies of one another, so a
-  fix to one belongs in all three: what happens on walking into a portal
-  (the end of each scene's portal file), and `90-player.js` (Hainmoor's is
-  a copy of the palace's).
+  design note). Done: other visitors, and what happens on walking
+  into a portal. Still copies of one another, so a fix to one belongs in
+  all three: `90-player.js` (Hainmoor's is a copy of the palace's).
 
 ## Commands
 

@@ -303,7 +303,7 @@ function installDebug() {                                  // hooks for the head
       return { x: +P.x.toFixed(2), z: +P.z.toFixed(2), y: +P.gy.toFixed(2), reached: Math.hypot(to[0] - P.x, to[1] - P.z) < 0.3 };
     },
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
-    P, PLACES, THREE, scene, camera, renderer, net, floorAt: groundAt, BY, terrainHeight, portalReset() { portalLeaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
+    P, PLACES, THREE, scene, camera, renderer, net, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };
 }

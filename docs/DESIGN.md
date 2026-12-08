@@ -270,8 +270,9 @@ How it behaves:
    drinking alley, with fog creeping out of it. `test/portal.cjs` runs
    three servers and walks through all six portals. Done in headless
    Chromium on 8 December 2026. The refactor, in order: visitors (done:
-   `client/wwwad-visitors.js`), what portals do when walked into, the
-   scenes' test tools, then walking.
+   `client/wwwad-visitors.js`), what portals do when walked into (done:
+   `wwwadPortals` in `client/wwwad-links.js`), the scenes' test tools,
+   then walking.
 4. **Sign-in and limits**, then deploy somewhere friends can reach.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
