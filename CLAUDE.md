@@ -30,17 +30,20 @@ decided, what is deliberately out of scope, and what is still open.
   keeps its portals' looks and says which one the visitor is at.
 - `client/wwwad.js`: the shared client library. No rendering, no
   dependencies; it must keep working in Node as well as in a browser.
-- `test/`: the end-to-end tests (two browsers in one scene; one browser
-  walking through the portals between three servers) and the helper that
-  starts a server for tests.
+- `test/`: every browser test. The end-to-end ones (two browsers in one
+  scene; one browser walking through the portals between three servers),
+  and the per-scene tools, which take a scene's name: `shot.cjs`
+  (screenshots and walking routes), `prod.cjs`, `live.cjs`, `fail.cjs`.
+  `scenes.cjs` is what they share; `server.cjs` starts a server. A scene's
+  own `test/` folder holds only its route files.
 - `scripts/serve.cjs`: runs both sites locally, one server process each.
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
   served as its own site, with a portal each way. Not yet tried by people
   on real devices. Milestone 3 (Hainmoor, then the refactor into shared
   libraries) is under way; `docs/DESIGN.md` says what is left.
 - The refactor into shared libraries is in progress (decision 16 in the
-  design note). Done: other visitors, and what happens on walking
-  into a portal. Still copies of one another, so a fix to one belongs in
+  design note). Done: other visitors, what happens on walking
+  into a portal, and the test tools. Still copies of one another, so a fix to one belongs in
   all three: `90-player.js` (Hainmoor's is a copy of the palace's).
 
 ## Commands
@@ -80,7 +83,7 @@ The walking-route files (`routes.json`, `routes2.json`, `walk.json`) hold the
 expected end point of every leg. For the street these were recorded from the
 scene as it stood on 7 December 2026, not written from design intent. If a
 deliberate change to geometry moves them, check the new routes by eye and
-then re-record with `RECORD=1 node shot.cjs <file>`. Never re-record just to
+then re-record with `RECORD=1 node test/shot.cjs <scene> <file>`. Never re-record just to
 make a failure go away.
 
 Each scene builds to `scenes/<name>/dist/index.html`, one self-contained page.

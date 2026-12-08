@@ -2,19 +2,18 @@
 // and mouse, one phone-sized with touch. Each must see the other arrive, move, talk and leave, and both must carry
 // on alone when the server goes away and find each other again when it comes back.
 //   npm run build && node test/presence.cjs
-const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const { startServer, REPO } = require('./server.cjs');
+const { launch, serveLibrary, watch, checker, SCENES: FLAGS } = require('./scenes.cjs');
 
-const THREE_DIR = path.resolve(path.dirname(require.resolve('three')), '..');
-const CDN = 'https://cdn.jsdelivr.net/npm/three@0.185.1/';
 // The same test runs against either scene: `node test/presence.cjs` for the street, `node test/presence.cjs palazzo` for the palace, `node test/presence.cjs hainmoor` for the moor.
 // What differs is only where things are: two spots a few metres apart on open floor (the first further along -Z, so that from
 // the second, heading 0 looks at it), and which place the third entry of the Places menu is.
 const SCENES = {
-  amagasa: { front: [0.6, 50], behind: [1.0, 54.5], third: ['the market', [-14.6, 1.2]], phoneDensity: 2 },
-  palazzo: { front: [0.6, -3], behind: [1.0, 1.5], third: ['the great hall', [0, -27.2]], phoneDensity: 1 },       // the palace at double density is more than software rendering can screenshot in time
+  amagasa: { front: [0.6, 50], behind: [1.0, 54.5], third: ['the market', [-14.6, 1.2]], phoneDensity: 2, cfg: { q: { reflection: 256 } } },
+  // The palace is thinned out (cfg) and its phone drawn at single density: two software-rendered copies of all of it are too slow to test with.
+  palazzo: { front: [0.6, -3], behind: [1.0, 1.5], third: ['the great hall', [0, -27.2]], phoneDensity: 1, cfg: { q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } } },
   hainmoor: { front: [0.6, 26], behind: [1.0, 30.5], third: ['the barrow', [38.5, -17.2]], phoneDensity: 2 },
 };
 const SCENE = process.argv[2] || 'amagasa', AT = SCENES[SCENE];
@@ -24,27 +23,21 @@ const SHOTS = path.join(REPO, `scenes/${SCENE}/shots`);
 const HOSTILE_NAME = '<img src=x onerror="window.__xss=1">';
 const LINE = "let's head over to the palazzo";
 
-const fails = [];
-const check = (name, ok, detail) => { console.log(ok ? '  ok  ' : '  FAIL', name, ok ? '' : JSON.stringify(detail === undefined ? '' : detail)); if (!ok) fails.push(name); };
+const { check, fails } = checker();
 const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
   let server = await startServer({ place: PLACE, page: PAGE });
   // One browser each, as two people would have. (Two software-rendered pages in one browser also starve each other.)
-  const launch = () => chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: true, args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
   const browsers = [], errs = [];
 
   async function visitor(label, contextOptions) {
     const browser = await launch(); browsers.push(browser);
     const page = await (await browser.newContext(contextOptions)).newPage();
-    page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { const t = m.text(); if (!/GPU stall|ERR_FAILED|Failed to load resource|WebSocket connection to/.test(t)) errs.push(label + ' ' + m.type() + ': ' + t); } });
-    page.on('pageerror', (e) => errs.push(label + ' pageerror: ' + e.message));
-    await page.route('**/*', (route) => { const url = route.request().url();
-      if (url.startsWith(CDN)) return route.fulfill({ path: path.join(THREE_DIR, url.slice(CDN.length)), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
-      if (process.env.NO_FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url)) return route.abort();
-      return route.continue(); });
-    await page.addInitScript(() => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 } }; window.__HAINMOOR_TEST__ = { manual: false }; window.__PALAZZO_TEST__ = { manual: false, q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } }; });       // each scene reads its own; the palace is thinned out, since two software-rendered copies of all of it are too slow to test with
+    watch(page, errs, label + ' ');
+    await serveLibrary(page);
+    await page.addInitScript(([flag, cfg]) => { window[flag] = cfg; }, [FLAGS[SCENE].flag, Object.assign({ manual: false }, AT.cfg)]);
     await page.goto(server.http);
     await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
     return page;

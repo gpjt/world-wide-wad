@@ -2,14 +2,12 @@
 // sites, and one browser that walks from one to another through every portal there is. Also what each site does with the link that brought a visitor to it.
 // Run with: node test/portal.cjs
 const path = require('path'), fs = require('fs');
-const { chromium } = require('playwright');
 const { startServer, REPO } = require('./server.cjs');
+const { launch, serveLibrary, watch, checker } = require('./scenes.cjs');
 
-const THREE_DIR = path.resolve(path.dirname(require.resolve('three')), '..'), CDN = 'https://cdn.jsdelivr.net/npm/three@0.185.1/';
 const HOSTILE_NAME = '<img src=x onerror="window.__xss=1">';
 
-const fails = [];
-const check = (name, ok, detail) => { console.log(ok ? '  ok  ' : '  FAIL', name, ok ? '' : JSON.stringify(detail === undefined ? '' : detail)); if (!ok) fails.push(name); };
+const { check, fails } = checker();
 const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
 
 (async () => {
@@ -17,14 +15,10 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   // An arrival steps up to a metre aside when a server answers, so that people do not stand inside each other: hence "within 1.3 m" below.
   const palace = await startServer({ place: 'scenes/palazzo/place.json', page: 'scenes/palazzo/dist/index.html' });
   const moor = await startServer({ place: 'scenes/hainmoor/place.json', page: 'scenes/hainmoor/dist/index.html' });
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: true, args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+  const browser = await launch();
   const page = await (await browser.newContext({ viewport: { width: 900, height: 520 } })).newPage(), errs = [];
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { const t = m.text(); if (!/GPU stall|ERR_FAILED|Failed to load resource|WebSocket connection to/.test(t)) errs.push(m.type() + ': ' + t); } });
-  page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
-  await page.route('**/*', (route) => { const url = route.request().url();
-    if (url.startsWith(CDN)) return route.fulfill({ path: path.join(THREE_DIR, url.slice(CDN.length)), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
-    if (process.env.NO_FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url)) return route.abort();
-    return route.continue(); });
+  watch(page, errs);
+  await serveLibrary(page);
   // Each site's portals are told which ports the others are on for this run; in the built pages they are 8765, 8766 and 8767.
   await page.addInitScript(([toStreet, toPalace, toMoor]) => {
     const amagasa = ':' + toStreet + '/', palazzo = ':' + toPalace + '/', hainmoor = ':' + toMoor + '/';

@@ -5,11 +5,11 @@ const root = path.dirname(new URL(import.meta.url).pathname);
 const parts = fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).sort();
 const client = ['wwwad.js', 'wwwad-chat.js', 'wwwad-visitors.js', 'wwwad-links.js'].map((f) => fs.readFileSync(path.join(root, '..', '..', 'client', f), 'utf8')).join('\n');     // the shared client, chat box and portal links
 // The view through the portal to the street: a small picture of that scene, carried in the page. To remake it after the street changes:
-//   cd scenes/amagasa/test && node shot.cjs '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
-// and copy shots/portal_view.jpg over src/portal-amagasa.jpg here.
+//   node test/shot.cjs amagasa '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
+// and copy the scene's shots/portal_view.jpg over src/portal-amagasa.jpg here.
 // The view through the door to the moor is made the same way. To remake it after the moor changes:
-//   cd scenes/hainmoor/test && node shot.cjs '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[-0.5,27],"yaw":0,"pitch":8}]}'
-// and copy shots/portal_view.jpg over src/portal-hainmoor.jpg here.
+//   node test/shot.cjs hainmoor '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[-0.5,27],"yaw":0,"pitch":8}]}'
+// and copy the scene's shots/portal_view.jpg over src/portal-hainmoor.jpg here.
 const data = (f) => `'data:image/jpeg;base64,${fs.readFileSync(path.join(root, 'src', f)).toString('base64')}'`;
 const picture = `const PICTURE_AMAGASA = ${data('portal-amagasa.jpg')};\nconst PICTURE_HAINMOOR = ${data('portal-hainmoor.jpg')};`;
 const code = client + '\n' + picture + '\n' + parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8')).join('\n');

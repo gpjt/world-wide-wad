@@ -227,25 +227,28 @@ node test/presence.cjs                         # two browsers and the real serve
 node test/presence.cjs palazzo                 # the same at the palace (thinned out: two software-rendered palaces are slow)
 node test/presence.cjs hainmoor                # the same on the moor
 node test/portal.cjs                           # three servers, one browser: through every portal
-node scenes/amagasa/test/prod.cjs desktop      # the page as published, real input
-node scenes/amagasa/test/prod.cjs touch
-node scenes/amagasa/test/live.cjs desktop      # frame loop, input, places
-node scenes/amagasa/test/live.cjs touch
-node scenes/amagasa/test/robust.cjs            # resize, fallbacks, tuner
-node scenes/amagasa/test/fail.cjs              # failure messages
-node scenes/amagasa/test/shot.cjs scenes/amagasa/test/routes.json
-node scenes/amagasa/test/shot.cjs scenes/amagasa/test/routes2.json
-node scenes/palazzo/test/prod.cjs desktop      # the page as published, real input
-node scenes/palazzo/test/prod.cjs touch
-node scenes/palazzo/test/live.cjs desktop
-node scenes/palazzo/test/live.cjs touch
-node scenes/palazzo/test/shot.cjs scenes/palazzo/test/walk.json
-node scenes/hainmoor/test/prod.cjs desktop     # and the same five for the moor
-node scenes/hainmoor/test/prod.cjs touch
-node scenes/hainmoor/test/live.cjs desktop
-node scenes/hainmoor/test/live.cjs touch
-node scenes/hainmoor/test/shot.cjs scenes/hainmoor/test/walk.json
+node test/prod.cjs amagasa desktop             # the page as published, real input, no server
+node test/prod.cjs amagasa touch
+node test/live.cjs amagasa desktop             # frame loop, input, places
+node test/live.cjs amagasa touch
+node test/shot.cjs amagasa routes.json         # walking routes, from scenes/amagasa/test/
+node test/shot.cjs amagasa routes2.json
+node test/shot.cjs palazzo walk.json
+node test/shot.cjs hainmoor walk.json
+node test/robust.cjs                           # the street only: resize, fallbacks, quality tuner
+node test/fail.cjs amagasa                     # failure messages (see below)
 ```
+
+`prod.cjs`, `live.cjs` and `shot.cjs` take the scene's name first and work
+the same for all three. What the browser tests share (the list of scenes
+and their test flags, starting a browser, serving a page without the
+network, collecting errors) is in `test/scenes.cjs`. Each scene's own
+folder `scenes/<name>/test/` holds only its walking routes.
+
+`fail.cjs` checks what a page says when three.js does not arrive or there
+is no WebGL. The street passes. The palace and the moor do not: they stay
+on "Preparing the view" and never say why, so `npm test` runs it for the
+street only until they are given the street's message.
 
 `test/presence.cjs` starts the Python server, which serves the built street,
 and opens it in two browsers: one desktop-sized with keyboard and mouse,
@@ -258,7 +261,7 @@ Every script exits with code 1 if a check fails. The scripts check behaviour
 (modes, movement, pointer lock, sizes, messages, where a walk ends); none of
 them judges how the scene looks.
 
-`shot.cjs` takes a JSON spec, as a file or inline: viewport (`w`, `h`, `dpr`,
+`shot.cjs` takes the scene's name and a JSON spec, as a file or inline: viewport (`w`, `h`, `dpr`,
 `touch`, `mobile`), a test config (`cfg`), `shots` to save as images, and
 `eval` entries to run in the page. An entry is a JS string, or
 `{js, expect}` to assert on the result; numbers match within `tol` (default

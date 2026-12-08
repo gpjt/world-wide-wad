@@ -1,22 +1,20 @@
-// Headless render harness.
-// usage: node test/shot.cjs <spec.json>      or      node test/shot.cjs '<json spec>'
+// Headless render harness: load a scene's built page, put the camera where asked, take pictures, and check what the page reports.
+// usage: node test/shot.cjs <scene> <spec.json>      or      node test/shot.cjs <scene> '<json spec>'
+// A spec file is looked for in scenes/<scene>/test/ if it is not found as given. Pictures (`out`) are written relative to scenes/<scene>/.
 // spec: { html, w, h, touch, mobile, cfg, shots:[{out, ...view}], eval:[...], after:[...], tol, timeout }
 // An eval entry is a JS string, or { js, expect } to assert on the result. Numbers match within
 // `tol` (default 0.15); objects need only contain the expected keys. Any failed expectation or
 // page error makes the exit code 1.
 // RECORD=1 with a spec file rewrites the file with the results just seen as the expectations.
 // Do that only after checking by eye that the new behaviour is what you want.
-const { chromium } = require('playwright'); const THREE_DIR = require('path').resolve(require('path').dirname(require.resolve('three')), '..'); require('fs').mkdirSync(require('path').resolve(__dirname, '..', 'shots'), { recursive: true });
 const fs = require('fs');
 const path = require('path');
-
-const ROOT = path.resolve(__dirname, '..');
-const CDN = 'https://cdn.jsdelivr.net/npm/three@0.185.1/';
-const ORIGIN = 'https://palazzo.test/';
+const { sceneArg, launch, CDN, THREE_DIR } = require('./scenes.cjs');
 
 (async () => {
-  const arg = process.argv[2] || '{}';
-  const specFile = arg.trim().startsWith('{') ? null : path.resolve(arg);
+  const scene = sceneArg(), ROOT = scene.dir, ORIGIN = scene.origin;
+  const arg = scene.rest[0] || '{}';
+  const specFile = arg.trim().startsWith('{') ? null : fs.existsSync(arg) ? path.resolve(arg) : path.join(ROOT, 'test', arg);
   const spec = JSON.parse(specFile ? fs.readFileSync(specFile, 'utf8') : arg);
   const RECORD = !!process.env.RECORD && !!specFile;
   const tol = spec.tol === undefined ? 0.15 : spec.tol;
@@ -26,12 +24,7 @@ const ORIGIN = 'https://palazzo.test/';
     : e && typeof e === 'object' ? !!a && typeof a === 'object' && Object.keys(e).every((k) => near(a[k], e[k]))
     : a === e;
   const html = path.resolve(ROOT, spec.html || 'dist/index.html');
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROME_PATH || undefined,
-    headless: true,
-    args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader',
-      '--ignore-gpu-blocklist', '--enable-webgl', '--no-sandbox', '--disable-dev-shm-usage'],
-  });
+  const browser = await launch(['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--no-sandbox', '--disable-dev-shm-usage']);
   const ctx = await browser.newContext({
     viewport: { width: spec.w || 1280, height: spec.h || 720 },
     deviceScaleFactor: spec.dpr || 1,
@@ -64,7 +57,7 @@ const ORIGIN = 'https://palazzo.test/';
     return route.abort();
   });
 
-  await page.addInitScript((cfg) => { window.__PALAZZO_TEST__ = cfg; }, spec.cfg || { manual: true });
+  await page.addInitScript(([flag, cfg]) => { window[flag] = cfg; }, [scene.flag, spec.cfg || { manual: true }]);
   await page.goto(ORIGIN + 'index.html');
   try {
     await page.waitForFunction('window.__ready === true', null, { timeout: spec.timeout || 240000 });

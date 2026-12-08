@@ -1,28 +1,24 @@
-// Live-loop check: the page runs its own frame loop; we press the real button and feed real input events.
-const { chromium } = require('playwright'); const THREE_DIR = require('path').resolve(require('path').dirname(require.resolve('three')), '..'); require('fs').mkdirSync(require('path').resolve(__dirname, '..', 'shots'), { recursive: true }); const fs = require('fs'); const path = require('path');
-const ROOT = path.resolve(__dirname, '..'), CDN = 'https://cdn.jsdelivr.net/npm/three@0.185.1/';
+// Live-loop check: the page runs its own frame loop; we press the real button and feed real input events. No server.
+//   node test/live.cjs <scene> [desktop|touch] ['{"extra": "test settings"}']
+const path = require('path');
+const { sceneArg, launch, serve, watch, checker } = require('./scenes.cjs');
 (async () => {
-  const touch = process.argv[2] === 'touch';
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: true, args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+  const scene = sceneArg(), touch = scene.rest[0] === 'touch';
+  const browser = await launch();
   const ctx = await browser.newContext(touch ? { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 1024, height: 576 } });
   const page = await ctx.newPage(); const errs = [];
-  const fails = []; const check = (name, ok, detail) => { console.log(ok ? '  ok  ' : '  FAIL', name, ok ? '' : JSON.stringify(detail === undefined ? '' : detail)); if (!ok) fails.push(name); };
+  const { check, finish } = checker();
   const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), turn = (a, b) => Math.abs(((a.yaw - b.yaw + 540) % 360) - 180);
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { const t = m.text(); if (!/GPU stall|ERR_FAILED|Failed to load resource|WebSocket connection to/.test(t))   /* no server in this test: the page must carry on alone */ errs.push(m.type() + ': ' + t); } });
-  page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
-  await page.route('**/*', (route) => { const url = route.request().url();
-    if (url.startsWith(CDN)) return route.fulfill({ path: path.join(THREE_DIR, url.slice(CDN.length)), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
-    if (url.startsWith('https://palazzo.test/')) return route.fulfill({ path: path.join(ROOT, 'dist/index.html'), contentType: 'text/html; charset=utf-8' });
-    if (!process.env.NO_FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url)) return route.continue(); // web fonts come from the network, as deployed; NO_FONTS=1 blocks them
-    return route.abort(); });
-  await page.addInitScript(() => { window.__PALAZZO_TEST__ = { manual: false, q: { shadowSize: 1024, reflection: 256 } }; });
-  await page.goto('https://palazzo.test/index.html');
+  watch(page, errs);
+  await serve(page, scene);
+  await page.addInitScript(([flag, cfg]) => { window[flag] = cfg; }, [scene.flag, Object.assign({ manual: false }, scene.quick, JSON.parse(scene.rest[1] || '{}'))]);
+  await page.goto(scene.origin + 'index.html');
   await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
-  const state = () => page.evaluate(() => ({ mode: document.body.dataset.mode, x: +__dbg.P.x.toFixed(2), z: +__dbg.P.z.toFixed(2), yaw: +(__dbg.P.yaw * 180 / Math.PI).toFixed(1), pitch: +(__dbg.P.pitch * 180 / Math.PI).toFixed(1), hint: document.getElementById('hint').className, enterDisabled: document.getElementById('enter').disabled }));
+  const state = () => page.evaluate(() => ({ t: +performance.now().toFixed(0), mode: document.body.dataset.mode, x: +__dbg.P.x.toFixed(2), z: +__dbg.P.z.toFixed(2), yaw: +(__dbg.P.yaw * 180 / Math.PI).toFixed(1), pitch: +(__dbg.P.pitch * 180 / Math.PI).toFixed(1), hint: document.getElementById('hint').className, enterDisabled: document.getElementById('enter').disabled }));
   let s = await state(), prev; console.log('after load', JSON.stringify(s));
   check('loads to the title card with Enter usable', s.mode === 'intro' && s.enterDisabled === false, s);
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: path.join(ROOT, 'shots', touch ? 'live_touch_intro.jpg' : 'live_intro.jpg'), type: 'jpeg', quality: 85 });
+  await page.screenshot({ path: path.join(scene.shots, touch ? 'live_touch_intro.jpg' : 'live_intro.jpg'), type: 'jpeg', quality: 85 });
   if (touch) await page.tap('#enter'); else await page.click('#enter');
   await page.waitForTimeout(1200);
   s = await state(); console.log('after enter', JSON.stringify(s));
@@ -37,16 +33,16 @@ const ROOT = path.resolve(__dirname, '..'), CDN = 'https://cdn.jsdelivr.net/npm/
     prev = s; s = await state(); console.log('after drag right/down', JSON.stringify(s));
     check('dragging turns the view', turn(s, prev) > 5 && Math.abs(s.pitch - prev.pitch) > 1, { from: prev, to: s });
     await page.click('#placesBtn'); await page.waitForTimeout(300);
-    await page.screenshot({ path: path.join(ROOT, 'shots/live_menu.jpg'), type: 'jpeg', quality: 85 });
+    await page.screenshot({ path: path.join(scene.shots, 'live_menu.jpg'), type: 'jpeg', quality: 85 });
     await page.click('#places button:nth-child(3)'); await page.waitForTimeout(1500);
-    prev = s; s = await state(); console.log('after Places > Great hall', JSON.stringify(s));
+    prev = s; s = await state(); console.log('after Places > third entry', JSON.stringify(s));
     check('a Places entry jumps somewhere else, still walking', dist(s, prev) > 5 && s.mode === 'walk', { from: prev, to: s });
   } else {
     // synthetic touch pointers: a left-thumb joystick push forward, then a right-thumb look drag
     const fire = (type, id, x, y) => page.evaluate(([type, id, x, y]) => { document.getElementById('view').dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true, isPrimary: id === 11 })); }, [type, id, x, y]);
     await fire('pointerdown', 11, 150, 280); await fire('pointermove', 11, 150, 230);
     await page.waitForTimeout(400);
-    await page.screenshot({ path: path.join(ROOT, 'shots/live_touch_walk.jpg'), type: 'jpeg', quality: 85 });
+    await page.screenshot({ path: path.join(scene.shots, 'live_touch_walk.jpg'), type: 'jpeg', quality: 85 });
     await page.waitForTimeout(2000);
     prev = s; s = await state(); console.log('after joystick forward 2.4s', JSON.stringify(s));
     check('the joystick walks forward', dist(s, prev) > 0.05, { moved: dist(s, prev) });
@@ -61,6 +57,5 @@ const ROOT = path.resolve(__dirname, '..'), CDN = 'https://cdn.jsdelivr.net/npm/
   check('the frame loop is running', fps > 0, fps);
   check('no page errors or warnings', errs.length === 0, errs);
   await browser.close();
-  if (fails.length) { console.log(fails.length + ' check(s) FAILED: ' + fails.join('; ')); process.exit(1); }
-  console.log('all checks passed');
+  finish();
 })().catch((e) => { console.error(e); process.exit(1); });

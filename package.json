@@ -5,10 +5,10 @@
   "scripts": {
     "build": "node scenes/palazzo/build.mjs && node scenes/amagasa/build.mjs && node scenes/hainmoor/build.mjs",
     "check": "npm run build && node --check scenes/palazzo/dist/app.mjs && node --check scenes/amagasa/dist/app.mjs && node --check scenes/hainmoor/dist/app.mjs",
-    "smoke": "npm run build && node scenes/amagasa/test/prod.cjs desktop && node scenes/palazzo/test/live.cjs",
-    "test:amagasa": "cd scenes/amagasa/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node robust.cjs && node fail.cjs && node shot.cjs routes.json && node shot.cjs routes2.json",
-    "test:palazzo": "cd scenes/palazzo/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node shot.cjs walk.json",
-    "test:hainmoor": "cd scenes/hainmoor/test && node prod.cjs desktop && node prod.cjs touch && node live.cjs desktop && node live.cjs touch && node shot.cjs walk.json",
+    "smoke": "npm run build && node test/prod.cjs amagasa desktop && node test/live.cjs palazzo",
+    "test:amagasa": "node test/prod.cjs amagasa desktop && node test/prod.cjs amagasa touch && node test/live.cjs amagasa desktop && node test/live.cjs amagasa touch && node test/fail.cjs amagasa && node test/robust.cjs && node test/shot.cjs amagasa routes.json && node test/shot.cjs amagasa routes2.json",
+    "test:palazzo": "node test/prod.cjs palazzo desktop && node test/prod.cjs palazzo touch && node test/live.cjs palazzo desktop && node test/live.cjs palazzo touch && node test/shot.cjs palazzo walk.json",
+    "test:hainmoor": "node test/prod.cjs hainmoor desktop && node test/prod.cjs hainmoor touch && node test/live.cjs hainmoor desktop && node test/live.cjs hainmoor touch && node test/shot.cjs hainmoor walk.json",
     "serve": "npm run build && node scripts/serve.cjs",
     "test:server": "cd server && uv run pytest -q",
     "test:client": "node --test client/test/client.test.cjs",
@@ -16,6 +16,10 @@
     "test:portal": "node test/portal.cjs",
     "test": "npm run check && npm run test:server && npm run test:client && npm run test:presence && npm run test:portal && npm run test:amagasa && npm run test:palazzo && npm run test:hainmoor"
   },
-  "dependencies": { "three": "0.185.1" },
-  "devDependencies": { "playwright": "^1.50.0" }
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
 }

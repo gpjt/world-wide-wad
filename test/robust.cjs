@@ -1,20 +1,18 @@
-// Robustness check: live loop, every step of the quality ladder, a resize, the sound toggle.
-const { chromium } = require('playwright'); const THREE_DIR = require('path').resolve(require('path').dirname(require.resolve('three')), '..'); require('fs').mkdirSync(require('path').resolve(__dirname, '..', 'shots'), { recursive: true }); const path = require('path');
-const ROOT = path.resolve(__dirname, '..'), CDN = 'https://cdn.jsdelivr.net/npm/three@0.185.1/';
+// Robustness check for the street: live loop, every step of its quality ladder, a resize, the sound toggle.
+// The other scenes have no quality ladder, so this one test is the street's alone.
+//   node test/robust.cjs
+const path = require('path');
+const { scene: sceneNamed, launch, serve, watch, checker } = require('./scenes.cjs');
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: true, args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+  const scene = sceneNamed('amagasa');
+  const browser = await launch();
   const ctx = await browser.newContext({ viewport: { width: 640, height: 360 } });
   const page = await ctx.newPage(); const errs = [];
-  const fails = []; const check = (name, ok, detail) => { console.log(ok ? '  ok  ' : '  FAIL', name, ok ? '' : JSON.stringify(detail === undefined ? '' : detail)); if (!ok) fails.push(name); };
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') { const t = m.text(); if (!/GPU stall|ERR_FAILED|Failed to load resource|WebSocket connection to/.test(t))   /* no server answers in this test: the page must carry on alone */ errs.push(m.type() + ': ' + t); } });
-  page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
-  await page.route('**/*', (route) => { const url = route.request().url();
-    if (url.startsWith(CDN)) return route.fulfill({ path: path.join(THREE_DIR, url.slice(CDN.length)), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
-    if (url.startsWith('https://amagasa.test/')) return route.fulfill({ path: path.join(ROOT, 'dist/index.html'), contentType: 'text/html; charset=utf-8' });
-    if (!process.env.NO_FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url)) return route.continue(); // web fonts come from the network, as deployed; NO_FONTS=1 blocks them
-    return route.abort(); });
-  await page.addInitScript(() => { window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 } }; });
-  await page.goto('https://amagasa.test/index.html');
+  const { check, finish } = checker();
+  watch(page, errs);
+  await serve(page, scene);
+  await page.addInitScript(([flag, cfg]) => { window[flag] = cfg; }, [scene.flag, Object.assign({ manual: false }, scene.quick)]);
+  await page.goto(scene.origin + 'index.html');
   await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
   await page.click('#enter'); await page.waitForTimeout(1500);
   const sizes = () => page.evaluate(() => ({ canvas: [__dbg.renderer.domElement.width, __dbg.renderer.domElement.height], rt: __dbg.composer ? [__dbg.composer.renderTarget1.width, __dbg.composer.renderTarget1.height, __dbg.composer.renderTarget1.samples] : null, fov: +__dbg.camera.fov.toFixed(1), bloom: __dbg.bloom && __dbg.bloom.enabled, mem: __dbg.renderer.info.memory }));
@@ -25,7 +23,7 @@ const ROOT = path.resolve(__dirname, '..'), CDN = 'https://cdn.jsdelivr.net/npm/
   let z = await sizes(); console.log('after ladder', JSON.stringify(z));
   check('the quality ladder has several steps and then ends', steps.length >= 3 && steps.length < 12, steps);
   check('the bottom of the ladder draws fewer pixels with no bloom', z.canvas[0] * z.canvas[1] < start.canvas[0] * start.canvas[1] && !z.bloom, z);
-  await page.screenshot({ path: path.join(ROOT, 'shots/r01-ladder.jpg'), type: 'jpeg', quality: 85 });
+  await page.screenshot({ path: path.join(scene.shots, 'r01-ladder.jpg'), type: 'jpeg', quality: 85 });
   await page.setViewportSize({ width: 420, height: 700 }); await page.waitForTimeout(1500);
   z = await sizes(); console.log('after resize', JSON.stringify(z));
   check('the canvas follows a resize to portrait', Math.abs(z.canvas[0] / z.canvas[1] - 420 / 700) < 0.01, z);
@@ -38,7 +36,7 @@ const ROOT = path.resolve(__dirname, '..'), CDN = 'https://cdn.jsdelivr.net/npm/
   console.log('sound:', sound, '| place:', JSON.stringify(at));
   check('the sound button turns sound on', sound === 'Sound on', sound);
   check('a Places entry moves the visitor', Math.hypot(at[0] - before[0], at[1] - before[1]) > 5, { before, at });
-  await page.screenshot({ path: path.join(ROOT, 'shots/r02-resized.jpg'), type: 'jpeg', quality: 85 });
+  await page.screenshot({ path: path.join(scene.shots, 'r02-resized.jpg'), type: 'jpeg', quality: 85 });
   await page.click('#placesBtn'); await page.click('#places button.alt'); await page.waitForTimeout(1500);
   const mode = await page.evaluate(() => document.body.dataset.mode); z = await sizes();
   console.log('mode after "Back to the title":', mode, JSON.stringify(z));
@@ -48,6 +46,5 @@ const ROOT = path.resolve(__dirname, '..'), CDN = 'https://cdn.jsdelivr.net/npm/
   check('no geometry or texture growth over the run', mem.geometries <= start.mem.geometries && mem.textures <= start.mem.textures, { start: start.mem, end: mem });
   check('no page errors or warnings', errs.length === 0, errs);
   await browser.close();
-  if (fails.length) { console.log(fails.length + ' check(s) FAILED: ' + fails.join('; ')); process.exit(1); }
-  console.log('all checks passed');
+  finish();
 })().catch((e) => { console.error(e); process.exit(1); });
