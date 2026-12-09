@@ -2,7 +2,7 @@
 // sites, and one browser that walks from one to another through every portal there is. Also what each site does with the link that brought a visitor to it.
 // Run with: node test/portal.cjs
 const path = require('path'), fs = require('fs');
-const { startServer, REPO } = require('./server.cjs');
+const { startServer, asUser, REPO } = require('./server.cjs');
 const { launch, serveLibrary, watch, checker } = require('./scenes.cjs');
 
 const HOSTILE_NAME = '<img src=x onerror="window.__xss=1">';
@@ -16,7 +16,10 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const palace = await startServer({ place: 'scenes/palazzo/place.json', page: 'scenes/palazzo/dist/index.html' });
   const moor = await startServer({ place: 'scenes/hainmoor/place.json', page: 'scenes/hainmoor/dist/index.html' });
   const browser = await launch();
-  const page = await (await browser.newContext({ viewport: { width: 900, height: 520 } })).newPage(), errs = [];
+  const context = await browser.newContext({ viewport: { width: 900, height: 520 } }), page = await context.newPage(), errs = [];
+  // The visitor is Ada, who has signed in at all three sites before she sets out: each site keeps its own account of who has.
+  await asUser(context, 'ada@example.com');
+  for (const site of [street, palace, moor]) await context.request.get(site.http + 'auth/google/login');
   watch(page, errs);
   await serveLibrary(page);
   // Each site's portals are told which ports the others are on for this run; in the built pages they are 8765, 8766 and 8767.
@@ -40,7 +43,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   // --- walking from the street to the palace ---
   await fresh(street.http);
   await until('document.body.dataset.mode === "walk"');
-  check('the street offers a watcher a way to join in', await until('document.body.dataset.net === "watch" && !document.querySelector("#chat .wwwad-join").hidden'));
+  check('the street offers a watcher who has signed in a way to join in', (await until('document.body.dataset.net === "watch" && !document.querySelector("#chat .wwwad-join").hidden')) && (await page.evaluate(() => document.querySelector('#chat .wwwad-join').textContent)) === 'Join in');
   await page.click('#chat .wwwad-join'); await page.fill('#name', 'Ada'); await page.click('#swatches button:nth-child(2)'); await page.click('#who .wwwad-go');
   check('and she joins in as Ada', await until('document.body.dataset.net === "on"'));
   await page.evaluate(() => __dbg.view({ place: __dbg.PLACES.findIndex((p) => p[0] === 'Catwalk'), yaw: 180, pitch: 0 })); await page.waitForTimeout(600);
@@ -137,6 +140,12 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('a hostile name in the link is kept as text, cut to 24 characters, and nothing in it runs', who.name === HOSTILE_NAME.slice(0, 24) && who.xss === undefined && who.made === 0, who);
   check('a colour that is not a colour is ignored', /^#[0-9a-f]{6}$/.test(who.colour), who);
   check('the address is tidied to the spot alone', who.hash === '#arrive=catwalk', who);
+
+  // --- a site she has not signed in to ---
+  await context.request.get(palace.http + 'auth/signout');
+  await fresh(palace.http + '#from=somewhere.example&name=Ada&colour=%23ff2e88');
+  check('a denizen who walks into a site she has not signed in to arrives a watcher, and is offered sign-in', (await until('document.body.dataset.net === "watch" && !__dbg.net.joined && !document.querySelector("#chat .wwwad-join").hidden'))
+    && (await page.evaluate(() => document.querySelector('#chat .wwwad-join').textContent)) === 'Sign in with Google', await page.evaluate(() => [document.body.dataset.net, __dbg.net.joined, document.querySelector('#chat .wwwad-join').textContent]));
 
   check('no page errors or warnings', errs.length === 0, errs);
   await browser.close(); await street.stop(); await palace.stop(); await moor.stop();

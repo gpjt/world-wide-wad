@@ -138,7 +138,8 @@ and they find each other on the other side.
     short of reloading the page.
 
 21. **Sign-in is Google, with a list of allowed emails** (decided 9
-    December 2026; not built). Kept as simple as it can be, for fewer
+    December 2026; built the same day, and tested against a stand-in for
+    Google only: not yet tried with the real one). Kept as simple as it can be, for fewer
     than a dozen friends:
     - Signing in with Google is what turns a watcher into a denizen. It
       replaces joining by name box alone (decision 19).
@@ -174,6 +175,18 @@ and they find each other on the other side.
       client for development (`http://localhost` and the three ports) and
       one for the deployed sites: different keys, the same code. Each site also has a secret of its own
       for signing its session cookie.
+    - As built: the server answers `/auth/google/login` (off to Google),
+      `/auth/google/callback` (back from it) and `/auth/signout`. A
+      session lasts 30 days. The cookie is signed with the site's secret
+      and names the place, and the list is checked again at every
+      connection, so someone taken off it is a watcher from their next
+      visit. The page's button says "Sign in with Google" or "Join in",
+      whichever step is next; the visitor is put back where they stood
+      when they return from Google. A site with none of the settings has
+      no sign-in, and everyone there is a watcher. There is no button to
+      sign out yet. A denizen who walks through a portal into a site
+      where they have not signed in arrives a watcher. Bots will need a
+      way to sign in that is not a browser; that is for Milestone 5.
     - Later, not now: invite links that let someone sign themselves up,
       with Google's unchanging account id (`sub`) stored in a database,
       and bans keyed on it.
@@ -247,7 +260,7 @@ Server to client:
 
 | type      | fields                                    | notes |
 |-----------|-------------------------------------------|-------|
-| `watching`| `v`, `people [...]`                       | on connecting: who is here, as a watcher is shown them |
+| `watching`| `v`, `people [...]`, `sign_in`, `account` | on connecting: who is here, as a watcher is shown them; whether the site has sign-in; and `{name}` if this browser has signed in, else null |
 | `welcome` | `v`, `you` (id), `p`, `yaw`, `people [...]`, `watchers` | the current room, and where the server put you |
 | `watchers`| `n`                                       | how many are watching; only to denizens |
 | `join`    | `id`, `appearance`, `p`, `yaw`            | |
@@ -267,6 +280,10 @@ How it behaves:
   colour}`, the number and colour drawn by the server at that person's
   hello. Every `say` reaches it with the text `…`. The page opens its
   socket as soon as it is ready and says hello when the visitor joins in.
+- Only a connection whose browser has signed in may say hello (decision
+  21). The server knows from the cookie sent when the WebSocket opened;
+  signing in itself is plain HTTP and not part of this protocol. From
+  anyone else, hello is refused with `not_signed_in`.
 - Saying hello makes a watcher a denizen. `welcome` lists everyone as they
   really are; the client forgets the figures it was shown as a watcher.
 - Denizens get `watchers` whenever the count changes. A place holds 150
@@ -299,7 +316,7 @@ How it behaves:
   old and new clients can coexist. A `hello` with a different `v` is
   refused with `bad_version`.
 - Error codes: `bad_message`, `bad_version`, `not_here` (move or say before
-  hello), `already_here`, `full`, `out_of_bounds`, `too_fast`, `slow_down`.
+  hello), `already_here`, `not_signed_in`, `full`, `out_of_bounds`, `too_fast`, `slow_down`.
 - Proximity chat (only hearing people nearby) is a later refinement;
   everyone in the place hears everything.
 
@@ -390,7 +407,11 @@ below on what each milestone was checked with are from when it was built.
    Begun on 8 December 2026 with watchers and denizens (decision 19):
    built in the server, the client and all three scenes, with joining in
    standing in for sign-in. Shown by test in headless Chromium, and tried
-   by Giles with two desktop windows and his phone on the same day.
+   by Giles with two desktop windows and his phone on the same day. Then
+   Google sign-in with a list of allowed emails (decision 21), built on 9
+   December 2026 and tested against a stand-in for Google. Still to do:
+   try it with the real Google, limits per address, removing someone who
+   is present, and deploying.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.

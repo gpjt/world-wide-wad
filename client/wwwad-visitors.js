@@ -6,10 +6,13 @@
 // (wwwad-chat.js).
 //
 // A visitor starts as a watcher: they see figures move, each called "Denizen
-// 21" or the like, and that things are being said but not what. A "Join in"
-// button beside the chat asks for a name and a colour, and makes them a
-// denizen: seen by the others, and able to hear and speak. (The name and
-// colour stand in for signing in, which is still to be built.)
+// 21" or the like, and that things are being said but not what. To become a
+// denizen, seen by the others and able to hear and speak, they sign in to the
+// site and then choose a name and a colour. The button beside the chat does
+// whichever comes next: "Sign in with Google" sends the browser to the site's
+// server (and so to Google, and back to this page, where they are put where
+// they stood); "Join in" opens the panel that asks for a name and a colour.
+// After a sign-in the panel opens by itself.
 //
 // The site draws the people. Each frame it is handed the list and draws a
 // figure of its own for each: that is all it has to supply, with where the
@@ -23,7 +26,8 @@
 //     headHeight: 2.36,                     // metres from the ground to where a name goes, for a figure of scale 1
 //     dress(v, n) { v.coat = ... },         // optional: add what your figure needs to a new visitor; n is a number that stays the same for one person
 //     labels, who, nameBox, swatchRow, chat,                    // elements of the page: see "The page" below
-//     joinLabel: 'Join in',                 // optional: the words on the button
+//     joinLabel: 'Join in', signInLabel: 'Sign in with Google',    // optional: the words on the button
+//     signInPath: '/auth/google/login',     // optional: where on the site's server signing in starts
 //     chatOptions: { buttonClass, onOpen, onClose },            // passed to wwwadChat
 //     onStatus(state) { ... },              // optional: the client's state changed
 //     onJoin() { ... },                     // optional: they are about to become a denizen where they stand (step aside from anyone there)
@@ -33,6 +37,8 @@
 //   net.enter(); net.leave();               // on starting and stopping walking; enter() does nothing until they have joined in
 //   net.frame(dt);                          // every frame while walking
 //   net.identity()                          // { name, colour } to hand on through a portal, or {} for a watcher
+//   net.returning                           // [x, y, z, yawRadians] where they stood before leaving to sign in, or null: put them back there
+//   net.account, net.signIn                 // who the server says they are ({ name } or null), and whether the site has sign-in
 //   net.joined, net.present, net.name, net.colour, net.chat, net.client, net.visitors (a Map), net.drawn
 //
 // One visitor in the list: { id, name, colour, x, y, z, yaw (radians, the way
@@ -91,7 +97,7 @@ function wwwadVisitors(o) {
   const SEEN_TO = 45;                                      // metres: further off than this, no name is shown
   const swatches = o.swatches || WWWAD_SWATCHES;
   const visitors = new Map();                              // id -> what is drawn for one other person
-  const net = { client: null, chat: null, state: 'closed', present: false, joined: false, wantIn: false, name: '', colour: swatches[0], drawn: 0, visitors, url: o.url || null };
+  const net = { client: null, chat: null, state: 'closed', present: false, account: null, signIn: false, returning: null, joined: false, wantIn: false, name: '', colour: swatches[0], drawn: 0, visitors, url: o.url || null };
   const now = () => performance.now() / 1000, clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const remember = (key, value) => { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (err) { /* private mode: nothing is kept */ } return null; };
   const typedName = () => wwwadCleanText(o.nameBox.value, WWWAD_NAME_LENGTH);
@@ -159,6 +165,8 @@ function wwwadVisitors(o) {
   net.identity = () => (net.joined ? { name: net.name || typedName(), colour: net.colour } : {});
   // Who they were at the site they walked here from (already cleaned by wwwadArrival). Someone who comes with a name was a denizen there, and is one here.
   net.arrive = (arrival) => {
+    if (net.chat && arrival.signin === 'refused') net.chat.line('That Google account is not on this place\'s list, so you are still watching.');
+    if (net.chat && arrival.signin === 'failed') net.chat.line('Signing in did not work, so you are still watching.');
     if (arrival.name) { o.nameBox.value = arrival.name; net.joined = true; }
     if (arrival.colour) { net.colour = arrival.colour; for (const b of o.swatchRow.children) b.setAttribute('aria-checked', String(b.dataset.colour === arrival.colour)); }
   };
@@ -195,16 +203,27 @@ function wwwadVisitors(o) {
 
     // Joining in: a button beside the chat, and the panel it opens, which asks for a name and a colour.
     const button = (text, parent) => { const b = document.createElement('button'); b.type = 'button'; b.className = chatOptions.buttonClass || 'wwwad-plain'; b.textContent = text; parent.appendChild(b); return b; };
-    const who = o.who, joinBtn = button(o.joinLabel || 'Join in', net.chat.foot);
+    const JOIN = o.joinLabel || 'Join in', SIGN_IN = o.signInLabel || 'Sign in with Google';
+    const who = o.who, joinBtn = button(SIGN_IN, net.chat.foot);
     joinBtn.classList.add('wwwad-join'); who.classList.add('wwwad-who'); who.hidden = true; o.chat.appendChild(who);
     const buttons = document.createElement('div'); buttons.className = 'wwwad-who-buttons'; who.appendChild(buttons);
-    const goBtn = button(o.joinLabel || 'Join in', buttons), cancelBtn = button('Not now', buttons);
+    const goBtn = button(JOIN, buttons), cancelBtn = button('Not now', buttons);
     goBtn.classList.add('wwwad-go');
-    const offer = () => { joinBtn.hidden = !(net.state === 'open' && !net.wantIn && who.hidden); };
-    const openJoin = () => { if (chatOptions.onOpen) chatOptions.onOpen(); who.hidden = false; offer(); box.focus({ preventScroll: true }); box.select(); };
+    const offer = () => {                                  // the button: nothing while there is nothing to do, else whichever step comes next
+      joinBtn.textContent = net.account ? JOIN : SIGN_IN;
+      joinBtn.hidden = !(net.state === 'open' && !net.wantIn && who.hidden && (net.account || net.signIn));
+    };
+    const openJoin = () => { if (chatOptions.onOpen) chatOptions.onOpen(); if (!box.value && net.account) box.value = wwwadCleanText(net.account.name, WWWAD_NAME_LENGTH); who.hidden = false; offer(); box.focus({ preventScroll: true }); box.select(); };
+    // Signing in leaves this page for the site's server, then Google, then back here. Remember where they stood, for when the page loads again.
+    const signIn = () => {
+      const m = o.me(), spot = new URLSearchParams(location.hash.replace(/^#/, '')).get('arrive'), to = new URL(o.signInPath || '/auth/google/login', net.url.replace(/^ws/, 'http'));
+      if (spot) to.searchParams.set('arrive', wwwadSlug(spot));
+      try { sessionStorage.setItem('wwwad.signin', JSON.stringify({ at: [m[0], m[1], m[2], m[3]], t: Date.now() })); } catch (err) { /* they will land at the usual place */ }
+      location.assign(to.href);
+    };
     const closeJoin = (byUser) => { if (who.hidden) return; who.hidden = true; offer(); if (document.activeElement === box) box.blur(); if (chatOptions.onClose) chatOptions.onClose(!!byUser); };
     const joinIn = () => { net.joined = true; closeJoin(true); if (o.onJoin) o.onJoin(); net.enter(); offer(); };
-    joinBtn.addEventListener('click', openJoin); goBtn.addEventListener('click', joinIn); cancelBtn.addEventListener('click', () => closeJoin(true));
+    joinBtn.addEventListener('click', () => (net.account ? openJoin() : signIn())); goBtn.addEventListener('click', joinIn); cancelBtn.addEventListener('click', () => closeJoin(true));
     box.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); joinIn(); } else if (e.key === 'Escape') { e.preventDefault(); closeJoin(true); } });      // what is typed here is not for the page's own keys
     box.addEventListener('keyup', (e) => e.stopPropagation());
     offer();
@@ -215,6 +234,20 @@ function wwwadVisitors(o) {
       if (state === 'closed') { closeJoin(false); net.drawn = o.draw([]); }
       offer();
       if (o.onStatus) o.onStatus(state);
+    });
+    let back = false;                                      // have they just come back from signing in?
+    try {
+      const left = JSON.parse(sessionStorage.getItem('wwwad.signin') || 'null'); sessionStorage.removeItem('wwwad.signin');
+      if (left && Date.now() - left.t < 15 * 60000 && Array.isArray(left.at) && left.at.length === 4 && left.at.every((n) => typeof n === 'number' && isFinite(n))) { net.returning = left.at; back = true; }
+    } catch (err) { /* nothing was kept */ }
+    net.client.on('watching', ({ account, signIn }) => {
+      net.account = account; net.signIn = signIn; offer();
+      if (back && account && !net.joined) openJoin();      // straight on to the name and colour
+      back = false;
+    });
+    net.client.on('error', ({ code }) => {                  // told to be a denizen (by a portal link, say) without having signed in at this site
+      if (code !== 'not_signed_in') return;
+      net.joined = false; net.wantIn = false; offer();
     });
     net.client.on('join', join);
     net.client.on('leave', leave);

@@ -18,7 +18,10 @@ decided, what is deliberately out of scope, and what is still open.
 - `server/`: the presence and chat relay, in Python. Giles reads this code:
   keep it plain, commented where a reason is not obvious, and split as it
   is now (`protocol.py` checks messages, `room.py` holds the rules and does
-  no I/O, `app.py` is the network).
+  no I/O, `auth.py` is signing in with Google and the session cookie,
+  `app.py` is the network). `server/tests/mock_google.py` is a stand-in
+  for Google that every test server signs in against; the server's own
+  sign-in code has no test-only path, and must not gain one (decision 21).
 - `client/wwwad-chat.js`: the shared chat box. It needs a page and the
   client, but no scene; sites style it with CSS variables.
 - `client/wwwad-visitors.js`: other people, apart from how they look:
@@ -35,7 +38,8 @@ decided, what is deliberately out of scope, and what is still open.
   scene; one browser walking through the portals between three servers),
   and the per-scene tools, which take a scene's name: `shot.cjs`
   (screenshots and walking routes), `prod.cjs`, `live.cjs`, `fail.cjs`.
-  `scenes.cjs` is what they share; `server.cjs` starts a server. A scene's
+  `scenes.cjs` is what they share; `server.cjs` starts a server with
+  sign-in set up against the stand-in for Google. A scene's
   own `test/` folder holds only its route files.
 - `scripts/serve.cjs`: runs both sites locally, one server process each.
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
@@ -107,6 +111,10 @@ Each scene builds to `scenes/<name>/dist/index.html`, one self-contained page.
   want it, the walking library in `walk/` (decision 16 in the design
   note). Keep `walk/` free of the network and `client/` free of walking.
   Rendering code may still be copied between scenes.
+- **Keys and people's addresses never go in the repo**: Google client
+  secrets, session secrets, and the lists of allowed emails. They live in
+  files outside it (`docs/SIGN-IN-SETUP.md`). Do not ask Giles to paste a
+  secret into a conversation.
 - **Use the shared helpers for untrusted text**: `wwwadCleanName`,
   `wwwadCleanText` and `wwwadCleanColour` in `client/wwwad.js`.
 - **Names and chat are untrusted text.** Never put them into `innerHTML`, a

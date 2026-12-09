@@ -189,8 +189,10 @@ opens a WebSocket there. What follows depends on whether anything answers.
   nobody else. The scene is exactly as it is single-player.
 - **A server answers**: the visitor walks in as a watcher (decision 19 in
   the design note). They see the denizens as figures named "Denizen 21"
-  and the like, and "…" where something is said. A "Join in" button
-  beside the chat lines opens a panel with a name box and six colours
+  and the like, and "…" where something is said. A button beside the
+  chat lines says "Sign in with Google", which sends the browser to the
+  site's server and so to Google and back; then "Join in", which
+  opens a panel with a name box and six colours
   (for an umbrella on the street, a parasol at the palace, a lantern on
   the moor). Joining sends `hello` and makes them a denizen, with a Chat
   button and, when there are any, the number of watchers beside it.

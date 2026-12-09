@@ -20,7 +20,7 @@
 // field, and the name is still only ever shown with textContent.
 //
 //   const url = wwwadPortalUrl(':8766/', { arrive: 'quay', name, colour });   // null if this page cannot link there
-//   const arrival = wwwadArrival();   // { arrive, from, name, colour } with null for whatever is missing
+//   const arrival = wwwadArrival();   // { arrive, from, name, colour, signin } with null for whatever is missing
 //
 // What a site does with its portals, apart from how they look, is the same
 // everywhere, and is here too:
@@ -65,9 +65,10 @@ function wwwadArrival() {
   const q = new URLSearchParams(location.hash.replace(/^#/, ''));
   const text = (key, max) => wwwadCleanText(q.get(key), max) || null;
   const arrival = { arrive: q.has('arrive') ? wwwadSlug(q.get('arrive')).slice(0, 64) || null : null, from: text('from', 80), name: text('name', WWWAD_NAME_LENGTH),
-    colour: q.has('colour') ? wwwadCleanColour(q.get('colour'), 'none') : null };
+    colour: q.has('colour') ? wwwadCleanColour(q.get('colour'), 'none') : null,
+    signin: ['ok', 'refused', 'failed'].includes(q.get('signin')) ? q.get('signin') : null };       // how signing in went, if the site's server has just sent them back from it
   if (arrival.colour === 'none') arrival.colour = null;
-  if (q.has('from') || q.has('name') || q.has('colour')) { try { history.replaceState(null, '', location.pathname + location.search + (arrival.arrive ? '#arrive=' + arrival.arrive : '')); } catch (err) { /* not allowed here: leave it */ } }
+  if (q.has('from') || q.has('name') || q.has('colour') || q.has('signin')) { try { history.replaceState(null, '', location.pathname + location.search + (arrival.arrive ? '#arrive=' + arrival.arrive : '')); } catch (err) { /* not allowed here: leave it */ } }
   return arrival;
 }
 

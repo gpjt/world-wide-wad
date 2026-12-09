@@ -4,7 +4,7 @@
 //   npm run build && node test/presence.cjs
 const fs = require('fs');
 const path = require('path');
-const { startServer, REPO } = require('./server.cjs');
+const { startServer, asUser, REPO } = require('./server.cjs');
 const { launch, serveLibrary, watch, checker, SCENES: FLAGS } = require('./scenes.cjs');
 
 // The same test runs against either scene: `node test/presence.cjs` for the street, `node test/presence.cjs palazzo` for the palace, `node test/presence.cjs hainmoor` for the moor.
@@ -32,9 +32,10 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   // One browser each, as two people would have. (Two software-rendered pages in one browser also starve each other.)
   const browsers = [], errs = [];
 
-  async function visitor(label, contextOptions) {
+  async function visitor(label, email, contextOptions) {
     const browser = await launch(); browsers.push(browser);
-    const page = await (await browser.newContext(contextOptions)).newPage();
+    const context = await browser.newContext(contextOptions), page = await context.newPage();
+    await asUser(context, email);                           // who this browser will be when it is sent to sign in
     watch(page, errs, label + ' ');
     await serveLibrary(page);
     await page.addInitScript(([flag, cfg]) => { window[flag] = cfg; }, [FLAGS[SCENE].flag, Object.assign({ manual: false }, AT.cfg)]);
@@ -49,8 +50,8 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const until = (page, js, ms = 20000) => page.waitForFunction(js, null, { timeout: ms }).then(() => true, () => false);
   const fire = (page, type, id, x, y) => page.evaluate(([type, id, x, y]) => { document.getElementById('view').dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true, isPrimary: true })); }, [type, id, x, y]);
 
-  const desk = await visitor('desktop', { viewport: { width: 1024, height: 576 } });
-  const phone = await visitor('phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: AT.phoneDensity });
+  const desk = await visitor('desktop', 'ada@example.com', { viewport: { width: 1024, height: 576 } });
+  const phone = await visitor('phone', 'ben@example.com', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: AT.phoneDensity });
 
   console.log('--- loading');
   check('desktop: a server answered, and nothing asks for a name yet', (await until(desk, 'document.body.dataset.net === "watch"')) && (await desk.evaluate(() => document.getElementById('who').hidden)));
@@ -64,15 +65,29 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   // What a watcher's page shows: the buttons by the chat, and whether the panel that asks for a name is up.
   const shown = (page, sel) => page.evaluate((sel) => { const el = document.querySelector(sel); return !!el && el.getClientRects().length > 0; }, sel);
   check('both walk in as watchers', (await until(desk, 'document.body.dataset.mode === "walk"')) && (await until(phone, 'document.body.dataset.mode === "walk"')) && (await see(desk)).net === 'watch' && (await see(phone)).net === 'watch');
-  check('a watcher is offered Join in, and no Chat button', (await shown(desk, '#chat .wwwad-join')) && !(await shown(desk, '#chat .wwwad-button')) && !(await shown(desk, '#who')));
+  check('a watcher is offered a way to sign in, and no Chat button', (await shown(desk, '#chat .wwwad-join')) && (await desk.textContent('#chat .wwwad-join')) === 'Sign in with Google' && !(await shown(desk, '#chat .wwwad-button')) && !(await shown(desk, '#who')));
+  // Press the button and wait to be back: to this site's server, to the stand-in for Google, back to the server, and the page loads again.
+  async function signIn(page, press) {
+    await page.evaluate(() => { window.__before = true; });
+    const back = page.waitForResponse((r) => r.url().includes('/auth/google/callback'), { timeout: 30000 });
+    await press(); await back;
+    for (let tries = 0; ; tries++) {
+      try { await page.waitForFunction('window.__ready === true && !window.__before', null, { timeout: 120000 }); return; }
+      catch (err) { if (tries > 5 || !/context|navigat/i.test(err.message)) throw err; }       // the old page went away while we were asking it
+    }
+  }
   check('two watchers do not see each other', (await see(desk)).others.length === 0 && (await see(phone)).others.length === 0);
   await desk.focus('#view'); await desk.keyboard.press('Enter');
   check('desktop: Enter does not open a chat box for a watcher', !(await see(desk)).chatOpen);
 
   console.log('--- joining in');
-  await desk.click('#chat .wwwad-join');
+  await desk.evaluate((at) => __dbg.view({ walk: at, yaw: 90 }), AT.behind);       // somewhere other than where the page starts her
+  await signIn(desk, () => desk.click('#chat .wwwad-join'));
+  check('desktop: back from signing in, and the address says nothing of it', await until(desk, 'document.body.dataset.net === "watch"') && (await desk.evaluate(() => location.hash)) === '', await desk.evaluate(() => location.href));
   let d = await see(desk);
-  check('desktop: Join in asks for a name, with the cursor in the box', (await shown(desk, '#who')) && d.focus === 'name' && !(await shown(desk, '#chat .wwwad-join')), d);
+  check('desktop: she is put back where she stood', near(d.me, AT.behind, 0.05), d.me);
+  check('desktop: and is asked for a name, with her first name from Google offered and the cursor in the box', (await until(desk, '!document.getElementById("who").hidden')) && (await desk.inputValue('#name')) === 'Ada' && (await see(desk)).focus === 'name' && !(await shown(desk, '#chat .wwwad-join')), await see(desk));
+  d = await see(desk);
   const stood = d.me;
   await desk.keyboard.type('wasd', { delay: 15 }); await desk.waitForTimeout(500);
   check('desktop: typing W A S D into the name box does not walk', near((await see(desk)).me, stood, 0.01));
@@ -97,7 +112,8 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_watching.jpg'), type: 'jpeg', quality: 88 });
 
   console.log('--- the phone joins in');
-  await phone.tap('#chat .wwwad-join');
+  await signIn(phone, () => phone.tap('#chat .wwwad-join'));
+  check('phone: back from signing in, the panel is up', await until(phone, '!document.getElementById("who").hidden'));
   await phone.screenshot({ path: path.join(SHOTS, 'presence_phone_join.jpg'), type: 'jpeg', quality: 88 });
   await phone.fill('#name', HOSTILE_NAME); await phone.tap('#swatches button:nth-child(4)');
   await phone.tap('#who .wwwad-go');
@@ -187,6 +203,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('phone is told who left', (await see(phone)).lines.includes('Ada left'), (await see(phone)).lines);
   d = await see(desk);
   check('desktop is a watcher again after reloading, with her name kept in the box', (await until(desk, 'document.body.dataset.net === "watch"')) && d.mode === 'walk' && (await desk.evaluate(() => document.getElementById('name').value)) === 'Ada', d);
+  check('desktop: still signed in, so the button goes straight to joining', await until(desk, 'document.querySelector("#chat .wwwad-join").textContent === "Join in" && !document.querySelector("#chat .wwwad-join").hidden'));
   await desk.click('#chat .wwwad-join'); await desk.press('#name', 'Enter');
   check('desktop joins in again and the phone sees her', await until(phone, '__dbg.visitors().length === 1 && __dbg.visitors()[0].name === "Ada"'));
   check('desktop sees the phone again', await until(desk, '__dbg.visitors().length === 1'));
