@@ -138,8 +138,9 @@ and they find each other on the other side.
     short of reloading the page.
 
 21. **Sign-in is Google, with a list of allowed emails** (decided 9
-    December 2026; built the same day, and tested against a stand-in for
-    Google only: not yet tried with the real one). Kept as simple as it can be, for fewer
+    December 2026; built the same day, tested against a stand-in for
+    Google, and tried by Giles with the real Google on a development
+    server: see the status at the top of `docs/SIGN-IN-SETUP.md`). Kept as simple as it can be, for fewer
     than a dozen friends:
     - Signing in with Google is what turns a watcher into a denizen. It
       replaces joining by name box alone (decision 19).
@@ -414,8 +415,9 @@ below on what each milestone was checked with are from when it was built.
    standing in for sign-in. Shown by test in headless Chromium, and tried
    by Giles with two desktop windows and his phone on the same day. Then
    Google sign-in with a list of allowed emails (decision 21), built on 9
-   December 2026 and tested against a stand-in for Google. Still to do:
-   try it with the real Google, limits per address, removing someone who
+   December 2026, tested against a stand-in for Google and tried by Giles
+   with the real one on a development server. Still to do: limits per
+   address, removing someone who
    is present, and deploying.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and

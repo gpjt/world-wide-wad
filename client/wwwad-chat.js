@@ -11,6 +11,7 @@
 //     onClose(byUser) { ... },              // optional: it has closed; byUser is true after Send or Escape (give the keys back to the view)
 //   });
 //   chat.open(); chat.close(); chat.isOpen; chat.line('a line from the site itself');
+//   chat.line('something that matters', 60000);    // shown for that long, not the usual 20 seconds
 //
 // It reports arrivals, departures and what is said, by itself. While the
 // client is 'present' (a denizen) there is a Chat button, and beside it the
@@ -81,7 +82,7 @@ function wwwadChat(options) {
   const hush = () => { quiet = true; setTimeout(() => { quiet = false; }, 0); };      // the people already here are not "arriving"
 
   // One line in the log. who is a person from the client, or null for a line from the place itself.
-  function line(who, text) {
+  function line(who, text, freshMs) {
     const el = make('div', who ? 'wwwad-line' : 'wwwad-line sys');
     if (who) {
       const name = make('b', '', el); name.textContent = wwwadCleanName(who.appearance && who.appearance.name); name.style.color = wwwadCleanColour(who.appearance && who.appearance.colour);
@@ -90,7 +91,7 @@ function wwwadChat(options) {
     log.appendChild(el);
     while (log.children.length > KEEP_LINES) log.firstChild.remove();
     log.scrollTop = log.scrollHeight;
-    setTimeout(() => el.classList.add('old'), FRESH_MS);
+    setTimeout(() => el.classList.add('old'), freshMs || FRESH_MS);
   }
 
   function open() {
@@ -142,7 +143,7 @@ function wwwadChat(options) {
     else if (code === 'full') line(null, 'This place is full at the moment.');
   });
 
-  return { open, close: () => close(false), get isOpen() { return root.classList.contains('open'); }, line: (text) => line(null, String(text)), input, foot };
+  return { open, close: () => close(false), get isOpen() { return root.classList.contains('open'); }, line: (text, freshMs) => line(null, String(text), freshMs), input, foot };
 }
 
 if (typeof module === 'object' && module.exports) module.exports = { wwwadChat };
