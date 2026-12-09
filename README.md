@@ -10,6 +10,7 @@ portal to each of the other two.
 
 - `docs/DESIGN.md` what is being built, what has been decided, what is open
 - `docs/SCENES.md` how the scenes work and how to test them
+- `docs/SIGN-IN-SETUP.md` getting keys from Google for sign-in (not built yet)
 - `CLAUDE.md` working rules for Claude Code
 - `scenes/palazzo` Palazzo Lariano, a lakeside palace
 - `scenes/amagasa` Amagasa Street, a rain-wet neon backstreet

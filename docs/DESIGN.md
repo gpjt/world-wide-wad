@@ -180,8 +180,11 @@ and they find each other on the other side.
     - Google says who someone is, not what they are called here. Once it
       has sent them back, the panel of decision 19 asks for a display
       name, filled in with their first name from Google, and a colour.
-    (What Google provides and allows is from memory of its documentation,
-    not re-read for this note: check it when building.)
+    How to get the keys from Google, and where to keep them, is in
+    `docs/SIGN-IN-SETUP.md`. (The rules for clients and redirect
+    addresses were checked against Google's help pages on 9 December
+    2026; the rest of what Google provides is from memory of its
+    documentation: check it when building.)
 
 ## Not in scope for now
 
