@@ -198,9 +198,11 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('phone: everyone vanishes and the chat goes', await until(phone, '__dbg.visitors().length === 0 && document.body.dataset.net === "off" && getComputedStyle(document.getElementById("chat")).display === "none"'));
   await desk.focus('#view');
   const alone = (await see(desk)).me;
-  await desk.keyboard.down('KeyW'); await desk.waitForTimeout(2000); await desk.keyboard.up('KeyW');
+  await desk.keyboard.down('KeyW');                         // she reloaded not long ago, and a software-rendered page is slow for its first seconds: wait for the walk, not for a fixed time
+  const walkedAlone = await until(desk, `Math.hypot(__dbg.P.x - ${alone[0]}, __dbg.P.z - ${alone[1]}) > 0.3`);
+  await desk.keyboard.up('KeyW');
   d = await see(desk);
-  check('desktop: still walking, alone', d.mode === 'walk' && !near(d.me, alone, 0.05), { from: alone, to: d.me });
+  check('desktop: still walking, alone', d.mode === 'walk' && walkedAlone, { from: alone, to: d.me });
 
   console.log('--- and comes back');
   server = await startServer({ place: PLACE, page: PAGE, port });
