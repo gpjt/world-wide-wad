@@ -137,6 +137,52 @@ and they find each other on the other side.
     at the end of the Places menu, and the way for a denizen to step out
     short of reloading the page.
 
+21. **Sign-in is Google, with a list of allowed emails** (decided 9
+    December 2026; not built). Kept as simple as it can be, for fewer
+    than a dozen friends:
+    - Signing in with Google is what turns a watcher into a denizen. It
+      replaces joining by name box alone (decision 19).
+    - **Development and deployment run the same sign-in code**, with no
+      other way in on a development server. A branch for each
+      environment in sign-in code is a risk not worth taking. The cost:
+      Google will not serve a phone on the local network, so on a phone
+      only watching can be tried locally, and denizens on phones are
+      tried on the deployed sites. If that stops being enough, the answer
+      is a staging site, not a bypass.
+    - The automated tests cannot sign in to Google. They run the real
+      server with its sign-in addresses pointed at a stand-in for Google
+      that the test runs (a mock Google: a few lines that answer the two
+      requests the server makes). That is configuration, not a second code
+      path: the server's sign-in code is the same. If the project grows,
+      an integration environment that signs in with the real Google can
+      come later, perhaps before a staging site. Not now: this is a small
+      project and does not need a pipeline.
+    - Each site has a plain file of allowed email addresses, one to a
+      line, kept outside the repo and named to the server as an option.
+      Giles asks each friend for the address of their Google account as
+      Google has it. The server lower-cases both sides and compares; it
+      does nothing clever about dots or `+` in Gmail addresses.
+    - Only an address Google says is verified counts.
+    - Removing someone is taking their line out of the file.
+    - The redirect flow is used: the page sends the visitor to Google,
+      and Google sends them back to the site's server with a code. That
+      needs a client secret on the server, and no Google script in the
+      page and no cryptography library.
+    - What it needs from Google costs nothing: a Cloud project, a consent
+      screen asking only for `openid`, `email` and `profile`, and an
+      OAuth client listing each site's exact address (no wildcards). One
+      client for development (`http://localhost` and the three ports) and
+      one for the deployed sites: different keys, the same code. Each site also has a secret of its own
+      for signing its session cookie.
+    - Later, not now: invite links that let someone sign themselves up,
+      with Google's unchanging account id (`sub`) stored in a database,
+      and bans keyed on it.
+    - Google says who someone is, not what they are called here. Once it
+      has sent them back, the panel of decision 19 asks for a display
+      name, filled in with their first name from Google, and a colour.
+    (What Google provides and allows is from memory of its documentation,
+    not re-read for this note: check it when building.)
+
 ## Not in scope for now
 
 - Voice and video.
@@ -363,10 +409,6 @@ below on what each milestone was checked with are from when it was built.
 
 ## Open questions for Giles
 
-- **Sign-in.** Google sign-in works but each site must register with Google,
-  and each new site means a fresh sign-in for the visitor. Good enough to
-  start? An invite link or shared passphrase would be simpler for a
-  friends-only first deployment.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
@@ -378,7 +420,12 @@ below on what each milestone was checked with are from when it was built.
   decision. And the limits: 150 watchers and 50 denizens a place are
   guesses, there is no limit per address yet, and while watchers are at
   their limit nobody new can join in, since everyone starts as one.
-- **Hosting.** Not discussed.
+- **Hosting.** In outline (9 December 2026): each site on its own
+  subdomain of `gilesthomas.com`, behind nginx, which passes requests
+  (and the WebSocket upgrade on `/ws`) to that site's server process.
+  Giles sets this up; the details are to be settled and written down.
+  Far later: measure the server against an ASGI framework, to see whether
+  handing it the network side is faster.
 - **Whether the repo is public.**
 
 ## Known consequences of these choices
