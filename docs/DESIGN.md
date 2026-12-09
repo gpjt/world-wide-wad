@@ -123,8 +123,8 @@ and they find each other on the other side.
     number, and not the denizen's own (which could be followed from visit
     to visit); a denizen who walks through a portal arrives a denizen,
     because the name still travels in the link, while a watcher arrives a
-    watcher; there is no button for a denizen to go back to watching
-    (reloading the page does it); the button says "Join in".
+    watcher; the button says "Join in". (Since decision 21 a denizen
+    goes back to watching by signing out.)
 
 20. **No title cards** (decided 8 December 2026; built). A scene's page
     goes straight into walking: at its default arrival point, or the one
@@ -183,8 +183,13 @@ and they find each other on the other side.
       visit. The page's button says "Sign in with Google" or "Join in",
       whichever step is next; the visitor is put back where they stood
       when they return from Google. A site with none of the settings has
-      no sign-in, and everyone there is a watcher. There is no button to
-      sign out yet. A denizen who walks through a portal into a site
+      no sign-in, and everyone there is a watcher.
+    - **Someone still signed in, who has joined in at this site before,
+      is a denizen as soon as the page connects**, under the name and
+      colour their browser remembers; they are not asked again. So a
+      signed-in friend cannot look in unseen. A denizen has a "You"
+      button beside Chat, which reopens the panel to change name or
+      colour, or to sign out and be a watcher again. A denizen who walks through a portal into a site
       where they have not signed in arrives a watcher. Bots will need a
       way to sign in that is not a browser; that is for Milestone 5.
     - Later, not now: invite links that let someone sign themselves up,

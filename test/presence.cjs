@@ -67,10 +67,11 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('both walk in as watchers', (await until(desk, 'document.body.dataset.mode === "walk"')) && (await until(phone, 'document.body.dataset.mode === "walk"')) && (await see(desk)).net === 'watch' && (await see(phone)).net === 'watch');
   check('a watcher is offered a way to sign in, and no Chat button', (await shown(desk, '#chat .wwwad-join')) && (await desk.textContent('#chat .wwwad-join')) === 'Sign in with Google' && !(await shown(desk, '#chat .wwwad-button')) && !(await shown(desk, '#who')));
   // Press the button and wait to be back: to this site's server, to the stand-in for Google, back to the server, and the page loads again.
-  async function signIn(page, press) {
+  // (Signing out is the same trip without Google: pass it as the third argument.)
+  async function signIn(page, press, pressToSignOut) {
     await page.evaluate(() => { window.__before = true; });
-    const back = page.waitForResponse((r) => r.url().includes('/auth/google/callback'), { timeout: 30000 });
-    await press(); await back;
+    const back = page.waitForResponse((r) => r.url().includes(pressToSignOut ? '/auth/signout' : '/auth/google/callback'), { timeout: 30000 });
+    await (pressToSignOut || press)(); await back;
     for (let tries = 0; ; tries++) {
       try { await page.waitForFunction('window.__ready === true && !window.__before', null, { timeout: 120000 }); return; }
       catch (err) { if (tries > 5 || !/context|navigat/i.test(err.message)) throw err; }       // the old page went away while we were asking it
@@ -198,13 +199,27 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('phone sees the desktop there: the server allowed the jump', await until(phone, `(() => { const t = __dbg.visitors()[0].target; return Math.hypot(t[0] - ${d.me[0]}, t[2] - ${d.me[1]}) < 0.1; })()`), (await see(phone)).others);
 
   console.log('--- leaving and coming back');
-  await desk.reload(); await desk.waitForFunction('window.__ready === true', null, { timeout: 120000 });      // the only way to stop being a denizen, for now
-  check('phone sees the desktop leave', await until(phone, '__dbg.visitors().length === 0 && __dbg.net.drawn === 0 && document.querySelectorAll("#labels .wwwad-tag").length === 0'));
-  check('phone is told who left', (await see(phone)).lines.includes('Ada left'), (await see(phone)).lines);
+  await desk.reload(); await desk.waitForFunction('window.__ready === true', null, { timeout: 120000 });
+  check('phone is told who left', await until(phone, `[...document.querySelectorAll('#chat .wwwad-line')].some((l) => l.textContent === 'Ada left')`), (await see(phone)).lines);
+  check('desktop: still signed in and remembered, she is a denizen again without being asked', (await until(desk, 'document.body.dataset.net === "on"')) && !(await shown(desk, '#who')) && (await see(desk)).mode === 'walk', await see(desk));
+  check('and the phone sees her, under the same name and colour', await until(phone, '__dbg.visitors().length === 1 && __dbg.visitors()[0].name === "Ada" && __dbg.visitors()[0].colour === "#ff2e88"'), (await see(phone)).others);
+
+  console.log('--- changing name, and signing out');
+  check('desktop: a denizen has a You button beside Chat', (await shown(desk, '#chat .wwwad-me')) && (await shown(desk, '#chat .wwwad-button')));
+  await desk.click('#chat .wwwad-me');
+  check('desktop: it opens the panel with her name, to change it or to sign out', (await shown(desk, '#who')) && (await desk.inputValue('#name')) === 'Ada' && (await desk.textContent('#who .wwwad-go')) === 'Change' && (await shown(desk, '#who .wwwad-out')), await see(desk));
+  await desk.screenshot({ path: path.join(SHOTS, 'presence_desktop_you.jpg'), type: 'jpeg', quality: 88 });
+  await desk.fill('#name', 'Countess'); await desk.click('#swatches button:nth-child(3)'); await desk.click('#who .wwwad-go');
+  check('phone sees her under the new name and colour', await until(phone, '__dbg.visitors().length === 1 && __dbg.visitors()[0].name === "Countess" && __dbg.visitors()[0].colour === "#b06bff"'), (await see(phone)).others);
+  check('desktop: and she is still a denizen', await until(desk, 'document.body.dataset.net === "on" && __dbg.visitors().length === 1'));
   d = await see(desk);
-  check('desktop is a watcher again after reloading, with her name kept in the box', (await until(desk, 'document.body.dataset.net === "watch"')) && d.mode === 'walk' && (await desk.evaluate(() => document.getElementById('name').value)) === 'Ada', d);
-  check('desktop: still signed in, so the button goes straight to joining', await until(desk, 'document.querySelector("#chat .wwwad-join").textContent === "Join in" && !document.querySelector("#chat .wwwad-join").hidden'));
-  await desk.click('#chat .wwwad-join'); await desk.press('#name', 'Enter');
+  await desk.click('#chat .wwwad-me');
+  await signIn(desk, null, () => desk.click('#who .wwwad-out'));
+  check('desktop: signing out brings her back a watcher, where she stood, with sign-in on offer', (await until(desk, 'document.body.dataset.net === "watch" && document.querySelector("#chat .wwwad-join").textContent === "Sign in with Google"')) && near((await see(desk)).me, d.me, 0.05), await see(desk));
+  check('phone sees her go', await until(phone, '__dbg.visitors().length === 0'));
+  await signIn(desk, () => desk.click('#chat .wwwad-join'));
+  check('desktop: signing in again asks who she wants to be', await until(desk, '!document.getElementById("who").hidden'));
+  await desk.fill('#name', 'Ada'); await desk.press('#name', 'Enter');
   check('desktop joins in again and the phone sees her', await until(phone, '__dbg.visitors().length === 1 && __dbg.visitors()[0].name === "Ada"'));
   check('desktop sees the phone again', await until(desk, '__dbg.visitors().length === 1'));
 

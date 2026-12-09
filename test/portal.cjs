@@ -130,9 +130,11 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   p = await where();
   check('an unknown spot falls back to the default', near(p.me, [0, 3.5], 1.3), p);
 
+  await context.request.get(street.http + 'auth/signout');      // someone who has not signed in at the street (Ada, signed in and known there, would be made a denizen at once)
   await fresh(street.http + '#arrive=catwalk&from=somewhere.example');
   check('a watcher who walks through a portal arrives walking, and still a watcher', (await until('document.body.dataset.mode === "walk" && document.body.dataset.net === "watch"')) && (await page.evaluate(() => !__dbg.net.joined && !document.querySelector('#chat .wwwad-join').hidden)));
   check('and a watcher carries no name or colour onward', await page.evaluate(() => JSON.stringify(__dbg.net.identity()) === '{}'));
+  await context.request.get(street.http + 'auth/google/login');
   await fresh(street.http + '#arrive=catwalk&from=evil.example&name=' + encodeURIComponent(HOSTILE_NAME) + '&colour=' + encodeURIComponent('red;background:url(//evil.example)'));
   await until('document.body.dataset.mode === "walk" && __dbg.net.present'); p = await where();
   check('the street, reached through a portal link, starts walking at the named spot', p.mode === 'walk' && near(p.me, [-3.6, 62.5], 1.3) && Math.abs(p.y - 4.4) < 0.1, p);

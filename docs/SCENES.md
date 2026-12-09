@@ -196,7 +196,9 @@ opens a WebSocket there. What follows depends on whether anything answers.
   (for an umbrella on the street, a parasol at the palace, a lantern on
   the moor). Joining sends `hello` and makes them a denizen, with a Chat
   button and, when there are any, the number of watchers beside it.
-  Reloading the page makes them a watcher again, with the name kept.
+  After that, while they stay signed in, opening the page makes them a
+  denizen at once. A "You" button beside Chat reopens the panel, to
+  change name or colour or to sign out.
   The panel is each page's `#who` element, which the shared code moves
   into the chat box.
 
