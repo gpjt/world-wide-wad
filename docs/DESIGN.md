@@ -123,9 +123,19 @@ and they find each other on the other side.
     number, and not the denizen's own (which could be followed from visit
     to visit); a denizen who walks through a portal arrives a denizen,
     because the name still travels in the link, while a watcher arrives a
-    watcher; going back to the title makes a denizen a watcher until they
-    walk in again; there is no button for a denizen to go back to
-    watching; the button says "Join in".
+    watcher; there is no button for a denizen to go back to watching
+    (reloading the page does it); the button says "Join in".
+
+20. **No title cards** (decided 8 December 2026; built). A scene's page
+    goes straight into walking: at its default arrival point, or the one
+    the link names. While the scene is being made the page shows a boot
+    log, green monospaced text on black, one line for each step. If the
+    3D view cannot start, the last line says why. Nothing needs a tap at
+    arrival: pointer lock is asked for on the first click in the view,
+    and sound and full screen have their own buttons. What went with the
+    title cards: each scene's paragraph about itself, the overview entry
+    at the end of the Places menu, and the way for a denizen to step out
+    short of reloading the page.
 
 ## Not in scope for now
 
@@ -153,9 +163,9 @@ and they find each other on the other side.
   `https://palazzo.example/#arrive=quay&from=amagasa.example&name=Ada&colour=%23ff2e88`
   - `arrive` names an arrival point: a place's name in lower case with
     hyphens. Missing or unknown means the default. A link with only this
-    makes any spot shareable; the visitor still sees the title card.
+    makes any spot shareable.
   - `from` is the host the visitor walked from. Its presence means "came
-    through a portal", and the site skips its title card.
+    through a portal".
   - `name` and `colour` are who the visitor was at the last site. They are
     carried this way only until there is sign-in (Milestone 4), because
     browsers keep what a site remembers separate for each site.
@@ -207,8 +217,7 @@ How it behaves:
   is described to it with the appearance `{name: "Denizen 21", number: 21,
   colour}`, the number and colour drawn by the server at that person's
   hello. Every `say` reaches it with the text `…`. The page opens its
-  socket on the title card and says hello when the visitor joins in. Going
-  back to the title drops the connection and opens a fresh one.
+  socket as soon as it is ready and says hello when the visitor joins in.
 - Saying hello makes a watcher a denizen. `welcome` lists everyone as they
   really are; the client forgets the figures it was shown as a watcher.
 - Denizens get `watchers` whenever the count changes. A place holds 150
@@ -380,6 +389,7 @@ below on what each milestone was checked with are from when it was built.
   the early web. The conventions and the reference kit are the only pull
   toward consistency.
 - The web platform requires a user gesture before audio, fullscreen or
-  pointer lock, and it does not carry across a navigation. Every arrival
-  therefore needs a tap; the scenes' title cards are where that tap lives.
+  pointer lock, and it does not carry across a navigation. So a visitor
+  who had the mouse held, sound on or the page full screen has to ask
+  again after a portal. Walking needs none of them (decision 20).
   (Documented browser behaviour; not re-tested for this note.)

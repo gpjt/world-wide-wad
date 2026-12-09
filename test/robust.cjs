@@ -14,7 +14,7 @@ const { scene: sceneNamed, launch, serve, watch, checker } = require('./scenes.c
   await page.addInitScript(([flag, cfg]) => { window[flag] = cfg; }, [scene.flag, Object.assign({ manual: false }, scene.quick)]);
   await page.goto(scene.origin + 'index.html');
   await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
-  await page.click('#enter'); await page.waitForTimeout(1500);
+  await page.waitForTimeout(1500);
   const sizes = () => page.evaluate(() => ({ canvas: [__dbg.renderer.domElement.width, __dbg.renderer.domElement.height], rt: __dbg.composer ? [__dbg.composer.renderTarget1.width, __dbg.composer.renderTarget1.height, __dbg.composer.renderTarget1.samples] : null, fov: +__dbg.camera.fov.toFixed(1), bloom: __dbg.bloom && __dbg.bloom.enabled, mem: __dbg.renderer.info.memory }));
   const start = await sizes(); console.log('start', JSON.stringify(start));
   const steps = [];
@@ -37,10 +37,6 @@ const { scene: sceneNamed, launch, serve, watch, checker } = require('./scenes.c
   check('the sound button turns sound on', sound === 'Sound on', sound);
   check('a Places entry moves the visitor', Math.hypot(at[0] - before[0], at[1] - before[1]) > 5, { before, at });
   await page.screenshot({ path: path.join(scene.shots, 'r02-resized.jpg'), type: 'jpeg', quality: 85 });
-  await page.click('#placesBtn'); await page.click('#places button.alt'); await page.waitForTimeout(1500);
-  const mode = await page.evaluate(() => document.body.dataset.mode); z = await sizes();
-  console.log('mode after "Back to the title":', mode, JSON.stringify(z));
-  check('"Back to the title" returns to the title card', mode === 'intro', mode);
   await page.waitForTimeout(4000);
   const mem = await page.evaluate(() => __dbg.renderer.info.memory); console.log('end mem', JSON.stringify(mem));
   check('no geometry or texture growth over the run', mem.geometries <= start.mem.geometries && mem.textures <= start.mem.textures, { start: start.mem, end: mem });

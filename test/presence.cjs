@@ -52,7 +52,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const desk = await visitor('desktop', { viewport: { width: 1024, height: 576 } });
   const phone = await visitor('phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: AT.phoneDensity });
 
-  console.log('--- the title card');
+  console.log('--- loading');
   check('desktop: a server answered, and nothing asks for a name yet', (await until(desk, 'document.body.dataset.net === "watch"')) && (await desk.evaluate(() => document.getElementById('who').hidden)));
   check('phone: a server answered, and nothing asks for a name yet', (await until(phone, 'document.body.dataset.net === "watch"')) && (await phone.evaluate(() => document.getElementById('who').hidden)));
   const arrivals = JSON.parse(fs.readFileSync(path.join(REPO, PLACE), 'utf8')).arrivals;
@@ -63,7 +63,6 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   console.log('--- watching');
   // What a watcher's page shows: the buttons by the chat, and whether the panel that asks for a name is up.
   const shown = (page, sel) => page.evaluate((sel) => { const el = document.querySelector(sel); return !!el && el.getClientRects().length > 0; }, sel);
-  await desk.click('#enter'); await phone.tap('#enter');
   check('both walk in as watchers', (await until(desk, 'document.body.dataset.mode === "walk"')) && (await until(phone, 'document.body.dataset.mode === "walk"')) && (await see(desk)).net === 'watch' && (await see(phone)).net === 'watch');
   check('a watcher is offered Join in, and no Chat button', (await shown(desk, '#chat .wwwad-join')) && !(await shown(desk, '#chat .wwwad-button')) && !(await shown(desk, '#who')));
   check('two watchers do not see each other', (await see(desk)).others.length === 0 && (await see(phone)).others.length === 0);
@@ -183,13 +182,13 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('phone sees the desktop there: the server allowed the jump', await until(phone, `(() => { const t = __dbg.visitors()[0].target; return Math.hypot(t[0] - ${d.me[0]}, t[2] - ${d.me[1]}) < 0.1; })()`), (await see(phone)).others);
 
   console.log('--- leaving and coming back');
-  await desk.click('#placesBtn'); await desk.click('#places button.alt');
+  await desk.reload(); await desk.waitForFunction('window.__ready === true', null, { timeout: 120000 });      // the only way to stop being a denizen, for now
   check('phone sees the desktop leave', await until(phone, '__dbg.visitors().length === 0 && __dbg.net.drawn === 0 && document.querySelectorAll("#labels .wwwad-tag").length === 0'));
   check('phone is told who left', (await see(phone)).lines.includes('Ada left'), (await see(phone)).lines);
   d = await see(desk);
-  check('desktop is back at the title, with no chat', d.mode === 'intro' && !d.chatShown, d);
-  await desk.click('#enter');
-  check('desktop walks in again and the phone sees her', await until(phone, '__dbg.visitors().length === 1 && __dbg.visitors()[0].name === "Ada"'));
+  check('desktop is a watcher again after reloading, with her name kept in the box', (await until(desk, 'document.body.dataset.net === "watch"')) && d.mode === 'walk' && (await desk.evaluate(() => document.getElementById('name').value)) === 'Ada', d);
+  await desk.click('#chat .wwwad-join'); await desk.press('#name', 'Enter');
+  check('desktop joins in again and the phone sees her', await until(phone, '__dbg.visitors().length === 1 && __dbg.visitors()[0].name === "Ada"'));
   check('desktop sees the phone again', await until(desk, '__dbg.visitors().length === 1'));
 
   console.log('--- the server goes away');

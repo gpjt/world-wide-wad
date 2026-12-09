@@ -11,9 +11,9 @@
 //   arrive   the arrival point to appear at: the name of one of the site's
 //            places in lower case with hyphens ("fountain-garden"). Missing or
 //            unknown means the site's default. A link with only this is a way
-//            to share a spot; the visitor still gets the site's title card.
+//            to share a spot.
 //   from     the host the visitor walked from. Its presence is what says "this
-//            visitor came through a portal": the site skips its title card.
+//            visitor came through a portal".
 //   name, colour   who they were at the last site, so they need not say again.
 //
 // All of it is untrusted: anyone can type a link. wwwadArrival() cleans every

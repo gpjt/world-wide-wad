@@ -18,13 +18,12 @@ const walker = wwwadWalk({
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: 40, yaw: 0 },
   ground: (x, z, y) => groundAt(x, z, y),
   refuse: (x, z) => { const out = x * x + z * z; return out > EDGE * EDGE && out > P.x * P.x + P.z * P.z; },       // far out in the fog there is no going further, only back
-  places: PLACES, overview: 'Overview from the fog',
-  elements: { enter: $('enter'), placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
+  places: PLACES,
+  elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
   alsoButtons: [$('soundBtn')],
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
-  onIntro() { net.leave(); },
-  onMode() { resize(); },                                   // the title and the walk have different fields of view
+  onMode() { resize(); },                                   // the overview and the walk have different fields of view
 });
 const { P, keys, placeAt, tryMove, resolve, goTo, closePlaces } = walker;
 function groundAt(x, z, y) {                             // highest ground or floor underfoot that a step could reach: on the barrow that is the mound, inside it the passage floor
@@ -77,7 +76,7 @@ function update(dt) {
   for (const fn of animated) fn(clock, dt);
   soundFollows();
 
-  if (walker.mode === 'intro') {                                  // a slow walk round the henge at the edge of sight, looking in
+  if (walker.mode === 'intro') {                                  // an overview nobody reaches by walking: the test hooks use it, to remake the picture in another scene's portal. a slow walk round the henge at the edge of sight, looking in
     const a = REDUCED ? 0.5 : clock * 0.028 + 0.5, far = camera.aspect >= 1.2 ? 33 : 40;
     camera.position.set(Math.sin(a) * far, HY + 3.2 + Math.sin(a * 0.7) * 0.8, Math.cos(a) * far);
     camera.lookAt(0, HY + (camera.aspect >= 1.2 ? 4.2 : 2), 0);
@@ -124,8 +123,9 @@ async function main() {
     l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap';
     document.head.appendChild(l);
   }
-  const status = $('status'), pause = () => new Promise((r) => (TEST ? r() : requestAnimationFrame(() => setTimeout(r, 0))));
-  const stage = async (label, fn) => { status.textContent = label; await pause(); fn(); };
+  window.__boot('three.js loaded, WebGL context ok');
+  const pause = () => new Promise((r) => (TEST ? r() : requestAnimationFrame(() => setTimeout(r, 0))));
+  const stage = async (label, fn) => { window.__boot(label.toLowerCase() + ' ...'); await pause(); fn(); };
   resize();
   await stage('Quarrying', () => { buildTextures(); buildMaterials(); });
   await stage('Letting the grass grow', () => { buildTerrain(); buildSky(); });
@@ -136,12 +136,11 @@ async function main() {
   $('soundBtn').addEventListener('click', toggleSound); walker.bind(); net.bind();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-  document.body.dataset.ready = '1'; walker.setMode('intro');
-  status.textContent = ''; $('enter').disabled = false;
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (client/wwwad-links.js)
   walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
   net.arrive(arrival);
-  if (arrival.from) { goTo(walker.startPlace); canvas.focus({ preventScroll: true }); }       // they walked here through a portal: no title card, straight in
+  window.__boot('ready'); document.body.dataset.ready = '1';
+  walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card (decision 20 in the design note)
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame_(t); });

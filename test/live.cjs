@@ -14,14 +14,13 @@ const { sceneArg, launch, serve, watch, checker } = require('./scenes.cjs');
   await page.addInitScript(([flag, cfg]) => { window[flag] = cfg; }, [scene.flag, Object.assign({ manual: false }, scene.quick, JSON.parse(scene.rest[1] || '{}'))]);
   await page.goto(scene.origin + 'index.html');
   await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
-  const state = () => page.evaluate(() => ({ t: +performance.now().toFixed(0), mode: document.body.dataset.mode, x: +__dbg.P.x.toFixed(2), z: +__dbg.P.z.toFixed(2), yaw: +(__dbg.P.yaw * 180 / Math.PI).toFixed(1), pitch: +(__dbg.P.pitch * 180 / Math.PI).toFixed(1), hint: document.getElementById('hint').className, enterDisabled: document.getElementById('enter').disabled }));
+  const state = () => page.evaluate(() => ({ t: +performance.now().toFixed(0), mode: document.body.dataset.mode, x: +__dbg.P.x.toFixed(2), z: +__dbg.P.z.toFixed(2), yaw: +(__dbg.P.yaw * 180 / Math.PI).toFixed(1), pitch: +(__dbg.P.pitch * 180 / Math.PI).toFixed(1), hint: document.getElementById('hint').className }));
   let s = await state(), prev; console.log('after load', JSON.stringify(s));
-  check('loads to the title card with Enter usable', s.mode === 'intro' && s.enterDisabled === false, s);
+  check('loads straight into walking, with no title card', s.mode === 'walk' && !(await page.evaluate(() => !!document.getElementById('enter') || !!document.getElementById('intro'))), s);
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: path.join(scene.shots, touch ? 'live_touch_intro.jpg' : 'live_intro.jpg'), type: 'jpeg', quality: 85 });
-  if (touch) await page.tap('#enter'); else await page.click('#enter');
+  await page.screenshot({ path: path.join(scene.shots, touch ? 'live_touch_start.jpg' : 'live_start.jpg'), type: 'jpeg', quality: 85 });
   await page.waitForTimeout(1200);
-  s = await state(); console.log('after enter', JSON.stringify(s));
+  s = await state(); console.log('after a moment', JSON.stringify(s));
   check('Enter starts walk mode', s.mode === 'walk', s);
   if (!touch) {
     await page.keyboard.down('KeyW'); await page.waitForTimeout(2500); await page.keyboard.up('KeyW');

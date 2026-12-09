@@ -19,12 +19,11 @@ const walker = wwwadWalk({
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: -2, yaw: PI },
   ground: (x, z, y) => groundAt(x, z, y),
   refuse: (x, z, g) => g < 0.12,                           // no wading into the lake
-  places: PLACES, overview: 'Overview from the lake',
-  elements: { enter: $('enter'), placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
+  places: PLACES,
+  elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
-  onIntro() { net.leave(); },
-  onMode() { resize(); },                                   // the title and the walk have different fields of view
+  onMode() { resize(); },                                   // the overview and the walk have different fields of view
 });
 const { P, keys, placeAt, tryMove, resolve, goTo, closePlaces } = walker;
 function groundAt(x, z, y) {                             // highest floor underfoot that a step could reach; where there is no floor, the land
@@ -49,7 +48,7 @@ function update(dt) {
   T.jet.offset.y = (clock * 0.9) % 1;
   for (const fn of animated) fn(clock, dt);
 
-  if (walker.mode === 'intro') {                                  // slow lateral drift over the water, looking back at the palace
+  if (walker.mode === 'intro') {                                  // an overview nobody reaches by walking: the test hooks use it, to remake the picture in another scene's portal. slow lateral drift over the water, looking back at the palace
     const a = REDUCED ? 0.35 : clock * 0.035 + 0.35;
     camera.position.set(Math.sin(a) * 62, 11 + Math.sin(a * 0.7) * 2, 118 + Math.cos(a) * 12);
     camera.lookAt(Math.sin(a) * 8, camera.aspect >= 1.2 ? 12.5 : 3, -8);
@@ -95,8 +94,9 @@ async function main() {
     l.href = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Figtree:wght@400;600&display=swap';
     document.head.appendChild(l);
   }
-  const status = $('status'), pause = () => new Promise((r) => (TEST ? r() : requestAnimationFrame(() => setTimeout(r, 0))));
-  const stage = async (label, fn) => { status.textContent = label; await pause(); fn(); };
+  window.__boot('three.js loaded, WebGL context ok');
+  const pause = () => new Promise((r) => (TEST ? r() : requestAnimationFrame(() => setTimeout(r, 0))));
+  const stage = async (label, fn) => { window.__boot(label.toLowerCase() + ' ...'); await pause(); fn(); };
   resize();
   await stage('Mixing plaster and stone', () => { buildTextures(); buildMaterials(); });
   await stage('Raising the mountains', () => { buildTerrain(); buildVillages(); });
@@ -109,12 +109,11 @@ async function main() {
   walker.bind(); net.bind();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-  document.body.dataset.ready = '1'; walker.setMode('intro');
-  status.textContent = ''; $('enter').disabled = false;
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (client/wwwad-links.js)
   walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
   net.arrive(arrival);
-  if (arrival.from) { goTo(walker.startPlace); canvas.focus({ preventScroll: true }); }       // they walked here through a portal: no title card, straight in
+  window.__boot('ready'); document.body.dataset.ready = '1';
+  walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card (decision 20 in the design note)
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame_(t); });

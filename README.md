@@ -39,8 +39,8 @@ To walk Amagasa Street with other people, install
 npm run serve
 ```
 
-Then open http://127.0.0.1:8765/ in two browser windows, give each a name,
-and step in. The same command serves the palace on port 8766 and the moor
+Then open http://127.0.0.1:8765/ in two browser windows. Each starts as a
+watcher; press Join in and give a name to be seen and to chat. The same command serves the palace on port 8766 and the moor
 on 8767, as separate sites; the gate at the end of the street's catwalk
 leads to the palace, and the far end of its drinking alley to the moor.
 

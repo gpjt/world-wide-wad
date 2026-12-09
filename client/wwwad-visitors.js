@@ -177,7 +177,7 @@ function wwwadVisitors(o) {
   };
 
   net.bind = () => {
-    // the name box and the colours on the title card
+    // the name box and the colours, in the panel that Join in opens
     const box = o.nameBox, row = o.swatchRow;
     box.value = wwwadCleanText(remember('wwwad.name') || '', WWWAD_NAME_LENGTH);
     const kept = remember('wwwad.colour'); net.colour = wwwadCleanColour(kept, 'none') !== 'none' ? wwwadCleanColour(kept) : swatches[Math.floor(Math.random() * swatches.length)];

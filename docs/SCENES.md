@@ -52,8 +52,15 @@ build puts into the page: `portal-<place>.jpg` in each scene's `src`
   gives the shared code its places and its rule for what the ground is:
   floors only on the street; floors over land, but not the lake, at the
   palace; land everywhere and floors under the barrow on the moor.
-- **A title card** with an Enter button. Pointer lock and audio start only
-  from click handlers.
+- **A boot log and no title card** (decision 20 in the design note). While
+  the scene is made the page is black with green monospaced lines, one
+  per step, each with the seconds since the page opened; `window.__boot`
+  adds a line. When the scene is ready the log fades and the visitor is
+  walking at the first place, or the one the link names. Pointer lock
+  starts on the first click in the view and sound from its button, both
+  click handlers. Each scene still has an overview camera (`walker.mode
+  === 'intro'`), reached only by the test hooks, which use it to remake
+  the pictures in the other scenes' portals.
 - **Debug hooks.** When the test flag is set the page exposes `window.__dbg`
   (move the camera, walk a route, read stats) and `window.__ready`.
 
@@ -186,8 +193,8 @@ opens a WebSocket there. What follows depends on whether anything answers.
   beside the chat lines opens a panel with a name box and six colours
   (for an umbrella on the street, a parasol at the palace, a lantern on
   the moor). Joining sends `hello` and makes them a denizen, with a Chat
-  button and, when there are any, the number of watchers beside it. Going
-  back to the title leaves; walking in again rejoins without asking.
+  button and, when there are any, the number of watchers beside it.
+  Reloading the page makes them a watcher again, with the name kept.
   The panel is each page's `#who` element, which the shared code moves
   into the chat box.
 
@@ -261,7 +268,7 @@ folder `scenes/<name>/test/` holds only its walking routes.
 
 `fail.cjs` checks what a page says when three.js does not arrive or there
 is no WebGL: each scene must say that the 3D view could not start, and
-why, and keep its Enter button disabled.
+why, on the boot log, and leave the log up.
 
 `test/presence.cjs` starts the Python server, which serves the built street,
 and opens it in two browsers: one desktop-sized with keyboard and mouse,

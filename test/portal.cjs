@@ -39,7 +39,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
 
   // --- walking from the street to the palace ---
   await fresh(street.http);
-  await page.click('#enter'); await until('document.body.dataset.mode === "walk"');
+  await until('document.body.dataset.mode === "walk"');
   check('the street offers a watcher a way to join in', await until('document.body.dataset.net === "watch" && !document.querySelector("#chat .wwwad-join").hidden'));
   await page.click('#chat .wwwad-join'); await page.fill('#name', 'Ada'); await page.click('#swatches button:nth-child(2)'); await page.click('#who .wwwad-go');
   check('and she joins in as Ada', await until('document.body.dataset.net === "on"'));
@@ -66,7 +66,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
     await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_arrived.jpg'), type: 'jpeg', quality: 88 });
     await page.goBack(); await ready(); await page.waitForTimeout(800);
     const back = await where();
-    check('the Back button returns to the street, and it is usable', back.port === String(street.port) && !back.faded && (back.mode === 'intro' || back.mode === 'walk'), back);
+    check('the Back button returns to the street, and it is usable', back.port === String(street.port) && !back.faded && back.mode === 'walk', back);
   }
 
   // --- and walking back, through the archway under the palace's stairs ---
@@ -122,11 +122,9 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   // --- what a site does with the link that brought the visitor ---
   await fresh(palace.http + '#arrive=quay');
   let p = await where();
-  check('a link that only names a spot still shows the title card', p.mode === 'intro', p);
-  await page.click('#enter'); await until('document.body.dataset.mode === "walk"'); p = await where();
-  check('and Enter then goes to that spot', near(p.me, [-1.5, 46.8], 1.3) && p.hash === '#arrive=quay', p);
+  check('a link that only names a spot starts the visitor walking at that spot', p.mode === 'walk' && near(p.me, [-1.5, 46.8], 1.3) && p.hash === '#arrive=quay', p);
   await fresh(palace.http + '#arrive=the-moon');
-  await page.click('#enter'); await until('document.body.dataset.mode === "walk"'); p = await where();
+  p = await where();
   check('an unknown spot falls back to the default', near(p.me, [0, 3.5], 1.3), p);
 
   await fresh(street.http + '#arrive=catwalk&from=somewhere.example');
