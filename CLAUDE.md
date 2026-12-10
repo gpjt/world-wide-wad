@@ -45,14 +45,17 @@ decided, what is deliberately out of scope, and what is still open.
 - `sites.json` and `scripts/sites.mjs`: where each site is, written into
   the pages at build time for the portals. The default is three ports of
   one machine; `WWWAD_SITES=deploy/sites.json npm run build` builds for
-  the deployed addresses. `deploy/` and `docs/DEPLOY.md` are the plan for
-  deploying, not yet carried out.
+  the deployed addresses. `deploy/` and `docs/DEPLOY.md` are how the
+  sites are deployed, at `amagasa.gpjt.dev`, `palazzo.gpjt.dev` and
+  `hainmoor.gpjt.dev` (Giles did it on 10 December 2026).
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
   served as its own site, with a portal each way. Milestone 3 (Hainmoor,
   then the refactor into shared libraries) is built. The tests run in
   headless Chromium only. Giles has tried chat, seeing other sessions and
   walking between sites himself, from desktop Chrome and Brave on his phone
-  (8 December 2026): a sanity check, not exhaustive, and not yet two people.
+  (8 December 2026): a sanity check, not exhaustive. The first other
+  person, a friend, joined on the deployed sites on 10 December 2026 and
+  Giles showed him round.
 - `walk/wwwad-walk.js`: the shared walking library: the body and its
   collisions, input, the Places menu and the controls round the view. No
   network, no three.js. A scene gives it colliders, floors, its ground

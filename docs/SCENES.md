@@ -325,8 +325,11 @@ works; it says nothing about speed on a real GPU.
   sessions in desktop Chrome and one in Brave on his phone, each with its
   own name and colour: chat, seeing the other sessions and walking
   between sites worked, and the chat box sat above the phone's on-screen
-  keyboard. Not yet tried: two people, any browser not built on Chromium,
-  and more than two visitors in a browser test at once.
+  keyboard. On 10 December 2026 the first other person, a friend, joined
+  on the deployed sites and Giles showed him round; his device and
+  browser are not recorded. Not yet tried, as far as is known: any
+  browser not built on Chromium, and more than two visitors in a browser
+  test at once.
 - Hainmoor (8 December 2026) is shown by test in headless Chromium only:
   it loads at desktop and phone sizes, its routes behave as their labels
   say, both portals take their links, and two browsers see each other. Its

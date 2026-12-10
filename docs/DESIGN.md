@@ -206,7 +206,7 @@ and they find each other on the other side.
     documentation: check it when building.)
 
 22. **Hosting: one VM, three processes, behind nginx** (decided 10
-    December 2026; not yet carried out). The sites are
+    December 2026, and carried out by Giles the same day). The sites are
     `amagasa.gpjt.dev`, `palazzo.gpjt.dev` and
     `hainmoor.gpjt.dev`. A front nginx on Giles's Proxmox host ends
     TLS; an nginx on one VM passes each site to its own server process,
@@ -386,7 +386,8 @@ below on what each milestone was checked with are from when it was built.
    2026. Two browser windows see each other move and can talk. No sign-in
    yet; run it locally with `npm run serve`. `test/presence.cjs` drives a
    desktop page and a phone page against the real server and asserts that
-   each sees the other. Not yet tried by two people on real devices.
+   each sees the other. First tried by two people on 10 December 2026, on
+   the deployed sites: a friend joined and Giles showed him round.
 2. **The palace as a second site, with a portal each way.** Served from a
    different origin, even if only a different port or subdomain, so that the
    "everything stops at the door" behaviour is real. Arrival points work.
