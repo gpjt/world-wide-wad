@@ -330,6 +330,13 @@ works; it says nothing about speed on a real GPU.
   browser are not recorded. Not yet tried, as far as is known: any
   browser not built on Chromium, and more than two visitors in a browser
   test at once.
+- iPhones (10 December 2026): a friend found that a downward drag on the
+  view was taken by the browser as a gesture of its own, so she could not
+  walk backwards. The walking library now refuses touch events on the
+  view to the browser, and the pages turn off overscroll. A test shows the
+  events are refused in headless Chromium; whether that cures it on an
+  iPhone is not yet known, because nothing here can run iOS. Which
+  browser she used, and how she opened the page, is not recorded.
 - Hainmoor (8 December 2026) is shown by test in headless Chromium only:
   it loads at desktop and phone sizes, its routes behave as their labels
   say, both portals take their links, and two browsers see each other. Its

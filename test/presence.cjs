@@ -134,6 +134,11 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const hostile = await desk.evaluate(() => ({ xss: window.__xss, tags: document.querySelectorAll('#labels img, #chat .wwwad-log img, #labels script, #chat .wwwad-log script').length, label: document.querySelector('#labels .wwwad-name').textContent }));
   check('the name is shown as text, cut to 24 characters, and nothing in it ran', hostile.xss === undefined && hostile.tags === 0 && hostile.label === HOSTILE_NAME.slice(0, 24), hostile);
 
+  check('phone: a drag on the view is refused to the browser, so that a downward drag cannot become its gesture', await phone.evaluate(() => ['touchstart', 'touchmove'].every((type) => {
+    const e = new TouchEvent(type, { cancelable: true, bubbles: true }); document.getElementById('view').dispatchEvent(e); return e.defaultPrevented;
+  })));
+  check('phone: and one on a button is not', await phone.evaluate(() => { const e = new TouchEvent('touchstart', { cancelable: true, bubbles: true }); document.querySelector('#chat .wwwad-button').dispatchEvent(e); return !e.defaultPrevented; }));
+
   console.log('--- moving');
   await desk.keyboard.down('KeyW'); await desk.waitForTimeout(3000); await desk.keyboard.up('KeyW'); await desk.waitForTimeout(1500);
   const d2 = await see(desk); p = await see(phone);
