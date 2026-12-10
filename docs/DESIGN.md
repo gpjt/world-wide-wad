@@ -249,8 +249,9 @@ and they find each other on the other side.
   - `from` is the host the visitor walked from. Its presence means "came
     through a portal".
   - `name` and `colour` are who the visitor was at the last site. They are
-    carried this way only until there is sign-in (Milestone 4), because
-    browsers keep what a site remembers separate for each site.
+    carried this way because browsers keep what a site remembers separate
+    for each site. Sign-in (Milestone 4) did not replace this: it is per
+    site too, and says who may join in, not what they are called.
   All of it is untrusted, since anyone can type a link; the arriving site
   cleans every field. After reading it the site removes everything but
   `arrive` from the address bar.
@@ -424,28 +425,55 @@ below on what each milestone was checked with are from when it was built.
    copy of each in `test/`, taking a scene's name), then walking (done:
    `walk/wwwad-walk.js`). The refactor was finished on 8 December 2026,
    checked in headless Chromium only.
-4. **Sign-in and limits**, then deploy somewhere friends can reach.
+4. **Sign-in and limits**, then deploy somewhere friends can reach. Done,
+   10 December 2026.
    Begun on 8 December 2026 with watchers and denizens (decision 19):
    built in the server, the client and all three scenes, with joining in
    standing in for sign-in. Shown by test in headless Chromium, and tried
    by Giles with two desktop windows and his phone on the same day. Then
    Google sign-in with a list of allowed emails (decision 21), built on 9
    December 2026, tested against a stand-in for Google and tried by Giles
-   with the real one on a development server. Still to do: limits per
-   address, removing someone who
-   is present, and deploying.
+   with the real one on a development server. Deployed by Giles on 10
+   December 2026 (decision 22), where two friends tried it the same day,
+   one of them on an iPhone. Two things first listed here were left out
+   on purpose (Giles, 10 December 2026) and are under "Someday, maybe":
+   limits per address, and removing someone who is present.
 5. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
 6. Later, in no fixed order: proximity chat, voice, richer appearance,
    remembering where you were, a list of who is where.
 
+## Someday, maybe
+
+Things thought about and put off. None is planned; each says what would
+make it worth doing.
+
+- **Limits per address.** Nothing stops one address opening many
+  connections. Only people on the list can join in, so the exposure is
+  strangers filling a place's 150 watcher slots. The servers see every
+  visitor as `127.0.0.1` behind nginx, so a limit in the server would mean
+  trusting `X-Forwarded-For` from the proxy. The cheap answer, if it is
+  ever needed, is `limit_conn` in the front nginx, with no code at all.
+- **Admins.** Some denizens of a site could be its admins, able to boot
+  someone who is present and to ban them. This is where removing someone
+  belongs: it was not built on the list of allowed emails because that
+  list is a stopgap, to be replaced by invite links that store who has
+  signed up (decision 21). Until then, taking someone off the list keeps
+  them out from their next visit. Worth doing when the people let in are
+  no longer all friends of Giles's.
+- **The server on an ASGI framework**, measured against the plain
+  `websockets` one (decision 22).
+
 ## Security and abuse (first version)
 
 - Display names and chat are untrusted. Escape on output everywhere; cap
   length; strip control characters.
 - Rate-limit per connection and per account.
-- The site owner needs a way to remove someone and keep them out.
+- The site owner needs a way to remove someone and keep them out. For
+  now, taking them off the list of allowed emails keeps them out from
+  their next visit; booting and banning by admins is under "Someday,
+  maybe".
 - A portal is a link to somewhere else chosen by the site owner. Only allow
   `https:` targets, and show the destination.
 - Sign-in sessions and any cookies are per site. Use `Secure`, `HttpOnly`,
@@ -464,7 +492,7 @@ below on what each milestone was checked with are from when it was built.
   45 m. Simple, and it helps people find each other; is it wanted?
 - **Watchers (decision 19).** The choices listed at the end of that
   decision. And the limits: 150 watchers and 50 denizens a place are
-  guesses, there is no limit per address yet, and while watchers are at
+  guesses, there is no limit per address (see "Someday, maybe"), and while watchers are at
   their limit nobody new can join in, since everyone starts as one.
 - **Whether the repo is public.**
 

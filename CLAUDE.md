@@ -50,7 +50,9 @@ decided, what is deliberately out of scope, and what is still open.
   `hainmoor.gpjt.dev` (Giles did it on 10 December 2026).
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
   served as its own site, with a portal each way. Milestone 3 (Hainmoor,
-  then the refactor into shared libraries) is built. The tests run in
+  then the refactor into shared libraries) is built. Milestone 4 (sign-in
+  and deploying) is done; next is milestone 5, a bot. Things put off are
+  under "Someday, maybe" in the design note. The tests run in
   headless Chromium only. Giles has tried chat, seeing other sessions and
   walking between sites himself, from desktop Chrome and Brave on his phone
   (8 December 2026): a sanity check, not exhaustive. The first other

@@ -334,9 +334,9 @@ works; it says nothing about speed on a real GPU.
   view was taken by the browser as a gesture of its own, so she could not
   walk backwards. The walking library now refuses touch events on the
   view to the browser, and the pages turn off overscroll. A test shows the
-  events are refused in headless Chromium; whether that cures it on an
-  iPhone is not yet known, because nothing here can run iOS. Which
-  browser she used, and how she opened the page, is not recorded.
+  events are refused in headless Chromium, and she confirmed the same day
+  that it cured it on her iPhone. Nothing here can run iOS, so her phone
+  is the only check there is. Which browser she used is not recorded.
 - Hainmoor (8 December 2026) is shown by test in headless Chromium only:
   it loads at desktop and phone sizes, its routes behave as their labels
   say, both portals take their links, and two browsers see each other. Its
