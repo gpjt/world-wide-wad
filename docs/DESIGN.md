@@ -192,7 +192,7 @@ and they find each other on the other side.
       button beside Chat, which reopens the panel to change name or
       colour, or to sign out and be a watcher again. A denizen who walks through a portal into a site
       where they have not signed in arrives a watcher. Bots will need a
-      way to sign in that is not a browser; that is for Milestone 5.
+      way to sign in that is not a browser; that is for the bot's milestone (6).
     - Later, not now: invite links that let someone sign themselves up,
       with Google's unchanging account id (`sub`) stored in a database,
       and bans keyed on it.
@@ -218,6 +218,48 @@ and they find each other on the other side.
     steps are in `docs/DEPLOY.md`. Far later: measure the server against
     an ASGI framework, to see whether handing it the network side is
     faster.
+
+23. **A core that other people can build on, found by building a fourth
+    scene** (decided 10 December 2026; nothing built yet). A friend wants
+    to build a site of his own, hosted by him, with an agent as Giles
+    does. That needs the shared code somewhere he can depend on. The plan:
+    - Two new repositories: `wwwad-core` (the name is tentative) and one
+      for a new scene, called X until Giles has decided what it is. X
+      depends on core. How it depends is not settled; the proposal is git
+      dependencies pinned to tags (npm for the JavaScript, `uv` for the
+      server), with no package registry.
+    - **Moved to core whole, at the start**: the server, with its tests,
+      the sign-in guide and the deploy files, and `client/wwwad.js`.
+      Their shape does not depend on a scene, X needs all of both from
+      its first day, and someone hosting their own site needs the server
+      complete.
+    - **Copied and adapted into core as X asks for it**: everything that
+      touches a scene. Visitors, portal links, the chat box, walking, the
+      test tools, and the scaffolding that is still alike in each scene's
+      `90-player.js`. The three scenes all descend from the palace's
+      code, so these libraries fit one lineage; building X is how we find
+      out which of their assumptions are accidents. This is decision 16
+      carried on, not replaced: sites still own their rendering, and core
+      is a convenience, never a requirement. The protocol and the link
+      conventions remain the whole contract.
+    - X should be unlike the three scenes, in how one moves, what the
+      ground is or how people look. A fourth scene from the same mould
+      would only confirm what we have.
+    - While scene-facing code exists both here and in core, fixes go to
+      core, and come back here only when the deployed sites need them.
+    - When X is good, it is released with portals from the existing
+      scenes. Then the three scenes are brought over to core and deployed
+      in place of today's. That port is the real test of core's shape,
+      and the scenes' own tests are its safety net. Whether they then
+      live in three repositories or one is open.
+    - A plain template scene, a white box that walks, shows visitors, has
+      a portal and passes its tests, may come out of X at the end, as
+      what someone else's agent starts from. Not decided.
+    What hosting by someone else asks of core: he must be able to read
+    it; each site must list its own portals, since his site and ours are
+    not built together (today the addresses are one file of three,
+    decision 22); and he needs his own keys from Google and his own list
+    of allowed emails.
 
 ## Not in scope for now
 
@@ -438,10 +480,17 @@ below on what each milestone was checked with are from when it was built.
    one of them on an iPhone. Two things first listed here were left out
    on purpose (Giles, 10 December 2026) and are under "Someday, maybe":
    limits per address, and removing someone who is present.
-5. **A bot**: a headless client that stands somewhere and answers when
+5. **A core that others can build on, and a fourth scene** (decision
+   23). In order: `wwwad-core` with the server and the protocol client
+   moved in whole; a new scene, X, in a repository of its own, built on
+   core, with the scene-facing code copied and adapted into core as X
+   needs it; X released with portals from the three scenes; the three
+   scenes brought over to core and deployed in place of today's;
+   perhaps a template scene. Not begun: Giles is deciding what X is.
+6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
-6. Later, in no fixed order: proximity chat, voice, richer appearance,
+7. Later, in no fixed order: proximity chat, voice, richer appearance,
    remembering where you were, a list of who is where.
 
 ## Someday, maybe
@@ -494,7 +543,8 @@ make it worth doing.
   decision. And the limits: 150 watchers and 50 denizens a place are
   guesses, there is no limit per address (see "Someday, maybe"), and while watchers are at
   their limit nobody new can join in, since everyone starts as one.
-- **Whether the repo is public.**
+- **Whether the repos are public.** Core at least must be readable by
+  anyone who builds on it (decision 23): public, or shared with them.
 
 ## Known consequences of these choices
 
