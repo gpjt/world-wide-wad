@@ -52,8 +52,8 @@ decided, what is deliberately out of scope, and what is still open.
   served as its own site, with a portal each way. Milestone 3 (Hainmoor,
   then the refactor into shared libraries) is built. Milestone 4 (sign-in
   and deploying) is done; next is milestone 5: a core that other people
-  can build on, found by building a fourth scene in a repo of its own
-  (decision 23; not begun). The bot is milestone 6. Things put off are
+  can build on, found by building a fourth scene in a repo of its own:
+  Nerathis, a drowned city one swims through (decision 23; not begun). The bot is milestone 6. Things put off are
   under "Someday, maybe" in the design note. The tests run in
   headless Chromium only. Giles has tried chat, seeing other sessions and
   walking between sites himself, from desktop Chrome and Brave on his phone

@@ -224,7 +224,7 @@ and they find each other on the other side.
     to build a site of his own, hosted by him, with an agent as Giles
     does. That needs the shared code somewhere he can depend on. The plan:
     - Two new repositories: `wwwad-core` (the name is tentative) and one
-      for a new scene, called X until Giles has decided what it is. X
+      for a new scene, first called X and now named Nerathis (below). X
       depends on core. How it depends is not settled; the proposal is git
       dependencies pinned to tags (npm for the JavaScript, `uv` for the
       server), with no package registry.
@@ -245,6 +245,25 @@ and they find each other on the other side.
     - X should be unlike the three scenes, in how one moves, what the
       ground is or how people look. A fourth scene from the same mould
       would only confirm what we have.
+    - **X is Nerathis, a drowned city** (Giles, 10 December 2026). The
+      three scenes are walked: height is something the ground gives. In
+      Nerathis one swims, and height is the visitor's to choose. Sunlit
+      shallows in blue-green, the distance lost in the water as it is in
+      fog on Hainmoor; the seabed below and the surface above, which a
+      visitor can come up through. Visitors are sea creatures, not
+      people, and dolphins are the leaning, since they surface. A
+      visitor's colour is the colour of their eyes: to be tried and
+      looked at, since eyes are small and the colour is how people are
+      told apart at a distance. Steering keeps the looking the scenes
+      already have, with forward and back; there is no sidestep, which a
+      swimmer has little use for. What the stick's sideways push does
+      instead, if anything, is not settled. The city's layout is left to
+      Claude. Its portals in the other scenes: in the lake at the palace,
+      at the back of the game arcade on the street, and through one of
+      the lesser trilithons on Hainmoor (the great one already leads to
+      the palace). Known going in: the protocol carries which way a person
+      faces as a compass direction only, so a site that wants others to
+      be seen tilting up or down must work it out from how they move.
     - While scene-facing code exists both here and in core, fixes go to
       core, and come back here only when the deployed sites need them.
     - When X is good, it is released with portals from the existing
@@ -486,7 +505,8 @@ below on what each milestone was checked with are from when it was built.
    core, with the scene-facing code copied and adapted into core as X
    needs it; X released with portals from the three scenes; the three
    scenes brought over to core and deployed in place of today's;
-   perhaps a template scene. Not begun: Giles is deciding what X is.
+   perhaps a template scene. X is Nerathis, a drowned city one swims
+   through. Not begun.
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
