@@ -506,7 +506,13 @@ below on what each milestone was checked with are from when it was built.
    needs it; X released with portals from the three scenes; the three
    scenes brought over to core and deployed in place of today's;
    perhaps a template scene. X is Nerathis, a drowned city one swims
-   through. Not begun.
+   through. Begun on 10 December 2026: the server, `client/wwwad.js`,
+   their tests, the sign-in guide and the deploy files are in
+   `wwwad-core` with their history, and its tests pass there (98 server,
+   8 client). The protocol and the conventions were copied into its
+   `docs/PROTOCOL.md`. Not yet done: this repository still has its own
+   copies of all of it and does not depend on core; Nerathis is an empty
+   folder.
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
