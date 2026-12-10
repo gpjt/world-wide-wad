@@ -207,8 +207,8 @@ and they find each other on the other side.
 
 22. **Hosting: one VM, three processes, behind nginx** (decided 10
     December 2026; not yet carried out). The sites are
-    `amagasa.gilesthomas.com`, `palazzo.gilesthomas.com` and
-    `hainmoor.gilesthomas.com`. A front nginx on Giles's Proxmox host ends
+    `amagasa.gpjt.dev`, `palazzo.gpjt.dev` and
+    `hainmoor.gpjt.dev`. A front nginx on Giles's Proxmox host ends
     TLS; an nginx on one VM passes each site to its own server process,
     which listens on the VM alone and serves its page as well as its
     WebSocket and sign-in. Splitting the sites across machines later is a

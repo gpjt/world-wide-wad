@@ -39,7 +39,7 @@ test('a page built for deployment links its portals to the deployed sites, and t
   const page = () => fs.readFileSync(path.join(REPO, 'scenes/hainmoor/dist/index.html'), 'utf8');
   try {
     build({ WWWAD_SITES: 'deploy/sites.json' });
-    assert.ok(page().includes('const WWWAD_SITES = {"amagasa":"https://amagasa.gilesthomas.com/","palazzo":"https://palazzo.gilesthomas.com/","hainmoor":"https://hainmoor.gilesthomas.com/"};'));
+    assert.ok(page().includes('const WWWAD_SITES = {"amagasa":"https://amagasa.gpjt.dev/","palazzo":"https://palazzo.gpjt.dev/","hainmoor":"https://hainmoor.gpjt.dev/"};'));
   } finally { build({ WWWAD_SITES: '' }); }
   assert.ok(page().includes('const WWWAD_SITES = {"amagasa":":8765/","palazzo":":8766/","hainmoor":":8767/"};'));
 });
