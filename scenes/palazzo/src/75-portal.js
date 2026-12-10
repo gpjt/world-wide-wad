@@ -13,14 +13,13 @@
 // would (client/wwwad-links.js). The links are written once, here.
 // ===========================================================================
 
-// ":8765/" means "this host, port 8765": the sites served side by side on one machine, which is how they are run for now
-// (npm run serve). When a site has an address of its own, write that here instead.
+// Where each portal leads comes from WWWAD_SITES, written into the page when it is built (scripts/sites.mjs): the other sites' ports on this machine by default, their real addresses for the deployed build.
 const PORTAL_HREF = TEST && TEST.portalHref ? (typeof TEST.portalHref === 'string' ? { amagasa: TEST.portalHref } : TEST.portalHref) : {};
 const PORTAL = { x: 0, w: 1.3, h: 2.5, y: GY, face: 14.4, back: 12.8 };     // the street's door: 1.3 m by 2.5 m with a round head, in the back wall (z = 12.8) of an archway whose mouth is at z = 14.4
 const TEMPLE = { x: 28.3, z: 54.4, w: 1.3, h: 2.5, y: GY + 0.45 };          // the moor's door: the same size, free-standing at the centre of the tempietto, across the way in from the garden
 const PORTALS = [
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || ':8765/', arrive: 'catwalk', back: 'Amagasa door' },             // each arrives by the portal that leads back here
-  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || ':8767/', arrive: 'lariano-gate', back: 'Hainmoor door' },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'catwalk', back: 'Amagasa door' },             // each arrives by the portal that leads back here
+  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || WWWAD_SITES.hainmoor, arrive: 'lariano-gate', back: 'Hainmoor door' },
 ];
 
 const portalClock = { value: 0 };

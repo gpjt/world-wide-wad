@@ -41,7 +41,12 @@ decided, what is deliberately out of scope, and what is still open.
   `scenes.cjs` is what they share; `server.cjs` starts a server with
   sign-in set up against the stand-in for Google. A scene's
   own `test/` folder holds only its route files.
-- `scripts/serve.cjs`: runs both sites locally, one server process each.
+- `scripts/serve.cjs`: runs the three sites locally, one server process each.
+- `sites.json` and `scripts/sites.mjs`: where each site is, written into
+  the pages at build time for the portals. The default is three ports of
+  one machine; `WWWAD_SITES=deploy/sites.json npm run build` builds for
+  the deployed addresses. `deploy/` and `docs/DEPLOY.md` are the plan for
+  deploying, not yet carried out.
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
   served as its own site, with a portal each way. Milestone 3 (Hainmoor,
   then the refactor into shared libraries) is built. The tests run in

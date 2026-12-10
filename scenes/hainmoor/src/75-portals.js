@@ -10,12 +10,11 @@
 // would (client/wwwad-links.js). The links are written once, here.
 // ===========================================================================
 
-// ":8766/" means "this host, port 8766": the sites served side by side on one machine, which is how they are run for now
-// (npm run serve). When a site has an address of its own, write that here instead.
+// Where each portal leads comes from WWWAD_SITES, written into the page when it is built (scripts/sites.mjs): the other sites' ports on this machine by default, their real addresses for the deployed build.
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
-  { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || ':8766/', arrive: 'hainmoor-door', back: 'Lariano gate' },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || ':8765/', arrive: 'hainmoor-gate', back: 'Barrow chamber' },
+  { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || WWWAD_SITES.palazzo, arrive: 'hainmoor-door', back: 'Lariano gate' },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'hainmoor-gate', back: 'Barrow chamber' },
 ];
 const GATE = { x: 0, z: -HENGE.inner, w: HENGE.gate.w, h: HENGE.gate.top };            // the arch of the great trilithon
 const DOOR = { x: BARROW.end + 0.12, z: BARROW.cz, w: 1.5, h: 2.15 };                   // the doorway in the chamber's end wall

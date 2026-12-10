@@ -12,9 +12,10 @@
     "serve": "npm run build && node scripts/serve.cjs",
     "test:server": "cd server && uv run pytest -q",
     "test:client": "node --test client/test/client.test.cjs",
+    "test:sites": "node --test test/sites.test.mjs",
     "test:presence": "node test/presence.cjs && node test/presence.cjs palazzo && node test/presence.cjs hainmoor",
     "test:portal": "node test/portal.cjs",
-    "test": "npm run check && npm run test:server && npm run test:client && npm run test:presence && npm run test:portal && npm run test:amagasa && npm run test:palazzo && npm run test:hainmoor"
+    "test": "npm run check && npm run test:sites && npm run test:server && npm run test:client && npm run test:presence && npm run test:portal && npm run test:amagasa && npm run test:palazzo && npm run test:hainmoor"
   },
   "dependencies": {
     "three": "0.185.1"

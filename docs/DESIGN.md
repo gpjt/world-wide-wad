@@ -205,6 +205,20 @@ and they find each other on the other side.
     2026; the rest of what Google provides is from memory of its
     documentation: check it when building.)
 
+22. **Hosting: one VM, three processes, behind nginx** (decided 10
+    December 2026; not yet carried out). The sites are
+    `amagasa.gilesthomas.com`, `palazzo.gilesthomas.com` and
+    `hainmoor.gilesthomas.com`. A front nginx on Giles's Proxmox host ends
+    TLS; an nginx on one VM passes each site to its own server process,
+    which listens on the VM alone and serves its page as well as its
+    WebSocket and sign-in. Splitting the sites across machines later is a
+    change to nginx only. Where a portal leads is written into each page
+    when it is built, from a small file of addresses (`sites.json` for a
+    developer's machine, `deploy/sites.json` for the deployed sites). The
+    steps are in `docs/DEPLOY.md`. Far later: measure the server against
+    an ASGI framework, to see whether handing it the network side is
+    faster.
+
 ## Not in scope for now
 
 - Voice and video.
@@ -243,9 +257,9 @@ and they find each other on the other side.
 - A portal's target is written once in the scene's source, like a link in a
   page. It is an ordinary URL, or `:8766/` meaning "this host, that port"
   for sites served side by side from one machine while they are built (the
-  street is on 8765, the palace on 8766 and the moor on 8767). A deployed site is linked by
-  its real address, also from a copy of the linking site that is running
-  locally.
+  street is on 8765, the palace on 8766 and the moor on 8767). Our three
+  scenes take each other's addresses from a file read at build time
+  (decision 22).
 - A site should show where a portal leads (its host name at least) before the
   visitor steps through, as a browser shows a link target.
 
@@ -451,12 +465,6 @@ below on what each milestone was checked with are from when it was built.
   decision. And the limits: 150 watchers and 50 denizens a place are
   guesses, there is no limit per address yet, and while watchers are at
   their limit nobody new can join in, since everyone starts as one.
-- **Hosting.** In outline (9 December 2026): each site on its own
-  subdomain of `gilesthomas.com`, behind nginx, which passes requests
-  (and the WebSocket upgrade on `/ws`) to that site's server process.
-  Giles sets this up; the details are to be settled and written down.
-  Far later: measure the server against an ASGI framework, to see whether
-  handing it the network side is faster.
 - **Whether the repo is public.**
 
 ## Known consequences of these choices

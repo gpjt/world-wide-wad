@@ -10,3 +10,4 @@ __pycache__/
 # keys and lists of people never belong in the repo (docs/SIGN-IN-SETUP.md)
 .env
 *.env
+.cache/

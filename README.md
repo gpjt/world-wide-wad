@@ -11,6 +11,7 @@ portal to each of the other two.
 - `docs/DESIGN.md` what is being built, what has been decided, what is open
 - `docs/SCENES.md` how the scenes work and how to test them
 - `docs/SIGN-IN-SETUP.md` getting keys from Google for sign-in (not built yet)
+- `docs/DEPLOY.md` putting the three sites on the internet (not yet done)
 - `CLAUDE.md` working rules for Claude Code
 - `scenes/palazzo` Palazzo Lariano, a lakeside palace
 - `scenes/amagasa` Amagasa Street, a rain-wet neon backstreet
@@ -20,6 +21,8 @@ portal to each of the other two.
   the chat box, other visitors and portal links for pages
 - `walk` the walking controls the scenes share (optional for a site)
 - `test` the browser tests
+- `deploy` the deployed sites' addresses, and nginx and systemd files for them
+- `sites.json` where each site is on a developer's machine, for the portals
 
 ## Quick start
 
