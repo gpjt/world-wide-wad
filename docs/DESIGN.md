@@ -269,8 +269,8 @@ and they find each other on the other side.
     - When X is good, it is released with portals from the existing
       scenes. Then the three scenes are brought over to core and deployed
       in place of today's. That port is the real test of core's shape,
-      and the scenes' own tests are its safety net. Whether they then
-      live in three repositories or one is open.
+      and the scenes' own tests are its safety net. Each then lives in
+      a repository of its own (decision 24).
     - A plain template scene, a white box that walks, shows visitors, has
       a portal and passes its tests, may come out of X at the end, as
       what someone else's agent starts from. Not decided.
@@ -279,6 +279,35 @@ and they find each other on the other side.
     not built together (today the addresses are one file of three,
     decision 22); and he needs his own keys from Google and his own list
     of allowed emails.
+
+24. **Every site in a repository of its own; this one becomes the front
+    door** (decided 11 December 2026; not yet carried out). Giles's
+    scenes are to be ordinary sites built on core, in the position
+    anyone else's site is in, so that what is awkward for a separate
+    repository is felt here first.
+    - Each of the three scenes moves to its own repository **when it is
+      brought over to core, not before**. Until then the scene-facing
+      code exists once, here; splitting first would make three more
+      copies to keep in step.
+    - Sites will run different versions of core at the same time. The
+      protocol was designed for that (unknown fields and message types
+      are ignored) and it has not yet been tried.
+    - **Each site tests its own half of a portal**: that it builds
+      correct links out, and handles arrivals. A test that walks one
+      browser between servers built together (`test/portal.cjs`) cannot
+      exist between independent sites.
+    - **Each site is responsible for what it shows of another.** The
+      small picture in a portal of the place beyond is the linking
+      site's, like the text of a link. If a site changes greatly, the
+      sites that link to it update their pictures, or do not.
+    - The documents divide by who needs them. In core: the protocol,
+      the conventions and the decisions about them. In each site's
+      repository: how that scene is built and what was tested. Here:
+      what the project is, where the sites and repositories are, the
+      road map, "Someday, maybe", decisions about the project as a
+      whole, and the issue tracker. What is general about building and
+      testing a scene (much of `docs/SCENES.md`) goes where a newcomer
+      starts: core, or a template scene if there is one.
 
 ## Not in scope for now
 
