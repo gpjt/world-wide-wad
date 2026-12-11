@@ -356,6 +356,14 @@ and they find each other on the other side.
 
 ## Protocol (version 1, as built for Milestone 1)
 
+On 11 December 2026 the protocol gained `pitch` (how far up or down a
+visitor looks), in `wwwad-core` only, for Nerathis's dolphins. It is
+optional and a site may ignore it; the version is still 1. The copy of
+the server and client in this repository does not carry it, and the
+tables below do not show it: core's `docs/PROTOCOL.md` is the one to
+read. The three sites here get it when they are ported to core, and
+will not use it.
+
 One WebSocket per visitor per site, at `/ws`, JSON text frames. The
 authoritative description is the top of `server/wwwad_server/protocol.py`.
 
