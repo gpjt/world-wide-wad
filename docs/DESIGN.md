@@ -539,9 +539,15 @@ below on what each milestone was checked with are from when it was built.
    their tests, the sign-in guide and the deploy files are in
    `wwwad-core` with their history, and its tests pass there (98 server,
    8 client). The protocol and the conventions were copied into its
-   `docs/PROTOCOL.md`. Not yet done: this repository still has its own
-   copies of all of it and does not depend on core; Nerathis is an empty
-   folder.
+   `docs/PROTOCOL.md`. On 11 December 2026 Nerathis was begun in its own
+   repository, depending on core by its git address: the water, a
+   swimmer and stand-in ruins, connecting as a watcher. Its tests pass
+   in headless Chromium, one of them against core's real server. Its own
+   `docs/DESIGN.md` records what it is and what it has shown about core
+   so far (among them: the server's speed check ignores height). Not yet
+   done: this repository still has its own copies of the server and the
+   client and does not depend on core; in Nerathis, the city, visitors,
+   chat, joining in and portals.
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
