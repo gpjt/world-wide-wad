@@ -11,6 +11,16 @@ recorded here, and nothing has been measured. The same day the first
 person other than Giles, a friend, signed in and joined, and Giles showed
 him round.
 
+**A fourth site, Nerathis**, lives in a repository of its own
+(`gpjt/nerathis`) and is to run on the same VM, on port 8768, behind the
+same nginx. Its steps are in that repository's `docs/DEPLOY.md`, written
+on 12 December 2026 and not yet carried out. `deploy/nginx.conf` here
+already has its server block, and `deploy/sites.json` its address, so
+the three sites' pages built from this commit on have portals to
+`nerathis.gpjt.dev`: **put Nerathis up before rebuilding these three.**
+That update also needs the restart under "Updating", because each
+`place.json` gained a place.
+
 ## The shape of it
 
 ```

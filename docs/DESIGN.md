@@ -565,7 +565,9 @@ below on what each milestone was checked with are from when it was built.
    portals to the three sites, and the three sites had portals to it
    (checked in headless Chromium; each repository tests its own side of
    a portal, as decision 24 says). Nerathis is not yet deployed, and the
-   three sites have not been redeployed with their new portals.
+   three sites have not been redeployed with their new portals; the
+   steps for both were written on 12 December 2026, in `docs/DEPLOY.md`
+   of the Nerathis repository, and Nerathis goes up first.
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
