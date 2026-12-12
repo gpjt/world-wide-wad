@@ -14,7 +14,11 @@ decided, what is deliberately out of scope, and what is still open.
   desktop and phones.
 - `scenes/hainmoor/`: the third scene, a henge and a barrow on a moor in
   fog, built from copies of the palace's code. Checked in headless Chromium
-  only. Every scene has a portal to each of the other two, and one to
+  only. **On 12 December 2026 it was moved to a repository of its own**
+  (`~/Dev/hainmoor`, `gpjt/hainmoor`), built on `wwwad-core` and
+  `wwwad-walk`. The copy here is the one still deployed, until Giles
+  swaps them (that repository's `docs/DEPLOY.md`); after that it is to be
+  removed from here. Do not change the moor here: change it there. Every scene has a portal to each of the other two, and one to
   Nerathis, the fourth site, which is in a repository of its own
   (`~/Dev/nerathis`, `gpjt/nerathis`) and is served on port 8768 by its
   own `npm run serve`.
@@ -64,7 +68,10 @@ decided, what is deliberately out of scope, and what is still open.
   (8 December 2026): a sanity check, not exhaustive. The first other
   person, a friend, joined on the deployed sites on 10 December 2026 and
   Giles showed him round.
-- `walk/wwwad-walk.js`: the shared walking library: the body and its
+- `walk/wwwad-walk.js`: the shared walking library, as the street and the
+  palace still use it. Since 12 December 2026 its home is the repository
+  `wwwad-walk` (`~/Dev/wwwad-walk`), where changes are made first; this
+  copy goes when those two scenes move out. What it is: the body and its
   collisions, input, the Places menu and the controls round the view. No
   network, no three.js. A scene gives it colliders, floors, its ground
   rule and its places.

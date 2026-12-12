@@ -287,7 +287,7 @@ and they find each other on the other side.
     of allowed emails.
 
 24. **Every site in a repository of its own; this one becomes the front
-    door** (decided 11 December 2026; not yet carried out). Giles's
+    door** (decided 11 December 2026; begun on 12 December with Hainmoor). Giles's
     scenes are to be ordinary sites built on core, in the position
     anyone else's site is in, so that what is awkward for a separate
     repository is felt here first.
@@ -295,6 +295,17 @@ and they find each other on the other side.
       brought over to core, not before**. Until then the scene-facing
       code exists once, here; splitting first would make three more
       copies to keep in step.
+    - **Walking has a repository of its own, `wwwad-walk`** (Giles, 12
+      December 2026). Not core: nothing in core may assume how visitors
+      move, and Nerathis, which swims, would have had to follow a commit
+      that changed only walking. Not a copy in each site: three sites
+      would each carry it, and a fix would be made three times. Not a
+      general "utils" repository: that would collect whatever had no
+      other home. The file was moved there with its history and given a
+      test of its own, in Node, which it had not had. The browser test
+      tools for scenes are not shared: each site has an adapted copy,
+      and whether they should be shared is left until the copies show
+      how alike they stay.
     - Sites will run different versions of core at the same time. The
       protocol was designed for that (unknown fields and message types
       are ignored) and it has not yet been tried.
@@ -586,7 +597,16 @@ below on what each milestone was checked with are from when it was built.
    On the same day Giles deployed Nerathis at
    `nerathis.gpjt.dev` and redeployed the three sites with their new
    portals, by `docs/DEPLOY.md` of the Nerathis repository, and reports
-   that everything works.
+   that everything works. Also on 12 December the walking library was
+   moved to `wwwad-walk`, and Hainmoor to a repository of its own
+   (`gpjt/hainmoor`), built on core and `wwwad-walk`: the first of the
+   three scenes to be brought over. Its tests pass there in headless
+   Chromium, its walking routes unchanged. Not yet done: deploying that
+   build in place of the one from this repository (the steps are in its
+   `docs/DEPLOY.md`), and then removing `scenes/hainmoor` from here.
+   Until that is done the moor exists twice, and a change to it is made
+   in its own repository, not here. Still here and still used by the
+   street and the palace: `walk/wwwad-walk.js`, `client/` and `server/`.
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
