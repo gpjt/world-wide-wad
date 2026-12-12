@@ -370,6 +370,19 @@ tables below do not show it: core's `docs/PROTOCOL.md` is the one to
 read. The three sites here get it when they are ported to core, and
 will not use it.
 
+On 12 December 2026 (Giles agreed) core's place file gained an optional
+`"height_counts": true`. The server refuses a move that is further than
+anyone could have gone in the time; it measured that distance along the
+ground only, which is right on foot (stairs and drops are the site's
+business, and a fall is faster than anyone runs) and wrong in Nerathis,
+where a visitor could claim to go from the seabed to the surface in one
+message. With the setting, the distance is measured in all three
+directions. Nerathis turns it on; the walking sites leave it out, so
+nothing changes for them. Nothing on the wire changes and the version is
+still 1. Counting height everywhere was the alternative, turned down
+because it risks refusing honest drops on the walking sites. In the same
+change core's wording stopped saying that a position is "of the feet".
+
 One WebSocket per visitor per site, at `/ws`, JSON text frames. The
 authoritative description is the top of `server/wwwad_server/protocol.py`.
 
@@ -564,7 +577,13 @@ below on what each milestone was checked with are from when it was built.
    its city, visitors as dolphins, chat, joining in, a Places menu and
    portals to the three sites, and the three sites had portals to it
    (checked in headless Chromium; each repository tests its own side of
-   a portal, as decision 24 says). On the same day Giles deployed Nerathis at
+   a portal, as decision 24 says). Core gained a browser test of its own for the chat box,
+   the visitors code and the portal links, against a plain page with no
+   3D scene (`test/page/` there), which found one small fault: cleaning a
+   name or a line of chat could leave a doubled space where a hidden
+   character was taken out. It is mended in core; the copy of
+   `client/wwwad.js` here still has it, and gets the fix with the port.
+   On the same day Giles deployed Nerathis at
    `nerathis.gpjt.dev` and redeployed the three sites with their new
    portals, by `docs/DEPLOY.md` of the Nerathis repository, and reports
    that everything works.
