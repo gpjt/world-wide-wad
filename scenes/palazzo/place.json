@@ -12,6 +12,7 @@
     {"name": "Tempietto", "p": [26.6, 1.85, 52.5], "yaw": 118},
     {"name": "Forecourt", "p": [0, 7, -57], "yaw": 180},
     {"name": "Amagasa door", "p": [0, 1.4, 18.5], "yaw": 180},
-    {"name": "Hainmoor door", "p": [28.3, 1.85, 52.7], "yaw": 0}
+    {"name": "Hainmoor door", "p": [28.3, 1.85, 52.7], "yaw": 0},
+    {"name": "Nerathis door", "p": [0, 1.4, 48.8], "yaw": 0}
   ]
 }

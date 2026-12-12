@@ -39,7 +39,7 @@ function lintel(x, z, yaw, len, y, seed, w = 1.1, t = 0.85) {
   plant('stone', megalith(len, t, w, seed, { taper: 0.05, rough: 0.07 }), x, z, yaw, 0, y);
 }
 
-const HENGE = { r: 15.5, n: 20, top: 4.3, inner: 7.2, gate: { w: 1.6, top: 6.3 } };     // gate: the great trilithon at the north of the horseshoe, whose arch is the way to the palace
+const HENGE = { r: 15.5, n: 20, top: 4.3, inner: 7.2, gate: { w: 1.6, top: 6.3 }, sea: { deg: -54, w: 1.0, top: 5.3 } };     // gate: the great trilithon at the north of the horseshoe, whose arch is the way to the palace; sea: the lesser one at the north-west, the way to Nerathis
 const HY = terrainHeight(0, 0);
 
 function buildHenge() {
@@ -70,7 +70,7 @@ function buildHenge() {
     lintel(cx, cz, yaw, gap + 4.3, y - 0.08, seed + 2, 1.3, 0.95);
   };
   tri(0, HENGE.gate.w, HENGE.gate.top, 100);
-  tri(54, 1.0, 5.3, 110); tri(-54, 1.0, 5.3, 120); tri(110, 0.9, 5.0, 130); tri(-110, 0.9, 5.0, 140, true);
+  tri(54, 1.0, 5.3, 110); tri(HENGE.sea.deg, HENGE.sea.w, HENGE.sea.top, 120); tri(110, 0.9, 5.0, 130); tri(-110, 0.9, 5.0, 140, true);
 
   fallen(-2.9, 0.6, 1.25, 3.4, 1.3, 0.42, 150, 'stone');                       // the flat stone near the middle, clear of the line from the way in to the gate
   upright(3.2, 29.5, 0.5, 1.7, 1.2, 3.5, 160, { lean: 0.09, taper: 0.3 });       // the outlier beside the way in, leaning toward the circle

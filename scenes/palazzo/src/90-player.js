@@ -12,13 +12,14 @@ const PLACES = [   // name, x, z, heading (180 = out over the lake, smaller = to
   ['Fountain garden', 0, 34.5, 0, 9], ['Quay', -1.5, 46.8, 143, -2], ['Tempietto', 26.6, 52.5, 118, 0], ['Forecourt', 0, -57, 180, 6],
   ['Amagasa door', 0, 18.5, 180, 2],                       // just outside the archway that leads to the street, as if having stepped out of it
   ['Hainmoor door', 28.3, 52.7, 0, 0],                     // in the tempietto with the door to the moor behind, facing the garden
+  ['Nerathis door', 0, 48.8, 0, 0],                        // at the head of the water steps with the lake behind, facing the palace
 ];
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: -2, yaw: PI },
   ground: (x, z, y) => groundAt(x, z, y),
-  refuse: (x, z, g) => g < 0.12,                           // no wading into the lake
+  refuse: (x, z, g) => g < 0.12 && !(Math.abs(x) < 4 && z > 49.4 && z < 54.2),       // no wading into the lake, except down the quay's water steps, where the door to Nerathis stands
   places: PLACES,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
   canChat: () => net.present, openChat: () => net.chat.open(),

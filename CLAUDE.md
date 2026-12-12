@@ -14,7 +14,10 @@ decided, what is deliberately out of scope, and what is still open.
   desktop and phones.
 - `scenes/hainmoor/`: the third scene, a henge and a barrow on a moor in
   fog, built from copies of the palace's code. Checked in headless Chromium
-  only. Every scene has a portal to each of the other two.
+  only. Every scene has a portal to each of the other two, and one to
+  Nerathis, the fourth site, which is in a repository of its own
+  (`~/Dev/nerathis`, `gpjt/nerathis`) and is served on port 8768 by its
+  own `npm run serve`.
 - `server/`: the presence and chat relay, in Python. Giles reads this code:
   keep it plain, commented where a reason is not obvious, and split as it
   is now (`protocol.py` checks messages, `room.py` holds the rules and does
@@ -43,8 +46,8 @@ decided, what is deliberately out of scope, and what is still open.
   own `test/` folder holds only its route files.
 - `scripts/serve.cjs`: runs the three sites locally, one server process each.
 - `sites.json` and `scripts/sites.mjs`: where each site is, written into
-  the pages at build time for the portals. The default is three ports of
-  one machine; `WWWAD_SITES=deploy/sites.json npm run build` builds for
+  the pages at build time for the portals. The default is four ports of
+  one machine (the fourth is Nerathis's); `WWWAD_SITES=deploy/sites.json npm run build` builds for
   the deployed addresses. `deploy/` and `docs/DEPLOY.md` are how the
   sites are deployed, at `amagasa.gpjt.dev`, `palazzo.gpjt.dev` and
   `hainmoor.gpjt.dev` (Giles did it on 10 December 2026).
@@ -53,7 +56,8 @@ decided, what is deliberately out of scope, and what is still open.
   then the refactor into shared libraries) is built. Milestone 4 (sign-in
   and deploying) is done; next is milestone 5: a core that other people
   can build on, found by building a fourth scene in a repo of its own:
-  Nerathis, a drowned city one swims through (decision 23; not begun). The bot is milestone 6. Things put off are
+  Nerathis, a drowned city one swims through (decision 23; built, with
+  portals both ways, and not yet deployed). The bot is milestone 6. Things put off are
   under "Someday, maybe" in the design note. The tests run in
   headless Chromium only. Giles has tried chat, seeing other sessions and
   walking between sites himself, from desktop Chrome and Brave on his phone

@@ -8,6 +8,7 @@
     {"name": "Barrow", "p": [38.5, 3.1, -17.2], "yaw": 272},
     {"name": "Ring stones", "p": [-44, 2.44, 49], "yaw": 118},
     {"name": "Lariano gate", "p": [0, 5.38, -3.7], "yaw": 180},
-    {"name": "Barrow chamber", "p": [56.2, 3.01, -18], "yaw": 90}
+    {"name": "Barrow chamber", "p": [56.2, 3.01, -18], "yaw": 90},
+    {"name": "Nerathis gate", "p": [-3.9, 5.37, -2.8], "yaw": 234}
   ]
 }

@@ -3,11 +3,13 @@
 // The ways out of the palace: stone doorways. One is in the back of the archway
 // under the stair landing, where a wall fountain used to be, and leads to
 // Amagasa Street; one stands by itself in the middle of the tempietto and leads
-// to Hainmoor. Each is a plain stone surround, and in it, through a slow mist,
+// to Hainmoor; one stands in the lake at the foot of the quay's water steps,
+// half under, and leads to Nerathis: one wades down the steps and through it.
+// Each is a plain stone surround, and in it, through a slow mist,
 // the other place: a small picture of that scene, built into the page (see
 // build.mjs). Light runs round the edge of the door, and motes of it drift up.
 // The street's is gold and violet. The moor's is silver, and its fog lies on
-// the temple floor.
+// the temple floor. The sea's is the green of shallow water.
 //
 // Walking into one navigates the browser to that site, as clicking a link
 // would (client/wwwad-links.js). The links are written once, here.
@@ -17,9 +19,11 @@
 const PORTAL_HREF = TEST && TEST.portalHref ? (typeof TEST.portalHref === 'string' ? { amagasa: TEST.portalHref } : TEST.portalHref) : {};
 const PORTAL = { x: 0, w: 1.3, h: 2.5, y: GY, face: 14.4, back: 12.8 };     // the street's door: 1.3 m by 2.5 m with a round head, in the back wall (z = 12.8) of an archway whose mouth is at z = 14.4
 const TEMPLE = { x: 28.3, z: 54.4, w: 1.3, h: 2.5, y: GY + 0.45 };          // the moor's door: the same size, free-standing at the centre of the tempietto, across the way in from the garden
+const SEA = { x: 0, z: 53.3, w: 1.3, h: 3.0, y: -0.6 };                      // the sea's door: taller, standing free on the water steps with its sill 0.6 m under the lake
 const PORTALS = [
   { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'catwalk', back: 'Amagasa door' },             // each arrives by the portal that leads back here
   { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || WWWAD_SITES.hainmoor, arrive: 'lariano-gate', back: 'Hainmoor door' },
+  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || WWWAD_SITES.nerathis, arrive: 'palazzo-door', back: 'Nerathis door' },
 ];
 
 const portalClock = { value: 0 };
@@ -101,7 +105,20 @@ function doorTablet(text) {
 
 function buildPortal() {
   animated.push((t) => { portalClock.value = t; moteScale.value = renderer.domElement.height / (2 * Math.tan(camera.fov * PI / 360)); });       // so a mote is the same size in the world on any screen
-  buildStreetDoor(); buildMoorDoor();
+  buildStreetDoor(); buildMoorDoor(); buildSeaDoor();
+}
+function buildSeaDoor() {
+  const { x, z, w, h, y } = SEA, r = w / 2, spring = h - r, PW = w + 1.0, PH = h + 0.6, T2 = 0.15;
+  // the same surround as the moor's door, standing free in the water: two jambs and a round head, with the tablet on top; it can be waded round
+  for (const s of [-1, 1]) { slab('stone', x + s * r - (s < 0 ? 0.2 : 0), x + s * r + (s > 0 ? 0.2 : 0), y, y + spring, z - T2, z + T2, { d: true }); collideBox(x + s * r - (s < 0 ? 0.2 : 0), x + s * r + (s > 0 ? 0.2 : 0), z - T2, z + T2, y, y + h); }
+  addGeo('stone', new THREE.TorusGeometry(r + 0.1, 0.1, 8, 24, PI).scale(1, 1, T2 / 0.1).translate(x, y + spring, z), { d: true });
+  slab('stone', x - 0.78, x + 0.78, y + h + 0.2, y + h + 0.56, z - 0.06, z + 0.06, { d: true });
+  const text = std({ map: doorTablet('NERATHIS'), roughness: 0.9 });
+  for (const s of [-1, 1]) { const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.3).rotateY(s < 0 ? PI : 0).translate(x, y + h + 0.38, z + s * 0.065), text); plate.layers.set(1); scene.add(plate); }
+  const mat = doorSheet(PICTURE_NERATHIS, PW, PH, r, spring, { a: [0.78, 1.0, 0.9], b: [0.16, 0.72, 0.78], gain: 1.15, mist: 0.45, both: true });
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH).rotateY(PI).translate(x, y + PH / 2, z), mat); sheet.layers.set(1); sheet.renderOrder = 2; scene.add(sheet);       // faces the way down from the quay
+  const spots = []; for (let i = 0; i < 40; i++) { const a = (i * 0.618034) % 1, b = (i * 0.754877) % 1; spots.push([x + (a - 0.5) * 2.4, z + (b - 0.5) * 2.2]); }
+  doorMotes(spots, 0, 2.6, [0.6, 1.0, 0.9]);                // they rise from the water
 }
 function buildStreetDoor() {
   const { x, w, h, y, face, back } = PORTAL, r = w / 2, spring = h - r, PW = w + 1.0, PH = h + 0.6;
@@ -162,6 +179,11 @@ function portalFrame() {
     const { x, z, w, y } = TEMPLE, inside = Math.abs(P.gy - y) < 0.3, dz = P.z - z, fz = -Math.cos(P.yaw);
     if (Math.abs(P.gy - y) < 0.8 && Math.hypot(P.x - x, dz) < 6.5 && Math.abs(P.x - x) < 1.2 + Math.abs(dz) * 0.7 && fz * (dz > 0 ? -1 : 1) > 0.2) near = PORTALS[1];
     if (inside && Math.abs(dz) < 0.3 && Math.abs(P.x - x) < w / 2 - 0.05) through = PORTALS[1];
+  }
+  { // the sea's door, on the water steps: it can be waded into from either side
+    const { x, z, w } = SEA, dz = P.z - z, fz = -Math.cos(P.yaw);
+    if (P.z > 47.6 && P.gy < GY + 0.1 && Math.hypot(P.x - x, dz) < 7 && Math.abs(P.x - x) < 1.2 + Math.abs(dz) * 0.7 && fz * (dz > 0 ? -1 : 1) > 0.2) near = PORTALS[2];
+    if (P.gy < 0.3 && Math.abs(dz) < 0.3 && Math.abs(P.x - x) < w / 2 - 0.05) through = PORTALS[2];
   }
   portalWays.frame(near, through);
 }

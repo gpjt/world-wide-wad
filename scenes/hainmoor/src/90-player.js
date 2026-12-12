@@ -11,6 +11,7 @@ const PLACES = [   // name, x, z, heading (0 = north, 90 = west, 180 = south, 27
   ['The moor', 0, 40, 0, 3], ['Henge', 0, 9, 0, 9], ['Barrow', 38.5, -17.2, 272, 1], ['Ring stones', -44, 49, 118, 0],
   ['Lariano gate', 0, -3.7, 180, 2],                       // inside the horseshoe with the great trilithon behind, as if having stepped out of its arch
   ['Barrow chamber', 56.2, -18, 90, 0, BY + 1],            // in the chamber with the street's doorway behind
+  ['Nerathis gate', -3.9, -2.8, 234, 2],                   // inside the horseshoe with the lesser trilithon behind
 ];
 
 const walker = wwwadWalk({

@@ -159,7 +159,7 @@ function buildGrounds() {
   // ---- quay, water steps, mooring ----
   balustrade(-34.3, 49.1, -4.4, 49.1, GY, { noStart: true }); balustrade(4.4, 49.1, 22.2, 49.1, GY);
   stairs('stone', { x0: -4, x1: 4, z0: 49.4, z1: 54.2, yLow: -1.0, yHigh: GY, axis: 'z', up: -1, n: 16, base: -4.5 });
-  collideBox(-5, 5, 52.0, 55, -3, 3);
+  collideBox(-5, 5, 54.0, 55, -3, 3);                       // the steps can be waded down as far as the door to Nerathis (75-portal.js), and no further
   for (const sx of [-1, 1]) {
     urnOnPedestal(sx * 4.4, GY, 49.1, 1.3, 1.0);
     for (const z of [53.4, 58.6]) {

@@ -32,7 +32,8 @@ There are no model or sound files: textures are painted on a canvas at load
 and the rain sound is synthesised. The exceptions are the pictures seen
 through the portals, each a small rendering of another scene that the
 build puts into the page: `portal-<place>.jpg` in each scene's `src`
-(two per scene). Each scene's `build.mjs` says how to remake its pictures.
+(three per scene; the one of Nerathis is rendered in that site's own
+repository). Each scene's `build.mjs` says how to remake its pictures.
 
 ## What both scenes have in common
 

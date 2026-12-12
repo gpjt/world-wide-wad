@@ -261,7 +261,13 @@ and they find each other on the other side.
       Claude. Its portals in the other scenes: in the lake at the palace,
       at the back of the game arcade on the street, and through one of
       the lesser trilithons on Hainmoor (the great one already leads to
-      the palace). Known going in: the protocol carries which way a person
+      the palace). As built on 12 December 2026: a stone doorway standing
+      half under the lake on the quay's water steps, which a visitor
+      wades down to (the steps were closed below the waterline before);
+      a gate in the back wall of the arcade, where two machines were
+      taken out of the back row; and the north-west trilithon of the
+      horseshoe. Each site has a place by its portal, where a visitor
+      from Nerathis arrives. Known going in: the protocol carries which way a person
       faces as a compass direction only, so a site that wants others to
       be seen tilting up or down must work it out from how they move.
     - While scene-facing code exists both here and in core, fixes go to
@@ -554,8 +560,12 @@ below on what each milestone was checked with are from when it was built.
    `docs/DESIGN.md` records what it is and what it has shown about core
    so far (among them: the server's speed check ignores height). Not yet
    done: this repository still has its own copies of the server and the
-   client and does not depend on core; in Nerathis, the city, visitors,
-   chat, joining in and portals.
+   client and does not depend on core. By 12 December 2026 Nerathis had
+   its city, visitors as dolphins, chat, joining in, a Places menu and
+   portals to the three sites, and the three sites had portals to it
+   (checked in headless Chromium; each repository tests its own side of
+   a portal, as decision 24 says). Nerathis is not yet deployed, and the
+   three sites have not been redeployed with their new portals.
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
