@@ -11,14 +11,19 @@ decided, what is deliberately out of scope, and what is still open.
 ## State of the repo
 
 - `scenes/palazzo/` and `scenes/amagasa/`: two finished scenes, checked on
-  desktop and phones.
+  desktop and phones. **On 13 December 2026 the palace was moved to a
+  repository of its own** (`~/Dev/palazzo`, `gpjt/palazzo`), built on
+  `wwwad-core` and `wwwad-walk`. The copy here is the one still
+  deployed, until Giles swaps them (that repository's `docs/DEPLOY.md`);
+  after that it is to be removed from here. Do not change the palace
+  here: change it there.
 - Hainmoor, the third scene (a henge and a barrow on a moor in fog), was
   built here from copies of the palace's code. On 12 December 2026 it
   moved to a repository of its own (`~/Dev/hainmoor`, `gpjt/hainmoor`),
   built on `wwwad-core` and `wwwad-walk`; Giles deployed it from there
   and on 13 December it was removed from here. It is served on port 8767
-  by its own `npm run serve`. The street and the palace are to follow
-  the same way (`gpjt/palazzo`, `gpjt/amagasa`; decision 24).
+  by its own `npm run serve`. The palace has followed (above) and the street is
+  to (`gpjt/amagasa`; decision 24).
 - Nerathis, the fourth site, is in a repository of its own
   (`~/Dev/nerathis`, `gpjt/nerathis`) and is served on port 8768 by its
   own `npm run serve`. Each scene here has a portal to the other, one to

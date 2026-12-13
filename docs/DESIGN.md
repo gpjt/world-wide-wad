@@ -609,9 +609,14 @@ below on what each milestone was checked with are from when it was built.
    portal only. So no test walks a browser from a real street or palace
    onto the real moor any more; Giles walking the deployed portals is
    that check. Still here and still used by the street and the palace:
-   `walk/wwwad-walk.js`, `client/` and `server/`. Next: the palace and
-   the street, each to a repository of its own in the same way
-   (`gpjt/palazzo`, `gpjt/amagasa`).
+   `walk/wwwad-walk.js`, `client/` and `server/`. On 13 December the palace was moved
+   too, to `gpjt/palazzo`, in the same way: its tests pass there in
+   headless Chromium, its walking routes unchanged, and nothing in its
+   scene code had to change. Not yet done: deploying that build in place
+   of the one from this repository (its `docs/DEPLOY.md`), and then
+   removing `scenes/palazzo` from here; until then the palace exists
+   twice and is changed there, not here. After it, the street
+   (`gpjt/amagasa`).
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
