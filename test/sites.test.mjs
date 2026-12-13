@@ -35,8 +35,8 @@ test('only the known sites reach the page', () => {
 
 test('a page built for deployment links its portals to the deployed sites, and the default build to the ports', () => {
   // The build writes into scenes/<name>/dist, which other tests use: so build one scene for deployment, look, and put the default back.
-  const build = (env) => execFileSync('node', ['scenes/hainmoor/build.mjs'], { cwd: REPO, env: { ...process.env, ...env } });
-  const page = () => fs.readFileSync(path.join(REPO, 'scenes/hainmoor/dist/index.html'), 'utf8');
+  const build = (env) => execFileSync('node', ['scenes/palazzo/build.mjs'], { cwd: REPO, env: { ...process.env, ...env } });
+  const page = () => fs.readFileSync(path.join(REPO, 'scenes/palazzo/dist/index.html'), 'utf8');
   try {
     build({ WWWAD_SITES: 'deploy/sites.json' });
     assert.ok(page().includes('const WWWAD_SITES = {"amagasa":"https://amagasa.gpjt.dev/","palazzo":"https://palazzo.gpjt.dev/","hainmoor":"https://hainmoor.gpjt.dev/","nerathis":"https://nerathis.gpjt.dev/"};'));

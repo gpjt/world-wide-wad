@@ -287,7 +287,7 @@ and they find each other on the other side.
     of allowed emails.
 
 24. **Every site in a repository of its own; this one becomes the front
-    door** (decided 11 December 2026; begun on 12 December with Hainmoor). Giles's
+    door** (decided 11 December 2026; begun on 12 December with Hainmoor, which was deployed from its own repository by 13 December). Giles's
     scenes are to be ordinary sites built on core, in the position
     anyone else's site is in, so that what is awkward for a separate
     repository is felt here first.
@@ -601,12 +601,17 @@ below on what each milestone was checked with are from when it was built.
    moved to `wwwad-walk`, and Hainmoor to a repository of its own
    (`gpjt/hainmoor`), built on core and `wwwad-walk`: the first of the
    three scenes to be brought over. Its tests pass there in headless
-   Chromium, its walking routes unchanged. Not yet done: deploying that
-   build in place of the one from this repository (the steps are in its
-   `docs/DEPLOY.md`), and then removing `scenes/hainmoor` from here.
-   Until that is done the moor exists twice, and a change to it is made
-   in its own repository, not here. Still here and still used by the
-   street and the palace: `walk/wwwad-walk.js`, `client/` and `server/`.
+   Chromium, its walking routes unchanged. Giles deployed that build in place of the one from this repository, by its
+   `docs/DEPLOY.md`, and reported on 13 December that all looks good; `scenes/hainmoor`
+   was then removed from here, with its tests. `test/portal.cjs` now
+   walks between two real sites, the street and the palace, and treats
+   Hainmoor as it treats Nerathis: a stand-in, and this side of the
+   portal only. So no test walks a browser from a real street or palace
+   onto the real moor any more; Giles walking the deployed portals is
+   that check. Still here and still used by the street and the palace:
+   `walk/wwwad-walk.js`, `client/` and `server/`. Next: the palace and
+   the street, each to a repository of its own in the same way
+   (`gpjt/palazzo`, `gpjt/amagasa`).
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.

@@ -12,16 +12,17 @@ decided, what is deliberately out of scope, and what is still open.
 
 - `scenes/palazzo/` and `scenes/amagasa/`: two finished scenes, checked on
   desktop and phones.
-- `scenes/hainmoor/`: the third scene, a henge and a barrow on a moor in
-  fog, built from copies of the palace's code. Checked in headless Chromium
-  only. **On 12 December 2026 it was moved to a repository of its own**
-  (`~/Dev/hainmoor`, `gpjt/hainmoor`), built on `wwwad-core` and
-  `wwwad-walk`. The copy here is the one still deployed, until Giles
-  swaps them (that repository's `docs/DEPLOY.md`); after that it is to be
-  removed from here. Do not change the moor here: change it there. Every scene has a portal to each of the other two, and one to
-  Nerathis, the fourth site, which is in a repository of its own
+- Hainmoor, the third scene (a henge and a barrow on a moor in fog), was
+  built here from copies of the palace's code. On 12 December 2026 it
+  moved to a repository of its own (`~/Dev/hainmoor`, `gpjt/hainmoor`),
+  built on `wwwad-core` and `wwwad-walk`; Giles deployed it from there
+  and on 13 December it was removed from here. It is served on port 8767
+  by its own `npm run serve`. The street and the palace are to follow
+  the same way (`gpjt/palazzo`, `gpjt/amagasa`; decision 24).
+- Nerathis, the fourth site, is in a repository of its own
   (`~/Dev/nerathis`, `gpjt/nerathis`) and is served on port 8768 by its
-  own `npm run serve`.
+  own `npm run serve`. Each scene here has a portal to the other, one to
+  Hainmoor and one to Nerathis.
 - `server/`: the presence and chat relay, in Python. Giles reads this code:
   keep it plain, commented where a reason is not obvious, and split as it
   is now (`protocol.py` checks messages, `room.py` holds the rules and does
@@ -42,19 +43,21 @@ decided, what is deliberately out of scope, and what is still open.
 - `client/wwwad.js`: the shared client library. No rendering, no
   dependencies; it must keep working in Node as well as in a browser.
 - `test/`: every browser test. The end-to-end ones (two browsers in one
-  scene; one browser walking through the portals between three servers),
+  scene; one browser walking through the portals between the two sites
+  here, with stand-ins for Hainmoor and Nerathis),
   and the per-scene tools, which take a scene's name: `shot.cjs`
   (screenshots and walking routes), `prod.cjs`, `live.cjs`, `fail.cjs`.
   `scenes.cjs` is what they share; `server.cjs` starts a server with
   sign-in set up against the stand-in for Google. A scene's
   own `test/` folder holds only its route files.
-- `scripts/serve.cjs`: runs the three sites locally, one server process each.
+- `scripts/serve.cjs`: runs the two sites locally, one server process each.
 - `sites.json` and `scripts/sites.mjs`: where each site is, written into
   the pages at build time for the portals. The default is four ports of
-  one machine (the fourth is Nerathis's); `WWWAD_SITES=deploy/sites.json npm run build` builds for
+  one machine (the third and fourth are Hainmoor's and Nerathis's); `WWWAD_SITES=deploy/sites.json npm run build` builds for
   the deployed addresses. `deploy/` and `docs/DEPLOY.md` are how the
-  sites are deployed, at `amagasa.gpjt.dev`, `palazzo.gpjt.dev` and
-  `hainmoor.gpjt.dev` (Giles did it on 10 December 2026).
+  sites here are deployed, at `amagasa.gpjt.dev` and `palazzo.gpjt.dev`
+  (Giles did it on 10 December 2026, with the moor, which has since
+  moved).
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
   served as its own site, with a portal each way. Milestone 3 (Hainmoor,
   then the refactor into shared libraries) is built. Milestone 4 (sign-in
@@ -87,14 +90,14 @@ npx playwright install chromium     # again after any Playwright upgrade; or set
 npm run check                       # build the scenes + syntax check
 npm run smoke                       # build, then two quick headless checks
 npm test                            # build, then every test there is (about 10 minutes)
-npm run serve                       # build, then serve the street on http://127.0.0.1:8765/, the palace on :8766 and the moor on :8767
+npm run serve                       # build, then serve the street on http://127.0.0.1:8765/ and the palace on :8766
 ```
 
 The server needs `uv` (https://docs.astral.sh/uv/); `uv` fetches the rest.
 `npm test` is `check`, then `test:server` (pytest), `test:client` (the
 library against the real server, in Node), `test:presence` (two browsers
-against the real server, once for each scene), `test:portal` (walking through every portal,
-three servers), then `test:amagasa`, `test:palazzo` and `test:hainmoor`. Each can
+against the real server, once for each scene), `test:portal` (walking between the two sites,
+and this side of the portals to the other two), then `test:amagasa` and `test:palazzo`. Each can
 be run alone. To try the street from a phone on the same network, add
 `-- --host 0.0.0.0` to `npm run serve` and open the computer's address.
 

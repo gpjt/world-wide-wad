@@ -1,7 +1,8 @@
-// End-to-end test of the portals between the street, the palace and the moor: three real servers on three ports, as three
-// sites, and one browser that walks from one to another through every portal there is. Also what each site does with the link that brought a visitor to it.
-// Each site also has a portal to Nerathis, which is in a repository of its own. Here a plain web server stands in for it: these
-// checks are this side of those portals (the link each one takes, and where a visitor from Nerathis arrives); Nerathis tests its side.
+// End-to-end test of the portals between the street and the palace: two real servers on two ports, as two sites, and one
+// browser that walks from one to the other and back. Also what each site does with the link that brought a visitor to it.
+// Each site also has a portal to Hainmoor and one to Nerathis, which are in repositories of their own. Here a plain web server stands
+// in for each: these checks are this side of those portals (the link each one takes, and where a visitor from there arrives);
+// Hainmoor and Nerathis test their own sides. (Until 13 December 2026 the moor was built here, and this test walked into it and out.)
 // Run with: node test/portal.cjs
 const path = require('path'), fs = require('fs'), http = require('http');
 const { startServer, asUser, REPO } = require('./server.cjs');
@@ -16,22 +17,24 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   const street = await startServer({ place: 'scenes/amagasa/place.json', page: 'scenes/amagasa/dist/index.html' });
   // An arrival steps up to a metre aside when a server answers, so that people do not stand inside each other: hence "within 1.3 m" below.
   const palace = await startServer({ place: 'scenes/palazzo/place.json', page: 'scenes/palazzo/dist/index.html' });
-  const moor = await startServer({ place: 'scenes/hainmoor/place.json', page: 'scenes/hainmoor/dist/index.html' });
-  const sea = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end('<!DOCTYPE html><title>a stand-in for Nerathis</title>'); });
-  await new Promise((r) => sea.listen(0, '127.0.0.1', r)); sea.port = sea.address().port;
+  const standIn = async (name) => {
+    const site = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end('<!DOCTYPE html><title>a stand-in for ' + name + '</title>'); });
+    await new Promise((r) => site.listen(0, '127.0.0.1', r)); site.port = site.address().port; site.title = name;
+    return site;
+  };
+  const moor = await standIn('Hainmoor'), sea = await standIn('Nerathis');
   const browser = await launch();
   const context = await browser.newContext({ viewport: { width: 900, height: 520 } }), page = await context.newPage(), errs = [];
-  // The visitor is Ada, who has signed in at all three sites before she sets out: each site keeps its own account of who has.
+  // The visitor is Ada, who has signed in at both sites before she sets out: each site keeps its own account of who has.
   await asUser(context, 'ada@example.com');
-  for (const site of [street, palace, moor]) await context.request.get(site.http + 'auth/google/login');
+  for (const site of [street, palace]) await context.request.get(site.http + 'auth/google/login');
   watch(page, errs);
   await serveLibrary(page);
-  // Each site's portals are told which ports the others are on for this run; in the built pages they are 8765, 8766 and 8767.
+  // Each site's portals are told which ports the others are on for this run; in the built pages they are 8765 to 8768.
   await page.addInitScript(([toStreet, toPalace, toMoor, toSea]) => {
     const amagasa = ':' + toStreet + '/', palazzo = ':' + toPalace + '/', hainmoor = ':' + toMoor + '/', nerathis = ':' + toSea + '/';
     window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 }, portals: true, portalHref: { palazzo, hainmoor, nerathis } };
     window.__PALAZZO_TEST__ = { manual: false, portals: true, portalHref: { amagasa, hainmoor, nerathis } };
-    window.__HAINMOOR_TEST__ = { manual: false, portals: true, portalHref: { amagasa, lariano: palazzo, nerathis } };
   }, [street.port, palace.port, moor.port, sea.port]);
   const ready = () => page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
   const until = (js, ms = 20000) => page.waitForFunction(js, null, { timeout: ms }).then(() => true, () => false);
@@ -102,9 +105,10 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
     await page.screenshot({ path: path.join(REPO, 'scenes/amagasa/shots/portal_back.jpg'), type: 'jpeg', quality: 88 });
   }
 
-  // --- the four portals to and from the moor ---
+  // --- the portals to Hainmoor and to Nerathis, and where a visitor from each arrives ---
   // Each time: arrive at a site as someone who walked in from elsewhere, stand a few metres short of the portal facing it, and walk.
-  const hop = async (what, from, start, sign, to, slug, at, y) => {
+  // slug: the place the link asks the other site for. back: the place here that the other site's portal asks for.
+  const leave = async (what, from, start, sign, to, slug, back, at, y) => {
     await fresh(from.http + '#from=somewhere.example&name=Ada&colour=%23ff2e88');
     await until('document.body.dataset.mode === "walk" && __dbg.net.present');
     await page.evaluate((s) => __dbg.view(s), start); await page.evaluate(() => document.getElementById('view').focus());
@@ -113,39 +117,17 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
     check(what + ': coming up to it, the page names the site', named && text === sign + ' \u00b7 127.0.0.1:' + to.port, text);
     const went = await page.waitForURL((url) => url.port === String(to.port), { timeout: 60000 }).then(() => true, () => false);
     await page.keyboard.up('KeyW');
-    check(what + ': walking in takes the browser there', went, page.url());
-    if (!went) return;
-    await ready(); await until('document.body.dataset.mode === "walk" && __dbg.net.present');
-    const s = await where(), me = await page.evaluate(() => ({ name: __dbg.net.name, colour: __dbg.net.colour }));
-    check(what + ': arriving just outside the portal that leads back, already walking', s.mode === 'walk' && near(s.me, at, 1.3) && Math.abs(s.y - y) < 0.15 && s.hash === '#arrive=' + slug, s);
-    check(what + ': under the same name and colour', me.name === 'Ada' && me.colour === '#ff2e88', me);
-    await page.waitForTimeout(500); await page.screenshot({ path: path.join(REPO, 'scenes', to === moor ? 'hainmoor' : to === palace ? 'palazzo' : 'amagasa', 'shots', 'portal_from_' + what.replace(/\W+/g, '_') + '.jpg'), type: 'jpeg', quality: 88 });
-  };
-  await hop('street to moor', street, { walk: [25.5, -38.7], yaw: 270 }, 'To Hainmoor', moor, 'barrow-chamber', [56.2, -18], 3.01);
-  await hop('moor to street', moor, { walk: [55.4, -18], yaw: 270, under: 4 }, 'To Amagasa Street', street, 'hainmoor-gate', [27.6, -38.7], 0);
-  await hop('palace to moor', palace, { walk: [28.3, 51.3], yaw: 180 }, 'To Hainmoor', moor, 'lariano-gate', [0, -3.7], 5.38);
-  await hop('moor to palace', moor, { walk: [0, -2.6], yaw: 0 }, 'To Palazzo Lariano', palace, 'hainmoor-door', [28.3, 52.7], 1.85);
-
-  // --- the three portals to Nerathis, and where a visitor from there arrives ---
-  const toSea = async (what, from, start, slug, back, at, y) => {
-    await fresh(from.http + '#from=somewhere.example&name=Ada&colour=%23ff2e88');
-    await until('document.body.dataset.mode === "walk" && __dbg.net.present');
-    await page.evaluate((s) => __dbg.view(s), start); await page.evaluate(() => document.getElementById('view').focus());
-    await page.keyboard.down('KeyW');
-    const named = await until('document.getElementById("door").classList.contains("on")', 30000), text = await page.evaluate(() => document.getElementById('door').textContent);
-    check(what + ': coming up to it, the page names the site', named && text === 'To Nerathis \u00b7 127.0.0.1:' + sea.port, text);
-    const went = await page.waitForURL((url) => url.port === String(sea.port), { timeout: 60000 }).then(() => true, () => false);
-    await page.keyboard.up('KeyW');
     const link = new URLSearchParams(new URL(page.url()).hash.slice(1));
     check(what + ': walking in takes the browser there, asking for the place by the portal that leads back, as Ada',
       went && link.get('arrive') === slug && link.get('from') === '127.0.0.1:' + from.port && link.get('name') === 'Ada' && link.get('colour') === '#ff2e88', page.url());
     await fresh(from.http + '#arrive=' + back);
     const s = await where();
-    check(what + ': someone who comes from Nerathis arrives by that portal, with their back to it', s.mode === 'walk' && near(s.me, at, 1.3) && Math.abs(s.y - y) < 0.15 && !(await page.evaluate(() => document.getElementById('door').classList.contains('on'))), s);
+    check(what + ': someone who comes from ' + to.title + ' arrives by that portal, with their back to it', s.mode === 'walk' && near(s.me, at, 1.3) && Math.abs(s.y - y) < 0.15 && !(await page.evaluate(() => document.getElementById('door').classList.contains('on'))), s);
   };
-  await toSea('street to Nerathis', street, { walk: [12.6, 14.5], yaw: 270 }, 'amagasa-door', 'nerathis-gate', [14.6, 14.5], 0);
-  await toSea('palace to Nerathis', palace, { walk: [0, 49.8], yaw: 180 }, 'palazzo-door', 'nerathis-door', [0, 48.8], 1.4);
-  await toSea('moor to Nerathis', moor, { walk: [-2.6, -1.9], yaw: 54 }, 'hainmoor-door', 'nerathis-gate', [-3.9, -2.8], 5.37);
+  await leave('street to moor', street, { walk: [25.5, -38.7], yaw: 270 }, 'To Hainmoor', moor, 'barrow-chamber', 'hainmoor-gate', [27.6, -38.7], 0);
+  await leave('palace to moor', palace, { walk: [28.3, 51.3], yaw: 180 }, 'To Hainmoor', moor, 'lariano-gate', 'hainmoor-door', [28.3, 52.7], 1.85);
+  await leave('street to Nerathis', street, { walk: [12.6, 14.5], yaw: 270 }, 'To Nerathis', sea, 'amagasa-door', 'nerathis-gate', [14.6, 14.5], 0);
+  await leave('palace to Nerathis', palace, { walk: [0, 49.8], yaw: 180 }, 'To Nerathis', sea, 'palazzo-door', 'nerathis-door', [0, 48.8], 1.4);
 
   // --- what a site does with the link that brought the visitor ---
   await fresh(palace.http + '#arrive=quay');
@@ -175,7 +157,7 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
     && (await page.evaluate(() => document.querySelector('#chat .wwwad-join').textContent)) === 'Sign in with Google', await page.evaluate(() => [document.body.dataset.net, __dbg.net.joined, document.querySelector('#chat .wwwad-join').textContent]));
 
   check('no page errors or warnings', errs.length === 0, errs);
-  await browser.close(); await street.stop(); await palace.stop(); await moor.stop(); sea.close();
+  await browser.close(); await street.stop(); await palace.stop(); moor.close(); sea.close();
   console.log(fails.length ? fails.length + ' FAILED: ' + fails.join('; ') : 'all checks passed');
   process.exit(fails.length ? 1 : 0);
 })().catch((err) => { console.error(err); process.exit(1); });

@@ -7,14 +7,13 @@ const path = require('path');
 const { startServer, asUser, REPO } = require('./server.cjs');
 const { launch, serveLibrary, watch, checker, SCENES: FLAGS } = require('./scenes.cjs');
 
-// The same test runs against either scene: `node test/presence.cjs` for the street, `node test/presence.cjs palazzo` for the palace, `node test/presence.cjs hainmoor` for the moor.
+// The same test runs against either scene: `node test/presence.cjs` for the street, `node test/presence.cjs palazzo` for the palace.
 // What differs is only where things are: two spots a few metres apart on open floor (the first further along -Z, so that from
 // the second, heading 0 looks at it), and which place the third entry of the Places menu is.
 const SCENES = {
   amagasa: { front: [0.6, 50], behind: [1.0, 54.5], third: ['the market', [-14.6, 1.2]], phoneDensity: 2, cfg: { q: { reflection: 256 } } },
   // The palace is thinned out (cfg) and its phone drawn at single density: two software-rendered copies of all of it are too slow to test with.
   palazzo: { front: [0.6, -3], behind: [1.0, 1.5], third: ['the great hall', [0, -27.2]], phoneDensity: 1, cfg: { q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } } },
-  hainmoor: { front: [0.6, 26], behind: [1.0, 30.5], third: ['the barrow', [38.5, -17.2]], phoneDensity: 2 },
 };
 const SCENE = process.argv[2] || 'amagasa', AT = SCENES[SCENE];
 if (!AT) { console.error('unknown scene: ' + SCENE); process.exit(1); }

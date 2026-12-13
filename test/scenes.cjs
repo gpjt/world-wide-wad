@@ -19,7 +19,6 @@ const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const SCENES = {
   amagasa: { flag: '__SCENE_TEST__', quick: { q: { reflection: 256 } } },
   palazzo: { flag: '__PALAZZO_TEST__', quick: { q: { shadowSize: 1024, reflection: 256 } } },
-  hainmoor: { flag: '__HAINMOOR_TEST__', quick: {} },
 };
 
 function scene(name) {

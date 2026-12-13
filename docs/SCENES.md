@@ -1,8 +1,9 @@
 # The scenes: how they are built and tested
 
 The palace and the street were written in a chat session and published as single pages.
-Hainmoor, the third, was built in this repo from copies of the palace's code; it has
-its own section below, and the table and the notes that follow are about the first two.
+Hainmoor, the third, was built in this repo from copies of the palace's code and moved
+to a repository of its own (`gpjt/hainmoor`) in December 2026; how it is built is in that
+repository's notes. What follows is about the two scenes still here.
 They share an approach and a walking controller that was copied from the
 palace to the street and then adapted. They do not share scene code. Both
 include the shared files in `client/` (network client, chat box, portal
@@ -32,8 +33,8 @@ There are no model or sound files: textures are painted on a canvas at load
 and the rain sound is synthesised. The exceptions are the pictures seen
 through the portals, each a small rendering of another scene that the
 build puts into the page: `portal-<place>.jpg` in each scene's `src`
-(three per scene; the one of Nerathis is rendered in that site's own
-repository). Each scene's `build.mjs` says how to remake its pictures.
+(three per scene; the ones of Hainmoor and Nerathis are rendered in
+those sites' own repositories). Each scene's `build.mjs` says how to remake its pictures.
 
 ## What both scenes have in common
 
@@ -44,7 +45,8 @@ repository). Each scene's `build.mjs` says how to remake its pictures.
   surfaces `{x0,x1,z0,z1,y}` where `y` may be a function for ramps and
   stairs. Where there is no floor you cannot walk. A bot can use the same
   lists.
-- **Walking controller** (`walk/wwwad-walk.js`, shared by the three scenes):
+- **Walking controller** (`walk/wwwad-walk.js`, shared by the two scenes;
+  its home is now the repository `wwwad-walk`):
   a body with a radius, a step
   height and a refusal to walk off drops. Keyboard, mouse look with pointer
   lock, a touch joystick on the left of the screen and drag-to-look on the
@@ -52,7 +54,7 @@ repository). Each scene's `build.mjs` says how to remake its pictures.
   pitch). These are natural arrival points. Each scene's `src/90-player.js`
   gives the shared code its places and its rule for what the ground is:
   floors only on the street; floors over land, but not the lake, at the
-  palace; land everywhere and floors under the barrow on the moor.
+  palace.
 - **A boot log and no title card** (decision 20 in the design note). While
   the scene is made the page is black with green monospaced lines, one
   per step, each with the seconds since the page opened; `window.__boot`
@@ -83,53 +85,6 @@ repository). Each scene's `build.mjs` says how to remake its pictures.
   what the shared `client/wwwad-visitors.js` needs to know about the palace
 - `90-player.js` what the shared walking code needs (places, the ground
   rule), then the frame loop, resolution tuner, start-up and debug hooks
-
-## Hainmoor, file by file
-
-A rise on a moor in fog: a henge on the crown, a barrow to the east, a ring
-of small stones 72 m out. Test flag `window.__HAINMOOR_TEST__`; served on
-port 8767. Stock three.js materials and lights (one hemisphere light, one
-weak directional, no shadows), no post-processing.
-
-- `00-core.js` renderer, quality settings, helpers, the fog (copied helpers)
-- `10-textures.js` painted grass, stone and tussock textures; materials
-- `30-builders.js` batching, `colliders`, `floors`, and `megalith()`, which
-  makes every stone from a rounded, roughened box
-- `40-terrain.js` the height function (the rise, and the barrow's mound),
-  the ground mesh, and the instanced tussocks that sway
-- `50-sky.js` the dome, the lights, and `fogFrame()`
-- `60-stones.js` henge, barrow (front, passage, chamber), ring stones
-- `75-portals.js` both portals: the palace in the arch of the great
-  trilithon, the street in the doorway at the end of the barrow
-- `85-visitors.js` other people: a cloaked figure carrying a lantern, and
-  what the shared `client/wwwad-visitors.js` needs to know about the moor
-- `90-player.js` as the palace's, with the moor's ground rule and edge,
-  plus wind sound
-
-Things to know before editing it:
-
-- **The fog is the edge.** Density is set every frame by `fogFrame()`. Past
-  the ring of stones (`RING`) it thickens; at `EDGE` (86 m) `tryMove`
-  refuses any step that goes further out. There is no wall.
-- **The ground is `terrainHeight`, everywhere.** Unlike the palace, where
-  floors replace the terrain, here `groundAt` takes the highest of the land
-  and any floor that a step could reach. That is what lets a visitor walk
-  over the barrow's mound and also along the passage beneath it. A place
-  under the mound carries a sixth value in `PLACES`: the height to look for
-  the floor below.
-- **Inside the barrow nothing is lit by the lights.** Its stones use an
-  unlit material and carry their light in vertex colours, set once by
-  `caveLight()`: daylight fading from the door, neon from the far end.
-  Colliders there stop at head height so that they do not catch someone
-  walking over the mound above.
-- **Custom shaders mix the fog in themselves** (the sky, the portals, the
-  lantern glows), using `fogNow` and `FOG_SEEN`, and write screen colours
-  directly. A lantern's glow is fogged less than its bearer, on purpose.
-- **The portal pictures are copies** of the two that the street and the
-  palace show of each other. Remake them there and copy them across.
-- Stone shapes come from a seed passed to `megalith()`; the ring stones and
-  tussocks from their own seeded random streams. Changing a seed or a count
-  moves things, so re-run `walk.json` afterwards.
 
 ## Amagasa Street, file by file
 
@@ -178,7 +133,7 @@ Things to know before editing the street:
 
 ## Other visitors
 
-The code is `client/wwwad-visitors.js`, shared by the three scenes; each
+The code is `client/wwwad-visitors.js`, shared by the two scenes; each
 scene supplies only its figure (a function that draws a list of people).
 
 The page carries a `<meta name="wwwad-server" content="ws">` tag: the
@@ -194,8 +149,7 @@ opens a WebSocket there. What follows depends on whether anything answers.
   chat lines says "Sign in with Google", which sends the browser to the
   site's server and so to Google and back; then "Join in", which
   opens a panel with a name box and six colours
-  (for an umbrella on the street, a parasol at the palace, a lantern on
-  the moor). Joining sends `hello` and makes them a denizen, with a Chat
+  (for an umbrella on the street, a parasol at the palace). Joining sends `hello` and makes them a denizen, with a Chat
   button and, when there are any, the number of watchers beside it.
   After that, while they stay signed in, opening the page makes them a
   denizen at once. A "You" button beside Chat reopens the panel, to
@@ -211,10 +165,7 @@ While a server answers:
   (`buildVisitors` in `85-visitors.js`) it is a figure in a long linen
   coat under a parasol of their colour, lit by the scene's sun, with a
   patch of shade at its feet; it casts no real shadow, because the palace
-  draws its shadow map once. On the moor it is a hooded,
-  cloaked figure holding out a lantern of their colour, whose glow is drawn
-  to show through the fog from further off than the figure does. In all
-  three, visitors are not colliders and draw
+  draws its shadow map once. In both, visitors are not colliders and draw
   nothing from the seeded random, so layout and walking routes are the
   same with or without them.
 - Their name is an HTML label placed over their head every frame, with what
@@ -251,8 +202,7 @@ root after `npm run build`:
 ```
 node test/presence.cjs                         # two browsers and the real server: presence and chat on the street
 node test/presence.cjs palazzo                 # the same at the palace (thinned out: two software-rendered palaces are slow)
-node test/presence.cjs hainmoor                # the same on the moor
-node test/portal.cjs                           # three servers, one browser: through every portal
+node test/portal.cjs                           # two servers, one browser: between the street and the palace, and this side of the portals to the other sites
 node test/prod.cjs amagasa desktop             # the page as published, real input, no server
 node test/prod.cjs amagasa touch
 node test/live.cjs amagasa desktop             # frame loop, input, places
@@ -260,13 +210,12 @@ node test/live.cjs amagasa touch
 node test/shot.cjs amagasa routes.json         # walking routes, from scenes/amagasa/test/
 node test/shot.cjs amagasa routes2.json
 node test/shot.cjs palazzo walk.json
-node test/shot.cjs hainmoor walk.json
 node test/robust.cjs                           # the street only: resize, fallbacks, quality tuner
 node test/fail.cjs <scene>                     # failure messages (see below)
 ```
 
 `prod.cjs`, `live.cjs` and `shot.cjs` take the scene's name first and work
-the same for all three. What the browser tests share (the list of scenes
+the same for both. What the browser tests share (the list of scenes
 and their test flags, starting a browser, serving a page without the
 network, collecting errors) is in `test/scenes.cjs`. Each scene's own
 folder `scenes/<name>/test/` holds only its walking routes.
@@ -338,11 +287,9 @@ works; it says nothing about speed on a real GPU.
   events are refused in headless Chromium, and she confirmed the same day
   that it cured it on her iPhone. Nothing here can run iOS, so her phone
   is the only check there is. Which browser she used is not recorded.
-- Hainmoor (8 December 2026) is shown by test in headless Chromium only:
-  it loads at desktop and phone sizes, its routes behave as their labels
-  say, both portals take their links, and two browsers see each other. Its
-  animation (grass, fog, motes, flicker) and its wind sound have not been
-  seen or heard by anyone; only stills were looked at.
+- Hainmoor's record is in its own repository's design note. Since it
+  moved (13 December 2026), `test/portal.cjs` here checks only this side
+  of the portals to it, against a stand-in, as it does for Nerathis.
 - Watchers and denizens (decision 19) are shown by test in headless
   Chromium, and Giles tried them himself on 8 December 2026 with two
   desktop windows and his phone.

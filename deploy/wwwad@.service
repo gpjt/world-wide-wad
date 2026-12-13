@@ -1,7 +1,9 @@
 # One World-wide WAD site. Install as /etc/systemd/system/wwwad@.service and start one for each
 # site, named after its folder in scenes/:
 #
-#   systemctl enable --now wwwad@amagasa wwwad@palazzo wwwad@hainmoor
+#   systemctl enable --now wwwad@amagasa wwwad@palazzo
+#
+# (Hainmoor and Nerathis have services of their own, in their own repositories.)
 #
 # Each reads its settings from /etc/wwwad/<name>.env. See docs/DEPLOY.md.
 

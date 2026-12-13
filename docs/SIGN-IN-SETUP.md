@@ -26,7 +26,7 @@ that has not been verified, are from memory: expect small differences.
 |---|---|---|
 | Google Cloud project | `wwwad-dev` | `wwwad` |
 | Who can sign in at Google | only the test users you list | anyone with a Google account |
-| OAuth client | one, for `localhost` | one, for the three sites |
+| OAuth client | one, for `localhost` | one, for all the sites |
 | Keys | a client ID and a client secret | another client ID and secret |
 | Ours, not Google's | a session secret, a list of allowed emails | the same, for each site |
 
@@ -185,8 +185,8 @@ Where to keep them:
 - **Development**: a file outside the repo, for example
   `~/.config/wwwad/dev.env`, readable only by you (`chmod 600`), holding
   `NAME=value` lines. `npm run serve` reads that file if it exists (or the
-  one named by `WWWAD_ENV_FILE`) and gives all three servers the same
-  settings. One session secret for the three is fine: each site's cookie
+  one named by `WWWAD_ENV_FILE`) and gives both servers the same
+  settings. One session secret for the two is fine: each site's cookie
   has its own name and says which place it is for.
 - **Deployed**: one file for each site, for example
   `/etc/wwwad/amagasa.env`, owned by root and readable only by the user the
@@ -209,7 +209,7 @@ ada@example.com
 - Blank lines and lines starting with `#` are ignored.
 - The server reads the file again when it changes, so adding or removing
   someone needs no restart.
-- The same file can be used for all three sites, or one each.
+- The same file can be used for every site, or one each.
 
 ## Checking it works
 

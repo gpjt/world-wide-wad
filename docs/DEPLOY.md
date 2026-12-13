@@ -1,21 +1,32 @@
-# Deploying the three sites
+# Deploying the street and the palace
 
-How the street, the palace and the moor are put on the internet as
-`amagasa.gpjt.dev`, `palazzo.gpjt.dev` and
-`hainmoor.gpjt.dev`.
+How the street and the palace are put on the internet as
+`amagasa.gpjt.dev` and `palazzo.gpjt.dev`, and the shape of the whole
+deployment, which the other sites' own notes refer to.
 
 Status: **carried out by Giles on 10 December 2026**, on an Arch VM, by
 following this document; he reports that it went smoothly and that the
 sites are up. Which of the checks under "Checking it" he ran is not
 recorded here, and nothing has been measured. The same day the first
 person other than Giles, a friend, signed in and joined, and Giles showed
-him round.
+him round. That day there were three sites here: the moor,
+`hainmoor.gpjt.dev`, was deployed from this repository too, as a third
+instance, `wwwad@hainmoor`.
 
-**A fourth site, Nerathis**, lives in a repository of its own
+**Hainmoor has since moved** to a repository of its own
+(`gpjt/hainmoor`). Giles swapped its service for one that runs from `/opt/hainmoor`
+(`hainmoor.service`), by that repository's `docs/DEPLOY.md`, on the same
+port and with the same settings file, and reported on 13 December 2026
+that all looks good. The moor was then removed from this
+repository and this note brought up to date for two sites; the steps
+below have not been run again since. `deploy/nginx.conf` here is still
+the VM's whole nginx configuration, for all four sites.
+
+**Nerathis** lives in a repository of its own
 (`gpjt/nerathis`) and runs on the same VM, on port 8768, behind the
 same nginx. Its steps are in that repository's `docs/DEPLOY.md`; Giles
-carried them out on 12 December 2026, then rebuilt and restarted these
-three with their portals to it, and reports that everything works.
+carried them out on 12 December 2026, then rebuilt and restarted the
+sites here with their portals to it, and reports that everything works.
 `deploy/nginx.conf` here has its server block, and `deploy/sites.json`
 its address.
 
@@ -27,13 +38,14 @@ browser ── https ──▶ front nginx (the Proxmox host: TLS, Let's Encrypt
                          ▼
                      nginx on the VM (port 80: gzip, one server block a site)
                          │ http to 127.0.0.1
-          ┌──────────────┼──────────────┐
-          ▼              ▼              ▼
-     wwwad@amagasa  wwwad@palazzo  wwwad@hainmoor
-       port 8765      port 8766      port 8767
+          ┌──────────────┼──────────────┬──────────────┐
+          ▼              ▼              ▼              ▼
+     wwwad@amagasa  wwwad@palazzo    hainmoor       nerathis
+       port 8765      port 8766      port 8767      port 8768
+       └──── from /opt/wwwad ───┘  /opt/hainmoor  /opt/nerathis
 ```
 
-- One VM runs all three sites. Each is its own process with its own
+- One VM runs all four sites. Each is its own process with its own
   settings, so moving one to a machine of its own later is a change to
   nginx and nothing else.
 - Each server process serves its page as well as its WebSocket and its
@@ -91,13 +103,14 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    ```
 
    `WWWAD_SITES=deploy/sites.json` is what makes the portals lead to the
-   real addresses. Without it they lead to ports 8765 to 8767 of whatever
+   real addresses. Without it they lead to ports 8765 to 8768 of whatever
    host the page came from, which is right only on a developer's machine.
    `uv sync` makes `server/.venv`, with the `wwwad-server` command in it.
 
 3. **Settings, one file a site.** Make `/etc/wwwad/`, and in it
-   `amagasa.env`, `palazzo.env` and `hainmoor.env`, named after the
-   folders in `scenes/` as the addresses are. For the street:
+   `amagasa.env` and `palazzo.env`, named after the
+   folders in `scenes/` as the addresses are. (`hainmoor.env` and
+   `nerathis.env` are there too, read by those sites' own services.) For the street:
 
    ```
    PORT=8765
@@ -109,11 +122,10 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    ```
 
    The palace is the same with `PORT=8766` and
-   `https://palazzo.gpjt.dev`; the moor with `PORT=8767` and
-   `https://hainmoor.gpjt.dev`. No trailing slash on the address.
+   `https://palazzo.gpjt.dev`. No trailing slash on the address.
    The Google keys are the deployed sites' client from Part 2 of
-   `docs/SIGN-IN-SETUP.md`, the same in all three files. Give each site a
-   session secret of its own. One `allowed.txt` can serve all three.
+   `docs/SIGN-IN-SETUP.md`, the same in every site's file. Give each site a
+   session secret of its own. One `allowed.txt` can serve them all.
 
    ```
    sudo chown -R root:wwwad /etc/wwwad
@@ -126,7 +138,7 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    ```
    sudo cp /opt/wwwad/deploy/wwwad@.service /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl enable --now wwwad@amagasa wwwad@palazzo wwwad@hainmoor
+   sudo systemctl enable --now wwwad@amagasa wwwad@palazzo
    systemctl status 'wwwad@*'
    journalctl -u wwwad@amagasa -n 20
    ```
@@ -145,7 +157,7 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    `deploy/nginx.conf` is the whole configuration in one file: it
    replaces the one the package installed and includes nothing else.
 
-6. **The front nginx**: three sites, each passing everything to the VM's
+6. **The front nginx**: one site for each address, each passing everything to the VM's
    port 80 with the `Host` header and the WebSocket upgrade, as above.
 
 7. **Google.** The deployed client's redirect addresses must be exactly
@@ -154,8 +166,9 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    ```
    https://amagasa.gpjt.dev/auth/google/callback
    https://palazzo.gpjt.dev/auth/google/callback
-   https://hainmoor.gpjt.dev/auth/google/callback
    ```
+
+   (The same client carries Hainmoor's and Nerathis's addresses as well.)
 
 ## Checking it
 
@@ -196,7 +209,17 @@ WWWAD_SITES=deploy/sites.json npm run build
 uv sync --project server --no-dev
 ```
 
-then `sudo systemctl restart 'wwwad@*'`.
+then:
+
+```
+sudo systemctl restart 'wwwad@*'
+```
+
+That restarts the street and the palace. Hainmoor and Nerathis are
+updated by the "Updating" steps in their own repositories. The first
+`git pull` after 13 December 2026 takes `scenes/hainmoor` away from
+`/opt/wwwad`; the old `wwwad@hainmoor` instance cannot be started from
+there after that, which is intended.
 
 A page change needs only the build: the server reads the page from disk
 for each request. A restart drops every connection. Pages reconnect by
