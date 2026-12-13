@@ -673,6 +673,17 @@ make it worth doing.
   decision. And the limits: 150 watchers and 50 denizens a place are
   guesses, there is no limit per address (see "Someday, maybe"), and while watchers are at
   their limit nobody new can join in, since everyone starts as one.
+- **The browser test tools are copied in every site's repository.**
+  `prod`, `live`, `fail`, `shot`, `presence` and what they share
+  (`browser.cjs`, from `test/scenes.cjs` here) now exist four times: here,
+  in Hainmoor, in the palace, and more loosely in Nerathis. The palace's
+  differ from Hainmoor's only in names, where things stand, and its
+  lighter settings for software rendering. Giles, 13 December 2026: this
+  is to be addressed, after the street has moved out of this repository
+  and not before. How is not decided: one possibility is a small
+  repository of test tools that a site depends on for development, as it
+  depends on core; another is putting them in core. What a fix made in
+  one copy costs meanwhile: it has to be made in each.
 - **Whether the repos are public.** Core at least must be readable by
   anyone who builds on it (decision 23): public, or shared with them.
 
