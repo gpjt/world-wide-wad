@@ -11,8 +11,13 @@ decided, what is deliberately out of scope, and what is still open.
 ## State of the repo
 
 - `scenes/amagasa/`: the street, the one scene still here; finished, and
-  checked on desktop and phones. It is to move to a repository of its
-  own next (`gpjt/amagasa`; decision 24).
+  checked on desktop and phones. **On 14 December 2026 it was moved to a
+  repository of its own** (`~/Dev/amagasa`, `gpjt/amagasa`; decision
+  24), built on `wwwad-core` and `wwwad-walk`. The copy here is the one
+  still deployed, until Giles swaps them (that repository's
+  `docs/DEPLOY.md`); after that it is to be removed from here, with
+  `walk/`, `client/` and `server/`. Do not change the street here:
+  change it there.
 - The palace, the first scene, moved to a repository of its own on 13
   December 2026 (`~/Dev/palazzo`, `gpjt/palazzo`), built on `wwwad-core`
   and `wwwad-walk`. Giles deployed it from there and confirmed it on 14

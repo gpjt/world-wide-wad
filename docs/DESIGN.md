@@ -617,8 +617,14 @@ below on what each milestone was checked with are from when it was built.
    `scenes/palazzo` was then removed from here. The street is now the
    only scene here, and `test/portal.cjs` checks its side of its three
    portals against stand-ins: no test anywhere walks a browser from one
-   real site into another. Next: the street (`gpjt/amagasa`), after
-   which `walk/`, `client/` and `server/` leave this repository.
+   real site into another. The same day the street was moved
+   too, to `gpjt/amagasa`, in the same way: its tests pass there in
+   headless Chromium, its walking routes unchanged, and nothing in its
+   scene code had to change. Not yet done: deploying that build in place
+   of the one from this repository (its `docs/DEPLOY.md`), and then
+   removing `scenes/amagasa` from here with `walk/`, `client/` and
+   `server/`, which nothing here will use any more. That leaves this
+   repository to be made the front door (decision 24).
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
@@ -687,8 +693,9 @@ make it worth doing.
   sites. To be decided.
 - **The browser test tools are copied in every site's repository.**
   `prod`, `live`, `fail`, `shot`, `presence` and what they share
-  (`browser.cjs`, from `test/scenes.cjs` here) now exist four times: here,
-  in Hainmoor, in the palace, and more loosely in Nerathis. The palace's
+  (`browser.cjs`, from `test/scenes.cjs` here) now exist five times: here,
+  in Hainmoor, in the palace, in the street's own repository, and more
+  loosely in Nerathis. The palace's
   differ from Hainmoor's only in names, where things stand, and its
   lighter settings for software rendering. Giles, 13 December 2026: this
   is to be addressed, after the street has moved out of this repository
