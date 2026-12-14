@@ -49,7 +49,12 @@ that others can build on) has reached the end of its planned steps: core
 and `wwwad-walk` exist, Nerathis was built on core, and the three
 walking sites were brought over and deployed from their own repositories
 (Hainmoor by 13 December 2026, the palace and the street on 14
-December). The bot is milestone 6. The tests in every repository run in
+December). As deployed on 14 December 2026, all four are built at the
+commits that use the shared test tools, behind an nginx that includes
+one file a site; nothing on the machine comes from this repository.
+Left before the milestone is called finished: the three questions under
+"Open questions for Giles" that he set aside for this point. The bot is
+milestone 6. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 

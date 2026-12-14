@@ -685,7 +685,11 @@ below on what each milestone was checked with are from when it was built.
    needed, and places by portals. (The copied test tools were dealt
    with on 14 December: decision 24. Core's deploy and sign-in guides were
    rewritten for any site the same day; nobody has yet followed them in
-   that form.)
+   that form from top to bottom. Also that day Giles switched his
+   machine's nginx to one file a site, rebuilt all four sites at the
+   commits that use the shared test tools and the rewritten guides, and
+   removed the last clone of this repository from the machine: nothing
+   deployed depends on this repository any more.)
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
@@ -725,6 +729,10 @@ was removed on 14 December 2026.)
 - 12 to 14 December 2026: Giles deployed Nerathis and then each of the
   other three sites from its own repository, and reported each time
   that it worked. Which checks he ran is not recorded.
+- 14 December 2026: Giles switched the machine's nginx to core's common
+  file with one file a site, moved the servers' user to a home folder
+  outside the old clone, rebuilt and restarted all four sites, and
+  removed the clone. He confirmed that all was OK afterwards.
 - The devices Giles tries things on, for when something is measured:
   - Desktop: a Linux PC with an Intel Core i7-13700KF (16 cores), 64 GB
     of DDR5-6000 memory, a GeForce RTX 3090 (24 GB), an NVMe drive and
