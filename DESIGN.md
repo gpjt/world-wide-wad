@@ -405,7 +405,9 @@ and they find each other on the other side.
     portals by hand after a deploy means walking to each. "Barrow
     chamber" in Hainmoor, the same spot as the new "Amagasa gate", is
     out of the menu as well: it is kept as a place so that old links to
-    it still lead there.
+    it still lead there. Giles deployed all four sites with this the
+    same day and confirmed that it was OK; which portals he walked
+    through is not recorded.
 
 ## Not in scope for now
 
