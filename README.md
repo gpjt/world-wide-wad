@@ -7,7 +7,7 @@ other and chat, and portals between worlds are plain links.
 This repository is where the project began, and until December 2026 it
 held everything. The code has since moved to repositories of its own, one
 for each site and two for what they share. What is here now is the
-project's design record and the notes for the machine the sites run on.
+project's history and road map.
 
 ## Where things are
 
@@ -25,16 +25,13 @@ them a visitor signs in with Google and must be on that site's list.
 
 ## Here
 
-- `docs/DESIGN.md` what is being built, what has been decided, what is
-  open, and the milestones
-- `docs/DEPLOY.md` the machine the sites run on, and its nginx
-  (`deploy/nginx.conf`); each site's own steps are in its repository
-- `docs/SCENES.md` how the first scenes were built and tested, as written
-  when they were here; kept for now as a record
+- `DESIGN.md` what is being built, what has been decided and why, what
+  is open, the milestones, and what people have tried on real devices
 - `CLAUDE.md` working rules for Claude Code
 
 To build or run a site, start in that site's repository. To build a site
-of your own, start in `wwwad-core`.
+of your own, start in `wwwad-core`: its `docs/` say how to deploy one
+and how to set up sign-in.
 
 ## Licence
 

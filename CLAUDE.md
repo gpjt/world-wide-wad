@@ -4,7 +4,7 @@ A cheap-and-cheerful metaverse. Each world is an ordinary web page that
 renders its own walkable 3D scene; a shared protocol lets visitors see each
 other and chat; portals between worlds are plain links.
 
-Read `docs/DESIGN.md` before changing anything, here or in any of the
+Read `DESIGN.md` before changing anything, here or in any of the
 project's repositories. It records what has been decided, what is
 deliberately out of scope, and what is still open.
 
@@ -13,8 +13,10 @@ deliberately out of scope, and what is still open.
 This repository began the project and held all of it until December
 2026. **No code is here any more.** Each site and each shared library has
 a repository of its own (decision 24 in the design note), and this one is
-to become the project's front door. What that front door should hold
-beyond what is here now has not been settled with Giles.
+the project's history and road map, and nothing else (Giles, 14 December
+2026). Nothing about deploying belongs here: that is in core for anyone,
+and in each site for itself. What describes only Giles's own machine is
+his to keep and is in no repository.
 
 Where things are, each beside this one under `~/Dev`:
 
@@ -33,18 +35,14 @@ Where things are, each beside this one under `~/Dev`:
 
 What is here:
 
-- `docs/DESIGN.md`: the project's decisions, by number, which the other
-  repositories refer to; the milestones; "Someday, maybe"; the open
-  questions. Many decisions name files as they were when everything was
-  here (`client/`, `server/`, `walk/`, `scenes/<name>/`, `test/`): read
-  those as the matching files in the repositories above.
-- `docs/DEPLOY.md` and `deploy/nginx.conf`: the VM the four sites run on,
-  and the whole of its nginx configuration. Each site's own install and
-  update steps are in its repository.
-- `docs/SCENES.md`: how the first scenes were built and tested, as
-  written when they were here. Not kept up to date; each site's design
-  note has taken over its part. Where its general parts should go is
-  part of the front-door question.
+- `DESIGN.md`: the project's decisions, by number, which the other
+  repositories refer to; the milestones; "Tried by people"; "Someday,
+  maybe"; the open questions. Many decisions name files as they were
+  when everything was here (`client/`, `server/`, `walk/`,
+  `scenes/<name>/`, `test/`, `docs/`): read those as the matching files
+  in the repositories above. It was `docs/DESIGN.md` until 14 December
+  2026.
+- `README.md`: what the project is and where its repositories are.
 
 Where the project stands: milestones 1 to 4 are done. Milestone 5 (a core
 that others can build on) has reached the end of its planned steps: core
@@ -91,7 +89,7 @@ applies to it.
   `wwwadCleanText` and `wwwadCleanColour` from core. The server cleans
   them, and a page must not rely on that: another site's server may not.
 - **A change to the protocol is a design decision.** It is raised with
-  Giles, written down in `docs/DESIGN.md` here and in core (its
+  Giles, written down in `DESIGN.md` here and in core (its
   `docs/PROTOCOL.md` and the top of `protocol.py`), and the server, the
   client and their tests are kept in step.
 - **If a site's Places change, change its `place.json` too**, and
@@ -106,9 +104,9 @@ applies to it.
 ## Owner preferences
 
 - Giles reviews design decisions. If a change contradicts
-  `docs/DESIGN.md`, stop and raise it; do not quietly redesign.
+  `DESIGN.md`, stop and raise it; do not quietly redesign.
 - Say what a claim rests on: read in the source, shown by a test,
   documented, or only plausible.
-- Update `docs/DESIGN.md` when a decision is made or an open question
+- Update `DESIGN.md` when a decision is made or an open question
   closes.
 - Commit or push only when asked. Commit directly to `main`.

@@ -6,7 +6,9 @@ code: each site and each shared library has a repository of its own
 below name files as they were when everything was here (`client/`,
 `server/`, `walk/`, `scenes/<name>/`, `test/`); read those as the
 matching files in `wwwad-core`, `wwwad-walk` and the sites'
-repositories.
+repositories. `docs/SIGN-IN-SETUP.md` and `docs/DEPLOY.md` are now
+core's, and this note was itself `docs/DESIGN.md` until 14 December
+2026.
 
 Status: agreed in discussion on 7 December 2026. Milestones 1 and 2 are
 built, and so is Milestone 3 (a third scene, Hainmoor, and the refactor
@@ -223,7 +225,7 @@ and they find each other on the other side.
     change to nginx only. Where a portal leads is written into each page
     when it is built, from a small file of addresses (`sites.json` for a
     developer's machine, `deploy/sites.json` for the deployed sites). The
-    steps are in `docs/DEPLOY.md`. Far later: measure the server against
+    steps are in core's `docs/DEPLOY.md` and each site's. Far later: measure the server against
     an ASGI framework, to see whether handing it the network side is
     faster.
 
@@ -351,8 +353,29 @@ and they find each other on the other side.
       what the project is, where the sites and repositories are, the
       road map, "Someday, maybe", decisions about the project as a
       whole, and the issue tracker. What is general about building and
-      testing a scene (much of `docs/SCENES.md`) goes where a newcomer
-      starts: core, or a template scene if there is one.
+      testing a scene goes where a newcomer starts: core, or a template
+      scene if there is one.
+    - **This repository is the project's history and road map, and
+      nothing else** (Giles, 14 December 2026). Until then it also held
+      the notes for the machine Giles's four sites run on, and a note on
+      how the first scenes were built. Now this note is at the top of
+      the repository, and deployment is written down in two places: for
+      anyone, in core (`docs/DEPLOY.md`, with the common nginx
+      configuration and an example service); for each site, in its own
+      repository, with its own nginx file and service file. nginx on the
+      machine includes one file a site, so adding or removing a site
+      touches nothing shared. What describes only Giles's own machine
+      (the web server in front that ends TLS, and which sites share a
+      machine, a Google client and a list of allowed emails) is in no
+      repository of the project: it is his to keep. A repository of
+      "Giles's sites" for what his four share was considered and turned
+      down: it would be one more repository for little, the sites would
+      not quite stand alone, and his sites would not be the test that
+      core's guide is enough. The scenes note (`docs/SCENES.md`) was
+      removed: each site's design note and the libraries' `TESTING.md`
+      had taken over all of it but the record of what people have tried
+      on real devices, which is now "Tried by people" below. The removed
+      files are in this repository's history, last at commit `cfd902d`.
 
 ## Not in scope for now
 
@@ -654,10 +677,10 @@ below on what each milestone was checked with are from when it was built.
    `walk/`, `client/`, `server/`, the tests, the build scripts and the
    sign-in guide, all of which live on in `wwwad-core`, `wwwad-walk` or
    the sites' repositories. So the planned steps of this milestone are
-   done, apart from the template scene, which was a "perhaps". What is
-   left before calling it finished: making this repository the front
-   door (decision 24; what it should hold is to be agreed with Giles),
-   and the questions Giles set aside for this point, under "Open questions for
+   done, apart from the template scene, which was a "perhaps". This
+   repository became the front door on 14 December (decision 24: the
+   history and road map, and nothing else). What is left before calling
+   the milestone finished: the questions Giles set aside for this point, under "Open questions for
    Giles": where the sign-in code belongs, whether `sites.json` is
    needed, and places by portals. (The copied test tools were dealt
    with on 14 December: decision 24. Core's deploy and sign-in guides were
@@ -668,6 +691,54 @@ below on what each milestone was checked with are from when it was built.
    collider lists are the source for that.
 7. Later, in no fixed order: proximity chat, voice, richer appearance,
    remembering where you were, a list of who is where.
+
+## Tried by people
+
+What real people have tried on real devices, as far as it was recorded.
+Everything else that is claimed to work rests on tests in headless
+Chromium with software rendering, which prove that a page works and say
+nothing about speed. (This section came from the scenes note when that
+was removed on 14 December 2026.)
+
+- 7 December 2026 and before: Giles reported that the street and the
+  palace ran well on his phone.
+- 8 December 2026: Giles tried presence and chat with two sessions in
+  desktop Chrome and one in Brave on his phone, each with its own name
+  and colour. Chat, seeing the other sessions and walking between sites
+  worked, and the chat box sat above the phone's on-screen keyboard. He
+  tried watchers and denizens (decision 19) the same day, with two
+  desktop windows and the phone.
+- 9 December 2026: Giles tried sign-in against the real Google on a
+  development server, in desktop Chrome (the status at the top of
+  core's `docs/SIGN-IN-SETUP.md` has the detail).
+- 10 December 2026: the sites were deployed, and the first other
+  person, a friend, signed in, joined, and was shown round by Giles. His
+  device and browser are not recorded.
+- 10 December 2026, iPhones: a friend found that a downward drag on the
+  view was taken by the browser as a gesture of its own, so she could
+  not walk backwards. The walking library now refuses touch events on
+  the view to the browser, and the pages turn off overscroll. A test
+  shows the events are refused in headless Chromium, and she confirmed
+  the same day that it cured it on her iPhone. Nothing in the project
+  can run iOS, so her phone is the only check there is. Which browser
+  she used is not recorded.
+- 12 to 14 December 2026: Giles deployed Nerathis and then each of the
+  other three sites from its own repository, and reported each time
+  that it worked. Which checks he ran is not recorded.
+- The devices Giles tries things on, for when something is measured:
+  - Desktop: a Linux PC with an Intel Core i7-13700KF (16 cores), 64 GB
+    of DDR5-6000 memory, a GeForce RTX 3090 (24 GB), an NVMe drive and
+    10 Gb/s wired Ethernet. Browser: Chrome.
+  - Phone: a Samsung Galaxy Z Fold 6. Browser: Brave.
+
+  Both are fast devices: a scene that runs well on them may not on a
+  modest laptop or an older phone. Giles has an older phone to try
+  later.
+- Not tried, as far as is known: any browser not built on Chromium
+  other than on that one iPhone, and more than two visitors in a browser
+  test at once.
+- Never measured: frame rate on any particular device, or how many
+  watchers and denizens a server can carry.
 
 ## Someday, maybe
 
