@@ -377,6 +377,35 @@ and they find each other on the other side.
       on real devices, which is now "Tried by people" below. The removed
       files are in this repository's history, last at commit `cfd902d`.
 
+25. **Every portal has a place by it, and whether that place is in the
+    menu is each site's choice** (Giles, 14 December 2026). A place by a
+    portal is what the site at the other end asks for, so that a visitor
+    arrives by the way back; so every portal has one, with a name of its
+    own. Until now two shared a place that was there for another reason:
+    the street's gate to the palace used "Catwalk", and Hainmoor's
+    portal to the street used "Barrow chamber". They now have "Palazzo
+    gate" and "Amagasa gate". Whether such a place is in the Places menu
+    is a separate matter, and a site's own decision. For it: every
+    portal is one press away, and easy to find again. Against: there is
+    some joy in finding a portal, and a site with many portals would
+    have an unmanageable menu. **Giles's four sites leave all of theirs
+    out.** Nerathis was the doubtful one, its portals being at different
+    depths in open water; they are out too, to be put back if people
+    cannot find them. How it is done: the page keeps every place, and
+    names the ones to leave out (`offMenu` in `wwwad-walk`; Nerathis's
+    own menu code does the same). The server and the place file are
+    untouched and still list every arrival point, and nothing sent
+    between page and server changes. The marker is not in the place
+    file: nothing reads it there today, and it can be added if the bot
+    (milestone 6) needs to tell a public name from somewhere to arrive.
+    For anyone building a site, core's `docs/PROTOCOL.md` (under
+    "Conventions") says that this is a choice to make. Known costs: a
+    visitor who arrives by a portal and wanders off has no menu entry to
+    go back to (the browser's Back button still works), and checking the
+    portals by hand after a deploy means walking to each. "Barrow
+    chamber" is still in Hainmoor's menu as a place in its own right,
+    though it is the same spot as the hidden "Amagasa gate".
+
 ## Not in scope for now
 
 - Voice and video.
@@ -396,8 +425,8 @@ and they find each other on the other side.
 - A site publishes its **arrival points**: named spots where a visitor may
   appear. One is the default. As built, they live in a small JSON file
   beside the scene (`scenes/amagasa/place.json`) which the server reads;
-  the Places menu in the scene must list the same spots, and a test checks
-  that it does.
+  the page must know the same spots, and a test checks that it does.
+  (Not all of them need be in the Places menu: decision 25.)
 - A portal link carries what it needs in the URL fragment, which never
   reaches a server (built in `client/wwwad-links.js`):
   `https://palazzo.example/#arrive=quay&from=amagasa.example&name=Ada&colour=%23ff2e88`
@@ -808,17 +837,6 @@ make it worth doing.
   developer's machine (ports) and one for deployment. One possibility he
   named: the scenes all depend on the deployed versions of the other
   sites. To be decided.
-- **Places by portals: all or none.** Raised by Giles on 14 December
-  2026, after deploying the street. Either every gate or portal should
-  have a place of its own in the Places menu, or none should. Today it
-  is uneven. The street's gates to Hainmoor and Nerathis have places
-  ("Hainmoor gate", "Nerathis gate"), but its gate to the palace shares
-  "Catwalk". Hainmoor has "Lariano gate" and "Nerathis gate", but its
-  portal to the street shares "Barrow chamber". The palace and Nerathis
-  have a place for each of their three. What a choice touches: a portal
-  on another site asks for the place by name (`#arrive=catwalk`), so
-  adding or renaming one means changing that site's link in step, and
-  the place file as well as the menu.
 - **Whether the repos are public.** Core at least must be readable by
   anyone who builds on it (decision 23): public, or shared with them.
 
