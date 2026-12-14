@@ -22,7 +22,8 @@ Where things are, each beside this one under `~/Dev`:
 
 - `wwwad-core` (`gpjt/wwwad-core`): the presence and chat server, in
   Python; the protocol and its client; the chat box, the visitors code
-  and portal links; sign-in with Google; the sign-in guide. Giles reads
+  and portal links; sign-in with Google; the sign-in guide. Also bots:
+  how a site lets one in, and the echo bot (`docs/BOTS.md`). Giles reads
   the server code: keep it plain and commented.
 - `wwwad-walk` (`gpjt/wwwad-walk`): the walking library. No network, no
   three.js.
@@ -56,7 +57,8 @@ one file a site; nothing on the machine comes from this repository.
 The three questions Giles set aside for its end were settled or put off
 that day (decisions 25 and 26, and sign-in under "Someday, maybe").
 Nobody but Giles has yet built a site on core. The bot is milestone 6,
-not begun. The tests in every repository run in
+begun on 14 December 2026: core lets bots in (decision 27) and has an
+echo bot, which the street runs behind its noodle counter. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 

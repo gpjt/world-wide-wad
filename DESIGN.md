@@ -11,8 +11,8 @@ core's, and this note was itself `docs/DESIGN.md` until 14 December
 2026.
 
 Status: agreed in discussion on 7 December 2026. Milestones 1 to 5 are
-done (the fifth on 14 December 2026); the bot, milestone 6, is next and
-not begun. See "Milestones" for what stands. Items under "Decided" are settled; items marked
+done (the fifth on 14 December 2026); the bot, milestone 6, was begun
+the same day. See "Milestones" for what stands. Items under "Decided" are settled; items marked
 "proposed" are a starting point that the implementer may improve, with
 reasons; items under "Open" need Giles.
 
@@ -440,6 +440,61 @@ and they find each other on the other side.
     middle way is the way back. Giles deployed all four sites with this
     the same day.
 
+27. **A bot is let in by a key the site's owner keeps, goes by the name
+    the owner gave it, and is marked as a bot to everyone** (Giles, 14
+    December 2026; built in core the same day). Decision 5 says a bot is
+    an ordinary client; decision 21 left open how one signs in, since
+    signing in with Google needs a browser.
+    - **Getting in.** The owner lists each bot in a file beside the
+      list of allowed emails, a name and a secret key to a line
+      (`WWWAD_ALLOWED_BOTS`). The bot sends its key when it opens the
+      WebSocket, in the `Authorization` header, which a page in a
+      browser cannot set. With no file there is no way in, and removing
+      a line shuts a bot out. Considered and turned down: a session
+      cookie minted for a made-up email (bots among the list of people,
+      and the cookie runs out); a real Google account for each bot
+      (brittle); a second, local door with no sign-in (anything on the
+      machine could join). This is a feature for owners, not a way
+      round sign-in for tests: the rule in decision 21 stands, and the
+      tests still sign people in through the stand-in for Google.
+    - **The name is the owner's.** The server replaces whatever name a
+      bot asks for with the one in the file, so a key that leaks cannot
+      be used to appear under a friend's name.
+    - **Marked as a bot.** Wherever the server describes a visitor, a
+      bot has `bot: true`, outside `appearance` because appearance is
+      the visitor's own choice. Watchers are told too, though not the
+      name. Core's page code shows **BOT** in a small box beside the
+      name, over the figure and in the chat: text and not an emoji or
+      picture, so that it needs no font, and an element of its own, so
+      that no name can imitate it. A prefix written into the name was
+      turned down: the name would stop being only a name, and people
+      would have to be stopped from typing the prefix. How the figure
+      looks stays each site's business, which leaves room for
+      appearances people choose themselves later.
+    - **A bot counts as one of the 50 people** in a place and is held
+      to the same limits.
+    - **What is said to a bot.** Everything said in a place is heard by
+      everyone, and nothing in the protocol addresses a message to one
+      visitor. That is left so. The first bot, core's echo bot
+      (`bots/echo.cjs`), takes as said to it whatever is said by
+      someone within a few metres, and whatever begins with its name;
+      it never answers another bot. That is the bot's own rule, not the
+      protocol's, and a first small taste of proximity chat without
+      deciding it.
+    - **The first bot does not move.** It stands where it is told.
+      Walking needs a site's floors and colliders outside a browser,
+      which is for later.
+    - Changed in core: the server (`auth.BotList`, `app.py`,
+      `room.py`), the top of `protocol.py`, `docs/PROTOCOL.md`, the
+      client and the page code, with tests of each; `docs/BOTS.md` is
+      the guide for owners and for people writing bots. Old pages
+      ignore the new field; an old server sends none and lets no bot
+      in.
+    - Known gaps: one key can be used by several connections at once;
+      a bot whose line is removed stays until its connection drops; and
+      the list is a file the owner edits, with nothing in a place to
+      manage bots ("Someday, maybe").
+
 ## Not in scope for now
 
 - Voice and video.
@@ -761,7 +816,16 @@ below on what each milestone was checked with are from when it was built.
    deployed depends on this repository any more.)
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
-   collider lists are the source for that.
+   collider lists are the source for that. **Begun 14 December 2026.**
+   Giles's reason for doing it now: a bot in a scene or two makes it
+   more compelling for a friend to build a site of his own. First cut,
+   built that day (decision 27): bots in core, the echo bot, and the
+   echo bot behind the noodle counter on Amagasa Street
+   (`gpjt/amagasa`: its service file, its deploy steps, and a test that
+   starts the bot as deployed and talks to it). Shown by test in
+   headless Chromium and looked at in a picture; not yet deployed. Not
+   begun: a bot that answers with anything but an echo, and a bot that
+   walks.
 7. Later, in no fixed order: proximity chat, voice, richer appearance,
    remembering where you were, a list of who is where.
 
@@ -844,6 +908,12 @@ make it worth doing.
   small interface), or Google's part in a package a site opts into. The
   second needs some way for the server to load a provider, which must
   not become the test-only path that decision 21 forbids.
+- **Managing bots from inside a place.** Giles, 14 December 2026:
+  something like Telegram's BotFather, where a bot is made and its key
+  issued by talking to a bot. For now the list of bots is a file the
+  owner edits (decision 27), which is enough while each site has one
+  owner and a bot or two. Worth doing when owners want to let other
+  people bring bots without handing out file access.
 - **Limits per address.** Nothing stops one address opening many
   connections. Only people on the list can join in, so the exposure is
   strangers filling a place's 150 watcher slots. The servers see every
