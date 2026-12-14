@@ -10,9 +10,9 @@ repositories. `docs/SIGN-IN-SETUP.md` and `docs/DEPLOY.md` are now
 core's, and this note was itself `docs/DESIGN.md` until 14 December
 2026.
 
-Status: agreed in discussion on 7 December 2026. Milestones 1 and 2 are
-built, and so is Milestone 3 (a third scene, Hainmoor, and the refactor
-into shared libraries); see "Milestones" for what stands. Items under "Decided" are settled; items marked
+Status: agreed in discussion on 7 December 2026. Milestones 1 to 5 are
+done (the fifth on 14 December 2026); the bot, milestone 6, is next and
+not begun. See "Milestones" for what stands. Items under "Decided" are settled; items marked
 "proposed" are a starting point that the implementer may improve, with
 reasons; items under "Open" need Giles.
 
@@ -681,7 +681,7 @@ below on what each milestone was checked with are from when it was built.
    on purpose (Giles, 10 December 2026) and are under "Someday, maybe":
    limits per address, and removing someone who is present.
 5. **A core that others can build on, and a fourth scene** (decision
-   23). In order: `wwwad-core` with the server and the protocol client
+   23). **Done: Giles called it finished on 14 December 2026.** In order: `wwwad-core` with the server and the protocol client
    moved in whole; a new scene, X, in a repository of its own, built on
    core, with the scene-facing code copied and adapted into core as X
    needs it; X released with portals from the three scenes; the three
@@ -746,8 +746,12 @@ below on what each milestone was checked with are from when it was built.
    set aside for this point were dealt with the same day: places by
    portals and `sites.json` settled and deployed (decisions 25 and 26),
    and where sign-in belongs put off, with a notice in core's docs
-   ("Someday, maybe"). Nothing planned for this milestone is left;
-   whether to call it finished is Giles's to say. (The copied test tools were dealt
+   ("Someday, maybe"). With that nothing planned for this milestone was
+   left, and Giles called it finished. What it did not do: the template
+   scene, which was a "perhaps"; and nobody but Giles has yet built or
+   deployed a site on core, so "others can build on it" rests on his
+   four sites, the guides and the shared test tools, not on another
+   person having tried. (The copied test tools were dealt
    with on 14 December: decision 24. Core's deploy and sign-in guides were
    rewritten for any site the same day; nobody has yet followed them in
    that form from top to bottom. Also that day Giles switched his

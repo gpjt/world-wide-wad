@@ -44,18 +44,19 @@ What is here:
   2026.
 - `README.md`: what the project is and where its repositories are.
 
-Where the project stands: milestones 1 to 4 are done. Milestone 5 (a core
-that others can build on) has reached the end of its planned steps: core
+Where the project stands: milestones 1 to 5 are done. Milestone 5 (a core
+that others can build on) was called finished by Giles on 14 December
+2026: core
 and `wwwad-walk` exist, Nerathis was built on core, and the three
 walking sites were brought over and deployed from their own repositories
 (Hainmoor by 13 December 2026, the palace and the street on 14
 December). As deployed on 14 December 2026, all four are built at the
 commits that use the shared test tools, behind an nginx that includes
 one file a site; nothing on the machine comes from this repository.
-Nothing planned for the milestone is left (the three questions Giles set
-aside were settled or put off on 14 December: decisions 25 and 26, and
-sign-in under "Someday, maybe"); whether to call it finished is his to
-say. The bot is milestone 6. The tests in every repository run in
+The three questions Giles set aside for its end were settled or put off
+that day (decisions 25 and 26, and sign-in under "Someday, maybe").
+Nobody but Giles has yet built a site on core. The bot is milestone 6,
+not begun. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 
