@@ -1,13 +1,16 @@
 # The scenes: how they are built and tested
 
-This note was written when the palace and the street were both here, and
-describes the approach they share. The palace moved to a repository of
-its own (`gpjt/palazzo`) on 13 December 2026 and Hainmoor (`gpjt/hainmoor`)
-the day before; how each of those is built is in its own repository's
-`docs/DESIGN.md`. **The street is the one scene still here**, and what
-follows is about it. Where the palace is mentioned below, it is for
-comparison or as history: the walking controller was copied from the
-palace to the street, then adapted, then made the shared library.
+**A record, not kept up to date.** This note was written when the scenes
+were all in this repository, and it names files and commands as they
+were then. None of that code is here now. Hainmoor moved to
+`gpjt/hainmoor`, the palace to `gpjt/palazzo` and the street to
+`gpjt/amagasa` between 12 and 14 December 2026, and each of those
+repositories' `docs/DESIGN.md` has taken over the part about its own
+scene; `client/` is now `wwwad-core` and `walk/` is `wwwad-walk`. What
+is left below is about the street, with what is general about building
+and testing a walking site and about other visitors. Where those general
+parts should live is undecided (decision 24 says core, or a template
+scene).
 
 Amagasa Street: a rain-wet neon backstreet at night, in `scenes/amagasa`.
 About 230 KB of script. No lights at runtime: lighting is baked into

@@ -1,35 +1,22 @@
-# Deploying the street
+# The deployment: one VM and its nginx
 
-How the street is put on the internet as `amagasa.gpjt.dev`, and the shape of the whole
-deployment, which the other sites' own notes refer to.
+How the four sites are put on the internet, at `amagasa.gpjt.dev`,
+`palazzo.gpjt.dev`, `hainmoor.gpjt.dev` and `nerathis.gpjt.dev`. This
+note is the shape of the whole thing and the parts the sites share: the
+VM, its nginx, the settings folder and Google. **How each site is
+installed, checked and updated is in that site's own repository**, in
+its `docs/DEPLOY.md`.
 
-Status: **carried out by Giles on 10 December 2026**, on an Arch VM, by
-following this document; he reports that it went smoothly and that the
-sites are up. Which of the checks under "Checking it" he ran is not
-recorded here, and nothing has been measured. The same day the first
-person other than Giles, a friend, signed in and joined, and Giles showed
-him round. That day there were three sites here: the moor,
-`hainmoor.gpjt.dev`, was deployed from this repository too, as a third
-instance, `wwwad@hainmoor`.
-
-**Hainmoor has since moved** to a repository of its own
-(`gpjt/hainmoor`). Giles swapped its service for one that runs from `/opt/hainmoor`
-(`hainmoor.service`), by that repository's `docs/DEPLOY.md`, on the same
-port and with the same settings file, and reported on 13 December 2026
-that all looks good. **The palace followed** (`gpjt/palazzo`,
-`/opt/palazzo`, `palazzo.service`): Giles confirmed its swap on 14
-December 2026. Both were then removed from this repository and this note
-brought up to date for the one site left; the steps below have not been
-run again since. `deploy/nginx.conf` here is still
-the VM's whole nginx configuration, for all four sites.
-
-**Nerathis** lives in a repository of its own
-(`gpjt/nerathis`) and runs on the same VM, on port 8768, behind the
-same nginx. Its steps are in that repository's `docs/DEPLOY.md`; Giles
-carried them out on 12 December 2026, then rebuilt and restarted the
-sites here with their portals to it, and reports that everything works.
-`deploy/nginx.conf` here has its server block, and `deploy/sites.json`
-its address.
+Status: Giles set the VM up on 10 December 2026, by an earlier form of
+this note, with the street, the palace and the moor all built from this
+repository and run from `/opt/wwwad`. Since then each site has moved to
+a repository, a folder and a service of its own: Nerathis was added on
+12 December, Hainmoor swapped by 13 December, the palace and the street
+on 14 December 2026. Giles carried out each and reports that all works.
+No site is built or served from this repository any more. What is still
+here for the VM is `deploy/nginx.conf`. This form of the note has not
+been used to set up a VM from nothing; the commands in it are the ones
+that were run, less the steps that moved to the sites.
 
 ## The shape of it
 
@@ -41,19 +28,21 @@ browser ── https ──▶ front nginx (the Proxmox host: TLS, Let's Encrypt
                          │ http to 127.0.0.1
           ┌──────────────┼──────────────┬──────────────┐
           ▼              ▼              ▼              ▼
-     wwwad@amagasa     palazzo       hainmoor       nerathis
-       port 8765      port 8766      port 8767      port 8768
-       /opt/wwwad    /opt/palazzo  /opt/hainmoor  /opt/nerathis
+       amagasa        palazzo        hainmoor       nerathis
+      port 8765      port 8766      port 8767      port 8768
+     /opt/amagasa   /opt/palazzo  /opt/hainmoor  /opt/nerathis
 ```
 
 - One VM runs all four sites. Each is its own process with its own
   settings, so moving one to a machine of its own later is a change to
   nginx and nothing else.
-- Each server process serves its page as well as its WebSocket and its
-  sign-in addresses. A site is one HTML file, and nginx gains little by
-  serving it; this way the page and the server that speaks to it cannot
-  get out of step.
+- Each server process (`wwwad-server`, from `wwwad-core`) serves its page
+  as well as its WebSocket and its sign-in addresses. A site is one HTML
+  file, and nginx gains little by serving it; this way the page and the
+  server that speaks to it cannot get out of step.
 - The servers listen on `127.0.0.1` only. The VM's nginx is the way in.
+- All four run as the user `wwwad` and read their settings from
+  `/etc/wwwad/<name>.env`.
 
 ## What each nginx must do
 
@@ -84,7 +73,7 @@ sudo systemctl enable --now nginx
 (On another distribution the steps are the same, apart from the package
 names and the `user` line at the top of `deploy/nginx.conf`.)
 
-1. **A user and the code.**
+1. **A user, and this repository for its nginx file.**
 
    ```
    sudo useradd --system --home /opt/wwwad --shell /usr/bin/nologin wwwad
@@ -92,61 +81,21 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    sudo chown -R wwwad:wwwad /opt/wwwad
    ```
 
-   (If the repo is private, that address will ask for a login: use a
-   deploy key, or copy the code over another way.)
-
-2. **Build the pages for deployment, and install the server.** Run these as
-   `wwwad` (`sudo -u wwwad -H bash`, then `cd /opt/wwwad`):
-
-   ```
-   WWWAD_SITES=deploy/sites.json npm run build
-   uv sync --project server --no-dev
-   ```
-
-   `WWWAD_SITES=deploy/sites.json` is what makes the portals lead to the
-   real addresses. Without it they lead to ports 8765 to 8768 of whatever
-   host the page came from, which is right only on a developer's machine.
-   `uv sync` makes `server/.venv`, with the `wwwad-server` command in it.
-
-3. **Settings, one file a site.** Make `/etc/wwwad/`, and in it
-   `amagasa.env`, named after the folder in `scenes/` as the address
-   is. (`palazzo.env`, `hainmoor.env` and `nerathis.env` are there too,
-   read by those sites' own services.) For the street:
+2. **The settings folder.** Each site's own note says what goes in its
+   file, `/etc/wwwad/<name>.env`: its port, its public address, the
+   Google keys, a session secret of its own, and where the list of
+   allowed emails is. The Google keys are the deployed sites' client
+   (Part 2 of `docs/SIGN-IN-SETUP.md` in `wwwad-core`), the same in every
+   file. One `allowed.txt` can serve them all.
 
    ```
-   PORT=8765
-   WWWAD_PUBLIC_URL=https://amagasa.gpjt.dev
-   WWWAD_GOOGLE_CLIENT_ID=...
-   WWWAD_GOOGLE_CLIENT_SECRET=...
-   WWWAD_SESSION_SECRET=...
-   WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt
-   ```
-
-   No trailing slash on the address.
-   The Google keys are the deployed sites' client from Part 2 of
-   `docs/SIGN-IN-SETUP.md`, the same in every site's file. Give each site a
-   session secret of its own. One `allowed.txt` can serve them all.
-
-   ```
+   sudo mkdir -p /etc/wwwad
    sudo chown -R root:wwwad /etc/wwwad
    sudo chmod 750 /etc/wwwad
    sudo chmod 640 /etc/wwwad/*
    ```
 
-4. **The services.**
-
-   ```
-   sudo cp /opt/wwwad/deploy/wwwad@.service /etc/systemd/system/
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now wwwad@amagasa
-   systemctl status 'wwwad@*'
-   journalctl -u wwwad@amagasa -n 20
-   ```
-
-   Each log should say `listening on http://127.0.0.1:876x/` and should
-   not carry the warning that no sign-in is set up.
-
-5. **nginx on the VM.**
+3. **nginx on the VM.**
 
    ```
    sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.orig
@@ -157,21 +106,28 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    `deploy/nginx.conf` is the whole configuration in one file: it
    replaces the one the package installed and includes nothing else.
 
-6. **The front nginx**: one site for each address, each passing everything to the VM's
-   port 80 with the `Host` header and the WebSocket upgrade, as above.
+4. **The front nginx**: one site for each address, each passing
+   everything to the VM's port 80 with the `Host` header and the
+   WebSocket upgrade, as above.
 
-7. **Google.** The deployed client's redirect addresses must be exactly
-   these (Part 2 of `docs/SIGN-IN-SETUP.md`):
+5. **Google.** The deployed client's redirect addresses must be exactly
+   these:
 
    ```
    https://amagasa.gpjt.dev/auth/google/callback
+   https://palazzo.gpjt.dev/auth/google/callback
+   https://hainmoor.gpjt.dev/auth/google/callback
+   https://nerathis.gpjt.dev/auth/google/callback
    ```
 
-   (The same client carries the other three sites' addresses as well.)
+6. **Each site**, by its own `docs/DEPLOY.md`. Those notes were written
+   as swaps from the old services (or, for Nerathis, as an addition);
+   on a new VM the steps that stop an old service do not apply.
 
 ## Checking it
 
-From anywhere:
+Each site's note has its own checks. What tests the shared parts, from
+anywhere, with any site's address:
 
 ```
 curl -s -o /dev/null -D - https://amagasa.gpjt.dev/ | head -5          # 200, text/html
@@ -185,49 +141,62 @@ with HEAD, which the server does not answer.)
 The last one matters: if `redirect_uri` there starts `http%3A` or names
 `127.0.0.1`, `WWWAD_PUBLIC_URL` is not reaching that server.
 
-Then in a browser, for each site:
+In a browser: if a page loads but "Sign in with Google" is missing at
+the bottom left, the WebSocket is not getting through. Look for `403` in
+the browser's network panel (the `Host` header is being changed on the
+way) or a failed upgrade. Stand still for two minutes and check from a
+second browser that you are still there: that is the proxy timeouts.
 
-1. The page loads and you are walking, a watcher, with "Sign in with
-   Google" at the bottom left. If that button is missing, the WebSocket is
-   not getting through: look for `403` in the browser's network panel (the
-   `Host` header is being changed on the way) or a failed upgrade.
-2. Sign in, join in, and see yourself from a second browser.
-3. Stand still for two minutes and check that you are still there in the
-   second browser: that is the proxy timeouts.
-4. Walk through each portal. The label should name the real host, and you
-   should arrive at the other site.
-5. On a phone: sign in, and check the chat box sits above the keyboard.
+On the VM, the services and their logs (the journal needs `sudo`: the
+services' records are not visible to other users):
+
+```
+systemctl status amagasa palazzo hainmoor nerathis
+sudo journalctl -u amagasa -n 20
+```
 
 ## Updating
 
-As `wwwad`, in `/opt/wwwad`:
+A site: the "Updating" steps in its own repository. A restart drops
+every connection to that site; pages reconnect by themselves within a
+few seconds and denizens rejoin without being asked, but everyone there
+sees everyone else vanish and come back.
+
+The VM's nginx, after `deploy/nginx.conf` changes here. As `wwwad`, in
+`/opt/wwwad`:
 
 ```
 git pull
-WWWAD_SITES=deploy/sites.json npm run build
-uv sync --project server --no-dev
 ```
 
-then:
+Then as yourself:
 
 ```
-sudo systemctl restart 'wwwad@*'
+sudo cp /opt/wwwad/deploy/nginx.conf /etc/nginx/nginx.conf
+sudo nginx -t && sudo systemctl reload nginx
 ```
-
-That restarts the street. The other three sites are updated by the
-"Updating" steps in their own repositories. A `git pull` here takes
-`scenes/hainmoor` (after 13 December 2026) and `scenes/palazzo` (after
-14 December) away from `/opt/wwwad`; the old `wwwad@hainmoor` and
-`wwwad@palazzo` instances cannot be started from there after that, which
-is intended.
-
-A page change needs only the build: the server reads the page from disk
-for each request. A restart drops every connection. Pages reconnect by
-themselves within a few seconds and denizens rejoin without being asked,
-but everyone sees everyone else vanish and come back.
 
 Adding or removing a friend is an edit to `/etc/wwwad/allowed.txt`, with no
 restart.
+
+## Left over from before the sites moved
+
+After the `git pull` that brings this form of the note, `/opt/wwwad` no
+longer holds any scene or the server. What may still be on the VM from
+then, all harmless and none of it used:
+
+- the unit file `/etc/systemd/system/wwwad@.service`, with no instance
+  enabled;
+- built pages under `/opt/wwwad/scenes/`, and `/opt/wwwad/server/.venv`
+  and `/opt/wwwad/node_modules`, which git never tracked.
+
+To clear them:
+
+```
+sudo rm /etc/systemd/system/wwwad@.service
+sudo systemctl daemon-reload
+sudo rm -rf /opt/wwwad/scenes /opt/wwwad/server /opt/wwwad/node_modules
+```
 
 ## Not done yet
 
@@ -239,4 +208,4 @@ restart.
 - **No monitoring** beyond `systemctl status` and the journal.
 - **Nothing backs anything up, and nothing needs to be**: the servers keep
   no state on disk. The settings files and `allowed.txt` are the only
-  things on the VM that are not in the repo.
+  things on the VM that are not in a repository.

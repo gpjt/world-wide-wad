@@ -1,5 +1,13 @@
 # World-wide WAD: design note
 
+**Where the code is.** Since 14 December 2026 this repository holds no
+code: each site and each shared library has a repository of its own
+(decision 24; the list is in `README.md`). Decisions and milestones
+below name files as they were when everything was here (`client/`,
+`server/`, `walk/`, `scenes/<name>/`, `test/`); read those as the
+matching files in `wwwad-core`, `wwwad-walk` and the sites'
+repositories.
+
 Status: agreed in discussion on 7 December 2026. Milestones 1 and 2 are
 built, and so is Milestone 3 (a third scene, Hainmoor, and the refactor
 into shared libraries); see "Milestones" for what stands. Items under "Decided" are settled; items marked
@@ -620,11 +628,19 @@ below on what each milestone was checked with are from when it was built.
    real site into another. The same day the street was moved
    too, to `gpjt/amagasa`, in the same way: its tests pass there in
    headless Chromium, its walking routes unchanged, and nothing in its
-   scene code had to change. Not yet done: deploying that build in place
-   of the one from this repository (its `docs/DEPLOY.md`), and then
-   removing `scenes/amagasa` from here with `walk/`, `client/` and
-   `server/`, which nothing here will use any more. That leaves this
-   repository to be made the front door (decision 24).
+   scene code had to change. Giles deployed that build in place of the
+   one from this repository the same day and reports that it all looks
+   solid. `scenes/amagasa` was then removed from here, and with it
+   `walk/`, `client/`, `server/`, the tests, the build scripts and the
+   sign-in guide, all of which live on in `wwwad-core`, `wwwad-walk` or
+   the sites' repositories. So the planned steps of this milestone are
+   done, apart from the template scene, which was a "perhaps". What is
+   left before calling it finished: making this repository the front
+   door (decision 24; what it should hold is to be agreed with Giles),
+   rewriting core's deploy and sign-in guides for any site, and the
+   questions Giles set aside for this point, under "Open questions for
+   Giles": the copied test tools, where the sign-in code belongs,
+   whether `sites.json` is needed, and places by portals.
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
@@ -691,15 +707,26 @@ make it worth doing.
   developer's machine (ports) and one for deployment. One possibility he
   named: the scenes all depend on the deployed versions of the other
   sites. To be decided.
+- **Places by portals: all or none.** Raised by Giles on 14 December
+  2026, after deploying the street. Either every gate or portal should
+  have a place of its own in the Places menu, or none should. Today it
+  is uneven. The street's gates to Hainmoor and Nerathis have places
+  ("Hainmoor gate", "Nerathis gate"), but its gate to the palace shares
+  "Catwalk". Hainmoor has "Lariano gate" and "Nerathis gate", but its
+  portal to the street shares "Barrow chamber". The palace and Nerathis
+  have a place for each of their three. What a choice touches: a portal
+  on another site asks for the place by name (`#arrive=catwalk`), so
+  adding or renaming one means changing that site's link in step, and
+  the place file as well as the menu.
 - **The browser test tools are copied in every site's repository.**
   `prod`, `live`, `fail`, `shot`, `presence` and what they share
-  (`browser.cjs`, from `test/scenes.cjs` here) now exist five times: here,
-  in Hainmoor, in the palace, in the street's own repository, and more
-  loosely in Nerathis. The palace's
+  (`browser.cjs`, from what was `test/scenes.cjs` here) exist four
+  times: in Hainmoor, in the palace, in the street's repository, and
+  more loosely in Nerathis. The palace's
   differ from Hainmoor's only in names, where things stand, and its
   lighter settings for software rendering. Giles, 13 December 2026: this
   is to be addressed, after the street has moved out of this repository
-  and not before. How is not decided: one possibility is a small
+  and not before (it moved on 14 December). How is not decided: one possibility is a small
   repository of test tools that a site depends on for development, as it
   depends on core; another is putting them in core. What a fix made in
   one copy costs meanwhile: it has to be made in each.

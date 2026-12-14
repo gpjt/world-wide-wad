@@ -4,57 +4,38 @@ A cheap-and-cheerful metaverse: every world is an ordinary web page that
 renders its own walkable 3D scene, visitors on the same page can see each
 other and chat, and portals between worlds are plain links.
 
-Today this repo holds one scene, Amagasa Street, with a small Python
-server and a client library. Three more sites are in repositories of
-their own: Palazzo Lariano, a lakeside palace (`gpjt/palazzo`), and
-Hainmoor, standing stones on a moor in fog (`gpjt/hainmoor`), both built
-here and moved out in December 2026; and Nerathis, a drowned city
-(`gpjt/nerathis`). In every one visitors see each other and can chat,
-and every site has a portal to each of the other three. The code they
-share has moved out too: the server and the client to `gpjt/wwwad-core`,
-walking to `gpjt/wwwad-walk`. The street still uses the copies here, and
-is to move next.
+This repository is where the project began, and until December 2026 it
+held everything. The code has since moved to repositories of its own, one
+for each site and two for what they share. What is here now is the
+project's design record and the notes for the machine the sites run on.
 
-- `docs/DESIGN.md` what is being built, what has been decided, what is open
-- `docs/SCENES.md` how the scenes work and how to test them
-- `docs/SIGN-IN-SETUP.md` getting keys from Google for sign-in
-- `docs/DEPLOY.md` how the sites were put on the internet
+## Where things are
+
+| Repository | What it is |
+|---|---|
+| `gpjt/wwwad-core` | the presence and chat server (Python), the protocol and its client, the chat box, other visitors, portal links, sign-in with Google |
+| `gpjt/wwwad-walk` | walking: the body and its collisions, input, the Places menu (optional for a site) |
+| `gpjt/amagasa` | Amagasa Street, a rain-wet neon backstreet at night: `amagasa.gpjt.dev` |
+| `gpjt/palazzo` | Palazzo Lariano, a lakeside palace in daylight: `palazzo.gpjt.dev` |
+| `gpjt/hainmoor` | Hainmoor, standing stones on a moor in fog: `hainmoor.gpjt.dev` |
+| `gpjt/nerathis` | Nerathis, a drowned city one swims through: `nerathis.gpjt.dev` |
+
+Every site has a portal to each of the other three. To join in at one of
+them a visitor signs in with Google and must be on that site's list.
+
+## Here
+
+- `docs/DESIGN.md` what is being built, what has been decided, what is
+  open, and the milestones
+- `docs/DEPLOY.md` the machine the sites run on, and its nginx
+  (`deploy/nginx.conf`); each site's own steps are in its repository
+- `docs/SCENES.md` how the first scenes were built and tested, as written
+  when they were here; kept for now as a record
 - `CLAUDE.md` working rules for Claude Code
-- `scenes/amagasa` Amagasa Street, a rain-wet neon backstreet
-- `server` the presence and chat relay (Python)
-- `client` the client library that pages and bots use to talk to it, with
-  the chat box, other visitors and portal links for pages
-- `walk` the walking controls the scenes share (optional for a site)
-- `test` the browser tests
-- `deploy` the deployed sites' addresses, and nginx and systemd files for them
-- `sites.json` where each site is on a developer's machine, for the portals
 
-## Quick start
+To build or run a site, start in that site's repository. To build a site
+of your own, start in `wwwad-core`.
 
-```
-npm install
-npm run build
-```
+## Licence
 
-Then open `scenes/amagasa/dist/index.html` in a browser, or serve the folder with any static file server. The page
-fetches three.js from jsDelivr, so it needs a network connection. Opened
-this way, each scene is single-player.
-
-To walk Amagasa Street with other people, install
-[uv](https://docs.astral.sh/uv/) and run:
-
-```
-npm run serve
-```
-
-Then open http://127.0.0.1:8765/ in two browser windows. Each starts as a
-watcher; press Join in and give a name to be seen and to chat. The portals lead somewhere when `npm run serve`
-is also running in the other sites' repositories: the palace on port
-8766, Hainmoor on 8767, Nerathis on 8768.
-
-To run the headless checks:
-
-```
-npx playwright install chromium
-npm test
-```
+See `LICENSE`.

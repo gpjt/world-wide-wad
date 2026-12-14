@@ -7,7 +7,7 @@ shots/
 __pycache__/
 .pytest_cache/
 
-# keys and lists of people never belong in the repo (docs/SIGN-IN-SETUP.md)
+# keys and lists of people never belong in the repo
 .env
 *.env
 .cache/
