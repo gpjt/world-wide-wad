@@ -827,8 +827,10 @@ make it worth doing.
   of its own, and decided that now is the wrong time: there is more to
   build first, and Google gives people a way to get up and running.
   Core's README and sign-in guide say that Google is all that is
-  supported for now and ask anyone who wants something else to open or
-  support an issue on core, which is what would make this worth doing.
+  supported for now and ask anyone who wants something else to say so
+  on core's issue 1 (https://github.com/gpjt/wwwad-core/issues/1), which
+  Giles opened for it; interest shown there is what would make this
+  worth doing.
   What was read in core that day, for whoever takes it up: the protocol
   says only "this browser has signed in" and never names Google; about
   70 of `auth.py`'s 316 lines are Google's, the rest being settings,
