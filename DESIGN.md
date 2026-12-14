@@ -224,7 +224,9 @@ and they find each other on the other side.
     WebSocket and sign-in. Splitting the sites across machines later is a
     change to nginx only. Where a portal leads is written into each page
     when it is built, from a small file of addresses (`sites.json` for a
-    developer's machine, `deploy/sites.json` for the deployed sites). The
+    developer's machine, `deploy/sites.json` for the deployed sites;
+    replaced on 14 December 2026 by addresses in the source, decision
+    26). The
     steps are in core's `docs/DEPLOY.md` and each site's. Far later: measure the server against
     an ASGI framework, to see whether handing it the network side is
     faster.
@@ -408,6 +410,34 @@ and they find each other on the other side.
     it still lead there. Giles deployed all four sites with this the
     same day and confirmed that it was OK; which portals he walked
     through is not recorded.
+
+26. **A portal's address is written in the source, and is the real
+    one** (Giles, 14 December 2026). Until now each site's build wrote
+    the other sites' addresses into its page from a file: ports of the
+    developer's machine by default (`sites.json`), the deployed
+    addresses when the build was told to use `deploy/sites.json`. Both
+    files and the build setting are gone. Each portal names its address
+    where it is defined, as a link does in a page, and a page built on a
+    developer's machine leads to the deployed sites like any other.
+    Giles's reasons: he only ever walks between the sites when they are
+    deployed; other people's sites could never have been in a file of
+    local ports; and treating his own four as one would treat anyone
+    else's shows how usable the model is when different people build
+    different sites. He compared it to his blog, where links within the
+    site are relative so that a staging copy can be tried, and judged
+    that these four sites are not "within one site" in that sense. A
+    middle way was considered and not taken: real addresses by default
+    with a setting to use local ports. What is given up: walking a
+    round trip between two sites on a developer's machine, so a change
+    to both ends of a portal (such as the new place names of decision
+    25) is first walked end to end after both are deployed; and a
+    visitor trying an unfinished local site who steps into a portal
+    arrives at a live one. What is gained: a deploy can no longer be
+    built with the wrong addresses, and the build line is plain
+    `npm run build`. Tests still give portals stand-in addresses through
+    the test settings (`portalHref`), and core still understands
+    `:8766/` ("this host, that port"). If it proves a nuisance, the
+    middle way is the way back.
 
 ## Not in scope for now
 
@@ -713,8 +743,8 @@ below on what each milestone was checked with are from when it was built.
    repository became the front door on 14 December (decision 24: the
    history and road map, and nothing else). What is left before calling
    the milestone finished: the questions Giles set aside for this point, under "Open questions for
-   Giles": where the sign-in code belongs, whether `sites.json` is
-   needed, and places by portals. (The copied test tools were dealt
+   Giles": where the sign-in code belongs. (Places by portals and
+   `sites.json` were settled on 14 December: decisions 25 and 26.) (The copied test tools were dealt
    with on 14 December: decision 24. Core's deploy and sign-in guides were
    rewritten for any site the same day; nobody has yet followed them in
    that form from top to bottom. Also that day Giles switched his
@@ -834,12 +864,6 @@ make it worth doing.
   December 2026, to be revisited when milestone 5 as now planned is
   done. Today it is in core's server (`auth.py`), so every site built on
   core signs people in the same way, with Google.
-- **Whether `sites.json` is needed.** Raised by Giles on 14 December
-  2026, for the same time. Today each site's build writes the other
-  sites' addresses into its page from a small file, with one file for a
-  developer's machine (ports) and one for deployment. One possibility he
-  named: the scenes all depend on the deployed versions of the other
-  sites. To be decided.
 - **Whether the repos are public.** Core at least must be readable by
   anyone who builds on it (decision 23): public, or shared with them.
 
