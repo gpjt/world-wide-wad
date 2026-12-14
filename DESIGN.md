@@ -437,7 +437,8 @@ and they find each other on the other side.
     `npm run build`. Tests still give portals stand-in addresses through
     the test settings (`portalHref`), and core still understands
     `:8766/` ("this host, that port"). If it proves a nuisance, the
-    middle way is the way back.
+    middle way is the way back. Giles deployed all four sites with this
+    the same day.
 
 ## Not in scope for now
 
@@ -741,10 +742,12 @@ below on what each milestone was checked with are from when it was built.
    the sites' repositories. So the planned steps of this milestone are
    done, apart from the template scene, which was a "perhaps". This
    repository became the front door on 14 December (decision 24: the
-   history and road map, and nothing else). What is left before calling
-   the milestone finished: the questions Giles set aside for this point, under "Open questions for
-   Giles": where the sign-in code belongs. (Places by portals and
-   `sites.json` were settled on 14 December: decisions 25 and 26.) (The copied test tools were dealt
+   history and road map, and nothing else). The three questions Giles
+   set aside for this point were dealt with the same day: places by
+   portals and `sites.json` settled and deployed (decisions 25 and 26),
+   and where sign-in belongs put off, with a notice in core's docs
+   ("Someday, maybe"). Nothing planned for this milestone is left;
+   whether to call it finished is Giles's to say. (The copied test tools were dealt
    with on 14 December: decision 24. Core's deploy and sign-in guides were
    rewritten for any site the same day; nobody has yet followed them in
    that form from top to bottom. Also that day Giles switched his
@@ -815,6 +818,26 @@ was removed on 14 December 2026.)
 Things thought about and put off. None is planned; each says what would
 make it worth doing.
 
+- **Sign-in that is not Google's, chosen by each site's owner.** Core's
+  server signs people in with Google and nothing else (decision 21), so
+  a site built on core that wants denizens must use Google. Giles, 14
+  December 2026: that is an arbitrary thing to bake into the core; site
+  owners should own their choices about sign-in, and the project needs
+  to support that. He had in mind moving Google sign-in to a repository
+  of its own, and decided that now is the wrong time: there is more to
+  build first, and Google gives people a way to get up and running.
+  Core's README and sign-in guide say that Google is all that is
+  supported for now and ask anyone who wants something else to open or
+  support an issue on core, which is what would make this worth doing.
+  What was read in core that day, for whoever takes it up: the protocol
+  says only "this browser has signed in" and never names Google; about
+  70 of `auth.py`'s 316 lines are Google's, the rest being settings,
+  the allow list and the signed cookie; the page takes the button's
+  words and the sign-in paths as options. Two ways were discussed: a
+  visible seam inside core (the general part, and `google.py` behind a
+  small interface), or Google's part in a package a site opts into. The
+  second needs some way for the server to load a provider, which must
+  not become the test-only path that decision 21 forbids.
 - **Limits per address.** Nothing stops one address opening many
   connections. Only people on the list can join in, so the exposure is
   strangers filling a place's 150 watcher slots. The servers see every
@@ -860,10 +883,6 @@ make it worth doing.
   decision. And the limits: 150 watchers and 50 denizens a place are
   guesses, there is no limit per address (see "Someday, maybe"), and while watchers are at
   their limit nobody new can join in, since everyone starts as one.
-- **Where the Google sign-in code belongs.** Raised by Giles on 14
-  December 2026, to be revisited when milestone 5 as now planned is
-  done. Today it is in core's server (`auth.py`), so every site built on
-  core signs people in the same way, with Google.
 - **Whether the repos are public.** Core at least must be readable by
   anyone who builds on it (decision 23): public, or shared with them.
 

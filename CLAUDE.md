@@ -52,9 +52,10 @@ walking sites were brought over and deployed from their own repositories
 December). As deployed on 14 December 2026, all four are built at the
 commits that use the shared test tools, behind an nginx that includes
 one file a site; nothing on the machine comes from this repository.
-Left before the milestone is called finished: the three questions under
-"Open questions for Giles" that he set aside for this point. The bot is
-milestone 6. The tests in every repository run in
+Nothing planned for the milestone is left (the three questions Giles set
+aside were settled or put off on 14 December: decisions 25 and 26, and
+sign-in under "Someday, maybe"); whether to call it finished is his to
+say. The bot is milestone 6. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 
