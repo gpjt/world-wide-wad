@@ -657,11 +657,12 @@ below on what each milestone was checked with are from when it was built.
    done, apart from the template scene, which was a "perhaps". What is
    left before calling it finished: making this repository the front
    door (decision 24; what it should hold is to be agreed with Giles),
-   rewriting core's deploy and sign-in guides for any site, and the
-   questions Giles set aside for this point, under "Open questions for
+   and the questions Giles set aside for this point, under "Open questions for
    Giles": where the sign-in code belongs, whether `sites.json` is
    needed, and places by portals. (The copied test tools were dealt
-   with on 14 December: decision 24.)
+   with on 14 December: decision 24. Core's deploy and sign-in guides were
+   rewritten for any site the same day; nobody has yet followed them in
+   that form.)
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
