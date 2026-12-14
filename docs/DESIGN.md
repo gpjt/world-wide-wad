@@ -303,6 +303,26 @@ and they find each other on the other side.
       brought over to core, not before**. Until then the scene-facing
       code exists once, here; splitting first would make three more
       copies to keep in step.
+    - **Test tools live beside the library they exercise** (Giles, 14
+      December 2026). Until then each site had its own copy of the
+      browser test tools, alike but for a few values. Now: what assumes
+      nothing about movement is in core (`test/tools/`: the browser
+      helper, the published page, failure messages, pictures and
+      expectations), and what drives a walking site is in `wwwad-walk`
+      (`test/tools/`: real input, two browsers, portals), built on
+      core's. A site keeps a settings file (`test/site.cjs`), its route
+      files and any test that is its own. Keeping the tools next to the
+      libraries is meant to make testing the easy path for anyone
+      building on them. Core also took the script that serves a site
+      locally. **What the tools need of a page is written down and is an
+      interface** (`docs/TESTING.md` in each library): element ids, test
+      settings and `__dbg` hooks, none of which was recorded before.
+      Nerathis uses core's part and keeps its own swimming tests; it
+      gained the published-page and failure checks, which it lacked.
+      What it cost: a tool fix is one change in a library and then a
+      re-pin in each site. What is not covered: `wwwad-walk`'s tools
+      cannot be run from its own repository, only through a site, and
+      Nerathis still has no test of its own side of its portals.
     - **Walking has a repository of its own, `wwwad-walk`** (Giles, 12
       December 2026). Not core: nothing in core may assume how visitors
       move, and Nerathis, which swims, would have had to follow a commit
@@ -639,8 +659,9 @@ below on what each milestone was checked with are from when it was built.
    door (decision 24; what it should hold is to be agreed with Giles),
    rewriting core's deploy and sign-in guides for any site, and the
    questions Giles set aside for this point, under "Open questions for
-   Giles": the copied test tools, where the sign-in code belongs,
-   whether `sites.json` is needed, and places by portals.
+   Giles": where the sign-in code belongs, whether `sites.json` is
+   needed, and places by portals. (The copied test tools were dealt
+   with on 14 December: decision 24.)
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
@@ -718,18 +739,6 @@ make it worth doing.
   on another site asks for the place by name (`#arrive=catwalk`), so
   adding or renaming one means changing that site's link in step, and
   the place file as well as the menu.
-- **The browser test tools are copied in every site's repository.**
-  `prod`, `live`, `fail`, `shot`, `presence` and what they share
-  (`browser.cjs`, from what was `test/scenes.cjs` here) exist four
-  times: in Hainmoor, in the palace, in the street's repository, and
-  more loosely in Nerathis. The palace's
-  differ from Hainmoor's only in names, where things stand, and its
-  lighter settings for software rendering. Giles, 13 December 2026: this
-  is to be addressed, after the street has moved out of this repository
-  and not before (it moved on 14 December). How is not decided: one possibility is a small
-  repository of test tools that a site depends on for development, as it
-  depends on core; another is putting them in core. What a fix made in
-  one copy costs meanwhile: it has to be made in each.
 - **Whether the repos are public.** Core at least must be readable by
   anyone who builds on it (decision 23): public, or shared with them.
 

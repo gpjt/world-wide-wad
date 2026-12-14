@@ -62,7 +62,7 @@ There is nothing to build or test here. In a site's repository:
 ```
 npm install
 npm test            # every test that site has; run browser tests one at a time
-npm run serve       # that site on its own port
+npm run serve       # that site on its own port (core's scripts/serve.cjs)
 ```
 
 ## Rules for working on the project
