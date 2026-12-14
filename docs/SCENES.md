@@ -1,23 +1,18 @@
 # The scenes: how they are built and tested
 
-The palace and the street were written in a chat session and published as single pages.
-Hainmoor, the third, was built in this repo from copies of the palace's code and moved
-to a repository of its own (`gpjt/hainmoor`) in December 2026; how it is built is in that
-repository's notes. What follows is about the two scenes still here.
-They share an approach and a walking controller that was copied from the
-palace to the street and then adapted. They do not share scene code. Both
-include the shared files in `client/` (network client, chat box, portal
-links); see "Other visitors" below.
+This note was written when the palace and the street were both here, and
+describes the approach they share. The palace moved to a repository of
+its own (`gpjt/palazzo`) on 13 December 2026 and Hainmoor (`gpjt/hainmoor`)
+the day before; how each of those is built is in its own repository's
+`docs/DESIGN.md`. **The street is the one scene still here**, and what
+follows is about it. Where the palace is mentioned below, it is for
+comparison or as history: the walking controller was copied from the
+palace to the street, then adapted, then made the shared library.
 
-| | Palazzo Lariano | Amagasa Street |
-|---|---|---|
-| Folder | `scenes/palazzo` | `scenes/amagasa` |
-| Setting | Idealised lakeside palace, daylight | Rain-wet neon backstreet, night |
-| Script size | about 100 KB | about 230 KB |
-| Lighting | Real lights: a sun with shadows, one point light | None at runtime; baked into vertex colours |
-| Materials | Stock three.js, one custom shader, the stock `Water` | 17 custom shader materials |
-| Post-processing | None | Bloom, colour grade, FXAA or MSAA |
-| Test flag | `window.__PALAZZO_TEST__` | `window.__SCENE_TEST__` |
+Amagasa Street: a rain-wet neon backstreet at night, in `scenes/amagasa`.
+About 230 KB of script. No lights at runtime: lighting is baked into
+vertex colours. 17 custom shader materials. Post-processing: bloom, a
+colour grade, FXAA or MSAA. Test flag `window.__SCENE_TEST__`.
 
 ## Build
 
@@ -36,7 +31,7 @@ build puts into the page: `portal-<place>.jpg` in each scene's `src`
 (three per scene; the ones of Hainmoor and Nerathis are rendered in
 those sites' own repositories). Each scene's `build.mjs` says how to remake its pictures.
 
-## What both scenes have in common
+## The approach (shared with the other walking sites)
 
 - **Batched static geometry.** Builders add geometry to a per-material list;
   everything is merged into a few meshes at the end.
@@ -45,46 +40,26 @@ those sites' own repositories). Each scene's `build.mjs` says how to remake its 
   surfaces `{x0,x1,z0,z1,y}` where `y` may be a function for ramps and
   stairs. Where there is no floor you cannot walk. A bot can use the same
   lists.
-- **Walking controller** (`walk/wwwad-walk.js`, shared by the two scenes;
-  its home is now the repository `wwwad-walk`):
+- **Walking controller** (`walk/wwwad-walk.js`; its home is now the
+  repository `wwwad-walk`, and this is the copy the street still uses):
   a body with a radius, a step
   height and a refusal to walk off drops. Keyboard, mouse look with pointer
   lock, a touch joystick on the left of the screen and drag-to-look on the
   right. A "Places" menu jumps to named spots (`PLACES`: name, x, z, heading,
-  pitch). These are natural arrival points. Each scene's `src/90-player.js`
+  pitch). These are natural arrival points. The street's `src/90-player.js`
   gives the shared code its places and its rule for what the ground is:
-  floors only on the street; floors over land, but not the lake, at the
-  palace.
+  floors only.
 - **A boot log and no title card** (decision 20 in the design note). While
   the scene is made the page is black with green monospaced lines, one
   per step, each with the seconds since the page opened; `window.__boot`
   adds a line. When the scene is ready the log fades and the visitor is
   walking at the first place, or the one the link names. Pointer lock
   starts on the first click in the view and sound from its button, both
-  click handlers. Each scene still has an overview camera (`walker.mode
+  click handlers. The street still has an overview camera (`walker.mode
   === 'intro'`), reached only by the test hooks, which use it to remake
   the pictures in the other scenes' portals.
 - **Debug hooks.** When the test flag is set the page exposes `window.__dbg`
   (move the camera, walk a route, read stats) and `window.__ready`.
-
-## Palazzo Lariano, file by file
-
-- `00-core.js` renderer, camera, quality settings, helpers
-- `10-textures.js` painted textures; UVs are in metres
-- `30-builders.js` geometry builders, `colliders`, `floors`
-- `40-terrain.js` one height function from the quay to the far mountains
-- `50-sky-water.js` sky, sun and the lake
-- `60-palace.js` central block with great hall and loggia, two wings
-- `70-grounds.js` terrace, forecourt, double stair, parterre, quay, tempietto
-- `75-portal.js` the two stone doorways: to Amagasa Street in the archway
-  under the stair landing, and to Hainmoor in the middle of the tempietto.
-  Their looks (one door shader, coloured for each), the links they follow
-  (`PORTALS`), and the label that names the destination
-- `80-plants.js` instanced plants
-- `85-visitors.js` other people from the network: the palace's figure, and
-  what the shared `client/wwwad-visitors.js` needs to know about the palace
-- `90-player.js` what the shared walking code needs (places, the ground
-  rule), then the frame loop, resolution tuner, start-up and debug hooks
 
 ## Amagasa Street, file by file
 
@@ -133,7 +108,7 @@ Things to know before editing the street:
 
 ## Other visitors
 
-The code is `client/wwwad-visitors.js`, shared by the two scenes; each
+The code is `client/wwwad-visitors.js`; a
 scene supplies only its figure (a function that draws a list of people).
 
 The page carries a `<meta name="wwwad-server" content="ws">` tag: the
@@ -149,7 +124,7 @@ opens a WebSocket there. What follows depends on whether anything answers.
   chat lines says "Sign in with Google", which sends the browser to the
   site's server and so to Google and back; then "Join in", which
   opens a panel with a name box and six colours
-  (for an umbrella on the street, a parasol at the palace). Joining sends `hello` and makes them a denizen, with a Chat
+  (for an umbrella). Joining sends `hello` and makes them a denizen, with a Chat
   button and, when there are any, the number of watchers beside it.
   After that, while they stay signed in, opening the page makes them a
   denizen at once. A "You" button beside Chat reopens the panel, to
@@ -161,11 +136,7 @@ While a server answers:
 
 - Each other visitor is a figure from a pool of 32 spares. On the street
   (`buildPeople` in `47-people.js`) it is a hooded figure under a
-  hard-light umbrella of their colour, visor lit to match. At the palace
-  (`buildVisitors` in `85-visitors.js`) it is a figure in a long linen
-  coat under a parasol of their colour, lit by the scene's sun, with a
-  patch of shade at its feet; it casts no real shadow, because the palace
-  draws its shadow map once. In both, visitors are not colliders and draw
+  hard-light umbrella of their colour, visor lit to match. Visitors are not colliders and draw
   nothing from the seeded random, so layout and walking routes are the
   same with or without them.
 - Their name is an HTML label placed over their head every frame, with what
@@ -201,21 +172,19 @@ root after `npm run build`:
 
 ```
 node test/presence.cjs                         # two browsers and the real server: presence and chat on the street
-node test/presence.cjs palazzo                 # the same at the palace (thinned out: two software-rendered palaces are slow)
-node test/portal.cjs                           # two servers, one browser: between the street and the palace, and this side of the portals to the other sites
+node test/portal.cjs                           # one server, one browser: the street's side of its three portals, with stand-ins for the other sites
 node test/prod.cjs amagasa desktop             # the page as published, real input, no server
 node test/prod.cjs amagasa touch
 node test/live.cjs amagasa desktop             # frame loop, input, places
 node test/live.cjs amagasa touch
 node test/shot.cjs amagasa routes.json         # walking routes, from scenes/amagasa/test/
 node test/shot.cjs amagasa routes2.json
-node test/shot.cjs palazzo walk.json
 node test/robust.cjs                           # the street only: resize, fallbacks, quality tuner
 node test/fail.cjs <scene>                     # failure messages (see below)
 ```
 
-`prod.cjs`, `live.cjs` and `shot.cjs` take the scene's name first and work
-the same for both. What the browser tests share (the list of scenes
+`prod.cjs`, `live.cjs` and `shot.cjs` take the scene's name first, from
+when there were several here. What the browser tests share (the list of scenes
 and their test flags, starting a browser, serving a page without the
 network, collecting errors) is in `test/scenes.cjs`. Each scene's own
 folder `scenes/<name>/test/` holds only its walking routes.

@@ -1,7 +1,6 @@
-# Deploying the street and the palace
+# Deploying the street
 
-How the street and the palace are put on the internet as
-`amagasa.gpjt.dev` and `palazzo.gpjt.dev`, and the shape of the whole
+How the street is put on the internet as `amagasa.gpjt.dev`, and the shape of the whole
 deployment, which the other sites' own notes refer to.
 
 Status: **carried out by Giles on 10 December 2026**, on an Arch VM, by
@@ -17,9 +16,11 @@ instance, `wwwad@hainmoor`.
 (`gpjt/hainmoor`). Giles swapped its service for one that runs from `/opt/hainmoor`
 (`hainmoor.service`), by that repository's `docs/DEPLOY.md`, on the same
 port and with the same settings file, and reported on 13 December 2026
-that all looks good. The moor was then removed from this
-repository and this note brought up to date for two sites; the steps
-below have not been run again since. `deploy/nginx.conf` here is still
+that all looks good. **The palace followed** (`gpjt/palazzo`,
+`/opt/palazzo`, `palazzo.service`): Giles confirmed its swap on 14
+December 2026. Both were then removed from this repository and this note
+brought up to date for the one site left; the steps below have not been
+run again since. `deploy/nginx.conf` here is still
 the VM's whole nginx configuration, for all four sites.
 
 **Nerathis** lives in a repository of its own
@@ -40,9 +41,9 @@ browser ── https ──▶ front nginx (the Proxmox host: TLS, Let's Encrypt
                          │ http to 127.0.0.1
           ┌──────────────┼──────────────┬──────────────┐
           ▼              ▼              ▼              ▼
-     wwwad@amagasa  wwwad@palazzo    hainmoor       nerathis
+     wwwad@amagasa     palazzo       hainmoor       nerathis
        port 8765      port 8766      port 8767      port 8768
-       └──── from /opt/wwwad ───┘  /opt/hainmoor  /opt/nerathis
+       /opt/wwwad    /opt/palazzo  /opt/hainmoor  /opt/nerathis
 ```
 
 - One VM runs all four sites. Each is its own process with its own
@@ -108,9 +109,9 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    `uv sync` makes `server/.venv`, with the `wwwad-server` command in it.
 
 3. **Settings, one file a site.** Make `/etc/wwwad/`, and in it
-   `amagasa.env` and `palazzo.env`, named after the
-   folders in `scenes/` as the addresses are. (`hainmoor.env` and
-   `nerathis.env` are there too, read by those sites' own services.) For the street:
+   `amagasa.env`, named after the folder in `scenes/` as the address
+   is. (`palazzo.env`, `hainmoor.env` and `nerathis.env` are there too,
+   read by those sites' own services.) For the street:
 
    ```
    PORT=8765
@@ -121,8 +122,7 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt
    ```
 
-   The palace is the same with `PORT=8766` and
-   `https://palazzo.gpjt.dev`. No trailing slash on the address.
+   No trailing slash on the address.
    The Google keys are the deployed sites' client from Part 2 of
    `docs/SIGN-IN-SETUP.md`, the same in every site's file. Give each site a
    session secret of its own. One `allowed.txt` can serve them all.
@@ -138,7 +138,7 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
    ```
    sudo cp /opt/wwwad/deploy/wwwad@.service /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl enable --now wwwad@amagasa wwwad@palazzo
+   sudo systemctl enable --now wwwad@amagasa
    systemctl status 'wwwad@*'
    journalctl -u wwwad@amagasa -n 20
    ```
@@ -165,10 +165,9 @@ names and the `user` line at the top of `deploy/nginx.conf`.)
 
    ```
    https://amagasa.gpjt.dev/auth/google/callback
-   https://palazzo.gpjt.dev/auth/google/callback
    ```
 
-   (The same client carries Hainmoor's and Nerathis's addresses as well.)
+   (The same client carries the other three sites' addresses as well.)
 
 ## Checking it
 
@@ -215,11 +214,12 @@ then:
 sudo systemctl restart 'wwwad@*'
 ```
 
-That restarts the street and the palace. Hainmoor and Nerathis are
-updated by the "Updating" steps in their own repositories. The first
-`git pull` after 13 December 2026 takes `scenes/hainmoor` away from
-`/opt/wwwad`; the old `wwwad@hainmoor` instance cannot be started from
-there after that, which is intended.
+That restarts the street. The other three sites are updated by the
+"Updating" steps in their own repositories. A `git pull` here takes
+`scenes/hainmoor` (after 13 December 2026) and `scenes/palazzo` (after
+14 December) away from `/opt/wwwad`; the old `wwwad@hainmoor` and
+`wwwad@palazzo` instances cannot be started from there after that, which
+is intended.
 
 A page change needs only the build: the server reads the page from disk
 for each request. A restart drops every connection. Pages reconnect by

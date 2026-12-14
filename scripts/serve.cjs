@@ -1,6 +1,5 @@
-// Serve the two sites on this machine: the street on port 8765 and the palace on 8766, each with its
-// own server process, as separate sites would be. (Hainmoor, on 8767, and Nerathis, on 8768, are served from their own
-// repositories by the same command there.) Anything after `npm run serve --` goes to both servers, for example `--host 0.0.0.0`
+// Serve the street on this machine, on port 8765, with its own server process. (The palace, on 8766, Hainmoor, on 8767, and
+// Nerathis, on 8768, are served from their own repositories by the same command there.) Anything after `npm run serve --` goes to the server, for example `--host 0.0.0.0`
 // to let a phone on the same network in. Ctrl-C stops them all.
 //
 // Sign-in: the servers read their Google keys from the environment (docs/SIGN-IN-SETUP.md). If the file ~/.config/wwwad/dev.env exists
@@ -11,7 +10,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const REPO = path.resolve(__dirname, '..');
-const SITES = [['amagasa', 8765], ['palazzo', 8766]];
+const SITES = [['amagasa', 8765]];
 const extra = process.argv.slice(2);
 
 const env = Object.assign({}, process.env), envFile = process.env.WWWAD_ENV_FILE || path.join(os.homedir(), '.config', 'wwwad', 'dev.env');

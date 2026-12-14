@@ -612,11 +612,13 @@ below on what each milestone was checked with are from when it was built.
    `walk/wwwad-walk.js`, `client/` and `server/`. On 13 December the palace was moved
    too, to `gpjt/palazzo`, in the same way: its tests pass there in
    headless Chromium, its walking routes unchanged, and nothing in its
-   scene code had to change. Not yet done: deploying that build in place
-   of the one from this repository (its `docs/DEPLOY.md`), and then
-   removing `scenes/palazzo` from here; until then the palace exists
-   twice and is changed there, not here. After it, the street
-   (`gpjt/amagasa`).
+   scene code had to change. Giles deployed that build in place of the
+   one from this repository and confirmed it on 14 December;
+   `scenes/palazzo` was then removed from here. The street is now the
+   only scene here, and `test/portal.cjs` checks its side of its three
+   portals against stand-ins: no test anywhere walks a browser from one
+   real site into another. Next: the street (`gpjt/amagasa`), after
+   which `walk/`, `client/` and `server/` leave this repository.
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
    collider lists are the source for that.
@@ -673,6 +675,16 @@ make it worth doing.
   decision. And the limits: 150 watchers and 50 denizens a place are
   guesses, there is no limit per address (see "Someday, maybe"), and while watchers are at
   their limit nobody new can join in, since everyone starts as one.
+- **Where the Google sign-in code belongs.** Raised by Giles on 14
+  December 2026, to be revisited when milestone 5 as now planned is
+  done. Today it is in core's server (`auth.py`), so every site built on
+  core signs people in the same way, with Google.
+- **Whether `sites.json` is needed.** Raised by Giles on 14 December
+  2026, for the same time. Today each site's build writes the other
+  sites' addresses into its page from a small file, with one file for a
+  developer's machine (ports) and one for deployment. One possibility he
+  named: the scenes all depend on the deployed versions of the other
+  sites. To be decided.
 - **The browser test tools are copied in every site's repository.**
   `prod`, `live`, `fail`, `shot`, `presence` and what they share
   (`browser.cjs`, from `test/scenes.cjs` here) now exist four times: here,

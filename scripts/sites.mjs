@@ -2,7 +2,7 @@
 // written into a web page. The addresses come from a small JSON file:
 //
 //   sites.json          (the default) each site on its own port of this machine, as `npm run serve` runs them: ":8765/" means
-//                       "the host this page came from, port 8765". Hainmoor is on 8767 and Nerathis on 8768 when their own `npm run serve` is running
+//                       "the host this page came from, port 8765". the palace is on 8766, Hainmoor on 8767 and Nerathis on 8768 when their own `npm run serve` is running
 //   deploy/sites.json   the deployed sites' real addresses
 //
 // Choose the file with the environment variable WWWAD_SITES:   WWWAD_SITES=deploy/sites.json npm run build
@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-export const SITE_NAMES = ['amagasa', 'palazzo', 'hainmoor', 'nerathis'];       // the two sites here, and Hainmoor and Nerathis, which are in repositories of their own and are only linked to
+export const SITE_NAMES = ['amagasa', 'palazzo', 'hainmoor', 'nerathis'];       // the street, which is here, and the palace, Hainmoor and Nerathis, which are in repositories of their own and are only linked to
 
 // Read and check a sites file. An address is ":<port>/" or an https address ending in "/".
 export function readSites(file = process.env.WWWAD_SITES || 'sites.json') {

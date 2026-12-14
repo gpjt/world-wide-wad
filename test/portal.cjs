@@ -1,8 +1,8 @@
-// End-to-end test of the portals between the street and the palace: two real servers on two ports, as two sites, and one
-// browser that walks from one to the other and back. Also what each site does with the link that brought a visitor to it.
-// Each site also has a portal to Hainmoor and one to Nerathis, which are in repositories of their own. Here a plain web server stands
-// in for each: these checks are this side of those portals (the link each one takes, and where a visitor from there arrives);
-// Hainmoor and Nerathis test their own sides. (Until 13 December 2026 the moor was built here, and this test walked into it and out.)
+// The street's side of its three portals, and what the street does with the link that brought a visitor to it. One real server,
+// the street's, and one browser. The palace, Hainmoor and Nerathis are in repositories of their own; here a plain web server stands
+// in for each: these checks are the link each portal takes, where a visitor from there arrives, and the Back button. Each of those
+// sites tests its own side. (Until 14 December 2026 the palace was built here and this test walked a browser into it and back; no
+// test now walks a browser from one real site into another.)
 // Run with: node test/portal.cjs
 const path = require('path'), fs = require('fs'), http = require('http');
 const { startServer, asUser, REPO } = require('./server.cjs');
@@ -16,36 +16,28 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
 (async () => {
   const street = await startServer({ place: 'scenes/amagasa/place.json', page: 'scenes/amagasa/dist/index.html' });
   // An arrival steps up to a metre aside when a server answers, so that people do not stand inside each other: hence "within 1.3 m" below.
-  const palace = await startServer({ place: 'scenes/palazzo/place.json', page: 'scenes/palazzo/dist/index.html' });
   const standIn = async (name) => {
     const site = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end('<!DOCTYPE html><title>a stand-in for ' + name + '</title>'); });
     await new Promise((r) => site.listen(0, '127.0.0.1', r)); site.port = site.address().port; site.title = name;
     return site;
   };
-  const moor = await standIn('Hainmoor'), sea = await standIn('Nerathis');
+  const palace = await standIn('the palace'), moor = await standIn('Hainmoor'), sea = await standIn('Nerathis');
   const browser = await launch();
   const context = await browser.newContext({ viewport: { width: 900, height: 520 } }), page = await context.newPage(), errs = [];
-  // The visitor is Ada, who has signed in at both sites before she sets out: each site keeps its own account of who has.
+  // The visitor is Ada, who has signed in at the street before she sets out.
   await asUser(context, 'ada@example.com');
-  for (const site of [street, palace]) await context.request.get(site.http + 'auth/google/login');
+  await context.request.get(street.http + 'auth/google/login');
   watch(page, errs);
   await serveLibrary(page);
-  // Each site's portals are told which ports the others are on for this run; in the built pages they are 8765 to 8768.
-  await page.addInitScript(([toStreet, toPalace, toMoor, toSea]) => {
-    const amagasa = ':' + toStreet + '/', palazzo = ':' + toPalace + '/', hainmoor = ':' + toMoor + '/', nerathis = ':' + toSea + '/';
+  // The street's portals are told which ports the stand-ins are on for this run; in the built page they are 8766 to 8768.
+  await page.addInitScript(([toPalace, toMoor, toSea]) => {
+    const palazzo = ':' + toPalace + '/', hainmoor = ':' + toMoor + '/', nerathis = ':' + toSea + '/';
     window.__SCENE_TEST__ = { manual: false, q: { reflection: 256 }, portals: true, portalHref: { palazzo, hainmoor, nerathis } };
-    window.__PALAZZO_TEST__ = { manual: false, portals: true, portalHref: { amagasa, hainmoor, nerathis } };
-  }, [street.port, palace.port, moor.port, sea.port]);
+  }, [palace.port, moor.port, sea.port]);
   const ready = () => page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
   const until = (js, ms = 20000) => page.waitForFunction(js, null, { timeout: ms }).then(() => true, () => false);
   const where = () => page.evaluate(() => ({ mode: document.body.dataset.mode, me: [+__dbg.P.x.toFixed(2), +__dbg.P.z.toFixed(2)], y: +__dbg.P.gy.toFixed(2), hash: location.hash, port: location.port, faded: document.getElementById('fade').classList.contains('on') }));
   const fresh = async (url) => { await page.goto('about:blank'); await page.goto(url); await ready(); };       // a change of fragment alone does not reload a page
-
-  // --- the palace's place file ---
-  await fresh(palace.http);
-  const arrivals = JSON.parse(fs.readFileSync(path.join(REPO, 'scenes/palazzo/place.json'), 'utf8')).arrivals;
-  const places = await page.evaluate(() => __dbg.PLACES.map((p, i) => { __dbg.view({ place: i }); return { name: p[0], x: p[1], z: p[2], y: +__dbg.P.gy.toFixed(2), yaw: p[3] }; }));
-  check("the palace's place.json lists the same arrival points as its Places menu", arrivals.length === places.length && arrivals.every((a, i) => a.name === places[i].name && a.p[0] === places[i].x && a.p[2] === places[i].z && Math.abs(a.p[1] - places[i].y) < 0.05 && a.yaw === places[i].yaw), { arrivals, places });
 
   // --- walking from the street to the palace ---
   await fresh(street.http);
@@ -65,43 +57,20 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   await page.keyboard.up('KeyW');
   check('walking into the gate takes the browser to the palace', arrived, page.url());
   if (arrived) {
-    await ready(); await page.waitForTimeout(800);
-    const p = await where();
-    check('arriving through a portal skips the title card', p.mode === 'walk', p);
-    check('just outside the door that leads back, facing away from it', near(p.me, [0, 18.5], 1.3) && Math.abs(p.y - 1.4) < 0.1 && await page.evaluate(() => Math.abs(Math.cos(__dbg.P.yaw) + 1) < 0.01), p);
-    check('the address keeps the spot and nothing of who walked in', p.hash === '#arrive=amagasa-door', p);
-    await until('__dbg.net.present');
-    const kept = await page.evaluate(() => [__dbg.net.name, __dbg.net.colour]);
-    check('and is present there under the same name and colour', kept[0] === 'Ada' && kept[1] === '#ff2e88', kept);
-    await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_arrived.jpg'), type: 'jpeg', quality: 88 });
+    const link = new URLSearchParams(new URL(page.url()).hash.slice(1));
+    check('asking for the place just outside the door that leads back, as Ada', link.get('arrive') === 'amagasa-door' && link.get('from') === '127.0.0.1:' + street.port && link.get('name') === 'Ada' && link.get('colour') === '#ff2e88', page.url());
     await page.goBack(); await ready(); await page.waitForTimeout(800);
     const back = await where();
     check('the Back button returns to the street, and it is usable', back.port === String(street.port) && !back.faded && back.mode === 'walk', back);
   }
 
-  // --- and walking back, through the archway under the palace's stairs ---
-  await fresh(palace.http + '#from=somewhere.example&name=Ada&colour=%23ff2e88');
-  await until('document.body.dataset.mode === "walk"');
-  await page.evaluate(() => __dbg.view({ walk: [0.4, 24], yaw: 0, pitch: 0 })); await page.waitForTimeout(600);
-  check('far from the archway, nothing says where it leads', await page.evaluate(() => !document.getElementById('door').classList.contains('on')));
-  await page.evaluate(() => document.getElementById('view').focus());
-  await page.keyboard.down('KeyW');
-  check('coming up to the archway, the page says where it leads', await until('document.getElementById("door").classList.contains("on")', 30000));
-  const sign2 = await page.evaluate(() => document.getElementById('door').textContent);
-  check('and names the site', sign2 === 'To Amagasa Street \u00b7 127.0.0.1:' + street.port, sign2);
-  await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_approach.jpg'), type: 'jpeg', quality: 88 });
-  await page.waitForFunction(() => __dbg.P.z < 17, null, { timeout: 30000 }).catch(() => {});
-  await page.keyboard.up('KeyW'); await page.waitForTimeout(700);                 // stand still for the picture, so the page does not change under it
-  await page.screenshot({ path: path.join(REPO, 'scenes/palazzo/shots/portal_door.jpg'), type: 'jpeg', quality: 88 });
-  await page.keyboard.down('KeyW');
-  const home = await page.waitForURL((url) => url.port === String(street.port), { timeout: 60000 }).then(() => true, () => false);
-  await page.keyboard.up('KeyW');
-  check('walking into the archway takes the browser to the street', home, page.url());
-  if (home) {
-    await ready(); await until('document.body.dataset.mode === "walk" && __dbg.net.present');
+  // --- and coming back from the palace: its archway asks the street for the catwalk ---
+  await fresh(street.http + '#arrive=catwalk&from=somewhere.example&name=Ada&colour=%23ff2e88');
+  await until('document.body.dataset.mode === "walk" && __dbg.net.present');
+  {
     const s = await where(), me = await page.evaluate(() => ({ name: __dbg.net.name, colour: __dbg.net.colour }));
-    check('arriving on the catwalk, by the gate, already walking', s.mode === 'walk' && near(s.me, [-3.6, 62.5], 1.3) && Math.abs(s.y - 4.4) < 0.1 && s.hash === '#arrive=catwalk', s);
-    check('under the same name and colour as before', me.name === 'Ada' && me.colour === '#ff2e88', me);
+    check('someone who comes from the palace arrives on the catwalk, by the gate, already walking', s.mode === 'walk' && near(s.me, [-3.6, 62.5], 1.3) && Math.abs(s.y - 4.4) < 0.1 && s.hash === '#arrive=catwalk', s);
+    check('under the name and colour the link carried', me.name === 'Ada' && me.colour === '#ff2e88', me);
     await page.screenshot({ path: path.join(REPO, 'scenes/amagasa/shots/portal_back.jpg'), type: 'jpeg', quality: 88 });
   }
 
@@ -125,17 +94,15 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
     check(what + ': someone who comes from ' + to.title + ' arrives by that portal, with their back to it', s.mode === 'walk' && near(s.me, at, 1.3) && Math.abs(s.y - y) < 0.15 && !(await page.evaluate(() => document.getElementById('door').classList.contains('on'))), s);
   };
   await leave('street to moor', street, { walk: [25.5, -38.7], yaw: 270 }, 'To Hainmoor', moor, 'barrow-chamber', 'hainmoor-gate', [27.6, -38.7], 0);
-  await leave('palace to moor', palace, { walk: [28.3, 51.3], yaw: 180 }, 'To Hainmoor', moor, 'lariano-gate', 'hainmoor-door', [28.3, 52.7], 1.85);
   await leave('street to Nerathis', street, { walk: [12.6, 14.5], yaw: 270 }, 'To Nerathis', sea, 'amagasa-door', 'nerathis-gate', [14.6, 14.5], 0);
-  await leave('palace to Nerathis', palace, { walk: [0, 49.8], yaw: 180 }, 'To Nerathis', sea, 'palazzo-door', 'nerathis-door', [0, 48.8], 1.4);
 
   // --- what a site does with the link that brought the visitor ---
-  await fresh(palace.http + '#arrive=quay');
+  await fresh(street.http + '#arrive=crossing');
   let p = await where();
-  check('a link that only names a spot starts the visitor walking at that spot', p.mode === 'walk' && near(p.me, [-1.5, 46.8], 1.3) && p.hash === '#arrive=quay', p);
-  await fresh(palace.http + '#arrive=the-moon');
+  check('a link that only names a spot starts the visitor walking at that spot', p.mode === 'walk' && near(p.me, [0.4, 10.5], 1.3) && p.hash === '#arrive=crossing', p);
+  await fresh(street.http + '#arrive=the-moon');
   p = await where();
-  check('an unknown spot falls back to the default', near(p.me, [0, 3.5], 1.3), p);
+  check('an unknown spot falls back to the default', near(p.me, [0.6, 58], 1.3), p);
 
   await context.request.get(street.http + 'auth/signout');      // someone who has not signed in at the street (Ada, signed in and known there, would be made a denizen at once)
   await fresh(street.http + '#arrive=catwalk&from=somewhere.example');
@@ -151,13 +118,13 @@ const near = (a, b, tol) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
   check('the address is tidied to the spot alone', who.hash === '#arrive=catwalk', who);
 
   // --- a site she has not signed in to ---
-  await context.request.get(palace.http + 'auth/signout');
-  await fresh(palace.http + '#from=somewhere.example&name=Ada&colour=%23ff2e88');
+  await context.request.get(street.http + 'auth/signout');
+  await fresh(street.http + '#from=somewhere.example&name=Ada&colour=%23ff2e88');
   check('a denizen who walks into a site she has not signed in to arrives a watcher, and is offered sign-in', (await until('document.body.dataset.net === "watch" && !__dbg.net.joined && !document.querySelector("#chat .wwwad-join").hidden'))
     && (await page.evaluate(() => document.querySelector('#chat .wwwad-join').textContent)) === 'Sign in with Google', await page.evaluate(() => [document.body.dataset.net, __dbg.net.joined, document.querySelector('#chat .wwwad-join').textContent]));
 
   check('no page errors or warnings', errs.length === 0, errs);
-  await browser.close(); await street.stop(); await palace.stop(); moor.close(); sea.close();
+  await browser.close(); await street.stop(); palace.close(); moor.close(); sea.close();
   console.log(fails.length ? fails.length + ' FAILED: ' + fails.join('; ') : 'all checks passed');
   process.exit(fails.length ? 1 : 0);
 })().catch((err) => { console.error(err); process.exit(1); });

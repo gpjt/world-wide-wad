@@ -1,7 +1,7 @@
 // What the browser tests have in common: which scenes there are, how to start a browser that can draw them without a
 // graphics card, and how to feed a page its files without the network.
 //   const { sceneArg, launch, serve, watch, checker } = require('./scenes.cjs');
-//   const scene = sceneArg();                 // from the command line: node test/live.cjs palazzo
+//   const scene = sceneArg();                 // from the command line: node test/live.cjs amagasa
 //   const browser = await launch(), page = await (await browser.newContext()).newPage();
 //   await serve(page, scene);                 // the scene's built page at scene.origin; three.js from node_modules; nothing else but fonts
 //   await page.goto(scene.origin + 'index.html');
@@ -18,7 +18,6 @@ const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 // under software rendering. Each scene's own test files (walking routes) are in scenes/<name>/test/.
 const SCENES = {
   amagasa: { flag: '__SCENE_TEST__', quick: { q: { reflection: 256 } } },
-  palazzo: { flag: '__PALAZZO_TEST__', quick: { q: { shadowSize: 1024, reflection: 256 } } },
 };
 
 function scene(name) {

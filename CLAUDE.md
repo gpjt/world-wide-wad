@@ -10,24 +10,24 @@ decided, what is deliberately out of scope, and what is still open.
 
 ## State of the repo
 
-- `scenes/palazzo/` and `scenes/amagasa/`: two finished scenes, checked on
-  desktop and phones. **On 13 December 2026 the palace was moved to a
-  repository of its own** (`~/Dev/palazzo`, `gpjt/palazzo`), built on
-  `wwwad-core` and `wwwad-walk`. The copy here is the one still
-  deployed, until Giles swaps them (that repository's `docs/DEPLOY.md`);
-  after that it is to be removed from here. Do not change the palace
-  here: change it there.
+- `scenes/amagasa/`: the street, the one scene still here; finished, and
+  checked on desktop and phones. It is to move to a repository of its
+  own next (`gpjt/amagasa`; decision 24).
+- The palace, the first scene, moved to a repository of its own on 13
+  December 2026 (`~/Dev/palazzo`, `gpjt/palazzo`), built on `wwwad-core`
+  and `wwwad-walk`. Giles deployed it from there and confirmed it on 14
+  December, and it was removed from here. It is served on port 8766 by
+  its own `npm run serve`.
 - Hainmoor, the third scene (a henge and a barrow on a moor in fog), was
   built here from copies of the palace's code. On 12 December 2026 it
   moved to a repository of its own (`~/Dev/hainmoor`, `gpjt/hainmoor`),
   built on `wwwad-core` and `wwwad-walk`; Giles deployed it from there
   and on 13 December it was removed from here. It is served on port 8767
-  by its own `npm run serve`. The palace has followed (above) and the street is
-  to (`gpjt/amagasa`; decision 24).
+  by its own `npm run serve`.
 - Nerathis, the fourth site, is in a repository of its own
   (`~/Dev/nerathis`, `gpjt/nerathis`) and is served on port 8768 by its
-  own `npm run serve`. Each scene here has a portal to the other, one to
-  Hainmoor and one to Nerathis.
+  own `npm run serve`. The street has a portal to each of the other
+  three.
 - `server/`: the presence and chat relay, in Python. Giles reads this code:
   keep it plain, commented where a reason is not obvious, and split as it
   is now (`protocol.py` checks messages, `room.py` holds the rules and does
@@ -48,21 +48,21 @@ decided, what is deliberately out of scope, and what is still open.
 - `client/wwwad.js`: the shared client library. No rendering, no
   dependencies; it must keep working in Node as well as in a browser.
 - `test/`: every browser test. The end-to-end ones (two browsers in one
-  scene; one browser walking through the portals between the two sites
-  here, with stand-ins for Hainmoor and Nerathis),
+  scene; one browser at the street's side of its three portals, with
+  stand-ins for the other sites),
   and the per-scene tools, which take a scene's name: `shot.cjs`
   (screenshots and walking routes), `prod.cjs`, `live.cjs`, `fail.cjs`.
   `scenes.cjs` is what they share; `server.cjs` starts a server with
   sign-in set up against the stand-in for Google. A scene's
   own `test/` folder holds only its route files.
-- `scripts/serve.cjs`: runs the two sites locally, one server process each.
+- `scripts/serve.cjs`: runs the street locally, with its server.
 - `sites.json` and `scripts/sites.mjs`: where each site is, written into
   the pages at build time for the portals. The default is four ports of
-  one machine (the third and fourth are Hainmoor's and Nerathis's); `WWWAD_SITES=deploy/sites.json npm run build` builds for
+  one machine (the street's is the first; the others are served from
+  their own repositories); `WWWAD_SITES=deploy/sites.json npm run build` builds for
   the deployed addresses. `deploy/` and `docs/DEPLOY.md` are how the
-  sites here are deployed, at `amagasa.gpjt.dev` and `palazzo.gpjt.dev`
-  (Giles did it on 10 December 2026, with the moor, which has since
-  moved).
+  street is deployed, at `amagasa.gpjt.dev` (Giles did it on 10 December
+  2026, with the palace and the moor, which have since moved).
 - Milestones 1 and 2 are built: presence and chat in both scenes, each
   served as its own site, with a portal each way. Milestone 3 (Hainmoor,
   then the refactor into shared libraries) is built. Milestone 4 (sign-in
@@ -76,10 +76,10 @@ decided, what is deliberately out of scope, and what is still open.
   (8 December 2026): a sanity check, not exhaustive. The first other
   person, a friend, joined on the deployed sites on 10 December 2026 and
   Giles showed him round.
-- `walk/wwwad-walk.js`: the shared walking library, as the street and the
-  palace still use it. Since 12 December 2026 its home is the repository
+- `walk/wwwad-walk.js`: the shared walking library, as the street still
+  uses it. Since 12 December 2026 its home is the repository
   `wwwad-walk` (`~/Dev/wwwad-walk`), where changes are made first; this
-  copy goes when those two scenes move out. What it is: the body and its
+  copy goes when the street moves out. What it is: the body and its
   collisions, input, the Places menu and the controls round the view. No
   network, no three.js. A scene gives it colliders, floors, its ground
   rule and its places.
@@ -94,15 +94,15 @@ npm install
 npx playwright install chromium     # again after any Playwright upgrade; or set CHROME_PATH
 npm run check                       # build the scenes + syntax check
 npm run smoke                       # build, then two quick headless checks
-npm test                            # build, then every test there is (about 10 minutes)
-npm run serve                       # build, then serve the street on http://127.0.0.1:8765/ and the palace on :8766
+npm test                            # build, then every test there is
+npm run serve                       # build, then serve the street on http://127.0.0.1:8765/
 ```
 
 The server needs `uv` (https://docs.astral.sh/uv/); `uv` fetches the rest.
 `npm test` is `check`, then `test:server` (pytest), `test:client` (the
 library against the real server, in Node), `test:presence` (two browsers
-against the real server, once for each scene), `test:portal` (walking between the two sites,
-and this side of the portals to the other two), then `test:amagasa` and `test:palazzo`. Each can
+against the real server), `test:portal` (the street's side of its three portals,
+with stand-ins for the other sites), then `test:amagasa`. Each can
 be run alone. To try the street from a phone on the same network, add
 `-- --host 0.0.0.0` to `npm run serve` and open the computer's address.
 
