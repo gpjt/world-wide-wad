@@ -403,8 +403,9 @@ and they find each other on the other side.
     visitor who arrives by a portal and wanders off has no menu entry to
     go back to (the browser's Back button still works), and checking the
     portals by hand after a deploy means walking to each. "Barrow
-    chamber" is still in Hainmoor's menu as a place in its own right,
-    though it is the same spot as the hidden "Amagasa gate".
+    chamber" in Hainmoor, the same spot as the new "Amagasa gate", is
+    out of the menu as well: it is kept as a place so that old links to
+    it still lead there.
 
 ## Not in scope for now
 
