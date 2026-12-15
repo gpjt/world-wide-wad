@@ -999,9 +999,22 @@ below on what each milestone was checked with are from when it was built.
      Bash consoles opened afterwards, and not in ones already open, so
      the `pa` tool fails in an old console. The guide must put that
      step first and say to open a new console after it.
-   - Not done: marking the repository as a template on GitHub; the
-     PythonAnywhere instructions themselves, which wait on a quick
-     test by Giles of whether the `Host` header and WebSockets pass.
+   - Giles's quick test on that account, the same day: core's server
+     installed by pip, a site created with the `pa` tool on
+     `${DOMAIN_SOCKET}`, and a browser's WebSocket answered with
+     `watching`. So the `Host` header is passed unchanged and
+     WebSockets get through. He found that a site does not start until
+     it is first asked for, and that the server's first log line took
+     about a minute to appear.
+   - The guide is written: `docs/PYTHONANYWHERE.md` in the template,
+     all of it done in a PythonAnywhere console (token first, Node by
+     `nvm`, clone and build, the server by pip at the commit
+     `package.json` pins, a settings file, `pa website create`). Only
+     the parts in Giles's quick test have been run. Not known: free
+     accounts' limits for such a site, whether long connections are
+     cut, and that a site is always one process, which core needs.
+   - Not done: marking the repository as a template on GitHub; a run
+     of the PythonAnywhere guide from top to bottom.
    - Found on the way: the walking library gives the fade sheet its
      style only when it starts, so a page that does not make `#fade`
      clear beforehand shows its first view fading in from dark. The
