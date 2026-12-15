@@ -930,7 +930,32 @@ below on what each milestone was checked with are from when it was built.
    and one to start a bot from, the second being the echo bot moved out
    of core. Set as a milestone by Giles on 15 December 2026. The
    template site comes first (Giles, 15 December 2026); under
-   discussion, nothing built. The template bot should also answer what
+   discussion, nothing built. Settled with Giles that day for the
+   template site, `wwwad-site-template`:
+   - A walking site on `wwwad-walk`, small but complete: a courtyard
+     with a wall to bump into, steps to a second level, two Places and
+     one portal, which leads to Amagasa Street. The way back is a
+     portal in the street, added by arrangement with Giles.
+   - Not realistic. Walls and floors in solid colours, with no
+     textures, not even ones painted in code.
+   - Its tests work from the first commit, with the shared tools.
+   - It does not assume Claude. Its builders will almost certainly use
+     a coding agent, so the instructions are in `AGENTS.md`, and
+     `CLAUDE.md` is a stub that says the project is agent-agnostic,
+     that everything is in `AGENTS.md`, and that changes go there too.
+   - Deploying assumes the builder's own machine and their own Google
+     sign-in client, with full instructions. A second phase adds
+     instructions for PythonAnywhere, whose free plan with its async
+     websites (in beta) should be able to run it; Giles expects that
+     to be a big plus. Not yet checked against core's server.
+   - The template is not kept deployed. When it is ready, Giles will
+     put it up once from one-off instructions, look, and take it down.
+   - A position readout goes into core's page code, for every site:
+     where you stand and which way you face. Optional, turned on from
+     the page and tucked away, since only sites being built and people
+     placing bots will want it. This is the way to find coordinates
+     that milestone 6 left open.
+   The template bot should also answer what
    milestone 6 left open: how a bot's author finds coordinates on a
    site that is not theirs.
 8. **A better chat box.** Set as a milestone by Giles on 15 December
