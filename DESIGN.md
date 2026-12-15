@@ -869,7 +869,22 @@ below on what each milestone was checked with are from when it was built.
    headless Chromium and looked at in a picture. Deployed by Giles, who
    confirmed it working on the street on 15 December 2026. The other
    three sites were pinned to the same core and deployed that day, so
-   all four show the BOT mark. Not
+   all four show the BOT mark. **The first real bot, Ivo**
+   (`gpjt/ivo-bot`, built 15 December 2026): a character at the same
+   counter whose lines a Claude model writes, in a repository of his
+   own that holds everything about him (decision 29). Giles's choices
+   that day: he hears only people within 2.5 m, and the model is told
+   to say nothing when people are plainly talking to each other;
+   bots "could be sending anything anywhere", so no more caution than
+   that for now, though proximity and chat want thinking about in the
+   long term; the model is Claude Sonnet 5.5; 200 lines a day in all
+   and 50 from one person, with real spending caps to be looked into
+   before anyone beyond two friends is let in (perhaps an organisation
+   for the project's bots). The persona to start: a cynical,
+   heavy-smoking European of ambiguous nationality in Neo-Tokyo who
+   drops his articles. Tested with a stand-in for the model; the call
+   to the real model has not been run, and he is not deployed. When he
+   is, the echo bot leaves the counter and the street's repository. Not
    begun: a bot that answers with anything but an echo, and a bot that
    walks.
 7. Later, in no fixed order: proximity chat, voice, richer appearance,
@@ -1003,6 +1018,11 @@ make it worth doing.
 
 ## Open questions for Giles
 
+- **Proximity and chat.** Everything said in a place is heard by
+  everyone in it, bots included. Giles, 15 December 2026: something
+  wants doing about this in the long term. Ivo listens only within
+  2.5 m by his own choice; nothing stops another bot from sending all
+  it hears anywhere.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
