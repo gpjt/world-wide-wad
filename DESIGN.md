@@ -496,6 +496,30 @@ and they find each other on the other side.
       the list is a file the owner edits, with nothing in a place to
       manage bots ("Someday, maybe").
 
+28. **Provisional: a template bot repository, made with the template
+    scene, and the echo bot moves there** (Giles, 15 December 2026;
+    nothing built). When the template scene's repository is made, a
+    template bot's is made with it, as the thing to copy when writing
+    a bot, and the echo bot leaves core to be its sample. Core keeps
+    how a bot gets in, the mark and the guide. What makes the move
+    cheap: nothing else in core depends on the echo bot. Core's tests
+    of bots use a bare client with a key, and only the echo bot's own
+    test uses it. A bot that does more, such as one answering with a
+    language model, would have a repository of its own in any case,
+    since it needs dependencies and a key that core must not have.
+    Provisional because neither template exists yet, and because one
+    question beside it is not settled: **whether a site's repository
+    should hold anything about a bot at all.** Giles leans towards
+    nothing. The owner's whole part would then be a line in the bots
+    file on the machine, as it would be for a stranger's bot, and
+    where a bot stands, its service file and its deploy steps would
+    live with the bot. Today the street's repository holds those for
+    the echo bot (`deploy/amagasa-echo.service`, a section of its
+    deploy guide, `test/bot.cjs`). What moving them would cost: the
+    site's tests would no longer notice if the bot's spot stopped
+    making sense, and a bot's author needs some way to find
+    coordinates on a site, which has not been looked into.
+
 ## Not in scope for now
 
 - Voice and video.
