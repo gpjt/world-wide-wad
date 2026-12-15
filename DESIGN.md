@@ -530,13 +530,13 @@ and they find each other on the other side.
       site as deployed or a copy of its page. And a bot's author needs
       some way to find coordinates on a site that is not theirs, which
       has not been looked into.
-    - **Not yet carried out.** The street's repository still holds the
-      echo bot's deployment (`deploy/amagasa-echo.service`, "The bot"
-      in its deploy guide, `test/bot.cjs`, a paragraph in its design
-      note). Giles, 15 December 2026: they stay there briefly, until
-      the first real bot, in a repository of its own, replaces the
-      echo bot at the counter; then they are removed. Nothing more
-      about bots is to be added to a site's repository meanwhile.
+    - **Carried out on 15 December 2026.** The street's repository
+      held the echo bot's deployment (a service file, "The bot" in its
+      deploy guide, `test/bot.cjs`, a paragraph in its design note)
+      until the first real bot, Ivo, replaced the echo bot at the
+      counter from a repository of his own. They were removed that
+      day. What is left in the street's deploy guide is the setting
+      that names its list of bots.
 
 ## Not in scope for now
 
@@ -882,11 +882,13 @@ below on what each milestone was checked with are from when it was built.
    before anyone beyond two friends is let in (perhaps an organisation
    for the project's bots). The persona to start: a cynical,
    heavy-smoking European of ambiguous nationality in Neo-Tokyo who
-   drops his articles. Tested with a stand-in for the model; the call
-   to the real model has not been run, and he is not deployed. When he
-   is, the echo bot leaves the counter and the street's repository. Not
-   begun: a bot that answers with anything but an echo, and a bot that
-   walks.
+   drops his articles. His tests use a stand-in for the model.
+   Deployed by Giles on 15 December 2026, in place of the echo bot,
+   who reports that he works well: asked for a beer and a Python
+   function, he answered as a cook would. The echo bot's files were
+   then removed from the street's repository (decision 29); the echo
+   bot itself is still in core, until the template bot repository
+   takes it (decision 28). Not begun: a bot that walks.
 7. Later, in no fixed order: proximity chat, voice, richer appearance,
    remembering where you were, a list of who is where.
 

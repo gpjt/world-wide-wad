@@ -58,8 +58,10 @@ The three questions Giles set aside for its end were settled or put off
 that day (decisions 25 and 26, and sign-in under "Someday, maybe").
 Nobody but Giles has yet built a site on core. The bot is milestone 6,
 begun on 14 December 2026: core lets bots in (decision 27) and has an
-echo bot, which the street runs behind its noodle counter (deployed, and
-confirmed working by Giles on 15 December 2026). The tests in every repository run in
+echo bot. The first real bot, Ivo (`gpjt/ivo-bot`), stands behind the
+street's noodle counter and answers with a Claude model; Giles deployed
+Ivo on 15 December 2026 and reports that Ivo works well. A site's
+repository holds nothing about a bot (decision 29). The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 
