@@ -976,12 +976,17 @@ below on what each milestone was checked with are from when it was built.
    - Its deploy guide is core's steps under the template's names, with
      Debian lines and a Let's Encrypt certificate added. Those two
      additions have not been run by anyone.
-   - Not done: Giles's one-off test deployment; marking the repository
-     as a template on GitHub; the PythonAnywhere phase, which needs
-     core's server to listen on a Unix socket (Giles, who led the
-     company that built PythonAnywhere's async websites: a socket to
-     bind to is all it needs). Core listens only on a host and port
-     today.
+   - Tried by Giles the same day, run on another machine from a fresh
+     clone in place of a deployment (to be spared DNS and
+     certificates): "looking solid".
+   - For the PythonAnywhere phase, core's server can now listen on a
+     Unix domain socket (`--socket PATH`), which is all PythonAnywhere's
+     async websites need of it (Giles, who led the company when they
+     were built). Shown by a test in core and by fetching the page over
+     a socket on a developer's machine. Nothing has been run on
+     PythonAnywhere.
+   - Not done: marking the repository as a template on GitHub; the
+     PythonAnywhere instructions themselves.
    - Found on the way: the walking library gives the fade sheet its
      style only when it starts, so a page that does not make `#fade`
      clear beforehand shows its first view fading in from dark. The
