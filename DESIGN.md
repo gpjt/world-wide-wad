@@ -12,7 +12,8 @@ core's, and this note was itself `docs/DESIGN.md` until 14 December
 
 Status: agreed in discussion on 7 December 2026. Milestones 1 to 5 are
 done (the fifth on 14 December 2026); the bot, milestone 6, was begun
-the same day. See "Milestones" for what stands. Items under "Decided" are settled; items marked
+the same day. All of the project's repositories are public (Giles,
+15 December 2026), so anyone may read core and depend on it. See "Milestones" for what stands. Items under "Decided" are settled; items marked
 "proposed" are a starting point that the implementer may improve, with
 reasons; items under "Open" need Giles.
 
@@ -824,7 +825,9 @@ below on what each milestone was checked with are from when it was built.
    (`gpjt/amagasa`: its service file, its deploy steps, and a test that
    starts the bot as deployed and talks to it). Shown by test in
    headless Chromium and looked at in a picture. Deployed by Giles, who
-   confirmed it working on the street on 15 December 2026. Not
+   confirmed it working on the street on 15 December 2026. The other
+   three sites were pinned to the same core and deployed that day, so
+   all four show the BOT mark. Not
    begun: a bot that answers with anything but an echo, and a bot that
    walks.
 7. Later, in no fixed order: proximity chat, voice, richer appearance,
@@ -909,6 +912,15 @@ make it worth doing.
   small interface), or Google's part in a package a site opts into. The
   second needs some way for the server to load a provider, which must
   not become the test-only path that decision 21 forbids.
+- **Avatars people choose.** A visitor is a name and a colour
+  (decision 6), and each site draws every visitor its own way. Giles,
+  15 December 2026: to be thought about, not yet. Two things wait on
+  it. How a bot's figure should differ from a person's, if at all: the
+  street's bot holds an umbrella under a roof because the street draws
+  every visitor with one, and that is left alone until then. And
+  whether a site may give a visitor a look of its own choosing, which
+  would pull against a look the visitor chose. Uploaded models and
+  pictures stay out of scope, as listed below.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
@@ -960,8 +972,6 @@ make it worth doing.
   decision. And the limits: 150 watchers and 50 denizens a place are
   guesses, there is no limit per address (see "Someday, maybe"), and while watchers are at
   their limit nobody new can join in, since everyone starts as one.
-- **Whether the repos are public.** Core at least must be readable by
-  anyone who builds on it (decision 23): public, or shared with them.
 
 ## Known consequences of these choices
 
