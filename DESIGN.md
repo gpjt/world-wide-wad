@@ -823,7 +823,8 @@ below on what each milestone was checked with are from when it was built.
    echo bot behind the noodle counter on Amagasa Street
    (`gpjt/amagasa`: its service file, its deploy steps, and a test that
    starts the bot as deployed and talks to it). Shown by test in
-   headless Chromium and looked at in a picture; not yet deployed. Not
+   headless Chromium and looked at in a picture. Deployed by Giles, who
+   confirmed it working on the street on 15 December 2026. Not
    begun: a bot that answers with anything but an echo, and a bot that
    walks.
 7. Later, in no fixed order: proximity chat, voice, richer appearance,
