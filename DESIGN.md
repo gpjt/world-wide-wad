@@ -955,6 +955,37 @@ below on what each milestone was checked with are from when it was built.
      the page and tucked away, since only sites being built and people
      placing bots will want it. This is the way to find coordinates
      that milestone 6 left open.
+   **Built on 15 December 2026**, first phase, and pushed to
+   `gpjt/wwwad-site-template`:
+   - The position readout is in core (`wwwad-visitors.js`): a line
+     giving `x, y, z yaw degrees`, off unless asked for by
+     `#position=on` in the page's address or by "Show my position" in
+     the You panel; it needs no server and no sign-in, so that someone
+     placing a bot on a site they cannot join can still use it. Shown
+     by core's page test. The four sites do not have it until they pin
+     the newer core.
+   - The template: a courtyard twenty metres square in flat colours,
+     with steps to a terrace, a wall and a pillar, three places in the
+     menu, and a portal to Amagasa Street with a place for the way
+     back. Its whole suite passed (135 checks, headless Chromium), and
+     so did its quick test from a fresh clone over HTTPS. Looked at in
+     pictures. `AGENTS.md` holds the instructions; `CLAUDE.md` imports
+     it with `@AGENTS.md`, which is needed because a `CLAUDE.md`
+     stops Claude Code reading `AGENTS.md` by itself (Claude Code's
+     documentation, read that day).
+   - Its deploy guide is core's steps under the template's names, with
+     Debian lines and a Let's Encrypt certificate added. Those two
+     additions have not been run by anyone.
+   - Not done: Giles's one-off test deployment; marking the repository
+     as a template on GitHub; the PythonAnywhere phase, which needs
+     core's server to listen on a Unix socket (Giles, who led the
+     company that built PythonAnywhere's async websites: a socket to
+     bind to is all it needs). Core listens only on a host and port
+     today.
+   - Found on the way: the walking library gives the fade sheet its
+     style only when it starts, so a page that does not make `#fade`
+     clear beforehand shows its first view fading in from dark. The
+     template does; the older sites load too slowly for it to show.
    The template bot should also answer what
    milestone 6 left open: how a bot's author finds coordinates on a
    site that is not theirs.
