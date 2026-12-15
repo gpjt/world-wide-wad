@@ -507,7 +507,11 @@ and they find each other on the other side.
     test uses it. A bot that does more, such as one answering with a
     language model, would have a repository of its own in any case,
     since it needs dependencies and a key that core must not have.
-    Provisional because neither template exists yet.
+    So there are to be two template repositories, a site and a bot,
+    the bot being the echo bot. Provisional because neither exists
+    yet, and on purpose: Giles, 15 December 2026, wants the first real
+    bot built first, and perhaps others after it, to find out what a
+    template bot needs.
 
 29. **A site's repository holds nothing about a bot** (Giles, 15
     December 2026: "worst comes to the worst, we roll it back"). The
@@ -529,10 +533,10 @@ and they find each other on the other side.
     - **Not yet carried out.** The street's repository still holds the
       echo bot's deployment (`deploy/amagasa-echo.service`, "The bot"
       in its deploy guide, `test/bot.cjs`, a paragraph in its design
-      note), because no bot's repository exists yet to take them. They
-      move when one does: the template bot's (decision 28) or the first
-      real bot's, whichever comes first. Nothing more about bots is to
-      be added to a site's repository meanwhile.
+      note). Giles, 15 December 2026: they stay there briefly, until
+      the first real bot, in a repository of its own, replaces the
+      echo bot at the counter; then they are removed. Nothing more
+      about bots is to be added to a site's repository meanwhile.
 
 ## Not in scope for now
 
