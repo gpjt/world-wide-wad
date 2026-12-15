@@ -11,8 +11,8 @@ core's, and this note was itself `docs/DESIGN.md` until 14 December
 2026.
 
 Status: agreed in discussion on 7 December 2026. Milestones 1 to 5 are
-done (the fifth on 14 December 2026); the bot, milestone 6, was begun
-the same day. All of the project's repositories are public (Giles,
+done (the fifth on 14 December 2026), and so is milestone 6, the bot
+(15 December 2026). All of the project's repositories are public (Giles,
 15 December 2026), so anyone may read core and depend on it. See "Milestones" for what stands. Items under "Decided" are settled; items marked
 "proposed" are a starting point that the implementer may improve, with
 reasons; items under "Open" need Giles.
@@ -919,11 +919,20 @@ below on what each milestone was checked with are from when it was built.
    the palace, to walk between its two rose beds: the lower garden has
    all the portals and "it's getting a bit crowded". The move was a
    new `route.json`, checked against the colliders the same way (all
-   eight legs arrived), and nothing else.
+   eight legs arrived), and nothing else. **Finished: called so by
+   Giles on 15 December 2026**, with a bot that stands and answers and
+   a bot that walks both deployed and looked at by him. Left over, and
+   not part of it: a way to find coordinates on someone else's site
+   (now with milestone 7), spending caps before Ivo is opened to more
+   people (Giles's), and a bot that finds its own way ("Known
+   consequences").
 7. **Two templates** (decision 28): a repository to start a site from,
    and one to start a bot from, the second being the echo bot moved out
-   of core. Set as a milestone by Giles on 15 December 2026. Not begun;
-   it waits on milestone 6's second bot.
+   of core. Set as a milestone by Giles on 15 December 2026. The
+   template site comes first (Giles, 15 December 2026); under
+   discussion, nothing built. The template bot should also answer what
+   milestone 6 left open: how a bot's author finds coordinates on a
+   site that is not theirs.
 8. **A better chat box.** Set as a milestone by Giles on 15 December
    2026: "The UI needs work." In particular, the chat box goes away
    once a message is sent, which makes it hard to keep a conversation
