@@ -20,6 +20,7 @@ project's history and road map.
 | `gpjt/hainmoor` | Hainmoor, standing stones on a moor in fog: `hainmoor.gpjt.dev` |
 | `gpjt/nerathis` | Nerathis, a drowned city one swims through: `nerathis.gpjt.dev` |
 | `gpjt/ivo-bot` | Ivo, a bot: the cook at the street's noodle counter, whose lines a Claude model writes |
+| `gpjt/flavio-bot` | Flavio, a bot: the palace's gardener, who walks from flowerbed to flowerbed (built; not yet on GitHub or deployed) |
 
 Every site has a portal to each of the other three. To join in at one of
 them a visitor signs in with Google and must be on that site's list.

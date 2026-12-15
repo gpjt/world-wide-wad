@@ -890,7 +890,31 @@ below on what each milestone was checked with are from when it was built.
    bot itself is still in core, until the template bot repository
    takes it (decision 28). Not begun: a bot that walks. Giles, 15
    December 2026: at least one more bot before the templates, to learn
-   what a template needs; it may be one that moves.
+   what a template needs; it may be one that moves. **The second bot,
+   Flavio** (`flavio-bot`, built 15 December 2026; Giles's brief): the
+   gardener of the Palazzo, who walks a fixed round of the four
+   flowerbeds of the lower garden and, spoken to, stops, turns and
+   says one of a dozen stock lines about watering and pruning. No
+   model. What building him showed:
+   - The server asks nothing new of a bot that walks. It is a visitor
+     sending `move` like any other, far inside the speed the place
+     allows (read in core's protocol note, and shown by his test on
+     core's real server, which refused none of his moves). No change
+     to the protocol was needed.
+   - The server does not know walls, so nothing stops a bot walking
+     through a hedge. His route was checked once against the palace's
+     real colliders, by giving its legs to the palace's own test
+     harness (`tools/legs.cjs` in his repository): all ten arrived.
+     Nothing repeats that when the palace changes, which is the cost
+     decision 29 accepted.
+   - His coordinates were read from the palace's source. A way for a
+     bot's author to find them on a site that is not theirs is still
+     not made.
+   - When the connection drops he starts his round again, because the
+     server puts a returning visitor where they ask and refuses a jump
+     afterwards.
+   Run once in the palace's real page on a test server and looked at
+   in pictures. Not deployed, and his repository is not yet on GitHub.
 7. **Two templates** (decision 28): a repository to start a site from,
    and one to start a bot from, the second being the echo bot moved out
    of core. Set as a milestone by Giles on 15 December 2026. Not begun;
