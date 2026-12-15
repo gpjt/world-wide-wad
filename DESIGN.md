@@ -985,8 +985,23 @@ below on what each milestone was checked with are from when it was built.
      were built). Shown by a test in core and by fetching the page over
      a socket on a developer's machine. Nothing has been run on
      PythonAnywhere.
+   - Also for PythonAnywhere: the server reads its settings from a
+     file if asked (`--env-file PATH`), since async sites there have no
+     good way to set a command's environment (Giles). It installs with
+     plain pip from a GitHub archive of one commit, with no git, Node
+     or `uv` (tried on a developer's machine). `uv` cannot fetch core
+     by git address: it refuses a SHA-256 repository.
+   - What the PythonAnywhere guide must say, from Giles, 15 December
+     2026, trying a new free account: Python 3.11 to 3.13 are there;
+     Node is not, but can be installed; Google's token address can be
+     reached. **The API token does not exist until the user makes
+     one**: Account page, "API token" tab, create. It is then set in
+     Bash consoles opened afterwards, and not in ones already open, so
+     the `pa` tool fails in an old console. The guide must put that
+     step first and say to open a new console after it.
    - Not done: marking the repository as a template on GitHub; the
-     PythonAnywhere instructions themselves.
+     PythonAnywhere instructions themselves, which wait on a quick
+     test by Giles of whether the `Host` header and WebSockets pass.
    - Found on the way: the walking library gives the fade sheet its
      style only when it starts, so a page that does not make `#fade`
      clear beforehand shows its first view fading in from dark. The
