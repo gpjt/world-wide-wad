@@ -913,8 +913,13 @@ below on what each milestone was checked with are from when it was built.
    - When the connection drops he starts his round again, because the
      server puts a returning visitor where they ask and refuses a jump
      afterwards.
-   Run once in the palace's real page on a test server and looked at
-   in pictures. Not deployed, and his repository is not yet on GitHub.
+   Run in the palace's real page on a test server and looked at in
+   pictures. Deployed by Giles on 15 December 2026. The same day Giles
+   had him moved from the lower garden up to the terrace in front of
+   the palace, to walk between its two rose beds: the lower garden has
+   all the portals and "it's getting a bit crowded". The move was a
+   new `route.json`, checked against the colliders the same way (all
+   eight legs arrived), and nothing else.
 7. **Two templates** (decision 28): a repository to start a site from,
    and one to start a bot from, the second being the echo bot moved out
    of core. Set as a milestone by Giles on 15 December 2026. Not begun;
