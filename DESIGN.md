@@ -1092,6 +1092,22 @@ make it worth doing.
 
 - You cannot see through a portal, and crossing one is a page load: the new
   site downloads, and a visitor signs in again the first time.
+- **Walls are the page's business, and the server cannot enforce
+  them.** A site's geometry is its own (decision 16), so the server
+  knows only a bounding box, a top speed and some arrival points. All
+  collision is done in the page. Someone using the page as served
+  cannot walk into a wall; someone with their own client, or who edits
+  the page in their browser, can stand inside one, walk through a
+  building or hang in the air, so long as they stay in the box and
+  move no faster than the place allows. A bot is such a client, which
+  is why a bot's route has to be checked against the site separately
+  (milestone 6). The harm is that it looks wrong: where someone stands
+  gives them nothing, and what is said already reaches everyone in the
+  place. Those able to do it are the people and bots the owner let in.
+  To have the server enforce walls, a site would have to publish its
+  floors and colliders in a form the server can read, which is also
+  what a bot that finds its own way would need. Written down on 15
+  December 2026, when Giles asked; nothing was changed.
 - Nothing forces sites to feel alike. Controls and quality will vary, as on
   the early web. The conventions and the reference kit are the only pull
   toward consistency.
