@@ -507,18 +507,32 @@ and they find each other on the other side.
     test uses it. A bot that does more, such as one answering with a
     language model, would have a repository of its own in any case,
     since it needs dependencies and a key that core must not have.
-    Provisional because neither template exists yet, and because one
-    question beside it is not settled: **whether a site's repository
-    should hold anything about a bot at all.** Giles leans towards
-    nothing. The owner's whole part would then be a line in the bots
-    file on the machine, as it would be for a stranger's bot, and
-    where a bot stands, its service file and its deploy steps would
-    live with the bot. Today the street's repository holds those for
-    the echo bot (`deploy/amagasa-echo.service`, a section of its
-    deploy guide, `test/bot.cjs`). What moving them would cost: the
-    site's tests would no longer notice if the bot's spot stopped
-    making sense, and a bot's author needs some way to find
-    coordinates on a site, which has not been looked into.
+    Provisional because neither template exists yet.
+
+29. **A site's repository holds nothing about a bot** (Giles, 15
+    December 2026: "worst comes to the worst, we roll it back"). The
+    owner's whole part in a bot is a line in the bots file on the
+    machine, a name and a key (decision 27), exactly as it would be for
+    a stranger's bot. Where a bot stands, how it is run, its service
+    file, its deploy steps and its tests live with the bot, in the
+    bot's repository. This is decision 26's discipline again: Giles's
+    own bots are treated as anyone's would be, which shows how usable
+    the model is when different people run the bots and the sites.
+    - What a site's deploy guide may still say: how to let a bot in,
+      which is core's `docs/BOTS.md`, "For a site's owner".
+    - What it costs, accepted: a site's tests no longer notice if a
+      bot's spot stops making sense (the counter moves and the cook is
+      left in a wall); the bot's own tests must catch that, against the
+      site as deployed or a copy of its page. And a bot's author needs
+      some way to find coordinates on a site that is not theirs, which
+      has not been looked into.
+    - **Not yet carried out.** The street's repository still holds the
+      echo bot's deployment (`deploy/amagasa-echo.service`, "The bot"
+      in its deploy guide, `test/bot.cjs`, a paragraph in its design
+      note), because no bot's repository exists yet to take them. They
+      move when one does: the template bot's (decision 28) or the first
+      real bot's, whichever comes first. Nothing more about bots is to
+      be added to a site's repository meanwhile.
 
 ## Not in scope for now
 
