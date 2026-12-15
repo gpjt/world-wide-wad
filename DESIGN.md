@@ -540,7 +540,7 @@ and they find each other on the other side.
 
 ## Not in scope for now
 
-- Voice and video.
+- Voice and video. (Voice is under "Someday, maybe".)
 - User-supplied avatars, models, scripts or any uploaded content.
 - A shared rendering engine, a level format, or converting scenes to data.
 - An identity that is carried between sites by a protocol of its own.
@@ -888,9 +888,20 @@ below on what each milestone was checked with are from when it was built.
    function, he answered as a cook would. The echo bot's files were
    then removed from the street's repository (decision 29); the echo
    bot itself is still in core, until the template bot repository
-   takes it (decision 28). Not begun: a bot that walks.
-7. Later, in no fixed order: proximity chat, voice, richer appearance,
-   remembering where you were, a list of who is where.
+   takes it (decision 28). Not begun: a bot that walks. Giles, 15
+   December 2026: at least one more bot before the templates, to learn
+   what a template needs; it may be one that moves.
+7. **Two templates** (decision 28): a repository to start a site from,
+   and one to start a bot from, the second being the echo bot moved out
+   of core. Set as a milestone by Giles on 15 December 2026. Not begun;
+   it waits on milestone 6's second bot.
+8. **A better chat box.** Set as a milestone by Giles on 15 December
+   2026: "The UI needs work." In particular, the chat box goes away
+   once a message is sent, which makes it hard to keep a conversation
+   going. Not begun; what else it needs has not been worked out.
+9. Later, in no fixed order: richer appearance, remembering where you
+   were, a list of who is where. Proximity chat and voice are under
+   "Someday, maybe".
 
 ## Tried by people
 
@@ -980,6 +991,22 @@ make it worth doing.
   whether a site may give a visitor a look of its own choosing, which
   would pull against a look the visitor chose. Uploaded models and
   pictures stay out of scope, as listed below.
+- **Proximity and chat.** Everything said in a place is heard by
+  everyone in it, bots included. Giles, 15 December 2026: something
+  wants doing about this in the long term. Ivo listens only within
+  2.5 m by his own choice; nothing stops another bot from sending all
+  it hears anywhere. Hearing only people nearby would be a change to
+  the protocol, since today the server sends every line to everyone.
+  Moved here from the open questions on 15 December 2026. Worth doing
+  when places are busy enough that one conversation drowns another, or
+  when bots that listen are run by people the site's owner does not
+  know.
+- **Voice.** Talking aloud to the people near you. Text chat came first
+  (decision 4) and voice is not in scope for now. Put here by Giles on
+  15 December 2026. It would want proximity settled first, and brings
+  its own costs: audio between browsers, permissions on phones, and
+  moderation of something that leaves no text. Worth doing when people
+  who use the sites ask for it.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
@@ -1020,11 +1047,6 @@ make it worth doing.
 
 ## Open questions for Giles
 
-- **Proximity and chat.** Everything said in a place is heard by
-  everyone in it, bots included. Giles, 15 December 2026: something
-  wants doing about this in the long term. Ivo listens only within
-  2.5 m by his own choice; nothing stops another bot from sending all
-  it hears anywhere.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
