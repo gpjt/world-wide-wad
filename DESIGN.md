@@ -888,7 +888,7 @@ below on what each milestone was checked with are from when it was built.
    function, he answered as a cook would. The echo bot's files were
    then removed from the street's repository (decision 29); the echo
    bot itself is still in core, until the template bot repository
-   takes it (decision 28). Not begun: a bot that walks. Giles, 15
+   takes it (decision 28). Giles, 15
    December 2026: at least one more bot before the templates, to learn
    what a template needs; it may be one that moves. **The second bot,
    Flavio** (`flavio-bot`, built 15 December 2026; Giles's brief): the
