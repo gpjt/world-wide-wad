@@ -21,6 +21,7 @@ project's history and road map.
 | `gpjt/nerathis` | Nerathis, a drowned city one swims through: `nerathis.gpjt.dev` |
 | `gpjt/ivo-bot` | Ivo, a bot: the cook at the street's noodle counter, whose lines a Claude model writes |
 | `gpjt/wwwad-site-template` | A small site to start your own from: a courtyard in flat colours, with instructions for a coding agent |
+| `gpjt/wwwad-bot-template` | A small bot to start your own from: it stands or walks a round, and repeats what is said to it |
 | `gpjt/flavio-bot` | Flavio, a bot: the palace's gardener, who walks between the rose beds on its terrace |
 
 Every site has a portal to each of the other three. To join in at one of

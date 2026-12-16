@@ -23,7 +23,7 @@ Where things are, each beside this one under `~/Dev`:
 - `wwwad-core` (`gpjt/wwwad-core`): the presence and chat server, in
   Python; the protocol and its client; the chat box, the visitors code
   and portal links; sign-in with Google; the sign-in guide. Also bots:
-  how a site lets one in, and the echo bot (`docs/BOTS.md`). Giles reads
+  how a site lets one in (`docs/BOTS.md`). Giles reads
   the server code: keep it plain and commented.
 - `wwwad-walk` (`gpjt/wwwad-walk`): the walking library. No network, no
   three.js.
@@ -64,8 +64,13 @@ Ivo on 15 December 2026 and reports that Ivo works well. A site's
 repository holds nothing about a bot (decision 29). Flavio
 (`gpjt/flavio-bot`) walks a fixed round of the palace's terrace and
 says stock lines, with no model. Milestone 7 is two template
-repositories, a site first and then a bot; milestone 8 is a better chat
-box. The tests in every repository run in
+repositories, both built by 16 December 2026: `wwwad-site-template` (a
+courtyard in flat colours; Giles has run it locally and on
+PythonAnywhere) and `wwwad-bot-template` (the echo bot, moved out of
+core, which can also walk a round). Each keeps its instructions in
+`AGENTS.md`, for any coding agent, with a `CLAUDE.md` that only imports
+it. Giles means to try both with another agent before calling the
+milestone finished. Milestone 8 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 

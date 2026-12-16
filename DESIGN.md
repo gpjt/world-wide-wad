@@ -512,6 +512,10 @@ and they find each other on the other side.
     yet, and on purpose: Giles, 15 December 2026, wants the first real
     bot built first, and perhaps others after it, to find out what a
     template bot needs.
+    **Carried out on 16 December 2026**, after Ivo and Flavio: the
+    echo bot left core for `wwwad-bot-template`, and core keeps how a
+    bot gets in, the mark, the guide and its own tests. No longer
+    provisional. What the template is, is under milestone 7.
 
 29. **A site's repository holds nothing about a bot** (Giles, 15
     December 2026: "worst comes to the worst, we roll it back"). The
@@ -1044,9 +1048,40 @@ below on what each milestone was checked with are from when it was built.
      style only when it starts, so a page that does not make `#fade`
      clear beforehand shows its first view fading in from dark. The
      template does; the older sites load too slowly for it to show.
-   The template bot should also answer what
-   milestone 6 left open: how a bot's author finds coordinates on a
-   site that is not theirs.
+   **The template bot, built on 16 December 2026**
+   (`wwwad-bot-template`; decision 28). Settled with Giles that day:
+   no model in it, since any agent can add one, with a pointer to
+   `gpjt/ivo-bot` as the worked example; it runs on the builder's own
+   machine; PythonAnywhere is described with a plain warning that it
+   needs a paid account, for an always-on task and to reach sites
+   outside the free accounts' short list (the `gpjt.dev` sites could
+   not be reached from one); its examples aim at the builder's own
+   copy of the template site, run locally.
+   - What it is: core's echo bot, with Flavio's route walker beside it,
+     so it stands at a spot (`--at`) or walks a round (`--route`). What
+     it answers is a file of its own, `answer.cjs`, which may return a
+     promise; that is where a model would go. It answers anyone within
+     3 m, and its name from within 12 m (the echo bot answered to its
+     name from anywhere). It says it is a bot when asked.
+   - `npm run talk` puts the bot in a place on the builder's machine,
+     by core's test server, and lets them type to it: no site, key or
+     sign-in to set up. Added because a builder's local site has no
+     sign-in, so they could see the bot there and not speak to it.
+   - How a bot's author finds coordinates on a site that is not theirs,
+     which milestone 6 left open: the position readout, in
+     `docs/PLACING.md`. A route can be checked against a site's walls
+     only with a checkout of a site built on `wwwad-walk`.
+   - Shown by: its nine tests, three of them beside people on core's
+     real server (standing, walking, and a slow or failing answer);
+     the example route walked leg by leg in the template site's page;
+     pictures of it standing and walking there, looked at; and the
+     running guide's local commands, run with a throwaway key. Running
+     it against a deployed site, as a service, and on PythonAnywhere
+     are written from how Ivo and Flavio run and have not been tried
+     under the template's names; nothing on PythonAnywhere has.
+   - Core's remaining tests passed after the echo bot left (server 116,
+     client 9). Its page test was not rerun: the one change under it
+     is a comment.
 8. **A better chat box.** Set as a milestone by Giles on 15 December
    2026: "The UI needs work." In particular, the chat box goes away
    once a message is sent, which makes it hard to keep a conversation
