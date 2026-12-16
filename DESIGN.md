@@ -1013,8 +1013,18 @@ below on what each milestone was checked with are from when it was built.
      the parts in Giles's quick test have been run. Not known: free
      accounts' limits for such a site, whether long connections are
      cut, and that a site is always one process, which core needs.
-   - Not done: marking the repository as a template on GitHub; a run
-     of the PythonAnywhere guide from top to bottom.
+   - **Giles followed the guide on that account as far as sign-in, and
+     it worked**, Google sign-in included (reported 16 December 2026).
+     What the run showed, now in the guide: a restart there gives "502
+     Bad Gateway" for a minute or two, which is normal for the beta;
+     and **a changed list of allowed people was not noticed without a
+     restart**, though core rereads the file when its modification
+     time changes. Giles suspects the network file system. Not
+     diagnosed, and core is unchanged; the guide says to restart. The
+     guide now takes the site's name from a variable, `$SITE`, so that
+     nothing ties a builder to "courtyard".
+   - Not done: marking the repository as a template on GitHub; on
+     PythonAnywhere, updating a site and letting in a bot are untried.
    - Found on the way: the walking library gives the fade sheet its
      style only when it starts, so a page that does not make `#fade`
      clear beforehand shows its first view fading in from dark. The
