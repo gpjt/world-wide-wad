@@ -1021,8 +1021,10 @@ below on what each milestone was checked with are from when it was built.
      restart**, though core rereads the file when its modification
      time changes. Giles suspects the network file system. Not
      diagnosed, and core is unchanged; the guide says to restart. The
-     guide now takes the site's name from a variable, `$SITE`, so that
-     nothing ties a builder to "courtyard".
+     guide now takes the site's name from a variable, `$WWWAD_SITE`
+     (so named in case the account has other sites), so that nothing
+     ties a builder to "courtyard", and it says to restart after any
+     change, to the page or to who may join in (Giles).
    - Not done: marking the repository as a template on GitHub; on
      PythonAnywhere, updating a site and letting in a bot are untried.
    - Found on the way: the walking library gives the fade sheet its
