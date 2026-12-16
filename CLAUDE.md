@@ -116,8 +116,6 @@ applies to it.
 - **If a site's Places change, change its `place.json` too**, and
   remember that other sites' portals ask for some of those places by
   name.
-- **No real brands, people or copied artwork.** Paint textures in code by
-  default.
 - Phones matter as much as desktops.
 - **Every command Giles must run goes in a command block**, not only in a
   sentence, in deploy notes and in messages.

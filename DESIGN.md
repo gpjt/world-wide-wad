@@ -92,13 +92,20 @@ and they find each other on the other side.
     out later so that the layers are separate, and nothing should be done
     that makes that harder. The scenes' test tools are made common as part
     of the same refactor.
-17. **Textures are painted in code by default, and images are allowed.**
-    Painting in code keeps the origin of everything clear, the pages small
-    and the look consistent, so it stays the first choice. An image is used
-    when code cannot reasonably make the thing, and then it has a known
-    origin, a note of how to remake it, and is small and built into the
-    page. (This replaces the earlier rule that every texture is painted in
-    code.)
+17. **What a site draws, and what it draws it from, is the site's own
+    business.** Pictures, models, a brand's own artwork, a page of any
+    size: the project has no rule about any of it, and its shared
+    repositories and templates do not tell a builder what a place may
+    contain (Giles, 16 December 2026: that is for whoever builds a site,
+    and their agent, to judge, not for the project to police).
+    What follows is the house style of Giles's own four scenes and no
+    more than that. Their textures are painted in code by default, and
+    images are allowed. Painting in code keeps the origin of everything
+    clear, the pages small and the look consistent, so it stays the first
+    choice there. An image is used when code cannot reasonably make the
+    thing, and then it has a known origin, a note of how to remake it,
+    and is small and built into the page. (This replaces the earlier
+    rule that every texture is painted in code.)
 18. **How a portal looks is the linking site's business**, as link text is
     on the web. The site with the portal chooses any picture or sign for it
     and is responsible for having the right to use it. There is no protocol
