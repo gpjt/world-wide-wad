@@ -1025,8 +1025,21 @@ below on what each milestone was checked with are from when it was built.
      (so named in case the account has other sites), so that nothing
      ties a builder to "courtyard", and it says to restart after any
      change, to the page or to who may join in (Giles).
-   - Not done: marking the repository as a template on GitHub; on
-     PythonAnywhere, updating a site and letting in a bot are untried.
+   - The repository is marked as a template on GitHub (Giles, 16
+     December 2026). On PythonAnywhere, updating a site and letting in
+     a bot are untried.
+   - The fade is mended in `wwwad-walk` (16 December 2026): it gives
+     the page's elements their classes with transitions off for that
+     moment. A browser check on the palace counted one transition on
+     the sheet, from fully opaque, before, and none after; the same on
+     the template with its own way round removed. All four sites and
+     the template pin that library and the core with the readout,
+     socket and settings file. Their whole suites passed in headless
+     Chromium (street 153 checks, moor 145, Nerathis 111, template
+     135), but the palace's two-browser test failed once in four runs:
+     the phone saw the desktop visitor 11 cm from where it stopped,
+     against an allowance of 10 cm. Not diagnosed; it passed three
+     times after. Not yet deployed by Giles.
    - Found on the way: the walking library gives the fade sheet its
      style only when it starts, so a page that does not make `#fade`
      clear beforehand shows its first view fading in from dark. The
