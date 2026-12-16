@@ -39,7 +39,7 @@ and they find each other on the other side.
 
 1. **A site is a web page with its own rendering code.** There is no shared
    engine and no level file format. Each site builds its scene however it
-   likes on top of WebGL, as the two existing scenes do. The browser's
+   likes, for example on top of WebGL, as the two existing scenes do. The browser's
    same-origin sandbox is the security boundary between sites.
 2. **What is shared is small**: a presence and chat protocol, a client library
    that speaks it, and a few conventions (below).
@@ -557,7 +557,10 @@ and they find each other on the other side.
 - An identity that is carried between sites by a protocol of its own.
 - Anything a server would need to be authoritative about (physics, items,
   game rules). The server relays; it does not simulate.
-- Scale. Design for tens of people in a place, not thousands.
+- Scale, in core's server. It is designed for tens of people in a place,
+  not thousands, and refuses watchers past 150. This is that server's
+  limit and not a site's: a site may run any server that speaks the
+  protocol.
 
 ## Conventions every site follows (proposed)
 
