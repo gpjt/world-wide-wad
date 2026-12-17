@@ -26,7 +26,7 @@ project's history and road map.
 | `gpjt/flavio-bot` | Flavio, a bot: the palace's gardener, who walks between the rose beds on its terrace |
 
 Each of the first four sites has a portal to each of the other three,
-and Tallowwick has one to Amagasa Street. To join in at any of them a
+and Tallowwick and Amagasa Street have one to each other. To join in at any of them a
 visitor signs in with Google and must be on that site's list.
 
 ## Here

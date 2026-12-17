@@ -818,8 +818,10 @@ and they find each other on the other side.
         the site template is pinned to it, its whole suite passing.
         Amagasa Street stays at `004041f` until it next changes.
       - **Still to come:** Palazzo Lariano, Hainmoor and Nerathis move
-        their pictures, as a batch, after Amagasa Street has a gate to
-        Tallowwick (Giles, 17 December 2026); anything on
+        their pictures, as a batch (Giles, 17 December 2026). Amagasa
+        Street's gate to Tallowwick, which he asked for first, is
+        built: its picture is a fourth file in the same folder, and
+        with it the street moved to core `d974173`. Anything on
         PythonAnywhere; the ceiling on what the server may have on its
         way out.
 
@@ -1375,7 +1377,13 @@ below on what each milestone was checked with are from when it was built.
    went really smoothly, with few hiccups." What it made is Tallowwick
    (`gpjt/tallowwick`, at `tallowwick.gpjt.dev`): a market town on
    several levels, with four interiors, six characters for visitors
-   chosen by colour, and a portal to Amagasa Street. Its first commit
+   chosen by colour, and a portal to Amagasa Street. (The street got
+   a gate back to it on 17 December 2026, in a shop doorway that Giles
+   chose, across the avenue from the market under the tracks; built
+   and tested in `gpjt/amagasa`, whose design note has the account.
+   Tallowwick's own portal still asks the street for "The street" and
+   not for the place by that gate, `tallowwick-gate`: a change for
+   Tallowwick's repository.) Its first commit
    is the template as it stood, so everything found applied to the
    template unchanged.
    - **What held** (from the agent's notes). The README, `AGENTS.md`
