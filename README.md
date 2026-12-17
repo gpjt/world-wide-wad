@@ -13,7 +13,7 @@ project's history and road map.
 
 | Repository | What it is |
 |---|---|
-| `gpjt/wwwad-core` | the presence and chat server (Python), the protocol and its client, the chat box, other visitors, portal links, sign-in with Google |
+| `gpjt/wwwad-core` | the presence and chat server (Python), the protocol and its client, the chat box, other visitors, portal links, sign-in with Google, a site's pictures and other files served beside its page |
 | `gpjt/wwwad-walk` | walking: the body and its collisions, input, the Places menu (optional for a site) |
 | `gpjt/amagasa` | Amagasa Street, a rain-wet neon backstreet at night: `amagasa.gpjt.dev` |
 | `gpjt/palazzo` | Palazzo Lariano, a lakeside palace in daylight: `palazzo.gpjt.dev` |

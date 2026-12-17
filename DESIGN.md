@@ -98,10 +98,10 @@ and they find each other on the other side.
     size: the project has no rule about any of it, and its shared
     repositories and templates do not tell a builder what a place may
     contain (Giles, 16 December 2026: that is for whoever builds a site,
-    and their agent, to judge, not for the project to police). As things
-    were built by 17 December 2026, though, a site can serve only its
-    one page, so a picture or a model has no way in except inside that
-    page: see "Open questions".
+    and their agent, to judge, not for the project to police). Until 17
+    December 2026 a site could serve only its one page, so that a
+    picture or a model had no way in except inside it: decision 30 is
+    what was agreed about that.
     What follows is the house style of Giles's own four scenes and no
     more than that. Their textures are painted in code by default, and
     images are allowed. Painting in code keeps the origin of everything
@@ -552,6 +552,206 @@ and they find each other on the other side.
       counter from a repository of his own. They were removed that
       day. What is left in the street's deploy guide is the setting
       that names its list of bots.
+
+30. **Static files: listed in the place file, and served by the site's
+    own server unless it is told not to** (Giles and Claude, 17
+    December 2026). A site may have files beside its page: pictures,
+    models, sound. Until now it could not (the trial of the site
+    template found it, milestone 7), and Giles's four sites carried
+    their portal pictures inside their pages as text, 18% to 43% of
+    each page. The model is the web frameworks'. Giles: "In Django or
+    Flask, there is a distinction between running in debug mode and
+    production mode [...] That gives developers the option of running
+    in debug mode to test, without needing all of the infra (nginx
+    etc) and then deploying with nginx handling static files. I like
+    that setup. But I think we could perhaps make it even more
+    focused."
+    - **The list is in `place.json`**: entries of a name, an address
+      and a folder (Giles: "kind of (name, URL, directory) tuples").
+      It is the one statement that the server, the test tools, a
+      site's build and a deployer's web server all work from. It is
+      the same in every deployment, so it belongs with the site; only
+      on or off differs, and that is a setting.
+    - **The page's code uses the names**, and a function of core's
+      expands them to addresses (Giles: "the name could be used in the
+      code and expanded to the URL"). A page must work with no server,
+      so the table of names is written into the page by the site's
+      build. The function is also where a stamp of each file's
+      contents could later be added, for long caching, without
+      touching any site's code.
+    - **Served by default; a setting turns it off**:
+      `WWWAD_SERVE_STATIC=no`, where the sign-in settings are (Giles:
+      "on by default, and the environment variable to switch it off";
+      "on/off in the environment file is better than a command-line
+      switch"). Turned off, the server answers 404 for those addresses,
+      as for anything else it does not know (Giles: "closer to
+      Django"), and a web server in front is expected to serve them.
+      Why on by default: development, the tests and PythonAnywhere
+      need nothing set; forgetting the setting costs efficiency and
+      not pictures; the sites that exist list nothing and are
+      unchanged; and where a web server is meant to serve the files,
+      "no" makes a forgotten `location` show at once as 404s, where
+      the server would otherwise quietly cover for it.
+    - **Each owner chooses.** In development the server serves them.
+      On PythonAnywhere it does too, "until the team start supporting
+      static files for async websites" (Giles; their help page for
+      such sites said on 17 December 2026 that there is no support for
+      static file mappings). On a machine with nginx, nginx may.
+    - **It is not a debug mode.** PythonAnywhere sites use it facing
+      the internet. Giles: "PythonAnywhere sites will use it so we
+      need to be super-careful"; "we should have thorough tests to
+      make sure we don't fall for directory traversal attacks etc".
+      So: nothing is read from outside a listed folder, whatever the
+      request says and wherever a link inside the folder points; no
+      name that starts with a dot; ordinary files only; the type is
+      sent and the browser told not to guess; files are read off the
+      main loop, so that a big one cannot stall chat.
+    - **What it does not do.** The server's library sends a reply as
+      one block: a file is in memory whole while it is sent, there are
+      no partial requests (so no seeking in sound or video), and only
+      GET is answered. No ceiling on size is set, that being the
+      owner's business: a site with big files has a web server serve
+      them, which is what turning the setting off is for.
+    - **A folder outside the site's own may be listed** (Giles: "if
+      they're explicitly specified, then yes").
+    - **Any kind of file**, but for names that start with a dot.
+    - **As public as the page**: no sign-in (Giles: "if people want to
+      add some kind of gating then they're on their own right now").
+      Another site's page is given no permission to use the files in
+      its own scene.
+    - **Caching**: the browser asks each time and is told "unchanged"
+      when that is so. The page gets the same, having until now been
+      sent whole on every visit.
+    - **Tests.** The shared tools serve the listed files, and fail on
+      one that is missing. The picture tool waits until the page says
+      its files have arrived. A site may name other hosts it uses:
+      decision 17 allowed them all along, and the shared test failed
+      any page that asked one for anything.
+    - **Deployers test their static files for real**, guided by the
+      agent (Giles: "the agent should get the deployer to make solid
+      tests of static assets"): development and the tests always have
+      the server serve them, so nothing else checks that a web server
+      in front really does.
+    - **The template shows one worked example**, a picture of Amagasa
+      Street in its portal's doorway. **Giles's four sites** are to
+      move their portal pictures out of their pages and have nginx
+      serve them, one site first, as the proof of that way.
+    - Not a change to the protocol: no message changes. It changes
+      what core's server answers over HTTP and what `place.json` may
+      hold.
+    - Considered and not taken: a folder found by its name with
+      nothing listed, served always (Claude's first proposal);
+      mappings given on the command line; a switch on the command
+      line; a ceiling on size; partial requests; file names that
+      change with their contents.
+    - **As built**, 17 December 2026, in core and the site template.
+      Core's `docs/STATIC.md` is the full account.
+      - **The list.** The key in `place.json` is `static`: entries of
+        `name`, `url` and `dir`. An address starts and ends with `/`.
+        Nothing may be listed under `/ws`, `/auth` or `/index.html`,
+        which are the server's; no two addresses may overlap; a name
+        is used once. The guide recommends addresses under `/static/`,
+        which the server will keep free of anything of its own. A list
+        that makes no sense stops the server from starting. A listed
+        folder that is not there is a warning in its log. These were
+        Claude's choices in building; Giles, shown them: "All
+        reasonable."
+      - **A rule added in building: the site's own folder may not be
+        listed, nor one above it.** Listing `.` would have published
+        the source, `place.json` and whatever else was there; the rule
+        against dot-names would have kept back only `.git`. The server
+        refuses to start, and says why. A folder elsewhere on the
+        machine may be listed, as agreed. Claude's addition, which
+        Giles accepted.
+      - **No listings of what is in a folder, ever.** A folder's
+        address answers 404, like anything else that is not a file.
+        Giles, who had first taken the rule above to mean that a
+        folder could be asked for and its files listed: "maybe we
+        just don't list directories at all? I don't see a real use
+        case." It was built so from the start, and is tested.
+      - **What a request passes before a file is read.** Its path is
+        decoded once, and refused if that cannot be done exactly; no
+        backslash or control character; no empty part and none that
+        starts with a dot; the file's real place, every link followed,
+        is inside the listed folder's real place, and no part of the
+        way there starts with a dot; it is an ordinary file. It is
+        then opened without following a link and without waiting on a
+        pipe. A link to a file inside the same listed folder is
+        followed; one that leads out of it is refused.
+      - **The tests.** One file of cases (`test/static-cases.json`: 77
+        requests, 36 lists that must be refused, 6 that must not) is
+        run three ways: against the server's function, as real
+        requests to a running server, and against the copy of the
+        rules that the test tools use. Each rule was then broken on
+        purpose, 38 ways in all, to see a test fail; where none did, a
+        case was added until one did.
+      - **Found in building: a reply has ten seconds to leave the
+        server**, and a file is in memory whole, once for each visitor
+        it is being sent to. The server's library sends a file as part
+        of the opening of a connection and allows the whole of that
+        ten seconds. Measured on one machine: 30 MB asked for at 2 MB
+        a second stopped short after ten seconds, and arrived whole
+        with the limit lengthened; 3 MB asked for at 200 kB a second
+        arrived whole, and so did smaller files asked for more slowly
+        still, the machine's own buffers having taken them from the
+        server at once. So it bears on big
+        files and slow visitors, where nothing in front of the server
+        takes a file from it whole; whether PythonAnywhere's web
+        server does is not known. Left as it is: the guide says so,
+        the server's log notes a file of more than 8 MB the first time
+        it is asked for, and a deployer is given a slow download to
+        try. Three things could be done: leave it so; lengthen the ten
+        seconds, which also lengthens how long a connection that never
+        finishes opening is kept; or put a ceiling on how much may be
+        on its way out at once, and answer "try again" beyond it.
+        **Settled with Giles the same day:** it is left as it is for
+        now, and the ceiling is to be built before any site carries
+        files of several megabytes, since it would protect the page
+        too, which has always been sent the same way. Not built.
+      - **The page.** `wwwadStatic(name, file)` gives a file's address
+        (`client/wwwad-static.js`). A site's build puts the names in
+        with one call. The addresses in a page are relative to it.
+        The page itself is now sent with a label and answered
+        "unchanged", as the files are.
+      - **The shared test tools changed for every site.** At a site's
+        own address they now answer as the server does: the page,
+        the listed files, and "not found" for anything else, where
+        every address used to give the page. A file that is asked for
+        and does not come fails the test. Each site's tests also hold
+        every static file back and require the place to start. In
+        `test/site.cjs` a site may name other hosts it uses (`hosts`),
+        or say that it cannot start without its files (`needsStatic`).
+        Tried in each of Giles's four sites before anything was
+        committed, by running each site's whole suite against the
+        changed core: all four pass, and none asks its own address
+        for anything but its page.
+      - **For whoever deploys.** One command asks a running site for a
+        file from each listed folder, compares it with the file on
+        disk and says what sent it; another prints the lines for
+        nginx. Both are `scripts/static.cjs` in core.
+      - **The template's example** is the picture in its portal's
+        doorway: a sheet of moving colour until the picture comes, and
+        for good if it never does, with tests and pictures of both.
+        Built on 17 December 2026 and not yet committed there.
+      - **Not tried.** nginx serving the files: the lines were written
+        from nginx's documentation, and there is no nginx on the
+        machine all this was built on. PythonAnywhere. Any host that
+        puts a web server of its own in front. Sound and video. macOS
+        and Windows. Giles's four sites have not moved their portal
+        pictures.
+      - **What comes next** (Giles, 17 December 2026). Amagasa Street
+        moves its portal pictures first ("I suggest we move Amagasa
+        first"), and its deployment is the trial of nginx serving the
+        files ("We can make the deployment the check"). Core's
+        `deploy/nginx.conf` turns `proxy_buffering` off, so that nginx
+        passes a reply on at the visitor's pace and the ten seconds
+        apply to the visitor: turning it on is to be tried with that
+        deployment. Only the site template is to be pinned to the new
+        core for now; each of the four sites is pinned when it moves
+        its pictures. Giles is to have Codex bring Tallowwick up to date
+        when the rest is done. Still to be found out, by one slow
+        download there: whether PythonAnywhere's own web server takes
+        a file from the site's server whole.
 
 ## Not in scope for now
 
@@ -1211,8 +1411,9 @@ below on what each milestone was checked with are from when it was built.
      button and so no obvious place for it (Giles), and on a deployed
      site it would tell every visitor something only the owner needs.
      The server's log is where it is said.
-   - **Left open by it.** A site cannot serve a file beside its page
-     ("Open questions"). The agent's note that asking for a large
+   - **Left open by it.** A site could not serve a file beside its
+     page; decision 30 settled how, the same day. The agent's note
+     that asking for a large
      painted canvas to be kept in memory (`willReadFrequently`) cut its
      first picture from about 12 seconds to about 3, under software
      drawing: nobody has checked it on a real device, and it may bear
@@ -1438,25 +1639,17 @@ make it worth doing.
 
 ## Open questions for Giles
 
-- **Files beside the page: pictures, models, sound.** A site built on
-  core can serve one file, its page. The template's build joins
-  scripts into `dist/index.html` and copies nothing else. Core's
-  server answers `/`, `/ws` and sign-in, and 404 to everything else.
-  The shared test tools answer every address at the site's own with
-  the page, and refuse other hosts. So a picture or a model can come
-  only from inside the page, as text, or from some other host that
-  the tests will not reach. Decision 17 says that what a site draws
-  from is its own business, and Giles's examples that day were a
-  brand's own logo and a very large place; as built, neither has a
-  way in. Found by the trial of the site template (milestone 7).
-  Giles, 17 December 2026: "Static assets are an interesting issue",
-  to be discussed in detail once the changes from that trial are in.
-  It wants a design: where the files live in a site's repository; who
-  serves them (Claude's first thought, not discussed, is core's
-  server, from one folder beside the page, because that also works
-  under `npm run serve` and on PythonAnywhere); how the tests see
-  them; caching; and what the template says about size, and about
-  showing the place before they have arrived. Not designed.
+- **Closed, 17 December 2026: files beside the page** (pictures,
+  models, sound). A site built on core could serve one file, its page.
+  Found by the trial of the site template (milestone 7), and settled
+  the same day as decision 30.
+- **Closed, 17 December 2026: static files, big files and slow
+  visitors.** Found in building decision 30: the site's own server
+  gives a reply ten seconds to leave it, and holds a file whole in
+  memory for each visitor it is being sent to. Giles settled it the
+  same day: left as it is for now, a ceiling on how much may be on
+  its way out to be built before any site carries files of several
+  megabytes. Decision 30 has that, and what is still to be tried.
 - **Voice (milestone 8).** When to begin: on 17 December 2026 Giles
   asked that no code be started. And three things in `VOICE.md`
   ("What was agreed") that are Claude's reading or addition, and that

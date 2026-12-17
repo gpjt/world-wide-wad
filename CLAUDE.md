@@ -23,7 +23,9 @@ Where things are, each beside this one under `~/Dev`:
 - `wwwad-core` (`gpjt/wwwad-core`): the presence and chat server, in
   Python; the protocol and its client; the chat box, the visitors code
   and portal links; sign-in with Google; the sign-in guide. Also bots:
-  how a site lets one in (`docs/BOTS.md`). Giles reads
+  how a site lets one in (`docs/BOTS.md`). Also static files: a site's
+  pictures, models and sounds, served beside its page
+  (`docs/STATIC.md`, decision 30). Giles reads
   the server code: keep it plain and commented.
 - `wwwad-walk` (`gpjt/wwwad-walk`): the walking library. No network, no
   three.js.
@@ -90,8 +92,18 @@ ways, and what it stumbled on was worked into the templates and core
 on 17 December (the design note, milestone 7, has the list). The bot
 template is to be tried the same way next, with a bartender for
 Tallowwick's tavern, and the milestone stays open until then. Found by
-that trial and not yet designed: a site has no way to serve a picture
-or a model beside its page ("Open questions" in the design note).
+that trial: a site had no way to serve a picture or a model beside its
+page. Decision 30 settled how on 17 December 2026 (static files,
+listed in `place.json`, served by the site's own server unless it is
+told not to), and it was built and pushed that day in core
+(`004041f`). The worked example, a picture in the site template's
+doorway, is built there and not yet committed. Not yet tried: nginx
+serving the files, and any of it on PythonAnywhere. Next: Giles's
+four sites move their portal pictures out of their pages, Amagasa
+Street first, and its deployment is the trial of nginx serving them.
+Agreed and not built: a ceiling on how much the server may have on
+its way out at once, wanted before any site carries files of several
+megabytes (decision 30 says why).
 Milestone 8 is voice chat, made a milestone by
 Giles on 17 December 2026: not begun and not designed, and Giles has
 asked that no code be started until he says. Milestone 9 is a better
