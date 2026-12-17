@@ -820,8 +820,10 @@ and they find each other on the other side.
       - **Still to come:** Palazzo Lariano, Hainmoor and Nerathis move
         their pictures, as a batch (Giles, 17 December 2026). Amagasa
         Street's gate to Tallowwick, which he asked for first, is
-        built: its picture is a fourth file in the same folder, and
-        with it the street moved to core `d974173`. Anything on
+        built and deployed: its picture is a fourth file in the same
+        folder, which reached visitors by the ordinary update with
+        nothing done to nginx, and with it the street moved to core
+        `d974173`. Anything on
         PythonAnywhere; the ceiling on what the server may have on its
         way out.
 
@@ -1383,7 +1385,10 @@ below on what each milestone was checked with are from when it was built.
    and tested in `gpjt/amagasa`, whose design note has the account.
    Tallowwick's own portal still asks the street for "The street" and
    not for the place by that gate, `tallowwick-gate`: a change for
-   Tallowwick's repository.) Its first commit
+   Tallowwick's repository. Giles deployed the gate the same evening,
+   went through it and back, and reports that it all works and looks
+   as it should, the return leaving him at "The street" as expected;
+   he is having Codex make that change.) Its first commit
    is the template as it stood, so everything found applied to the
    template unchanged.
    - **What held** (from the agent's notes). The README, `AGENTS.md`

@@ -108,7 +108,10 @@ same evening, and core's own file for nginx stopped turning it off
 (`d974173`, to which the site template is pinned). Not yet tried: any
 of it on PythonAnywhere. Amagasa Street then got a gate to Tallowwick,
 which had one to the street already, and moved to the newer core with
-it: built and tested on 17 December 2026, and not yet deployed. Next:
+it: built and deployed on 17 December 2026, by the ordinary update,
+and Giles reports that the gate works and looks as it should. Coming
+back from Tallowwick still puts a visitor at "The street" and not by
+that gate; Giles is having Codex change Tallowwick's portal. Next:
 the other three sites move their pictures, as a batch.
 Agreed and not built: a ceiling on how much the server may have on
 its way out at once, wanted before any site carries files of several
