@@ -225,9 +225,14 @@ December 2026: the files `api/AudioEncoder.json`,
 | `WebTransport` | 97 | 114, on desktops and Android | 26.4 |
 
 Where the data says only that a phone's browser "mirrors" the
-desktop one, the desktop's version is given here. The data says only
-that the interfaces exist. Whether each browser encodes Opus through
-them, with the settings voice would want, was not checked.
+desktop one, the desktop's version is given here.
+
+The same data lists an Opus configuration for the encoder in Chrome
+110, Firefox 130 and Safari 26, and two of its settings (`application`
+and `signal`) in Chrome 126 only. The measurements above used the
+"voip" application, which by that data only Chrome can ask for.
+Whether the other settings voice would want work in each browser is
+not recorded there and was not checked.
 
 ## From memory, and not checked
 
@@ -378,6 +383,59 @@ packets as binary messages; it decodes what it is sent with
   introduction; and making a connection takes a second or more, which
   is long when walking up to someone.
 
+## Sending nothing while silent
+
+Giles's sketch had the sound "gated so that nothing is sent when they
+are silent or quiet", and every cost above assumes it. He asked later
+on 17 December 2026 whether it can be done: "We don't want silent
+people wasting bandwidth." It can, and it is the page's work, before
+anything is encoded, so the server never sees silence. None of what
+follows has been tried.
+
+- **A gate in the page.** The page holds the microphone's sound as
+  plain samples before it encodes them (from memory: Web Audio hands
+  a page those samples). It measures how loud each short piece is,
+  and encodes and sends only while that is above a threshold. Below
+  it, nothing is sent at all.
+- **What a gate needs to sound right** (from memory, of how such
+  gates are usually made):
+  - It stays open for a few tenths of a second after the level drops,
+    so that the ends of words and the gaps between them are not cut.
+  - It keeps the last moment of sound in hand and sends that first
+    when it opens, or the start of each first word is lost.
+  - Its threshold cannot be one fixed number, because microphones and
+    rooms differ. Either it follows the background level it hears
+    when nobody speaks, or the visitor is given a control, or both.
+    The browser's own noise suppression and automatic gain, asked for
+    when the microphone is opened, even things out before the gate
+    sees them.
+- **Opus's own way.** The browser's encoder can be told to stop
+  sending in silence: `usedtx`, in the Opus part of its configuration
+  (looked up: the W3C's Opus registration for WebCodecs, a draft
+  dated 24 September 2026). MDN's page for `AudioEncoder.configure()`
+  says that it "reduces the bitrate during silence or background
+  noise", and that with it on "only one frame is encoded every 400
+  milliseconds". It judges by speech and not by loudness alone (from
+  memory), so a steady fan should not hold it open. Against relying
+  on it alone: it still sends that frame every 400 ms, and MDN's
+  compatibility data has no entry for `usedtx`, so which browsers
+  honour it is not known.
+- **Both together** is what Claude would try. The page's gate decides
+  whether anything is sent, and is the project's own plain code. The
+  encoder's setting is turned on as well, for what it is worth in
+  each browser.
+
+Two things follow that are not about bandwidth:
+
+- **The gate decides who is talking.** The mark over a head, and
+  which voices a listener is sent when only the nearest few are, both
+  come from who is sending. A microphone left open with no gate would
+  take one of those few places from someone speaking.
+- **The server cannot make a page gate**, since a page can be
+  tampered with. It can limit what one person sends, as it limits
+  moves and chat, so that the worst a page can do is one steady
+  stream, sent only to those in earshot.
+
 ## What was agreed on 17 December 2026
 
 Numbered as they were put to Giles.
@@ -446,9 +504,12 @@ says so.
 6. **A listener who falls behind.** Sound that is late is worth
    nothing. The server should drop it for that listener and not queue
    it, which TCP will otherwise do for it.
-7. **An open microphone with a gate, or a button held to talk.** On a
-   phone a thumb is already on the joystick. Where the gate's
-   threshold sits, and how long it stays open after a word ends.
+7. **A button held to talk, as well as the gate or in place of it.**
+   The gate is in the sketch ("Sending nothing while silent"). On a
+   phone a thumb is already on the joystick, which is against a
+   button. Still to settle for the gate: how its threshold is found,
+   how long it stays open after a word ends, and whether the visitor
+   is given a control for it.
 8. **Hearing without a microphone.** Listening should not need the
    microphone's permission. Browsers let a page make sound only after
    a tap (from memory), which joining in provides.
