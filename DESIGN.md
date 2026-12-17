@@ -732,13 +732,14 @@ and they find each other on the other side.
       - **The template's example** is the picture in its portal's
         doorway: a sheet of moving colour until the picture comes, and
         for good if it never does, with tests and pictures of both.
-        Built on 17 December 2026 and not yet committed there.
+        Built and pushed on 17 December 2026 (`f65f04c`), pinned to
+        core at `004041f`.
       - **Not tried.** nginx serving the files: the lines were written
         from nginx's documentation, and there is no nginx on the
         machine all this was built on. PythonAnywhere. Any host that
         puts a web server of its own in front. Sound and video. macOS
-        and Windows. Giles's four sites have not moved their portal
-        pictures.
+        and Windows. Of Giles's four sites only Amagasa Street has
+        moved its portal pictures, and that is not yet deployed.
       - **What comes next** (Giles, 17 December 2026). Amagasa Street
         moves its portal pictures first ("I suggest we move Amagasa
         first"), and its deployment is the trial of nginx serving the
@@ -752,6 +753,42 @@ and they find each other on the other side.
         when the rest is done. Still to be found out, by one slow
         download there: whether PythonAnywhere's own web server takes
         a file from the site's server whole.
+      - **Amagasa Street's move, built the same day** (`1c5a725` in
+        `gpjt/amagasa`, pinned to core at `004041f`). Its three gate
+        pictures are files in `static/pictures/`, and its page went
+        from 413 kB to 340 kB. Its whole suite passes; with the film
+        grain off, pictures of the gates before and after are the same
+        in every pixel; a gate whose picture has not come shows plain
+        light and still leads where it led. **Not deployed.** Its
+        `docs/DEPLOY.md` has the order to deploy it in, with the site
+        working after each step, what the machine should answer, and
+        the way back: the update with the site's own server sending
+        the pictures; then nginx's lines, checked by asking nginx
+        itself; then `WWWAD_SERVE_STATIC=no`. Giles: "we can walk
+        through the deployment together."
+      - **Found in that move: opened straight from disk, a page gets
+        none of its files.** A browser will not let a page opened as a
+        file read other files into its scene (seen in Chromium, with
+        the files beside the page and without). The place starts and
+        can be walked, as it does when its files never arrive. Until
+        then each of Giles's sites was one file that showed everything
+        when opened from disk, its portal pictures included. Giles:
+        "loading from a file is an edge case we need not support --
+        after all, there's no interaction, no logging in, etc." Core's
+        guide and the template's instructions say so.
+      - **What was learnt about `proxy_buffering` in writing its
+        trial**, which is a second section of Amagasa's deploy note.
+        nginx's own default is on, by its documentation, which does
+        not say whether the setting touches a WebSocket; its guide to
+        WebSockets leaves it on. On Giles's sites the effect cannot be
+        seen: once nginx sends the pictures, a site's server sends
+        only its page, which the machine's buffers take from it at
+        once whatever nginx does. So the trial is of two things: that
+        nothing breaks with it on, and, for whoever wants it, a
+        measurement with a file of 30 MB made for the purpose, which
+        can only be made while the site's server is still sending its
+        files through nginx. Measured without nginx: that file asked
+        for at 500 kB a second stopped at 10.3 MB.
 
 ## Not in scope for now
 

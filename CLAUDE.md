@@ -97,10 +97,15 @@ page. Decision 30 settled how on 17 December 2026 (static files,
 listed in `place.json`, served by the site's own server unless it is
 told not to), and it was built and pushed that day in core
 (`004041f`). The worked example, a picture in the site template's
-doorway, is built there and not yet committed. Not yet tried: nginx
-serving the files, and any of it on PythonAnywhere. Next: Giles's
-four sites move their portal pictures out of their pages, Amagasa
-Street first, and its deployment is the trial of nginx serving them.
+doorway, is built and pushed there (`f65f04c`). Amagasa Street, the
+first of Giles's four sites to do so, moved its portal pictures out of
+its page the same day (`1c5a725`): built, tested and pushed, and **not
+yet deployed**. Its `docs/DEPLOY.md` has the order to deploy it in,
+which is the first trial of nginx serving a site's files, and a second
+trial there of nginx's `proxy_buffering`. Giles and Claude are to walk
+through that deployment together. Not yet tried: nginx serving the
+files, and any of it on PythonAnywhere. After it: what the trial shows
+goes into core's guide, and the other three sites move their pictures.
 Agreed and not built: a ceiling on how much the server may have on
 its way out at once, wanted before any site carries files of several
 megabytes (decision 30 says why).
@@ -131,7 +136,10 @@ applies to it.
   change to geometry or colliders, run the walking routes. Never
   re-record route expectations just to make a failure go away.
 - **Keep each site a page that works alone.** With the server unreachable
-  it must still load and be walkable, just empty of other people.
+  it must still load and be walkable, just empty of other people. It
+  starts without its static files too, when they do not come. Opened
+  straight from disk it gets none of them, which Giles has said need
+  not be supported (17 December 2026, under decision 30).
 - **Do not fuse the scenes into one engine.** Sites own their rendering.
   What is shared is the protocol, core's client code and, for sites that
   want it, the walking library (decision 16). Core stays free of walking
