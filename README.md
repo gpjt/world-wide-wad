@@ -19,13 +19,15 @@ project's history and road map.
 | `gpjt/palazzo` | Palazzo Lariano, a lakeside palace in daylight: `palazzo.gpjt.dev` |
 | `gpjt/hainmoor` | Hainmoor, standing stones on a moor in fog: `hainmoor.gpjt.dev` |
 | `gpjt/nerathis` | Nerathis, a drowned city one swims through: `nerathis.gpjt.dev` |
+| `gpjt/tallowwick` | Tallowwick, a market town on several levels, built from the site template with another coding agent: `tallowwick.gpjt.dev` |
 | `gpjt/ivo-bot` | Ivo, a bot: the cook at the street's noodle counter, whose lines a Claude model writes |
 | `gpjt/wwwad-site-template` | A small site to start your own from: a courtyard in flat colours, with instructions for a coding agent |
 | `gpjt/wwwad-bot-template` | A small bot to start your own from: it stands or walks a round, and repeats what is said to it |
 | `gpjt/flavio-bot` | Flavio, a bot: the palace's gardener, who walks between the rose beds on its terrace |
 
-Every site has a portal to each of the other three. To join in at one of
-them a visitor signs in with Google and must be on that site's list.
+Each of the first four sites has a portal to each of the other three,
+and Tallowwick has one to Amagasa Street. To join in at any of them a
+visitor signs in with Google and must be on that site's list.
 
 ## Here
 
@@ -36,9 +38,11 @@ them a visitor signs in with Google and must be on that site's list.
   so far. None of it is built
 - `CLAUDE.md` working rules for Claude Code
 
-To build or run a site, start in that site's repository. To build a site
-of your own, start in `wwwad-core`: its `docs/` say how to deploy one
-and how to set up sign-in.
+To build or run one of these sites, start in its repository. To build
+a site of your own, start from `gpjt/wwwad-site-template`, and a bot
+from `gpjt/wwwad-bot-template`: each says how to run and deploy what
+you make. `wwwad-core`'s `docs/` have the general account of deploying
+and of setting up sign-in.
 
 ## Licence
 

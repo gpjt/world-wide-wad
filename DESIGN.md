@@ -98,7 +98,10 @@ and they find each other on the other side.
     size: the project has no rule about any of it, and its shared
     repositories and templates do not tell a builder what a place may
     contain (Giles, 16 December 2026: that is for whoever builds a site,
-    and their agent, to judge, not for the project to police).
+    and their agent, to judge, not for the project to police). As things
+    were built by 17 December 2026, though, a site can serve only its
+    one page, so a picture or a model has no way in except inside that
+    page: see "Open questions".
     What follows is the house style of Giles's own four scenes and no
     more than that. Their textures are painted in code by default, and
     images are allowed. Painting in code keeps the origin of everything
@@ -1094,6 +1097,138 @@ below on what each milestone was checked with are from when it was built.
    - Core's remaining tests passed after the echo bot left (server 116,
      client 9). Its page test was not rerun: the one change under it
      is a comment.
+
+   **The site template, tried with another agent** (16 to 17 December
+   2026). Giles built a site from it with Codex, playing dumb about
+   deploying, and had that agent keep notes of what tripped it up. He
+   did not read them, and handed them to Claude on 17 December: "It
+   went really smoothly, with few hiccups." What it made is Tallowwick
+   (`gpjt/tallowwick`, at `tallowwick.gpjt.dev`): a market town on
+   several levels, with four interiors, six characters for visitors
+   chosen by colour, and a portal to Amagasa Street. Its first commit
+   is the template as it stood, so everything found applied to the
+   template unchanged.
+   - **What held** (from the agent's notes). The README, `AGENTS.md`
+     and the template's own design note were enough to start from,
+     without this note. The untouched template's suite passed for it.
+     The walking library took a bridge, underpasses, a gallery and a
+     sunken yard as it was, and neither shared library was changed or
+     pinned afresh. The route file grew to 146 walks; opening four
+     buildings changed four old expectations, each looked at before it
+     was recorded again. Both ways of deploying worked, with Giles
+     typing and the agent guiding: PythonAnywhere on a new account,
+     under a name other than `courtyard`, and the machine that already
+     ran the four sites.
+   - **What tripped it up**, each then checked by Claude in the source
+     or by a run:
+     1. It told Giles that sign-in worked, because the presence test
+        passed, when the preview it had started (on a machine other
+        than the one his browser was on, and with no sign-in settings)
+        had no sign-in button. That test
+        starts its own server with a stand-in for Google. A page whose
+        server has no sign-in hides the button and says nothing; only
+        the server's log said why. And the README pointed to Part 1 of
+        the sign-in guide, which stopped at Google's console.
+     2. `npm run shot` and `npm run test:walk` did not build the page,
+        so an edit could seem to have done nothing.
+     3. A watcher is shown each person in a random colour, drawn again
+        whenever that person changes name or colour (decision 19). Seen
+        from a signed-out window, its characters, which go by colour,
+        seemed to change one step late.
+     4. Figures drawn into a picture by hand were cleared away by the
+        page's failed attempts to reach a server. A test setting stops
+        the attempts; the template did not mention it. (Run: with the
+        setting, two figures after six seconds; without, none.)
+     5. A spot under the gallery put the visitor on top of it. The
+        height to look beneath was documented only in the library.
+     6. The template's portal took anyone in line with its doorway,
+        behind it as well as before it. Nothing is behind it in the
+        courtyard; in the town a street was. The agent found it before
+        anyone walked into it. (Run on the template: spots 2 m, 4 m and
+        30 m behind the doorway all went through.)
+     7. The deploy guide's first section replaces nginx's whole
+        configuration, and did not say to skip it on a machine that is
+        already set up. Run twice, it would also have overwritten the
+        copy it keeps of the original.
+     8. The prompts for the Google keys shared a command block with the
+        lines after them. Fed to a shell as typed lines, the first
+        prompt takes the second line as its answer (run locally). The
+        agent gave them to Giles one at a time, so nothing went wrong.
+     9. Smaller: npm 11's warning about `allow-git`, which reads as if
+        the line should go; a start position that repeated the first
+        place; a comment naming the wrong test file.
+   - **What was changed for it**, 17 December 2026.
+     - In the template: every test and picture command builds first;
+       the portal ends on its far side, with a route check that fails
+       against the old code; the start position comes from the first
+       place; the README says that there is no sign-in button until
+       sign-in is set up, and gives the whole of setting it up;
+       `AGENTS.md` has a rule not to call sign-in working without
+       asking the server the owner is looking at (and a command that
+       asks it), an example of figures in a picture, and notes on
+       floors over floors, doorways, watchers' colours and ids; the
+       deploy guide says where to start on a machine already set up,
+       checks for a free port and no longer loses nginx's original; its
+       certificate step is left out where a web server in front
+       provides `https`; it checks a deployment from the inside
+       outwards (the site's server, then nginx, then the public
+       address), and its check of sign-in prints the address Google
+       sends people back to and nothing else;
+       both guides give each prompt a block of its own and a check,
+       which shows nothing, that the client ID went in.
+     - In core: the sign-in guide's Part 1 leads on to the keys, and
+       says what a missing button means and how to reach a server on
+       another machine; the server's warning and `npm run serve` say
+       that the page will offer no sign-in; the visitors code says how
+       long an id lasts and what watchers are shown. Nothing in the
+       protocol or in what the server does was changed.
+     - In the bot template: its two prompts for a key.
+     - **The guides' statuses** now name the configurations that were
+       tried and not tried, and say nothing of whose machine it was or
+       how it came to be set up (Giles, 17 December 2026: "We should
+       note configurations that we have tested, but not say anything
+       about what my setup is", so as not to push people toward copying
+       it). Core's nginx example no longer assumes a second web server
+       in front.
+     - Found on the way: a check in core's page test compared a
+       watcher's view of someone with his real colour, which was one of
+       the six the server picks a disguise from, so it failed by chance
+       one run in six. He now wears a colour that is not one of them.
+     - Shown by: core's whole suite (server 116, client 9, and its page
+       test) and the template's (135 checks and 11 route expectations,
+       run again once it pinned the newer core), in headless Chromium;
+       the bot template's nine tests; the picture of two figures,
+       looked at; and the runs named above. Of the deploy guide's new
+       checks, the two that ask the site's server were run against a
+       server with made-up sign-in settings; the one that asks nginx
+       was not run as written, there being no nginx to hand. The
+       template pins the newer core (`dacee2f`). The four sites and
+       Tallowwick pin the one the template pinned before (`8420e98`),
+       and need nothing from the newer: it changes no behaviour of a
+       page or the server beyond two messages.
+   - **Considered and left as it is.** Whether the page should tell a
+     watcher that the site has no sign-in. A watcher has no Chat
+     button and so no obvious place for it (Giles), and on a deployed
+     site it would tell every visitor something only the owner needs.
+     The server's log is where it is said.
+   - **Left open by it.** A site cannot serve a file beside its page
+     ("Open questions"). The agent's note that asking for a large
+     painted canvas to be kept in memory (`willReadFrequently`) cut its
+     first picture from about 12 seconds to about 3, under software
+     drawing: nobody has checked it on a real device, and it may bear
+     on the four scenes, which paint their textures. The same notes
+     say that its tools reported the page ready at 0.2 seconds in a
+     run whose first picture was written at 3.1, so "ready" is not how
+     long a visitor waits to see the place; nothing measures that yet.
+     Tallowwick's own start position passed degrees where the library
+     wants radians, hidden while its first place faces north: Giles
+     passed it to Codex, and it was put right there the same day.
+   - **Still untried**: the Debian and Ubuntu lines; the certificate
+     step; a new machine from the top of the guide; updating, bots and
+     a private repository on PythonAnywhere.
+   - **Next: the bot template, tried the same way**, as a separate
+     pass: a bartender for the tavern in Tallowwick (Giles, 17 December
+     2026). The milestone stays open until then.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
@@ -1180,6 +1315,16 @@ was removed on 14 December 2026.)
   file with one file a site, moved the servers' user to a home folder
   outside the old clone, rebuilt and restarted all four sites, and
   removed the clone. He confirmed that all was OK afterwards.
+- 16 to 17 December 2026: Giles and another coding agent, Codex, built
+  Tallowwick from the site template, and he deployed it twice, typing
+  what the agent told him to: on a new PythonAnywhere account, and
+  beside the four sites, at `tallowwick.gpjt.dev`. At both he signed in
+  from his desktop and from his phone, and of the first he reported
+  that it ran smoothly on the phone. At the second he also tried
+  seeing himself from the other device, chat, changing character,
+  walking through the portal to Amagasa Street and coming back with the
+  Back button: all worked. (As recorded in the agent's notes;
+  milestone 7 has what it stumbled on.)
 - The devices Giles tries things on, for when something is measured:
   - Desktop: a Linux PC with an Intel Core i7-13700KF (16 cores), 64 GB
     of DDR5-6000 memory, a GeForce RTX 3090 (24 GB), an NVMe drive and
@@ -1293,6 +1438,25 @@ make it worth doing.
 
 ## Open questions for Giles
 
+- **Files beside the page: pictures, models, sound.** A site built on
+  core can serve one file, its page. The template's build joins
+  scripts into `dist/index.html` and copies nothing else. Core's
+  server answers `/`, `/ws` and sign-in, and 404 to everything else.
+  The shared test tools answer every address at the site's own with
+  the page, and refuse other hosts. So a picture or a model can come
+  only from inside the page, as text, or from some other host that
+  the tests will not reach. Decision 17 says that what a site draws
+  from is its own business, and Giles's examples that day were a
+  brand's own logo and a very large place; as built, neither has a
+  way in. Found by the trial of the site template (milestone 7).
+  Giles, 17 December 2026: "Static assets are an interesting issue",
+  to be discussed in detail once the changes from that trial are in.
+  It wants a design: where the files live in a site's repository; who
+  serves them (Claude's first thought, not discussed, is core's
+  server, from one folder beside the page, because that also works
+  under `npm run serve` and on PythonAnywhere); how the tests see
+  them; caching; and what the template says about size, and about
+  showing the place before they have arrived. Not designed.
 - **Voice (milestone 8).** When to begin: on 17 December 2026 Giles
   asked that no code be started. And three things in `VOICE.md`
   ("What was agreed") that are Claude's reading or addition, and that
@@ -1332,6 +1496,13 @@ make it worth doing.
   floors and colliders in a form the server can read, which is also
   what a bot that finds its own way would need. Written down on 15
   December 2026, when Giles asked; nothing was changed.
+- **A watcher sees nobody as they are** (decision 19): a number for a
+  name, and a colour picked at random each time that person joins in.
+  A site whose figures differ by colour, as Tallowwick's six
+  characters do, therefore shows a watcher a character picked at
+  random, which changes whenever its owner changes anything. That is
+  as intended, and it surprises anyone checking their figures from a
+  signed-out window (the trial of the template, 17 December 2026).
 - Nothing forces sites to feel alike. Controls and quality will vary, as on
   the early web. The conventions and the reference kit are the only pull
   toward consistency.

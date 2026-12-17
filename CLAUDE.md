@@ -33,6 +33,15 @@ Where things are, each beside this one under `~/Dev`:
   `docs/DESIGN.md` (the place, how it is built, what was checked) and
   `docs/DEPLOY.md`. Each pins core, and the three that walk pin
   `wwwad-walk`, by commit.
+- `tallowwick` (`gpjt/tallowwick`): a fifth site, a market town, built
+  from the site template by Giles with another coding agent, Codex, on
+  16 and 17 December 2026, and deployed at `tallowwick.gpjt.dev`. It
+  has its own `AGENTS.md`, and that agent keeps it: Giles passes
+  changes for it to Codex (17 December 2026). Read it, do not change
+  it, unless he asks.
+- `wwwad-site-template` and `wwwad-bot-template`
+  (`gpjt/<name>`): what someone else starts a site or a bot from. Each
+  keeps its instructions in `AGENTS.md`, for any coding agent.
 
 What is here:
 
@@ -75,8 +84,15 @@ courtyard in flat colours; Giles has run it locally and on
 PythonAnywhere) and `wwwad-bot-template` (the echo bot, moved out of
 core, which can also walk a round). Each keeps its instructions in
 `AGENTS.md`, for any coding agent, with a `CLAUDE.md` that only imports
-it. Giles means to try both with another agent before calling the
-milestone finished. Milestone 8 is voice chat, made a milestone by
+it. Giles tried the site template with another agent, Codex, on 16
+and 17 December 2026: it built Tallowwick, which he deployed both
+ways, and what it stumbled on was worked into the templates and core
+on 17 December (the design note, milestone 7, has the list). The bot
+template is to be tried the same way next, with a bartender for
+Tallowwick's tavern, and the milestone stays open until then. Found by
+that trial and not yet designed: a site has no way to serve a picture
+or a model beside its page ("Open questions" in the design note).
+Milestone 8 is voice chat, made a milestone by
 Giles on 17 December 2026: not begun and not designed, and Giles has
 asked that no code be started until he says. Milestone 9 is a better
 chat box. The tests in every repository run in
