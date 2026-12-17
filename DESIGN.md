@@ -48,7 +48,8 @@ and they find each other on the other side.
    seamless transitions, no live view through a portal. Everything,
    including the connection to the old site, stops at the door. A portal may
    show a still picture of where it leads (see 18).
-4. **Text chat first.** Voice comes later, if at all.
+4. **Text chat first.** Voice comes later, if at all. (It became
+   milestone 8 on 17 December 2026.)
 5. **Bots are ordinary clients** of the same protocol. No special bot API.
 6. **Avatars are parameters for now**: a display name and a colour, carried in
    an `appearance` field. Each site decides how to draw people. User-supplied
@@ -551,7 +552,8 @@ and they find each other on the other side.
 
 ## Not in scope for now
 
-- Voice and video. (Voice is under "Someday, maybe".)
+- Video. (Voice was listed here with it until 17 December 2026, when
+  it became milestone 8.)
 - User-supplied avatars, models, scripts or any uploaded content.
 - A shared rendering engine, a level format, or converting scenes to data.
 - An identity that is carried between sites by a protocol of its own.
@@ -1092,13 +1094,54 @@ below on what each milestone was checked with are from when it was built.
    - Core's remaining tests passed after the echo bot left (server 116,
      client 9). Its page test was not rerun: the one change under it
      is a comment.
-8. **A better chat box.** Set as a milestone by Giles on 15 December
+8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
+   feel it might be game changing." Until that day it was under
+   "Someday, maybe", and decision 4 had it coming "later, if at all".
+   **Not begun and not designed.** Giles asked that day that no code
+   be started while it was only an idea, and has not yet said to
+   begin. `VOICE.md`, beside this note, holds his sketch, what Claude
+   measured and looked up that day, the discussion, and a list of
+   what has not been worked out. Read it before designing any of
+   this. What stands from it:
+   - **The sketch** (Giles). A denizen who switches their microphone
+     on sends sound to the server, and nothing while they are silent.
+     Each listener hears the people within some radius, quieter the
+     further off they are.
+   - **The server forwards the sound and does not mix it**; each
+     listener's browser does the mixing. (Giles: "OK".) Measured that
+     day on one core of a fast desktop, with 30 people of whom 3 were
+     talking: 15% of the core to mix, 4% to forward. A mixer would
+     also bring a codec and numpy into core's server, against
+     decision 11, and add 50 to 100 ms of delay by estimate.
+   - **Over WebSockets first**, with the browser's own Opus codec.
+     Not WebRTC, which needs a media server beside ours and would
+     probably not run on PythonAnywhere.
+   - **Off unless a site's owner turns it on.** The radius is in the
+     place file, and 0, the default, means off.
+   - **Bots are sent no voice unless the site's owner allows it.**
+     (Giles: "It could be really nifty but it comes with risks.")
+   - **Text chat is as it was**: everyone in a place reads everything.
+     That is Claude's reading of Giles's making voice a milestone
+     while leaving proximity chat under "Someday, maybe"; it was not
+     said in so many words.
+   - **To be tried on real devices before any design**, since each
+     could change it: whether a browser's echo canceller removes sound
+     that the page itself plays; what an iPhone does to its sound
+     while the microphone is on; and how speech over TCP sounds on a
+     poor connection.
+
+   Voice will change the protocol. That is a design decision of its
+   own, to be raised with Giles and written here and in core when it
+   is made.
+9. **A better chat box.** Set as a milestone by Giles on 15 December
    2026: "The UI needs work." In particular, the chat box goes away
    once a message is sent, which makes it hard to keep a conversation
-   going. Not begun; what else it needs has not been worked out.
-9. Later, in no fixed order: richer appearance, remembering where you
-   were, a list of who is where. Proximity chat and voice are under
-   "Someday, maybe".
+   going. Not begun; what else it needs has not been worked out. It
+   was milestone 8 until 17 December 2026, when Giles made voice
+   milestone 8.
+10. Later, in no fixed order: richer appearance, remembering where you
+    were, a list of who is where. Proximity chat is under "Someday,
+    maybe".
 
 ## Tried by people
 
@@ -1197,13 +1240,19 @@ make it worth doing.
   Moved here from the open questions on 15 December 2026. Worth doing
   when places are busy enough that one conversation drowns another, or
   when bots that listen are run by people the site's owner does not
-  know.
-- **Voice.** Talking aloud to the people near you. Text chat came first
-  (decision 4) and voice is not in scope for now. Put here by Giles on
-  15 December 2026. It would want proximity settled first, and brings
-  its own costs: audio between browsers, permissions on phones, and
-  moderation of something that leaves no text. Worth doing when people
-  who use the sites ask for it.
+  know. Since 17 December 2026 voice (milestone 8) is to be heard by
+  radius, which would give the server its first rule for who is near
+  whom. Whether text chat should follow that rule is still open here.
+- **Voice.** No longer here: Giles made it milestone 8 on 17 December
+  2026 (see "Milestones", and `VOICE.md` beside this note). The entry
+  was put here by Giles on 15 December 2026, and read: "Talking aloud
+  to the people near you. Text chat came first (decision 4) and voice
+  is not in scope for now. It would want proximity settled first, and
+  brings its own costs: audio between browsers, permissions on
+  phones, and moderation of something that leaves no text. Worth
+  doing when people who use the sites ask for it." The clause about
+  proximity was Claude's own and was never discussed; `VOICE.md` says
+  what it meant.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
@@ -1244,6 +1293,13 @@ make it worth doing.
 
 ## Open questions for Giles
 
+- **Voice (milestone 8).** When to begin: on 17 December 2026 Giles
+  asked that no code be started. And three things in `VOICE.md`
+  ("What was agreed") that are Claude's reading or addition, and that
+  Giles has not answered: that text chat stays as it is while voice
+  goes by radius; that a place file with no radius means voice is
+  off; and that how the volume falls away within the radius is each
+  page's business.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

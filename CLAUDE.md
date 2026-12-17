@@ -43,6 +43,12 @@ What is here:
   `scenes/<name>/`, `test/`, `docs/`): read those as the matching files
   in the repositories above. It was `docs/DESIGN.md` until 14 December
   2026.
+- `VOICE.md`: voice chat, milestone 8, before any design. Giles's
+  sketch, what was measured and looked up on 17 December 2026, what
+  was agreed, and what has not been worked out. Read it before
+  designing or building any of it. Its appendix lists the throwaway
+  scripts the measurements were made with: listings in a note, not
+  code that anything here runs.
 - `README.md`: what the project is and where its repositories are.
 
 Where the project stands: milestones 1 to 5 are done. Milestone 5 (a core
@@ -70,7 +76,10 @@ PythonAnywhere) and `wwwad-bot-template` (the echo bot, moved out of
 core, which can also walk a round). Each keeps its instructions in
 `AGENTS.md`, for any coding agent, with a `CLAUDE.md` that only imports
 it. Giles means to try both with another agent before calling the
-milestone finished. Milestone 8 is a better chat box. The tests in every repository run in
+milestone finished. Milestone 8 is voice chat, made a milestone by
+Giles on 17 December 2026: not begun and not designed, and Giles has
+asked that no code be started until he says. Milestone 9 is a better
+chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 
