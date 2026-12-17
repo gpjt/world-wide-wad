@@ -99,13 +99,17 @@ told not to), and it was built and pushed that day in core
 (`004041f`). The worked example, a picture in the site template's
 doorway, is built and pushed there (`f65f04c`). Amagasa Street, the
 first of Giles's four sites to do so, moved its portal pictures out of
-its page the same day (`1c5a725`): built, tested and pushed, and **not
-yet deployed**. Its `docs/DEPLOY.md` has the order to deploy it in,
-which is the first trial of nginx serving a site's files, and a second
-trial there of nginx's `proxy_buffering`. Giles and Claude are to walk
-through that deployment together. Not yet tried: nginx serving the
-files, and any of it on PythonAnywhere. After it: what the trial shows
-goes into core's guide, and the other three sites move their pictures.
+its page the same day (`1c5a725`), and Giles deployed it that evening
+with nginx serving them: the first trial of nginx serving a site's
+files, in which every line core's guide gives for nginx did what was
+expected (decision 30 has the account, Amagasa's `docs/DEPLOY.md` the
+record). nginx's `proxy_buffering` was turned on for that machine the
+same evening, and core's own file for nginx stopped turning it off
+(`d974173`, to which the site template is pinned). Not yet tried: any
+of it on PythonAnywhere. Next, as Giles set out that evening: Amagasa
+Street gets a gate to Tallowwick, which has one to the street already,
+and moves to the newer core with it; then the other three sites move
+their pictures, as a batch.
 Agreed and not built: a ceiling on how much the server may have on
 its way out at once, wanted before any site carries files of several
 megabytes (decision 30 says why).

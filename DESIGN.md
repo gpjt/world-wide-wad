@@ -734,12 +734,11 @@ and they find each other on the other side.
         for good if it never does, with tests and pictures of both.
         Built and pushed on 17 December 2026 (`f65f04c`), pinned to
         core at `004041f`.
-      - **Not tried.** nginx serving the files: the lines were written
-        from nginx's documentation, and there is no nginx on the
-        machine all this was built on. PythonAnywhere. Any host that
-        puts a web server of its own in front. Sound and video. macOS
-        and Windows. Of Giles's four sites only Amagasa Street has
-        moved its portal pictures, and that is not yet deployed.
+      - **Not tried when it was built.** nginx serving the files: the
+        lines were written from nginx's documentation, and there is no
+        nginx on the machine all this was built on (tried since:
+        below). PythonAnywhere. Any host that puts a web server of its
+        own in front. Sound and video. macOS and Windows.
       - **What comes next** (Giles, 17 December 2026). Amagasa Street
         moves its portal pictures first ("I suggest we move Amagasa
         first"), and its deployment is the trial of nginx serving the
@@ -759,8 +758,8 @@ and they find each other on the other side.
         from 413 kB to 340 kB. Its whole suite passes; with the film
         grain off, pictures of the gates before and after are the same
         in every pixel; a gate whose picture has not come shows plain
-        light and still leads where it led. **Not deployed.** Its
-        `docs/DEPLOY.md` has the order to deploy it in, with the site
+        light and still leads where it led. Its
+        `docs/DEPLOY.md` had the order to deploy it in, with the site
         working after each step, what the machine should answer, and
         the way back: the update with the site's own server sending
         the pictures; then nginx's lines, checked by asking nginx
@@ -789,6 +788,40 @@ and they find each other on the other side.
         can only be made while the site's server is still sending its
         files through nginx. Measured without nginx: that file asked
         for at 500 kB a second stopped at 10.3 MB.
+      - **Deployed, and nginx tried** (17 December 2026, that
+        evening). Giles ran the steps on the machine; Claude asked the
+        public address from another after each. The site worked
+        throughout. With the site's own server sending the pictures,
+        they arrived through nginx as the server sent them. With
+        nginx's lines in, nginx sent them itself: its own label, parts
+        of a file on request, the two headers, "unchanged" when asked
+        again; a file whose name starts with a dot was refused though
+        it was there, an ending nginx does not know went as plain
+        bytes, and the folder's address gave 403. With the server then
+        told to leave them alone it answered 404 and the pictures
+        still came. Giles saw all three gates' pictures on a desktop
+        and a phone. So every line core's guide gives for nginx did
+        what its documentation says, on nginx 1.30 with a second nginx
+        in front. The one thing that went wrong was in the notes:
+        every deploy guide read the log in the same block as the
+        restart, and pasted together that reads it before the server
+        has written anything. Amagasa's note has the record.
+      - **`proxy_buffering` is on, on that machine**, since the same
+        evening: every site's pages came whole and a WebSocket's first
+        message came at once, asked from outside, and Giles
+        confirmed that signing out and in works. Not reported with it
+        on: chat between two signed-in visitors. Not measured: a big
+        file and a slow visitor. Giles agreed that core's own file
+        for nginx should stop turning it off, and it has
+        (`d974173`): nginx's default, which is on, now stands. The
+        same commit has what the trial showed in core's guides, and
+        the site template is pinned to it, its whole suite passing.
+        Amagasa Street stays at `004041f` until it next changes.
+      - **Still to come:** Palazzo Lariano, Hainmoor and Nerathis move
+        their pictures, as a batch, after Amagasa Street has a gate to
+        Tallowwick (Giles, 17 December 2026); anything on
+        PythonAnywhere; the ceiling on what the server may have on its
+        way out.
 
 ## Not in scope for now
 
