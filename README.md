@@ -24,6 +24,7 @@ project's history and road map.
 | `gpjt/wwwad-site-template` | A small site to start your own from: a courtyard in flat colours, with instructions for a coding agent |
 | `gpjt/wwwad-bot-template` | A small bot to start your own from: it stands or walks a round, and repeats what is said to it |
 | `gpjt/flavio-bot` | Flavio, a bot: the palace's gardener, who walks between the rose beds on its terrace |
+| `gpjt/bert-shortmeasure-bot` | Bert Shortmeasure, a bot: the landlord of Tallowwick's tavern, built from the bot template with another coding agent |
 
 Each of the first four sites has a portal to each of the other three,
 and Tallowwick and Amagasa Street have one to each other. To join in at any of them a

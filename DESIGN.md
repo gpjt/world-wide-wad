@@ -708,6 +708,9 @@ and they find each other on the other side.
         now, and the ceiling is to be built before any site carries
         files of several megabytes, since it would protect the page
         too, which has always been sent the same way. Not built.
+        **Shelved by Giles on 18 December 2026:** he suspects it will
+        be a non-issue. It is under "Someday, maybe", with what would
+        bring it back.
       - **The page.** `wwwadStatic(name, file)` gives a file's address
         (`client/wwwad-static.js`). A site's build puts the names in
         with one call. The addresses in a page are relative to it.
@@ -840,8 +843,9 @@ and they find each other on the other side.
         deployed: its picture is a fourth file in the same folder,
         which reached visitors by the ordinary update with nothing
         done to nginx, and with it the street moved to core `d974173`.
-      - **Still to come:** anything on PythonAnywhere; the ceiling
-        on what the server may have on its way out.
+      - **Still to come:** anything on PythonAnywhere. (The ceiling
+        on what the server may have on its way out is shelved:
+        "Someday, maybe".)
 
 ## Not in scope for now
 
@@ -1399,12 +1403,14 @@ below on what each milestone was checked with are from when it was built.
    a gate back to it on 17 December 2026, in a shop doorway that Giles
    chose, across the avenue from the market under the tracks; built
    and tested in `gpjt/amagasa`, whose design note has the account.
-   Tallowwick's own portal still asks the street for "The street" and
-   not for the place by that gate, `tallowwick-gate`: a change for
-   Tallowwick's repository. Giles deployed the gate the same evening,
-   went through it and back, and reports that it all works and looks
-   as it should, the return leaving him at "The street" as expected;
-   he is having Codex make that change.) Its first commit
+   Tallowwick's own portal then still asked the street for "The
+   street" and not for the place by that gate, `tallowwick-gate`.
+   Giles deployed the gate the same evening, went through it and
+   back, and reports that it all works and looks as it should, the
+   return leaving him at "The street" as expected. He had Codex make
+   the change in Tallowwick (its `0314d65`), and reports on 18
+   December 2026 that it is done and working: the public page asks
+   for `tallowwick-gate`.) Its first commit
    is the template as it stood, so everything found applied to the
    template unchanged.
    - **What held** (from the agent's notes). The README, `AGENTS.md`
@@ -1526,9 +1532,74 @@ below on what each milestone was checked with are from when it was built.
    - **Still untried**: the Debian and Ubuntu lines; the certificate
      step; a new machine from the top of the guide; updating, bots and
      a private repository on PythonAnywhere.
-   - **Next: the bot template, tried the same way**, as a separate
-     pass: a bartender for the tavern in Tallowwick (Giles, 17 December
-     2026). The milestone stays open until then.
+   - **The bot template, tried the same way** (17 December 2026):
+     Giles and Codex made Bert Shortmeasure from it
+     (`gpjt/bert-shortmeasure-bot`), the landlord of the Alchemist's
+     Arms in Tallowwick, who answers with an OpenAI model inside a
+     daily allowance and has scripted lines beyond it. Giles ran him
+     locally, with the site on one machine and the bot on another,
+     and then deployed him beside Tallowwick; the site's code was not
+     touched. The account is Codex's, in that repository's
+     `TEMPLATE-NOTES.md`, written for whoever keeps the template; the
+     unchanged template's nine tests passed there first. Each thing it
+     reports was checked against the template's source on 18 December
+     2026, and two by running: six lines piped into `npm run talk`
+     got two answers and one refusal, and the guide's command for a
+     local list of bots copied a second key in the bot's file into
+     the list. What it found, and what was done in the template that
+     day (built and tested there, 13 tests, each new behaviour broken
+     on purpose to see a test fail):
+     - **Keys.** The guide made a site's local list by copying every
+       line of the bot's file of settings, so a model's key added
+       there went into the site's list too; it replaced a list that
+       had other bots in it; and it showed the whole file to share
+       one key. Now each command picks out the bot's key alone, a
+       list is added to, and names can be listed without keys.
+     - **The log.** A failed answer's error message was logged, and a
+       service's error can quote what a visitor said. Now only the
+       kind of error is.
+     - **A site must not need to know a bot.** Giles told Codex so
+       when it proposed a landlord's figure drawn by Tallowwick: Bert
+       has the green character any visitor may pick. Listing a name
+       and a key is all a site does for a bot, so that anyone may run
+       one in another's site; decision 29 had only that a site's
+       repository holds nothing about a bot. Now near the top of the
+       template's README and among its rules for an agent.
+     - **Slow answers.** Answers were said as each became ready, so a
+       quick second could come out before a slow first, and one for a
+       visitor who had left was still said. Now they are said in the
+       order their lines were heard, one that takes more than twenty
+       seconds is given up, and a visitor who leaves takes their
+       waiting answers with them.
+     - **Who is speaking.** `answer.cjs` was given a name, and two
+       visitors may share one. It now gets the connection's id as
+       well, and may export `left(id)` to forget a visitor who goes.
+       The id lasts one visit and is no identity.
+     - **"What are you?"** The echo's rule looked for a word, and
+       "Is that real ale?" has "real" in it. It now looks for the
+       question, with lines of both kinds in its test.
+     - **`npm run talk` with lines piped in** stopped three seconds
+       after the last, before the bot had answered them all, and said
+       them faster than the server takes them. It now says one at a
+       time and stops when the last is answered.
+     - **In the guides:** that distance takes no account of walls and
+       the bot answers only to its whole name, and where to change
+       both; to look at the bot from where a visitor will stand (a
+       beer pump hid Bert's face); two machines; a site's first list
+       of bots (one restart) against a line added to one (none); the
+       log read a few seconds after the service starts, since a
+       running service has not necessarily been let in; a folder for
+       a bot that keeps something on disk, the service file allowing
+       none; what the template does about cost and what it leaves to
+       the author; testing a model with ordinary talk as well as
+       tricks, and keeping out of its prompt what it must not tell;
+       and that telling visitors their words leave the machine is a
+       recommendation, the BOT mark and the limits being all that is
+       enforced.
+     The template is pinned to core `d974173` with it. Not taken up:
+     an option for other names to answer to, and walls known to the
+     bot. Not run again: the guide's new passages, as written there.
+     Whether the milestone is now finished is Giles's to say.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
@@ -1625,6 +1696,12 @@ was removed on 14 December 2026.)
   walking through the portal to Amagasa Street and coming back with the
   Back button: all worked. (As recorded in the agent's notes;
   milestone 7 has what it stumbled on.)
+- 17 December 2026: Giles and Codex made a bot from the bot template,
+  Bert Shortmeasure, and Giles talked to him in Tallowwick's tavern:
+  first with the site on his workstation and the bot on another
+  machine, where a scripted order for beer worked, then deployed
+  beside the site, which he reported "went well". (As recorded in the
+  agent's notes; on which devices is not recorded.)
 - The devices Giles tries things on, for when something is measured:
   - Desktop: a Linux PC with an Intel Core i7-13700KF (16 cores), 64 GB
     of DDR5-6000 memory, a GeForce RTX 3090 (24 GB), an NVMe drive and
@@ -1645,6 +1722,24 @@ was removed on 14 December 2026.)
 Things thought about and put off. None is planned; each says what would
 make it worth doing.
 
+- **A ceiling on what the server may have on its way out at once.**
+  Core's server gives a reply ten seconds to leave it and holds a file
+  whole in memory for each visitor it is being sent to, so a big file
+  and a slow visitor, or many visitors at once, could cost it memory
+  or cut a download short (decision 30, "Found in building: a reply
+  has ten seconds to leave the server"). A ceiling, with "try again"
+  answered beyond it, was
+  agreed on 17 December 2026 as something to build before any site
+  carried files of several megabytes. Giles shelved it the next day:
+  he suspects it will be a non-issue. What there is instead: the
+  server's log notes a file of more than 8 MB the first time it is
+  asked for, core's guide gives a deployer a slow download to try, and
+  a web server in front that takes each reply whole (nginx with
+  `proxy_buffering` on, as on Giles's machine) or serves the files
+  itself takes the matter away. What would make it worth doing: a
+  site whose own server sends files of several megabytes with nothing
+  in front of it, and downloads seen to fail there or the server's
+  memory seen to grow.
 - **Sign-in that is not Google's, chosen by each site's owner.** Core's
   server signs people in with Google and nothing else (decision 21), so
   a site built on core that wants denizens must use Google. Giles, 14
@@ -1749,6 +1844,7 @@ make it worth doing.
   same day: left as it is for now, a ceiling on how much may be on
   its way out to be built before any site carries files of several
   megabytes. Decision 30 has that, and what is still to be tried.
+  On 18 December 2026 he shelved the ceiling ("Someday, maybe").
 - **Voice (milestone 8).** When to begin: on 17 December 2026 Giles
   asked that no code be started. And three things in `VOICE.md`
   ("What was agreed") that are Claude's reading or addition, and that

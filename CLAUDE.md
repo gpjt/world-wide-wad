@@ -41,6 +41,10 @@ Where things are, each beside this one under `~/Dev`:
   has its own `AGENTS.md`, and that agent keeps it: Giles passes
   changes for it to Codex (17 December 2026). Read it, do not change
   it, unless he asks.
+- `bert-shortmeasure-bot` (`gpjt/bert-shortmeasure-bot`): Bert, the
+  landlord of Tallowwick's tavern, made from the bot template by Giles
+  with Codex on 17 December 2026. Codex's, like Tallowwick: read it,
+  do not change it, unless Giles asks.
 - `wwwad-site-template` and `wwwad-bot-template`
   (`gpjt/<name>`): what someone else starts a site or a bot from. Each
   keeps its instructions in `AGENTS.md`, for any coding agent.
@@ -90,9 +94,13 @@ it. Giles tried the site template with another agent, Codex, on 16
 and 17 December 2026: it built Tallowwick, which he deployed both
 ways, and what it stumbled on was worked into the templates and core
 on 17 December (the design note, milestone 7, has the list). The bot
-template is to be tried the same way next, with a bartender for
-Tallowwick's tavern, and the milestone stays open until then. Found by
-that trial: a site had no way to serve a picture or a model beside its
+template was tried the same way on 17 December 2026: Bert Shortmeasure
+(`gpjt/bert-shortmeasure-bot`), the landlord of Tallowwick's tavern,
+who answers with an OpenAI model and is deployed beside it. What Codex
+reported (`TEMPLATE-NOTES.md` there) was worked into the bot template
+on 18 December (milestone 7 has the list); whether the milestone is
+finished is Giles's to say. Found by
+the site template's trial: a site had no way to serve a picture or a model beside its
 page. Decision 30 settled how on 17 December 2026 (static files,
 listed in `place.json`, served by the site's own server unless it is
 told not to), and it was built and pushed that day in core
@@ -110,17 +118,17 @@ of it on PythonAnywhere. Amagasa Street then got a gate to Tallowwick,
 which had one to the street already, and moved to the newer core with
 it: built and deployed on 17 December 2026, by the ordinary update,
 and Giles reports that the gate works and looks as it should, on a
-phone and on a desktop. Coming
-back from Tallowwick still puts a visitor at "The street" and not by
-that gate; Giles is having Codex change Tallowwick's portal. The
+phone and on a desktop. Coming back from Tallowwick puts a visitor
+by that gate, since Codex changed Tallowwick's portal (Giles, 18
+December 2026: done and working). The
 other three sites moved their pictures the same way on 17 December
 2026, as a batch, each to core `d974173`, and Giles deployed them on
 18 December with nginx serving the pictures: he reports all three
 right on a desktop and on a phone. All four of his sites now keep
 their pictures beside their pages.
-Agreed and not built: a ceiling on how much the server may have on
-its way out at once, wanted before any site carries files of several
-megabytes (decision 30 says why).
+Shelved by Giles on 18 December 2026, as likely a non-issue: a
+ceiling on how much the server may have on its way out at once
+("Someday, maybe" in the design note).
 Milestone 8 is voice chat, made a milestone by
 Giles on 17 December 2026: not begun and not designed, and Giles has
 asked that no code be started until he says. Milestone 9 is a better
