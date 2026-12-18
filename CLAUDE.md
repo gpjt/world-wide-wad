@@ -146,9 +146,9 @@ and both templates on 18 December 2026 (milestone 7 has the list;
 core `73d34c3`, `wwwad-walk` `787e097`, to which the site template is
 pinned). Each template now has `CHANGES.md`, for the builder of an
 earlier copy, and `TEMPLATE-NOTES.md`, which a site's or bot's agent
-keeps for the templates' keeper. The four sites have not yet taken
-that core and walking library. To record a new walking route:
-`RECORD=new`; `RECORD=1` is refused.
+keeps for the templates' keeper. The four sites took that core and
+walking library the same day, with nothing in it to deploy. To record
+a new walking route: `RECORD=new`; `RECORD=1` is refused.
 Shelved by Giles on 18 December 2026, as likely a non-issue: a
 ceiling on how much the server may have on its way out at once
 ("Someday, maybe" in the design note).

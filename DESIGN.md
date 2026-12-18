@@ -1810,9 +1810,18 @@ below on what each milestone was checked with are from when it was built.
        not yet looked into); anything for a place that repeats, which
        the Interstice manages without; a count of metres walked; a
        shared hook for measuring sound.
-     - **Still to do:** Giles's four sites take the new core and
-       walking library, and Hainmoor's and Nerathis's two-second waits
-       before a picture can then go.
+     - **Giles's four sites took the new core and walking library**
+       the same day (the street `206f94e`, the palace `a2f44ef`, the
+       moor `fe3c0d3`, Nerathis `23e2403`). Every part of every suite
+       passes; the palace's presence test timed out once on a busy
+       machine and passed when run again. Hainmoor's and Nerathis's
+       two-second waits before a picture are gone, and on each the six
+       portal pictures taken with the wait and without are the same in
+       every pixel. The palace's and the moor's routes gained `y0` and
+       are otherwise as they were; the street's, walked by a function
+       of its own, have none. Not deployed, and nothing needs to be:
+       each page differs from the one on the web only in comments and
+       in what a function that tests call reports.
      Its deploy guide records as untried the same paths as above: a
      new machine, the Debian and Ubuntu lines, the certificate step,
      and bots.
