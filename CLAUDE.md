@@ -139,8 +139,11 @@ other three sites moved their pictures the same way on 17 December
 right on a desktop and on a phone. All four of his sites now keep
 their pictures beside their pages.
 The Interstice (decision 31) is the hub, and the second trial of the
-site template: it has doors to the other five sites, none of which has
-a portal back to it yet. Its notes on the template
+site template: it has doors to the other five sites. The portals back are being
+added to Giles's four one at a time: Amagasa Street's is built and
+pushed (`2d2830a`, 18 December 2026, under the big screen; not yet
+deployed), and the other three have none yet. Tallowwick's is Codex's
+to add. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
 core `73d34c3`, `wwwad-walk` `787e097`, to which the site template is

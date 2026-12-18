@@ -32,7 +32,8 @@ and Tallowwick and Amagasa Street have one to each other. The
 Interstice is there so that sites need not all be joined to each other
 directly: it has a doorway to each of the other five, and a new site
 needs only a portal to it and a doorway in it (`DESIGN.md`, decision
-31). None of the five has a portal to it yet. To join in at any of
+31). Amagasa Street has a portal to it, built on 18 December 2026;
+the other four have none yet. To join in at any of
 them a visitor signs in with Google and must be on that site's list.
 
 ## Here

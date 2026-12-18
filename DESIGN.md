@@ -919,6 +919,15 @@ and they find each other on the other side.
       Back button, and nobody arriving at another site can find it.
       Four of those portals are in Giles's sites; Tallowwick's is its
       own agent's to add.
+    - **The first way back: Amagasa Street** (18 December 2026, its
+      `2d2830a`; built and pushed, not yet deployed). Giles is taking
+      the four one at a time and chose the spot: the door under the
+      big screen. The gate asks the Interstice for `amagasa-door`.
+      The Interstice's door to the street asks for "The street", and
+      is its own session's to change to `interstice-gate`. The
+      street's design note has the account, with one thing a later
+      portal may meet too: the floor stopped short of the wall the
+      gate stands against, and the gate had to lay its own.
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site
