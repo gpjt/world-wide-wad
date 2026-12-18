@@ -941,6 +941,14 @@ and they find each other on the other side.
       place; a name a site does not have puts the visitor at its
       first place, so nothing breaks. Whether that portal stays, or
       is pointed at the Interstice, is Tallowwick's to settle.
+    - **The second: the Palazzo** (18 December 2026). Giles had its
+      door to Hainmoor, in the tempietto, given to the Interstice,
+      and did not add a fourth: the same door, with a new tablet,
+      colours and picture, and the place by it renamed "Interstice
+      door". It asks the Interstice for `palazzo-door`. So a second
+      direct portal has gone, this one among his first four sites;
+      Hainmoor's gate to the palace stands for now, and puts its
+      visitors on the terrace.
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site

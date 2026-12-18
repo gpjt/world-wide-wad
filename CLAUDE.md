@@ -146,7 +146,10 @@ deployed), and the other three have none yet. With it Giles had the
 street's gate to Tallowwick taken out again (`8dc1694`), a day after
 it was built: that way is now through the Interstice, and the street has
 four gates. Tallowwick's portal to the street stands, and puts its
-visitors at "The street". Tallowwick's is Codex's
+visitors at "The street". The Palazzo's is built and pushed too
+(`dbb056d`, not yet deployed): at Giles's word it took the place of the door to Hainmoor, in the
+tempietto, so the palace still has three doors and Hainmoor's gate
+to the palace now puts its visitors on the terrace. Tallowwick's is Codex's
 to add. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
