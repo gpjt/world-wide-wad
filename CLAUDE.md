@@ -114,8 +114,10 @@ phone and on a desktop. Coming
 back from Tallowwick still puts a visitor at "The street" and not by
 that gate; Giles is having Codex change Tallowwick's portal. The
 other three sites moved their pictures the same way on 17 December
-2026, as a batch, each to core `d974173`: built and tested, not yet
-deployed. Each site's `docs/DEPLOY.md` has the order to deploy it in.
+2026, as a batch, each to core `d974173`, and Giles deployed them on
+18 December with nginx serving the pictures: he reports all three
+right on a desktop and on a phone. All four of his sites now keep
+their pictures beside their pages.
 Agreed and not built: a ceiling on how much the server may have on
 its way out at once, wanted before any site carries files of several
 megabytes (decision 30 says why).

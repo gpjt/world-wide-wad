@@ -817,7 +817,7 @@ and they find each other on the other side.
         same commit has what the trial showed in core's guides, and
         the site template is pinned to it, its whole suite passing.
         Amagasa Street stays at `004041f` until it next changes.
-      - **The other three sites, built and not yet deployed.**
+      - **The other three sites, built and deployed.**
         Palazzo Lariano, Hainmoor and Nerathis moved their pictures
         the same way, as a batch (17 December 2026), each to core
         `d974173`: three files a site in `static/pictures`, asked for
@@ -828,15 +828,20 @@ and they find each other on the other side.
         view on the moor that differs by one level in 255 and was
         taken during the page's start-up fade; core's real server sent
         each site's pictures as the files are. Headless Chromium only.
-        Each site's `docs/DEPLOY.md` has the order to deploy it in,
-        which is the one followed for the street. Amagasa Street's
+        Giles deployed all three on 18 December 2026, in the order
+        followed for the street, and reports each right on a desktop
+        and on a phone; asked from another machine, each public page
+        is the one built from its repository and each picture comes
+        as the file there, sent by nginx with the headers its block
+        sets (each site's `docs/DEPLOY.md` has the record). All four
+        of Giles's sites now keep their pictures beside their pages.
+        Amagasa Street's
         gate to Tallowwick, which Giles asked for first, is built and
         deployed: its picture is a fourth file in the same folder,
         which reached visitors by the ordinary update with nothing
         done to nginx, and with it the street moved to core `d974173`.
-      - **Still to come:** deploying those three. Anything on
-        PythonAnywhere; the ceiling on what the server may have on its
-        way out.
+      - **Still to come:** anything on PythonAnywhere; the ceiling
+        on what the server may have on its way out.
 
 ## Not in scope for now
 
