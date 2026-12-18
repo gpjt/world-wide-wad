@@ -539,6 +539,25 @@ and they find each other on the other side.
     the model is when different people run the bots and the sites.
     - What a site's deploy guide may still say: how to let a bot in,
       which is core's `docs/BOTS.md`, "For a site's owner".
+    - **Nor does the site's page know one particular bot** (Giles,
+      18 December 2026). The question came up in the bot template's
+      trial (milestone 7), when a landlord's figure drawn by
+      Tallowwick was proposed for Bert and turned down: a new bot must
+      never mean a change to a site, a rebuild or a redeploy, so that
+      anyone may run a bot in another's site. Giles first put it as
+      sites being "completely unaware of bots except inasmuch as they
+      need to auth them", and then drew the line more finely: "What
+      we're trying to avoid is people baking specific bots into their
+      scenes and conflating the two concepts. Having a scene that is
+      aware that there is such a thing as a bot, and handling them
+      differently in some way, is something different and actively
+      encouraged (not least in that bots are flagged as such in the
+      UI)." So: bots as a kind are a site's to handle, and one bot
+      among them is not. Core's visitors code hands a site's `dress`
+      and `draw` functions `bot: true` (decision 27), and that stays
+      (Giles, the same day); no site built so far looks at it.
+      Written into core's `docs/BOTS.md` and into the instructions of
+      the site template and the bot template.
     - What it costs, accepted: a site's tests no longer notice if a
       bot's spot stops making sense (the counter moves and the cook is
       left in a wall); the bot's own tests must catch that, against the
@@ -1596,10 +1615,37 @@ below on what each milestone was checked with are from when it was built.
        and that telling visitors their words leave the machine is a
        recommendation, the BOT mark and the limits being all that is
        enforced.
-     The template is pinned to core `d974173` with it. Not taken up:
-     an option for other names to answer to, and walls known to the
-     bot. Not run again: the guide's new passages, as written there.
-     Whether the milestone is now finished is Giles's to say.
+     The template is pinned to core `d974173` with it.
+     - **Settled with Giles afterwards (18 December 2026).** The
+       ordered answers, the twenty-second limit and `left(id)` go
+       beyond what Codex asked, which was to document the old
+       behaviour, and stay. Other names to answer to, and a room to
+       hear within, are not built in: the template's README gives
+       them as things an author might add ("If we're not blocking it,
+       then developers can do what they want, and we should encourage
+       exploration"). That a site may handle bots as a kind and must
+       not know one particular bot is decision 29's, and is in core's
+       guide and both templates. The template has notes of what
+       changed, `CHANGES.md`, for the author of an earlier copy:
+       among them, to check a site's list of bots for a second key
+       that the old command may have copied there. Core's guide to
+       bots was changed with it, and the comment at the top of its
+       visitors code gained the `bot` field it had left out (core
+       `7c75816`); both templates were moved to that commit, and
+       each one's whole suite passed on it.
+   - **Finished** (Giles, 18 December 2026), with what follows left
+     on record as untried. Nothing is waiting to be built.
+     - The site template: the Debian and Ubuntu lines; the certificate
+       step; a new machine from the top of the guide; on
+       PythonAnywhere, updating, bots, a private repository and static
+       files.
+     - The bot template: everything in its PythonAnywhere section;
+       running from a terminal against a site on the web, under the
+       template's names; the SSH tunnel between two machines; and the
+       passages of the running guide written on 18 December, as they
+       are written there.
+     - Neither template has been used by anyone since what the trials
+       found was worked in.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".

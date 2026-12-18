@@ -66,7 +66,7 @@ What is here:
   code that anything here runs.
 - `README.md`: what the project is and where its repositories are.
 
-Where the project stands: milestones 1 to 5 are done. Milestone 5 (a core
+Where the project stands: milestones 1 to 7 are done. Milestone 5 (a core
 that others can build on) was called finished by Giles on 14 December
 2026: core
 and `wwwad-walk` exist, Nerathis was built on core, and the three
@@ -98,8 +98,10 @@ template was tried the same way on 17 December 2026: Bert Shortmeasure
 (`gpjt/bert-shortmeasure-bot`), the landlord of Tallowwick's tavern,
 who answers with an OpenAI model and is deployed beside it. What Codex
 reported (`TEMPLATE-NOTES.md` there) was worked into the bot template
-on 18 December (milestone 7 has the list); whether the milestone is
-finished is Giles's to say. Found by
+on 18 December (milestone 7 has the list), and Giles called the
+milestone finished that day, with the paths nobody has tried left on
+record there. A site may handle bots as a kind, and must not know one
+particular bot (decision 29, as Giles refined it that day). Found by
 the site template's trial: a site had no way to serve a picture or a model beside its
 page. Decision 30 settled how on 17 December 2026 (static files,
 listed in `place.json`, served by the site's own server unless it is
@@ -113,7 +115,8 @@ files, in which every line core's guide gives for nginx did what was
 expected (decision 30 has the account, Amagasa's `docs/DEPLOY.md` the
 record). nginx's `proxy_buffering` was turned on for that machine the
 same evening, and core's own file for nginx stopped turning it off
-(`d974173`, to which the site template is pinned). Not yet tried: any
+(`d974173`; both templates are now pinned to `7c75816`, which adds
+only guidance about bots). Not yet tried: any
 of it on PythonAnywhere. Amagasa Street then got a gate to Tallowwick,
 which had one to the street already, and moved to the newer core with
 it: built and deployed on 17 December 2026, by the ordinary update,
