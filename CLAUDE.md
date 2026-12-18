@@ -123,8 +123,9 @@ files, in which every line core's guide gives for nginx did what was
 expected (decision 30 has the account, Amagasa's `docs/DEPLOY.md` the
 record). nginx's `proxy_buffering` was turned on for that machine the
 same evening, and core's own file for nginx stopped turning it off
-(`d974173`; both templates are now pinned to `7c75816`, which adds
-only guidance about bots). Not yet tried: any
+(`d974173`; the bot template is pinned to `7c75816`, which adds only
+guidance about bots, and the site template to a later one, below).
+Not yet tried: any
 of it on PythonAnywhere. Amagasa Street then got a gate to Tallowwick,
 which had one to the street already, and moved to the newer core with
 it: built and deployed on 17 December 2026, by the ordinary update,
