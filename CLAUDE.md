@@ -148,8 +148,10 @@ it was built: that way is now through the Interstice, and the street has
 four gates. Tallowwick's portal to the street stands, and puts its
 visitors at "The street". The Palazzo's is built and pushed too
 (`dbb056d`, not yet deployed): at Giles's word it took the place of the door to Hainmoor, in the
-tempietto, so the palace still has three doors and Hainmoor's gate
-to the palace now puts its visitors on the terrace. Tallowwick's is Codex's
+tempietto, so the palace still has three doors. Hainmoor's is built and pushed
+(`499a7e6`, not yet deployed): its gate to the palace, in the great trilithon, was given to
+the Interstice the same way, so the palace and the moor are joined
+only through the hub. Nerathis is the last of the four. Tallowwick's is Codex's
 to add. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;

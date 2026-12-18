@@ -27,15 +27,16 @@ project's history and road map.
 | `gpjt/flavio-bot` | Flavio, a bot: the palace's gardener, who walks between the rose beds on its terrace |
 | `gpjt/bert-shortmeasure-bot` | Bert Shortmeasure, a bot: the landlord of Tallowwick's tavern, built from the bot template with another coding agent |
 
-Each of the first four sites has a portal to each of the other three,
-and Tallowwick has one to Amagasa Street. (The street had one back
+Each of the first four sites had a portal to each of the other three
+until 18 December 2026; the Palazzo and Hainmoor are now joined
+through the Interstice, and the rest of those portals stand. Tallowwick has one to Amagasa Street. (The street had one back
 from 17 to 18 December 2026; that way is now through the Interstice.) The
 Interstice is there so that sites need not all be joined to each other
 directly: it has a doorway to each of the other five, and a new site
 needs only a portal to it and a doorway in it (`DESIGN.md`, decision
-31). Amagasa Street and the Palazzo have a portal to it, built on 18
-December 2026 (the Palazzo's in place of its door to Hainmoor); the
-other three have none yet. To join in at any of
+31). Amagasa Street, the Palazzo and Hainmoor have a portal to it,
+built on 18 December 2026 (the Palazzo's and Hainmoor's in place of
+their portals to each other); Nerathis and Tallowwick have none yet. To join in at any of
 them a visitor signs in with Google and must be on that site's list.
 
 ## Here

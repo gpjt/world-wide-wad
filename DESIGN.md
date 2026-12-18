@@ -946,9 +946,15 @@ and they find each other on the other side.
       and did not add a fourth: the same door, with a new tablet,
       colours and picture, and the place by it renamed "Interstice
       door". It asks the Interstice for `palazzo-door`. So a second
-      direct portal has gone, this one among his first four sites;
-      Hainmoor's gate to the palace stands for now, and puts its
-      visitors on the terrace.
+      direct portal has gone, this one among his first four sites.
+    - **The third: Hainmoor** (18 December 2026). Its gate to the
+      palace, in the arch of the great trilithon, was left leading to
+      a place the palace no longer had; Giles had it given to the
+      Interstice, which mended that and gave the moor its portal at
+      once. The same stones, a new picture between them, and the
+      place by it renamed "Interstice gate". It asks the Interstice
+      for `hainmoor-door`. The palace and the moor are now joined
+      only through the hub.
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site
