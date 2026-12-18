@@ -906,6 +906,12 @@ and they find each other on the other side.
     - **Not said by Giles, and Claude's reading:** the portals that
       already join sites directly stay, and a site may still link to
       any other it likes. The hub is what makes that optional.
+      *Since then, one has gone:* on 18 December 2026 Giles had
+      Amagasa Street's gate to Tallowwick, a day old, taken out as
+      the street's gate to the Interstice was built (below), because
+      the hub now does that job (confirmed by Giles that day). The
+      portals among his first four sites are as they were, and he has
+      said nothing of them.
     - **As it stood on 18 December 2026** (read in its repository,
       which another Claude Code session was still changing): doors to
       five sites, the first four and Tallowwick, each with a picture
@@ -928,6 +934,13 @@ and they find each other on the other side.
       street's design note has the account, with one thing a later
       portal may meet too: the floor stopped short of the wall the
       gate stands against, and the gate had to lay its own.
+      **The street's gate to Tallowwick was taken out with it**, at
+      Giles's request, before either change was deployed. The place
+      by it, "Tallowwick gate", went too (decision 25: a place is by a
+      portal). Tallowwick's portal to the street still asks for that
+      place; a name a site does not have puts the visitor at its
+      first place, so nothing breaks. Whether that portal stays, or
+      is pointed at the Interstice, is Tallowwick's to settle.
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site

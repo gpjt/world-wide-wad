@@ -28,7 +28,8 @@ project's history and road map.
 | `gpjt/bert-shortmeasure-bot` | Bert Shortmeasure, a bot: the landlord of Tallowwick's tavern, built from the bot template with another coding agent |
 
 Each of the first four sites has a portal to each of the other three,
-and Tallowwick and Amagasa Street have one to each other. The
+and Tallowwick has one to Amagasa Street. (The street had one back
+from 17 to 18 December 2026; that way is now through the Interstice.) The
 Interstice is there so that sites need not all be joined to each other
 directly: it has a doorway to each of the other five, and a new site
 needs only a portal to it and a doorway in it (`DESIGN.md`, decision

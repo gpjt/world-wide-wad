@@ -142,7 +142,11 @@ The Interstice (decision 31) is the hub, and the second trial of the
 site template: it has doors to the other five sites. The portals back are being
 added to Giles's four one at a time: Amagasa Street's is built and
 pushed (`2d2830a`, 18 December 2026, under the big screen; not yet
-deployed), and the other three have none yet. Tallowwick's is Codex's
+deployed), and the other three have none yet. With it Giles had the
+street's gate to Tallowwick taken out again (`8dc1694`), a day after
+it was built: that way is now through the Interstice, and the street has
+four gates. Tallowwick's portal to the street stands, and puts its
+visitors at "The street". Tallowwick's is Codex's
 to add. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
