@@ -139,9 +139,15 @@ right on a desktop and on a phone. All four of his sites now keep
 their pictures beside their pages.
 The Interstice (decision 31) is the hub, and the second trial of the
 site template: it has doors to the other five sites, none of which has
-a portal back to it yet, and its notes on the template
-(`TEMPLATE-NOTES.md` there) are not yet worked in: Giles will ask its
-session to close them first (milestone 7 has where they stand).
+a portal back to it yet. Its notes on the template
+(`TEMPLATE-NOTES.md` there) were worked into core, the walking library
+and both templates on 18 December 2026 (milestone 7 has the list;
+core `73d34c3`, `wwwad-walk` `787e097`, to which the site template is
+pinned). Each template now has `CHANGES.md`, for the builder of an
+earlier copy, and `TEMPLATE-NOTES.md`, which a site's or bot's agent
+keeps for the templates' keeper. The four sites have not yet taken
+that core and walking library. To record a new walking route:
+`RECORD=new`; `RECORD=1` is refused.
 Shelved by Giles on 18 December 2026, as likely a non-issue: a
 ceiling on how much the server may have on its way out at once
 ("Someday, maybe" in the design note).

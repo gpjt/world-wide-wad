@@ -923,11 +923,17 @@ and they find each other on the other side.
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site
       that knows one bot.
-    - **Raised by its builder, and not settled:** a hub wants a
-      picture of every site it links and the names of their arrival
-      places, and got both from the other sites' sources, which works
-      for one owner's sites and not for a stranger's. To be taken up
-      with the rest of its notes.
+    - **Raised by its builder, and settled by Giles on 18 December
+      2026: nothing is to be built for a hub.** It got a picture of
+      each site and the names of their arrival places from the other
+      sites' sources, and asked whether a site might publish both. A
+      portal is a link and needs neither; one that shows a view asks
+      the other site's owner for a picture, as the template's README
+      has always said, and for the name of the place to arrive at. A
+      wrong name is harmless: the visitor arrives at that site's first
+      place. A site's place file is not to be published: it holds the
+      folders its static files are served from (Giles: "the URL to
+      directory mapping is too high-risk to expose").
 
 ## Not in scope for now
 
@@ -1717,23 +1723,99 @@ below on what each milestone was checked with are from when it was built.
      been worked in. Giles built it with a second Claude Code session,
      not the one that keeps the templates, and deployed it on 18
      December beside his other sites, with nginx serving its
-     pictures. That session's findings are in
-     `TEMPLATE-NOTES.md` there, written on 18 December after Giles
-     asked whether notes were being kept. They were not, so the early
-     part is reconstructed, as the notes say. **Not yet worked in, and none
-     of it checked against the template's source:** the session was
-     still at work on 18 December, and Giles will ask it to close the
-     notes before they are taken up. What they cover, so far: rules
-     the template's `AGENTS.md` lacks (keep such notes from the
-     start and ask the owner to send them back; which branch to
-     commit to; say so when something the brief promised has not
-     arrived; ask who is to serve the static files before deploying);
-     a spot with two floors; the template's name left behind after
-     renaming; the picture and route tools; gaps in the deploy guide
-     for a machine that already runs sites; and limits it puts to
-     core. Its deploy guide records as untried the same paths as
-     above: a new machine, the Debian and Ubuntu lines, the
-     certificate step, and bots.
+     pictures. That session's findings are in `TEMPLATE-NOTES.md`
+     there, written on 18 December after Giles asked whether notes
+     were being kept. They were not, so the early part is
+     reconstructed, as the notes say. Giles asked that they be read as
+     a colleague's suggestions and not as directions, those given as
+     his own included. Each was checked against the sources that day,
+     and every claim of fact that was checked held. What was done
+     (core `73d34c3`, `wwwad-walk` `787e097`, the site template
+     `e14d349`, the bot template `0eb7609`; core's suite, the walking
+     library's 18 tests and the site template's whole suite pass):
+     - **A picture with a start-up log across it** reached one of the
+       Interstice's portals. The fault was not the template's, whose
+       page stops its log fading under test, but in Giles's four older
+       sites, whose pages fade the log out and the view in. Core's
+       picture tool now runs every CSS transition to its end before a
+       picture: the same view of Nerathis taken with the old tool and
+       the new has the log over a half-faded scene, and then a clean
+       one. This is also what moved one pixel level on Hainmoor when
+       its pictures were brought out of its page (decision 30), where
+       it was called only plausible.
+     - **Recording a route recorded every route.** `RECORD=1` rewrote
+       each expectation in a file, a route that had quietly broken
+       with the rest, against the rule never to re-record a failure
+       away. `RECORD=new` now records only entries that have none, and
+       writes nothing if one that has fails. Rewriting everything is
+       `RECORD=all`, and `RECORD=1` is refused with a line saying which
+       to use (Giles: "That sounds safest").
+     - **A floor built over something moved what was under it**: a
+       place went up a storey, five arrival places landed on a gallery,
+       three routes set off from the wrong level, and only the
+       slowest test noticed. The quick live tool now makes the check
+       of places against `place.json` (seen to fail on a copy with a
+       wrong height), a route's result has `y0`, the height it set off
+       from, and the template's instructions say what building a
+       floor over something does.
+     - **The instructions for agents** gained: ask which branch before
+       the first commit (the session's own habit put the first on a
+       new one); say so before starting when something the brief
+       promised has not arrived (the reference pictures had not);
+       `look` in a picture is the point looked at, with an example
+       that cannot be read as a direction; a section on sound, which
+       took about ten rounds with Giles there because levels right on
+       a desktop were wrong on a phone and wrong again in headphones.
+     - **Notes go back.** Both templates now carry an empty
+       `TEMPLATE-NOTES.md` and a rule to write in it at the time, and
+       to tell the owner about it once the site or bot is running; the
+       owner may send it as an issue on the template's repository
+       (Giles: "We can always remove it later").
+     - **Who serves the static files is always asked** (Giles: "It
+       should always ask -- and can explain the tradeoffs if the user
+       doesn't know what is going on"). The choice is the owner's on a
+       machine of their own; PythonAnywhere's guide has the site's
+       server send them.
+     - **Naming a site left the template's name behind.** The README's
+       list was short: `courtyard` is in 17 files. `npm run leftovers`
+       lists every line that still has the template's names and any
+       file under `static/` that is named and gone. A script to do
+       the renaming was not written.
+     - **The deploy guides**, core's and the template's: commands that
+       show what a machine already has and print no secret; that
+       `sudo` with a `*` finds nothing in a closed folder, which
+       core's own `chmod` line fell foul of; a second site on the
+       same Google client copying the two lines from the first, unseen;
+       what step 1 prints (run on a fresh clone); a look at the nginx
+       file's name before it is copied; both ways of serving static
+       files; that a second browser must join in before one judges how
+       one looks from it; and the static check no longer says
+       `sent by:` of a name that is the outermost web server's.
+     - **Smaller things:** `steps` in the template rises north, south,
+       east or west (both trial sites had written their own; the
+       courtyard's flight is pixel for pixel as it was, and the other
+       three were walked and looked at once, with no test left to
+       guard them, which Giles accepted); `npm run serve` says how to
+       see where one stands, and takes another port for one run; a
+       note on what `P.bob` is, after footsteps timed by it came out
+       at five a second. The site template has notes of what changed,
+       `CHANGES.md`, as the bot template has.
+     - **Not done, by Giles's decision or with his agreement:** a
+       picture of itself, or its arrival names, published by a site
+       (decision 31); a clock shared through the server, which the
+       Interstice's song would have used ("too heavyweight a change
+       for something so small"; checking it showed that whatever
+       answers for the deployed sites stamps its replies five and a
+       half minutes ahead of Google's and GitHub's clocks, which is
+       not yet looked into); anything for a place that repeats, which
+       the Interstice manages without; a count of metres walked; a
+       shared hook for measuring sound.
+     - **Still to do:** Giles's four sites take the new core and
+       walking library, and Hainmoor's and Nerathis's two-second waits
+       before a picture can then go.
+     Its deploy guide records as untried the same paths as above: a
+     new machine, the Debian and Ubuntu lines, the certificate step,
+     and bots.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
