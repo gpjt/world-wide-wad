@@ -41,6 +41,14 @@ Where things are, each beside this one under `~/Dev`:
   has its own `AGENTS.md`, and that agent keeps it: Giles passes
   changes for it to Codex (17 December 2026). Read it, do not change
   it, unless he asks.
+- `interstice` (`gpjt/interstice`): the Interstice, a sixth site and
+  the hub (decision 31): a tower with a doorway to each of the other
+  sites, so that a new site needs only one portal, to it, to be joined
+  to all the rest. Built from the site template by Giles with a second
+  Claude Code session from 17 December 2026, and deployed at
+  `interstice.gpjt.dev`. That session keeps it and was still at work
+  on it on 18 December: read it, do not change it, unless Giles asks.
+  Run locally it uses port 8780, which is the site template's too.
 - `bert-shortmeasure-bot` (`gpjt/bert-shortmeasure-bot`): Bert, the
   landlord of Tallowwick's tavern, made from the bot template by Giles
   with Codex on 17 December 2026. Codex's, like Tallowwick: read it,
@@ -129,6 +137,11 @@ other three sites moved their pictures the same way on 17 December
 18 December with nginx serving the pictures: he reports all three
 right on a desktop and on a phone. All four of his sites now keep
 their pictures beside their pages.
+The Interstice (decision 31) is the hub, and the second trial of the
+site template: it has doors to the other five sites, none of which has
+a portal back to it yet, and its notes on the template
+(`TEMPLATE-NOTES.md` there) are not yet worked in: Giles will ask its
+session to close them first (milestone 7 has where they stand).
 Shelved by Giles on 18 December 2026, as likely a non-issue: a
 ceiling on how much the server may have on its way out at once
 ("Someday, maybe" in the design note).

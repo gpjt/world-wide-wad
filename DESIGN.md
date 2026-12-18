@@ -865,6 +865,69 @@ and they find each other on the other side.
       - **Still to come:** anything on PythonAnywhere. (The ceiling
         on what the server may have on its way out is shelved:
         "Someday, maybe".)
+31. **A hub: the Interstice, a site whose doorways lead to all the
+    others** (Giles, 18 December 2026; the site was begun on 17
+    December and this was written down the next day). Until now sites
+    were joined to each other directly: each of the first four has a
+    portal to each of the other three, and Tallowwick and Amagasa
+    Street have one to each other. Joining every site to every other
+    in that way takes a portal for each pair in each direction, 30
+    for six sites, and each new site means work in all the rest.
+    Giles: the number of portals needed to keep everything fully
+    connected was becoming unwieldy. The Interstice
+    (`gpjt/interstice`, `interstice.gpjt.dev`) is his answer, and it
+    has three purposes, in his order.
+    - **First, a "link" site from which all the others can be
+      reached.** Giles: "an Escheresque space with a large number of
+      doorways, designed to scale as much as needed", so that every
+      new site can have a link there. "Each new site then only needs
+      a link to it to become fully connected (transitively
+      speaking)": one portal to the Interstice, and one from it, put
+      a site two steps from every other.
+    - **Second, to try the templates with a second instance of Claude
+      Code.** The first trials were with Codex (milestone 7). This
+      one's findings are in that repository's `TEMPLATE-NOTES.md`;
+      milestone 7 says where they stand.
+    - **Third, to spend much more time on one scene than on any
+      before it**, "to see how good I can get the experience without
+      moving away from our core principles". Giles on 18 December
+      2026: "Aesthetically it is already leaps and bounds ahead of the
+      others", and he hopes that what he has learned of art direction
+      there can be used to improve the other sites later. Nothing is
+      planned for them yet.
+    - **It is a site like any other.** It was made from the site
+      template, on core and `wwwad-walk`, and has no standing in the
+      protocol or in core: a portal is still a link (decision 3), and
+      how a portal looks is still the linking site's business
+      (decision 18). Its own design note, `docs/DESIGN.md` there,
+      says what the place is: one tower drawn as an engraving in ink
+      on old paper, which repeats upward, downward and to every side,
+      with colour only in what is seen through its portals.
+    - **Not said by Giles, and Claude's reading:** the portals that
+      already join sites directly stay, and a site may still link to
+      any other it likes. The hub is what makes that optional.
+    - **As it stood on 18 December 2026** (read in its repository,
+      which another Claude Code session was still changing): doors to
+      five sites, the first four and Tallowwick, each with a picture
+      of the place beyond; room for 48 before the tower must be made
+      taller; and a place by each door for a visitor coming the other
+      way (`palazzo-door` and so on, in its `place.json`). Deployed
+      beside the others ("Tried by people").
+    - **Still to come: the way back.** None of the five sites has a
+      portal to the Interstice, so the hub does half its work: a
+      visitor who leaves it by a door returns only by the browser's
+      Back button, and nobody arriving at another site can find it.
+      Four of those portals are in Giles's sites; Tallowwick's is its
+      own agent's to add.
+    - **Its inhabitant, the Cartographer, is a bot not yet written.**
+      The site already draws every bot as him. That is a site handling
+      bots as a kind, which decision 29 encourages, and not a site
+      that knows one bot.
+    - **Raised by its builder, and not settled:** a hub wants a
+      picture of every site it links and the names of their arrival
+      places, and got both from the other sites' sources, which works
+      for one owner's sites and not for a stranger's. To be taken up
+      with the rest of its notes.
 
 ## Not in scope for now
 
@@ -1645,7 +1708,32 @@ below on what each milestone was checked with are from when it was built.
        passages of the running guide written on 18 December, as they
        are written there.
      - Neither template has been used by anyone since what the trials
-       found was worked in.
+       found was worked in. (So it was believed when the milestone
+       was closed. The site template had been: see the next item.)
+   - **A second trial of the site template, known to this note only
+     after the milestone was closed.** The Interstice (decision 31)
+     was made from the site template as it stood on 17 December 2026,
+     on core `d974173`, so after what Tallowwick's trial found had
+     been worked in. Giles built it with a second Claude Code session,
+     not the one that keeps the templates, and deployed it on 18
+     December beside his other sites, with nginx serving its
+     pictures. That session's findings are in
+     `TEMPLATE-NOTES.md` there, written on 18 December after Giles
+     asked whether notes were being kept. They were not, so the early
+     part is reconstructed, as the notes say. **Not yet worked in, and none
+     of it checked against the template's source:** the session was
+     still at work on 18 December, and Giles will ask it to close the
+     notes before they are taken up. What they cover, so far: rules
+     the template's `AGENTS.md` lacks (keep such notes from the
+     start and ask the owner to send them back; which branch to
+     commit to; say so when something the brief promised has not
+     arrived; ask who is to serve the static files before deploying);
+     a spot with two floors; the template's name left behind after
+     renaming; the picture and route tools; gaps in the deploy guide
+     for a machine that already runs sites; and limits it puts to
+     core. Its deploy guide records as untried the same paths as
+     above: a new machine, the Debian and Ubuntu lines, the
+     certificate step, and bots.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
@@ -1748,6 +1836,16 @@ was removed on 14 December 2026.)
   machine, where a scripted order for beer worked, then deployed
   beside the site, which he reported "went well". (As recorded in the
   agent's notes; on which devices is not recorded.)
+- 18 December 2026: Giles and a second Claude Code session built the
+  Interstice (decision 31) from the site template, and he deployed it
+  at `interstice.gpjt.dev`, on the machine that runs the others. The
+  page, sign-in with Google from a desktop, one visitor seeing
+  another, and the pictures in its portals all worked; on a phone the
+  site loaded, and sign-in and chat worked. He found on the deployed
+  site what the pictures taken beforehand had not shown: another
+  site's start-up text lying across one portal's picture. (As
+  recorded in that repository's `docs/DEPLOY.md` and
+  `TEMPLATE-NOTES.md`; which phone and browsers is not recorded.)
 - The devices Giles tries things on, for when something is measured:
   - Desktop: a Linux PC with an Intel Core i7-13700KF (16 cores), 64 GB
     of DDR5-6000 memory, a GeForce RTX 3090 (24 GB), an NVMe drive and
