@@ -817,13 +817,24 @@ and they find each other on the other side.
         same commit has what the trial showed in core's guides, and
         the site template is pinned to it, its whole suite passing.
         Amagasa Street stays at `004041f` until it next changes.
-      - **Still to come:** Palazzo Lariano, Hainmoor and Nerathis move
-        their pictures, as a batch (Giles, 17 December 2026). Amagasa
-        Street's gate to Tallowwick, which he asked for first, is
-        built and deployed: its picture is a fourth file in the same
-        folder, which reached visitors by the ordinary update with
-        nothing done to nginx, and with it the street moved to core
-        `d974173`. Anything on
+      - **The other three sites, built and not yet deployed.**
+        Palazzo Lariano, Hainmoor and Nerathis moved their pictures
+        the same way, as a batch (17 December 2026), each to core
+        `d974173`: three files a site in `static/pictures`, asked for
+        by name as each portal is made. Their pages went from 316 kB
+        to 218 kB, 296 kB to 171 kB and 260 kB to 150 kB. Each site's
+        whole suite passes; pictures of the portals from the source as
+        it was and as it is are the same in every pixel, but for one
+        view on the moor that differs by one level in 255 and was
+        taken during the page's start-up fade; core's real server sent
+        each site's pictures as the files are. Headless Chromium only.
+        Each site's `docs/DEPLOY.md` has the order to deploy it in,
+        which is the one followed for the street. Amagasa Street's
+        gate to Tallowwick, which Giles asked for first, is built and
+        deployed: its picture is a fourth file in the same folder,
+        which reached visitors by the ordinary update with nothing
+        done to nginx, and with it the street moved to core `d974173`.
+      - **Still to come:** deploying those three. Anything on
         PythonAnywhere; the ceiling on what the server may have on its
         way out.
 

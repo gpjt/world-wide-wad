@@ -109,10 +109,13 @@ same evening, and core's own file for nginx stopped turning it off
 of it on PythonAnywhere. Amagasa Street then got a gate to Tallowwick,
 which had one to the street already, and moved to the newer core with
 it: built and deployed on 17 December 2026, by the ordinary update,
-and Giles reports that the gate works and looks as it should. Coming
+and Giles reports that the gate works and looks as it should, on a
+phone and on a desktop. Coming
 back from Tallowwick still puts a visitor at "The street" and not by
-that gate; Giles is having Codex change Tallowwick's portal. Next:
-the other three sites move their pictures, as a batch.
+that gate; Giles is having Codex change Tallowwick's portal. The
+other three sites moved their pictures the same way on 17 December
+2026, as a batch, each to core `d974173`: built and tested, not yet
+deployed. Each site's `docs/DEPLOY.md` has the order to deploy it in.
 Agreed and not built: a ceiling on how much the server may have on
 its way out at once, wanted before any site carries files of several
 megabytes (decision 30 says why).
