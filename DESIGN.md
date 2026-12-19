@@ -1034,6 +1034,94 @@ and they find each other on the other side.
       place. A site's place file is not to be published: it holds the
       folders its static files are served from (Giles: "the URL to
       directory mapping is too high-risk to expose").
+32. **Voice: the server's side** (Giles, 19 December 2026, answering
+    the fifteen points of the draft in `VOICE.md`, which has the
+    reasons and what else could have been done; the letters are that
+    draft's). This is milestone 8's protocol and server. What a page
+    does with it (the gate, a button to talk, volume, muting, walls)
+    is left to be found out in Amagasa Street. **Not built.** Where
+    Giles changed the draft, or Claude put something back to him and
+    he answered, it says so.
+    - **The place file turns it on** (D1): `"voice": {"radius": 12,
+      "voices": 4}`. The radius is in metres and is 0 when not given,
+      which is no voice. `voices`, how many a listener is sent at
+      once, is 4 when not given (Giles: both belong in the place
+      file), and must be at least 1. **There is no ceiling on it**:
+      Claude proposed 8, and Giles would not have one. "We can
+      document bandwidth requirements, but we shouldn't take a view on
+      future hosting options and block out some magical future
+      machine with a petabit Internet connection." So the guide says
+      what a voice costs (about 25 kbit/s to every listener in
+      earshot, and a decoder to run on their device) and the owner
+      chooses.
+    - **The page is told in `welcome`** (D2), with the place's voice
+      settings, and told nothing where voice is off. The protocol's
+      version stays 1.
+    - **Sound goes on a second WebSocket, for sound only** (D3),
+      opened without compression.
+    - **The page asks for it and is given an address to open** (D3
+      and D4, as Giles changed them): it sends `{"type": "voice"}` on
+      its ordinary connection and is sent back the address of a
+      WebSocket, with a ticket in it that is good for one use and for
+      thirty seconds. Giles: with the whole address in the protocol,
+      a later server can hand voice to another one, and "we pay
+      almost nothing and get future-proofing". Handing it over is out
+      of scope: who is who and where they are would have to be kept
+      in step between the two. The page does not know that there is a
+      ticket; it opens what it is given. One voice connection a
+      denizen; asked again, a new address is given, which is how a
+      page gets its voice back. **The address may be relative**, and
+      the page resolves it against the address of its ordinary
+      connection; core's server sends `voice?ticket=...` (Claude's
+      refinement, agreed by Giles). The server does not know its own
+      public address unless it has been told for sign-in (read:
+      `WWWAD_PUBLIC_URL` in `auth.py`; behind a front server it sees
+      plain http and cannot tell `ws` from `wss`), and the page does,
+      having chosen it. A page opens only `ws:` and `wss:`. Giles's
+      condition: the protocol's own document says that the address is
+      a reference of this kind, and tells whoever writes another
+      server that a whole address on another host is theirs to send,
+      for scaling, "and simply isn't implemented on the reference
+      server for simplicity".
+    - **The server does not open the sound** (D5). It puts the
+      speaker's id in front and passes the bytes on. Core's client
+      sends one byte for the format, two that count 20 ms steps, and
+      one Opus frame; that is written down so that another client can
+      speak it. Nothing is kept, and nothing logged but counts.
+    - **A page may send 6,000 bytes a second**, 12,000 at once, and
+      no message over 1,200 (D6), unless the place file says
+      otherwise. More is dropped without a word. Claude argued for
+      constants, as the limits on moves and chat are (read:
+      `room.py`), since the figures follow from what core's client
+      sends and not from the place. Giles: no hard upper limit on
+      these either, for the reason he gave for `voices`. So they are
+      the figures a place gets when it gives none, and settings in
+      its `voice` block beside the other two: `bytes_per_second`
+      (6,000 when not given; twice it is allowed at once, so there
+      are two settings and not three) and `message_bytes` (1,200).
+      Each must be above 0 and has no ceiling. The page is told all
+      four settings in `welcome`, so that a client with another
+      encoder can keep within the limits and not be dropped without a
+      word. (The names and the telling were Claude's; Giles: "Yes,
+      let's go with that.")
+    - **Earshot is the radius, measured as a move is** (D7), entered
+      at the radius and left at 1.15 times it, worked out at most
+      four times a second.
+    - **A listener is sent the nearest of those speaking in earshot**
+      (D8), up to the place's `voices`.
+    - **A listener who falls behind is skipped, and the page throws
+      away what comes late** (D9). How much of a slow listener's
+      queue the server can see behind nginx is to be measured before
+      the figure is chosen.
+    - **No message says who is speaking** (D10).
+    - **Denizens only** (D11). A watcher is given no address.
+    - **No bot, for now** (D12): a bot is given no address, so it
+      neither hears nor speaks. Giles: bots in voice "would
+      definitely be nice for the future".
+    - **Listening needs no microphone and no message** (D13).
+    - **Muting one person is the page's own business** (D14).
+    - **Tested** (D15) in Python with made-up bytes, and in two
+      headless Chromiums with a made-up microphone.
 
 ## Not in scope for now
 
@@ -1930,13 +2018,15 @@ below on what each milestone was checked with are from when it was built.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
-   **Not built and not decided.** Giles asked that day that no code
+   **Not built.** The server's side was decided on 19 December 2026
+   (decision 32), and Giles said that day to begin building it in
+   core. He had asked on the 17th that no code
    be started while it was only an idea. On 19 December 2026 he took
    it up: the server's side is to be built in core and the page's
    side in Amagasa Street first, then in a second site, and only then
    made into something shared. That day Claude drafted the server's
    side as fifteen points for him to answer (D1 to D15 in `VOICE.md`;
-   **not yet answered**), and wrote three throwaway trial pages
+   answered that day, decision 32), and wrote three throwaway trial pages
    (`gpjt/wwwad-voice-trials`), which Giles ran on his own devices.
    No code for voice is in core or in any site. `VOICE.md`, beside
    this note, holds his sketch, what Claude measured and looked up,
@@ -2217,9 +2307,11 @@ make it worth doing.
   voice goes by radius; a place file with no radius means voice is
   off; and how the volume falls away within the radius is each
   page's business. Still open: everything under "Not yet worked out"
-  there, and **Giles's answers to the draft of the server's side**,
-  D1 to D15 in `VOICE.md`, which is the next thing (19 December
-  2026). What he settles becomes numbered decisions here.
+  there. The server's side is decision 32 (19 December 2026), and
+  Giles said that day to begin building it in core. Not yet known,
+  and to be measured as it is built: how much of a slow listener's
+  queue the server can see behind nginx (D9). Not yet designed: the
+  page's side, which is to be found out in Amagasa Street.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

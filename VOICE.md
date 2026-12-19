@@ -11,8 +11,9 @@ Added on 19 December 2026, when Giles took the milestone up: what he
 confirmed that day, a draft of the server's side in fifteen points
 for him to answer ("A draft of the server's side"), and what three
 throwaway trial pages found on his own devices ("What the trials
-found"; "Where the trials stand" is the short of it). Still nothing
-is built and nothing is decided.
+found"; "Where the trials stand" is the short of it). He answered
+the draft the same day: decision 32 in `DESIGN.md`. Still nothing is
+built.
 
 When voice is designed, its decisions go in `DESIGN.md` with numbers
 of their own, and any change to the protocol goes in core's
@@ -566,9 +567,20 @@ says so.
 Written by Claude on 19 December 2026, at Giles's asking, after he
 confirmed the points above and said where the building would go: the
 server's side in core, the page's side in Amagasa Street first.
-**None of this is decided.** Each point is a proposal with its reason
-and what else could be done; what Giles settles becomes numbered
-decisions in `DESIGN.md` and goes into core's `docs/PROTOCOL.md`. The
+**Giles answered all fifteen later that day, and what he settled is
+decision 32 in `DESIGN.md`**, which is where to read what was
+decided. He agreed nine as they stand (D5, D7, D9 to D15) and the
+rest in substance, with three things changed or asked:
+how many voices a listener is sent goes in the place file beside the
+radius (D1, D2, D8); the page is sent the whole address of the
+WebSocket for sound, ticket and all, so that a later server could
+hand voice to another (D3, D4); and he wondered whether the limits
+of D6 should be settings (they are, with no ceiling on them or on
+the number of voices; and the address may be relative). What follows
+is the draft as it was put to
+him, kept for its reasons. Each point is a proposal with its reason
+and what else could be done; what goes into the protocol goes into
+core's `docs/PROTOCOL.md` when it is built. The
 points that only a page need settle (the gate, a button to talk,
 muting, volume, walls) are left out: they can be found out in the
 street.
