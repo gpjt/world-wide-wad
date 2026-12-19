@@ -47,7 +47,8 @@ them a visitor signs in with Google and must be on that site's list.
 - `VOICE.md` voice chat, which is milestone 8: the idea, what it
   would cost as measured in December 2026, what has been agreed so
   far, a draft of the server's side, and what trials on real devices
-  found. None of it is built
+  found. Since 19 December 2026 the server's side is built in core
+  and a first cut of the page's side in Amagasa Street
 - `CLAUDE.md` working rules for Claude Code
 
 To build or run one of these sites, start in its repository. To build

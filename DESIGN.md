@@ -1041,7 +1041,9 @@ and they find each other on the other side.
     does with it (the gate, a button to talk, volume, muting, walls)
     is left to be found out in Amagasa Street. **The server's side
     was built in core the same day** (core `83a40e3`; the end of
-    this decision has what was settled in the building). No page speaks it yet. Where Giles changed the draft,
+    this decision has what was settled in the building). The first
+    page to speak it is Amagasa Street's, a first cut the same day.
+    Where Giles changed the draft,
     or Claude put something back to him and he answered, it says so.
     - **The place file turns it on** (D1): `"voice": {"radius": 12,
       "voices": 4}`. The radius is in metres and is 0 when not given,
@@ -1124,15 +1126,20 @@ and they find each other on the other side.
     - **Tested** (D15) in Python with made-up bytes, and in two
       headless Chromiums with a made-up microphone.
 
-    **Settled in the building, by Claude, and for Giles to look
-    over**, since each is in the protocol or in what a page will see
+    **Settled in the building, by Claude, and looked over by Giles
+    the same day** (he asked what the first implies and agreed all
+    seven), since each is in the protocol or in what a page will see
     (core's `docs/PROTOCOL.md`, "Voice", has them all):
     - *A message of sound larger than the place allows closes the
       voice connection*, where the draft had it dropped. The library
       refuses it before the server sees it, as it does an oversized
       message on the ordinary connection, and so it is never held in
       memory. Sending too much in a second is dropped without a word,
-      as drafted.
+      as drafted. What it comes to (tried): the sender's voice
+      connection closes with the reason given, nothing else of theirs
+      is touched, listeners are sent nothing of it, and asking again
+      gives a new one. Core's page sends messages a twentieth of the
+      limit.
     - *Every message counts as at least 30 bytes* against what a page
       may send. Without that, a limit on bytes lets a page send six
       thousand messages of one byte a second, and each is work for
@@ -2058,8 +2065,10 @@ below on what each milestone was checked with are from when it was built.
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
    **The server's side is built in core** (19 December 2026, core
-   `83a40e3`); no page speaks it, so nothing
-   can be heard yet. It was decided that day
+   `83a40e3`, and `1b399b4` for the client's asking), and a first
+   cut of the page's side in Amagasa Street the same day
+   (`9366a1b`), not yet deployed: nobody has spoken or listened
+   through it. The server's side was decided that day
    (decision 32), and Giles said to begin building it in
    core. He had asked on the 17th that no code
    be started while it was only an idea. On 19 December 2026 he took
@@ -2349,11 +2358,20 @@ make it worth doing.
   off; and how the volume falls away within the radius is each
   page's business. Still open: everything under "Not yet worked out"
   there. The server's side is decision 32 (19 December 2026), built
-  in core that day. For Giles to look over: what was settled in the
-  building (the end of decision 32). Not yet designed: the page's
-  side, which is to be found out in Amagasa Street, and the few lines
-  core's client needs so that a page is told of voice and can ask
-  for it. Not tried: any of it behind nginx.
+  in core that day. The page's side has a first cut in Amagasa
+  Street, built the same day at Giles's word: two buttons, ugly on
+  purpose, SEND MIC VOICE CHAT and LISTEN TO VOICE CHAT, with every
+  question of design put off until it has been played with (that
+  site's `docs/DESIGN.md`, "Voice: a first cut"). **Open, all of the
+  page's design**: how voice sits with a site's own sound, who is
+  shown to be speaking, muting, volume, how the buttons should look
+  and where, and whether listening should be on without being asked
+  for. Put to Giles on 19 December and left by him until it has been
+  used ("Let's wait until we've tried it in anger"), to be asked
+  again: that each button works without the other; that volume is
+  measured along the ground, so the catwalk is heard from under it;
+  and that the page's code is one file that knows nothing of the
+  street. Not tried: any of it behind nginx, or by a person.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

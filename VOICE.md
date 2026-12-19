@@ -12,8 +12,10 @@ confirmed that day, a draft of the server's side in fifteen points
 for him to answer ("A draft of the server's side"), and what three
 throwaway trial pages found on his own devices ("What the trials
 found"; "Where the trials stand" is the short of it). He answered
-the draft the same day: decision 32 in `DESIGN.md`. Still nothing is
-built.
+the draft the same day: decision 32 in `DESIGN.md`. The server's
+side was built in core that day, and a first cut of the page's side
+in Amagasa Street (its `docs/DESIGN.md`, "Voice: a first cut"), so
+"nothing here is built" above is how things stood on the 17th.
 
 When voice is designed, its decisions go in `DESIGN.md` with numbers
 of their own, and any change to the protocol goes in core's

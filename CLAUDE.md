@@ -194,9 +194,17 @@ Street first, then a second site, then made shareable. The server's
 side is decided (decision 32, Giles's answers to a draft of fifteen
 points in `VOICE.md`) and was built in core on 19 December
 (`83a40e3`: `voice.py` there; its `docs/PROTOCOL.md`, "Voice", and
-`docs/VOICE.md`). No page speaks it, so nothing can be heard yet.
-The page's side, in Amagasa Street, comes next and is not designed:
-raise it with Giles before building. Three trial pages
+`docs/VOICE.md`; `1b399b4` has core's client tell a page of voice
+and ask for a connection). The page's side has a first cut in
+Amagasa Street, built and pushed the same day (`9366a1b`:
+`src/62-voice.js` there, and its `docs/DESIGN.md`, "Voice: a first
+cut"): two buttons, SEND MIC VOICE CHAT and LISTEN TO VOICE CHAT,
+ugly on purpose at Giles's word, with every question of design put
+off until it has been used. Do not tidy it up unasked. One headless
+browser hears another through it; no person has yet spoken or
+listened, and it was not yet deployed when this was written. Three
+points about it were put to Giles and left until then (listed
+there). Three trial pages
 (`wwwad-voice-trials`) were run by Giles that day on a desktop, a
 laptop and an Android phone, and found nothing against the draft:
 a page's own sound does not come back through the microphone, and a
