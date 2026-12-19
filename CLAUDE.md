@@ -142,7 +142,7 @@ The Interstice (decision 31) is the hub, and the second trial of the
 site template: it has doors to the other five sites. Each of Giles's
 four has a portal back to it, built on 18 and 19 December 2026 and
 pushed (`amagasa` `e1a1a5d`, `palazzo` `800b500`, `hainmoor` `499a7e6`,
-`nerathis` `17c1ca3`); none of it is deployed yet. Only the street's is
+`nerathis` `17c1ca3`), and deployed by Giles on 19 December. Only the street's is
 a new gate, under the big screen. The others took the place of a
 portal to another site, at Giles's word, so each of the four still
 has three ways out:
@@ -153,13 +153,15 @@ Nerathis to the palace, Hainmoor and the Interstice.
 What went: the palace and Hainmoor's portals to each other, the street
 and Nerathis's to each other, and the street's day-old gate to
 Tallowwick. Those pairs are joined through the hub. Tallowwick's
-portal to the street stands and puts its visitors at "The street";
-its portal to the Interstice is Codex's to add. The Interstice's
+one portal, which led to the street, leads to the Interstice instead
+(Codex's change, its `9b9193b`, read there and on its public page),
+so every site is one step from the hub. The Interstice's
 four doors ask for the place by each portal back (`interstice-gate`
 in Amagasa and Hainmoor, `interstice-door` in the palace and
 Nerathis): its session made that change on 19 December (its
-`fe7b403`, read there). Nobody has yet walked the round trip between
-real sites. Its notes on the template
+`fe7b403`, read there). Giles walked the round trips between the
+deployed sites on 19 December 2026: all right on a desktop, and
+spot-checked on a phone. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
 core `73d34c3`, `wwwad-walk` `787e097`, to which the site template is

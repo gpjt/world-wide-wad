@@ -31,8 +31,8 @@ The Interstice is there so that sites need not all be joined to each
 other directly: it has a doorway to each of the other five, and a new
 site needs only a portal to it and a doorway in it (`DESIGN.md`,
 decision 31). Each of the first four sites has a portal to it, built
-on 18 and 19 December 2026, and Tallowwick's is its own agent's to
-add. Until then each of the first four had a portal to each of the
+on 18 and 19 December 2026, and so has Tallowwick, in place of the
+one it had to Amagasa Street. Until then each of the first four had a portal to each of the
 other three. Four of those six ways stand: Amagasa Street with the
 Palazzo and with Hainmoor, and Nerathis with the Palazzo and with
 Hainmoor. The Palazzo and Hainmoor, and Amagasa Street and Nerathis,

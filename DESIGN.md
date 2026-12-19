@@ -990,8 +990,18 @@ and they find each other on the other side.
       palace and in Nerathis. Both directions were then checked by
       reading: each site's portal asks the Interstice for a place it
       has, and each of its doors asks a site for a place that site
-      has. **Not done:** the round trip walked between real sites,
-      which needs all five deployed.
+      has.
+    - **Deployed and walked** (19 December 2026). Giles deployed the
+      four and walked the round trips between the real sites: all
+      right on a desktop, and enough spot checks on a phone that he
+      is content it works there too. This is the first time the hub
+      has been used as one.
+    - **Tallowwick** has its portal to the Interstice as well: its
+      agent turned its one portal, which led to Amagasa Street, to
+      the hub (its `9b9193b`, read there; its public page asks for
+      `tallowwick-door`). So all five sites are one step from the
+      Interstice, and Tallowwick is reached from the other four only
+      through it.
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site
