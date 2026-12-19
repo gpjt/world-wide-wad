@@ -1017,7 +1017,8 @@ and they find each other on the other side.
       template's doorway, its worked example of a static file
       (decision 30), is now of the Interstice. **Not settled:** how a
       request for a doorway is handled on the Interstice's side, which
-      is that site's business and its session's.
+      is that site's business; Giles is seeing to it himself (19
+      December 2026).
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site
@@ -1929,10 +1930,17 @@ below on what each milestone was checked with are from when it was built.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
-   **Not begun and not designed.** Giles asked that day that no code
-   be started while it was only an idea, and has not yet said to
-   begin. `VOICE.md`, beside this note, holds his sketch, what Claude
-   measured and looked up that day, the discussion, and a list of
+   **Not built and not decided.** Giles asked that day that no code
+   be started while it was only an idea. On 19 December 2026 he took
+   it up: the server's side is to be built in core and the page's
+   side in Amagasa Street first, then in a second site, and only then
+   made into something shared. That day Claude drafted the server's
+   side as fifteen points for him to answer (D1 to D15 in `VOICE.md`;
+   **not yet answered**), and wrote three throwaway trial pages
+   (`gpjt/wwwad-voice-trials`), which Giles ran on his own devices.
+   No code for voice is in core or in any site. `VOICE.md`, beside
+   this note, holds his sketch, what Claude measured and looked up,
+   the discussion, the draft, what the trials found, and a list of
    what has not been worked out. Read it before designing any of
    this. What stands from it:
    - **The sketch** (Giles). A denizen who switches their microphone
@@ -1960,7 +1968,12 @@ below on what each milestone was checked with are from when it was built.
      could change it: whether a browser's echo canceller removes sound
      that the page itself plays; what an iPhone does to its sound
      while the microphone is on; and how speech over TCP sounds on a
-     poor connection.
+     poor connection. As tried on 19 December 2026 ("Tried by
+     people"; `VOICE.md`, "Where the trials stand"): the echo is
+     removed, in Chrome on Linux and on an Android phone; a voice
+     over a WebSocket on two bars of 5G had one glitch in two
+     minutes; the iPhone is untried but for what its browser has.
+     None of it asked for a change to the draft.
 
    Voice will change the protocol. That is a design decision of its
    own, to be raised with Giles and written here and in core when it
@@ -2052,6 +2065,21 @@ was removed on 14 December 2026.)
   test at once.
 - Never measured: frame rate on any particular device, or how many
   watchers and denizens a server can carry.
+- 19 December 2026, voice: Giles ran the three trial pages
+  (`gpjt/wwwad-voice-trials`) from the deployed machine, on his
+  desktop (Chrome 158 on Linux, a Shure MV6 microphone and
+  loudspeakers), his laptop (a ThinkPad X1 Carbon, Chrome 147 on
+  Linux, its own microphone and loudspeakers) and his phone (a
+  Samsung Galaxy Z Fold 6, Brave, its own loudspeakers). Sound that
+  a page played did not come back through the microphone on any of
+  them, once the canceller had settled. The phone's sound was not
+  turned down or moved when its microphone opened. A voice sent from
+  the phone's microphone to the desktop, with a babble playing out
+  of the phone, was heard clear and whole. A tune sent each way with
+  the phone on two bars of 5G had one glitch in two minutes. A
+  borrowed iPhone, for a minute: Safari has the browser's audio encoder and
+  decoder; nothing else was tried on it. `VOICE.md`, "What the trials
+  found", has every figure.
 
 ## Someday, maybe
 
@@ -2182,12 +2210,16 @@ make it worth doing.
   megabytes. Decision 30 has that, and what is still to be tried.
   On 18 December 2026 he shelved the ceiling ("Someday, maybe").
 - **Voice (milestone 8).** When to begin: on 17 December 2026 Giles
-  asked that no code be started. And three things in `VOICE.md`
-  ("What was agreed") that are Claude's reading or addition, and that
-  Giles has not answered: that text chat stays as it is while voice
-  goes by radius; that a place file with no radius means voice is
-  off; and that how the volume falls away within the radius is each
-  page's business.
+  asked that no code be started, and on 19 December he took it up as
+  the next thing, beginning with how to go about it. Three things in
+  `VOICE.md` ("What was agreed") that were Claude's reading or
+  addition he confirmed that day: text chat stays as it is while
+  voice goes by radius; a place file with no radius means voice is
+  off; and how the volume falls away within the radius is each
+  page's business. Still open: everything under "Not yet worked out"
+  there, and **Giles's answers to the draft of the server's side**,
+  D1 to D15 in `VOICE.md`, which is the next thing (19 December
+  2026). What he settles becomes numbered decisions here.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

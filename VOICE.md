@@ -7,6 +7,13 @@ Claude measured, looked up and reasoned about it that day, and what
 the two agreed, so that whoever designs milestone 8 starts from the
 evidence and not from a memory of it.
 
+Added on 19 December 2026, when Giles took the milestone up: what he
+confirmed that day, a draft of the server's side in fifteen points
+for him to answer ("A draft of the server's side"), and what three
+throwaway trial pages found on his own devices ("What the trials
+found"; "Where the trials stand" is the short of it). Still nothing
+is built and nothing is decided.
+
 When voice is designed, its decisions go in `DESIGN.md` with numbers
 of their own, and any change to the protocol goes in core's
 `docs/PROTOCOL.md` and `protocol.py` as well. This file stays as the
@@ -465,6 +472,20 @@ Numbered as they were put to Giles.
    is just an idea." Making it a milestone later that day did not
    change that; he has not said to begin.
 
+**Confirmed by Giles on 19 December 2026**, which settles what was
+Claude's reading or addition in 3 and 5 above:
+
+- Text chat stays as it is for now, while voice goes by radius.
+- A place file with no radius means no voice.
+- How the volume falls away within the radius is each page's
+  business. Giles, of point 1: several voices are streamed to each
+  denizen, and mixed by that visitor's browser, by the page's code.
+
+The same day he gave the order of building, as a strategy and not yet
+as leave to start: the server's side in core; the page's side in
+Amagasa Street first, to work the bugs out there; then in a second
+page; and then a decision on how to make it something sites share.
+
 **What "would want proximity settled first" meant.** The design
 note's entry for voice under "Someday, maybe" said that from 15
 December 2026. Giles had asked that day for voice to be listed there
@@ -540,10 +561,165 @@ says so.
     with a made-up microphone (from memory). Echo, iPhones and poor
     connections can only be tried by people.
 
+## A draft of the server's side, for Giles to answer
+
+Written by Claude on 19 December 2026, at Giles's asking, after he
+confirmed the points above and said where the building would go: the
+server's side in core, the page's side in Amagasa Street first.
+**None of this is decided.** Each point is a proposal with its reason
+and what else could be done; what Giles settles becomes numbered
+decisions in `DESIGN.md` and goes into core's `docs/PROTOCOL.md`. The
+points that only a page need settle (the gate, a button to talk,
+muting, volume, walls) are left out: they can be found out in the
+street.
+
+The trials under "What to try first" could change D2, D3 and D9, and
+nothing else here. As far as they were run on 19 December 2026 they
+changed none of them ("Where the trials stand").
+
+**Turning it on, and telling the page**
+
+- **D1. The place file says `"voice": {"radius": 12}`.** Metres. No
+  `voice`, or a radius of 0, is no voice (agreed). An object and not a
+  bare number, so that a later setting has somewhere to go.
+- **D2. The page is told in `welcome`**, with `"voice": {"radius": 12,
+  "voices": 4}`, and not told at all where voice is off. Only a
+  denizen gets `welcome`, so a watcher learns nothing of voice. The
+  protocol's version stays 1: both sides already ignore what they do
+  not know (read: `docs/PROTOCOL.md`), so an old page on a new server
+  has no voice and breaks nothing, and a new page on an old server
+  sees no `voice` and offers none.
+
+**How the sound travels**
+
+- **D3. A second WebSocket, at `/voice`, for sound only.** This is
+  the point Claude is least sure of. The other way is to send sound as
+  binary messages on the connection a visitor already has.
+  - For a second connection:
+    - *Compression.* The place's connection compresses every message,
+      which suits its JSON and cost two and a half times the CPU for
+      sound (measured, above). The library compresses every data
+      message on a connection that has compression, with no switch
+      for one message (read: `permessage_deflate.py` in `websockets`
+      16.1.1, "we always encode messages"). A connection for sound is
+      simply opened without it.
+    - *Stalls kept apart* (estimate). On one connection a lost packet
+      of moves holds up the sound behind it, and the other way round.
+      On two, each stalls alone.
+    - *A listener who falls behind* (D9) is easier to see and to act
+      on when the connection carries nothing that must arrive.
+    - *The seam.* If WebSockets have to give way to something else
+      for sound, it is this connection that changes, and `/ws` is as
+      it was (point 5 of "Not yet worked out").
+  - Against it: more to build and to read. The server has to know
+    which denizen a voice connection belongs to (D4), and to close it
+    when that denizen leaves. Two connections a visitor; whether
+    PythonAnywhere minds is not known.
+  - The other way is about fifteen lines shorter in the server if
+    compression is left on for sound, and needs its own piece of code
+    to leave it off (an extension of the library's, which is a public
+    interface; not tried).
+- **D4. A voice connection is opened with a ticket.** A denizen's
+  page sends `{"type": "voice"}` on its ordinary connection and is
+  sent `{"type": "voice", "ticket": "..."}`: random, good for one use
+  and for thirty seconds. It opens `/voice?ticket=...`. The server
+  refuses any other request for `/voice` before the WebSocket is
+  made, checks `Origin` as it does for `/ws`, and allows one voice
+  connection a denizen. Asked for again, a new ticket is given, which
+  is how a page gets its voice back after the connection drops. The
+  sign-in cookie cannot do this job: it says who the browser is, not
+  which of that person's tabs is the denizen.
+- **D5. The server does not open the sound.** A message from a page
+  is bytes. The server puts the speaker's id in front (four bytes)
+  and passes it on. What the bytes are is the business of core's
+  client code, written down in `docs/PROTOCOL.md` as what that code
+  sends, so that another client can speak it: one byte for the format
+  (1: Opus, 48 kHz, one channel, 20 ms a frame), two bytes that count
+  20 ms steps since the speaker's stream began, so that a listener
+  knows where a frame belongs after a pause, and then one frame.
+  Nothing is kept and nothing is logged but counts (decision 12 for
+  chat; point 14).
+- **D6. A limit on what one page may send**: 6,000 bytes a second
+  (twice what 24 kbit/s of speech comes to), 12,000 at once, and no
+  message over 1,200 bytes. More is dropped without a word, as moves
+  are. The server cannot make a page gate its microphone; this is
+  what bounds a page that does not.
+
+**Who hears whom**
+
+- **D7. Earshot is the radius, measured as a move is**: along the
+  ground, or in all three directions where the place file says
+  `height_counts` (point 11), between the positions the server
+  already holds. A listener comes into a speaker's earshot at the
+  radius and goes out of it at 1.15 times the radius, so that someone
+  standing on the line does not flicker (point 2). The page is
+  expected to bring the volume to nothing at the radius, so the edge
+  is not heard. Worked out afresh at most four times a second, and at
+  once when someone starts to speak.
+- **D8. At most four voices to a listener**: the four nearest of
+  those speaking in earshot. A constant in the server and told to the
+  page (D2), not a setting, until a site wants another number. It is
+  there for a phone in a crowd: each voice is 25 kbit/s to receive
+  and a decoder to run (point 3).
+- **D9. A listener who falls behind is skipped, and the page throws
+  away what comes late.** Two things, because the first may not be
+  enough. The page drops sound that arrives too late to play (the
+  third trial page does this already). The server leaves a listener
+  out while more than a few thousand bytes are waiting to go to them.
+  **Not known:** how much of a slow listener's queue the server can
+  see at all, with nginx and the kernel's own buffers between it and
+  the visitor. To be measured before the number is chosen.
+- **D10. No message says who is speaking.** A page marks whoever it
+  is being sent sound from. Someone out of earshot, and a watcher,
+  are shown nothing (point 12): the server then needs no timer to
+  notice that a speaker has stopped. The other way, a `talking`
+  message to everyone, can be added later without changing this.
+
+**Who may**
+
+- **D11. Denizens only.** A watcher has no `welcome` and so no
+  ticket.
+- **D12. No bot, for now.** A bot is refused a ticket, so it neither
+  hears nor speaks. The agreement was "no voice unless the site's
+  owner allows it"; this builds the "no" and leaves the allowing
+  (point 13) until a bot wants it. No bot uses sound today.
+- **D13. Listening needs no microphone, and no message.** A page that
+  has a voice connection is sent what is in earshot. A page that
+  sends on it is speaking. When to open it, and when to ask for the
+  microphone, are the page's (point 8).
+- **D14. Muting one person is the page's own business** in this
+  version: it is sent the voice and does not play it (point 9).
+  Nothing new for a site's owner either (point 15).
+
+**How it would be tested**
+
+- **D15.** The server's side in Python alone, with made-up bytes for
+  sound: tickets, earshot and its edge, the four nearest, the limits,
+  a watcher and a bot refused. The server never opens the sound, so
+  nothing about it needs a codec. In a browser: two headless
+  Chromiums with a made-up microphone, one hearing the other, which
+  the third trial page showed can be done (19 December 2026).
+
 ## What to try first
 
 Before any design, since each of these could change it. The first
 could overturn the choice of WebSockets.
+
+**The pages for the first three exist** (19 December 2026), written by
+Claude at Giles's word: a throwaway repository,
+`gpjt/wwwad-voice-trials`, which is no part of any site, with a
+small server that serves the pages and passes sound between browsers
+unopened. Its `README.md` says how each is run. They have been run in
+headless Chromium only, which shows that they work and nothing about
+the questions. One thing seen on the way, in headless Chromium and not
+looked into: the browser's Opus encoder handed over its 20 ms frames
+two at a time, about every 40 ms, at 20 kbit/s for a tune. (Two
+real browsers handed them over one at a time: "What the trials
+found".)
+
+Giles ran them on 19 December 2026, on a desktop, a laptop and an
+Android phone, from the deployed machine. "Where the trials stand",
+below, says which of these four are answered.
 
 1. **Echo.** A throwaway page that plays a known sound through Web
    Audio while the microphone is open, and shows how much of that
@@ -556,6 +732,465 @@ could overturn the choice of WebSockets.
    throttled or mobile connection, to hear how bad the stalls are.
 4. **The measurements again on the deployed machine**, to replace the
    guess that its core is 2 to 4 times slower.
+
+## What the trials found
+
+Kept as each result comes in. Every figure is from the trial pages'
+own reports, pasted by Giles; decibels are below full scale at the
+microphone as the page is handed it, so a lower figure is quieter.
+
+### Echo, desktop Chrome on Linux, loudspeakers (19 December 2026)
+
+Chrome 158, on Giles's desktop, the page served from a throwaway name
+behind nginx. One run, with the first version of the page.
+
+**The microphone was a Shure MV6 Gen 2** (Giles), a dynamic cardioid
+USB microphone that processes the sound itself before the computer
+has it: an automatic level, a noise remover, a pop filter, a
+high-pass filter and an equaliser (looked up: Shure's announcement
+and retailers' listings, 19 December 2026). Which of those were on is
+not known. It matters in three ways, none measured:
+
+- It is not what most visitors have. A laptop's or a phone's own
+  microphone sits beside its loudspeaker and has none of this.
+- An echo canceller works by learning how the loudspeaker's sound
+  reaches the microphone, and expects that not to change. A level
+  that the microphone moves by itself, and a noise remover, both
+  change it. So this microphone may make cancelling harder than a
+  plain one, and the 28 dB was got in spite of that if they were on.
+- The same automatic level could account for some of what was put
+  down to the browser's automatic gain below.
+
+The played sound, as the microphone handed it back, once settled
+(after the first 1.5 s) and, in brackets, in the first 1.5 s:
+
+| Microphone asked for | Web Audio, straight out | An `<audio>` element | A loop of WebRTC |
+|---|---|---|---|
+| Everything off | -24.4 (-20.8) | -24.5 (-24.9) | -25.4 (-23.7) |
+| Echo cancelling only | -52.6 (-37.7) | -62.1 (-66.9) | -66.2 (-65.9) |
+| Echo cancelling, noise suppression and automatic gain | -34.1 (-32.8) | -47.8 (-56.8) | -60.0 (-53.1) |
+
+The room with nothing playing measured -52 to -62, and -76 once with
+noise suppression on.
+
+- **Chrome's echo canceller does cover sound that a page plays through
+  Web Audio** (measured). With echo cancelling alone, the sound came
+  back 28 dB quieter once settled, which is at the level of the quiet
+  room. That is the worry under "How the sound travels" answered for
+  this browser on this machine: it needs no WebRTC to have its echo
+  cancelled.
+- **It takes a second or more to settle** (measured): 17 dB in the
+  first 1.5 s, 28 dB after. The start of the first voice a visitor
+  hears after turning the microphone on may come back as echo.
+- **With all three on, far more was left**: 10 dB less than with
+  everything off, where echo cancelling alone gave 28. Not explained.
+  Automatic gain is the likely cause (it would turn up what the
+  canceller leaves), and that is a guess. One run.
+- **What this run cannot say:** whether the other two ways of playing
+  are cancelled better. They were measured second and third with the
+  microphone left open, so the canceller had already settled on the
+  first. The page was changed the same day to open the microphone
+  afresh for each measurement, and to try noise suppression and
+  automatic gain each alone with echo cancelling.
+- **Not measured by this trial at all:** how the visitor's own voice
+  sounds while someone else is speaking. A canceller that removes the
+  echo may thin or cut the near voice with it.
+
+### Echo, a laptop's own microphone and loudspeakers (19 December 2026)
+
+Chrome 147 on Arch Linux, on Giles's ThinkPad X1 Carbon Gen 12, with
+its built-in microphone and loudspeakers: the ordinary case that the
+desktop run was not. One run, with the second version of the page,
+which opens the microphone afresh for each of the fifteen
+measurements, so each starts with a canceller that has heard nothing.
+
+Once settled (after the first 1.5 s of the sound):
+
+| Microphone asked for | The room, nothing playing | Web Audio, straight out | An `<audio>` element | A loop of WebRTC |
+|---|---|---|---|---|
+| Everything off | -48 | -36.3 | -36.3 | -36.4 |
+| Echo cancelling only | -49 | -51.9 | -53.3 | -53.7 |
+| Echo cancelling and noise suppression | -66 | -71.0 | -66.9 | -71.3 |
+| Echo cancelling and automatic gain | -34 to -40 | -44.6 | -45.3 | -39.1 |
+| All three | -51 | -56.6 | -55.8 | -57.6 |
+
+In the first 1.5 s: with everything off, -32 to -38; with echo
+cancelling only, -51 to -54; with noise suppression added, -55 to
+-57; with all three, -58.5 by Web Audio, -38.3 by the element and
+-43.1 by the loop.
+
+- **With echo cancelling on, the played sound came back no louder
+  than the room with nothing playing, by every way of playing it**
+  (measured): in every row but the first, the level while playing is
+  at or below the level of the quiet before it. The loudspeakers put
+  the sound 12 dB above the room's noise at the microphone with
+  everything off, so 12 dB is all there was to remove before reaching
+  that noise; with noise suppression lowering it, the sound was 30 to
+  35 dB down.
+- **No way of playing is cancelled better than another** (measured:
+  the three columns agree to within a few dB in every row but one).
+  What looked like a difference in the desktop run was the order they
+  were measured in. A page that plays voices through Web Audio needs
+  no detour through WebRTC to have them cancelled, in Chrome on
+  Linux.
+- **The start sometimes gets through.** With all three on, the first
+  1.5 s by the element came back at -38.3, which is as loud as with
+  no cancelling at all, and by the loop at -43.1; by Web Audio, in
+  the same setting, it did not. The desktop run had the same by Web
+  Audio with echo cancelling alone. So it is not a property of the
+  way of playing: a canceller that has heard nothing yet sometimes
+  takes a second to catch on. It bears on how a page should use the
+  microphone: opened once and kept open while voice is on, with the
+  gate deciding what is sent, and not opened afresh for each thing
+  said.
+- **Automatic gain does not leave more echo; it turns everything
+  up.** The room's own noise rose by 10 to 15 dB with it on, and the
+  sound while playing was still below that. Claude's guess after the
+  desktop run, that it turns up what the canceller leaves, is not
+  borne out here. The page's own summary misleads on this row: it
+  compares each row with "everything off", which is fair only while
+  the gain is the same.
+- **The desktop's poor figure with all three on (-34.1 by Web Audio)
+  did not happen here** (-56.6). Whether that was the Shure
+  microphone's own processing, the order of measuring, or chance is
+  not known; the desktop has not been run with the second version.
+
+### Echo, the desktop again, with the second version (19 December 2026)
+
+The same machine, browser and Shure microphone as the first run; the
+microphone opened afresh for each measurement.
+
+Once settled, and in brackets the first 1.5 s:
+
+| Microphone asked for | Web Audio, straight out | An `<audio>` element | A loop of WebRTC |
+|---|---|---|---|
+| Everything off | -23.2 (-21.3) | -24.9 (-25.4) | -25.3 (-24.8) |
+| Echo cancelling only | -64.1 (-43.1) | -64.5 (-64.8) | -63.8 (-64.2) |
+| Echo cancelling and noise suppression | -81.7 (-46.5) | **-34.9** (-50.6) | -80.6 (-53.4) |
+| Echo cancelling and automatic gain | -50.1 (-29.0) | -49.4 (-48.0) | -49.9 (-48.9) |
+| All three | -65.9 (-28.7) | -66.7 (-40.0) | -60.9 (-25.1) |
+
+The room with nothing playing: -44 to -68 with everything off, -73
+with echo cancelling, down to -86 with noise suppression.
+
+- **Settled, the sound came back about 40 dB quieter by every way of
+  playing**, in fourteen of the fifteen measurements. The poor figure
+  of the first run with all three on (-34.1 by Web Audio) did not
+  come again (-65.9).
+- **One measurement did not settle**: the element with noise
+  suppression, -34.9 after the first 1.5 s, having been -50.6 in
+  them. The quiet before it was -50 where its neighbours had -79 and
+  -86, so something else in the room was probably making a noise
+  through that measurement. The page could not tell echo from any
+  other sound. That, and the -34.1 of the first run, are two
+  measurements in thirty on this machine that stayed loud, and
+  neither is explained.
+- **The start got through by Web Audio every time**: its first 1.5 s
+  were 18 to 37 dB louder than what followed in all four rows with
+  echo cancelling, and as loud as with no cancelling in two of them.
+  By the other two ways it got through in the last row and hardly in
+  the others. Web Audio is also the first measured in each row, and
+  on the laptop it was the one that did not let the start through,
+  so this does not yet say that Web Audio is slower to be cancelled.
+- **What matters for the design is not settled by either version of
+  the page**: both open the microphone afresh for every measurement,
+  and a site would open it once. If only the very first sound after
+  the microphone opens gets through, it hardly matters. If the start
+  of every new voice after a silence gets through, every listener
+  would hear the first second of what they said come back. The page
+  was given a second trial for this the same day: one microphone
+  left open, bursts of sound with quiet of 1 to 15 s between them,
+  and a measure of whether what the microphone heard rose and fell
+  with the sound, to tell echo from other noise. Not yet run by a
+  person.
+
+### Echo in bursts, the microphone left open: desktop and laptop, twice each (19 December 2026)
+
+The second trial on the echo page: one microphone opened and left
+open, the sound in bursts of 3 s with 2, 1, 2, 4, 8 and 15 s of quiet
+before them. The same two machines; Giles out of the room with the
+door shut for each run. Three settings a run: all three on, played
+through the loop of WebRTC and then through Web Audio; echo cancelling
+alone, through Web Audio.
+
+**The desktop** (the Shure microphone). The first burst, and then the
+quietest and loudest of the five after it, as the first 0.5 s / the
+next 1 s / the rest:
+
+| | Run | First burst | The five after it |
+|---|---|---|---|
+| All three, the loop | 1 | -49.0 / -43.2 / -68.0 | first 0.5 s from -69.0 to -59.2 |
+| | 2 | -48.9 / -42.4 / -69.8 | from -74.8 to -70.7 |
+| All three, Web Audio | 1 | -49.1 / -42.8 / -68.0 | from -70.4 to -63.8 |
+| | 2 | -49.1 / -39.8 / -68.0 | from -73.0 to -69.6 |
+| Echo cancelling alone, Web Audio | 1 | -62.3 / -51.7 / -65.5 | from -70.4 to -65.5 |
+| | 2 | -62.6 / -53.2 / -66.2 | from -70.7 to -67.4 |
+
+The room between bursts read -58 to -73.
+
+**The laptop.** No burst stood out, the first included. With all
+three on the room read about -50 between bursts and the microphone
+-50 to -68 during them; with echo cancelling alone, -49 between and
+-50 to -58 during.
+
+- **Only the first sound after the microphone opens gets through**
+  (measured, on the desktop, six times in six): for about a second
+  and a half, and then not again, however long the quiet before a
+  burst, up to the 15 s tried. This is the answer the trial was made
+  for. A page that opens the microphone once and keeps it open does
+  not send the start of each new voice back.
+- **And what gets through is itself 20 to 30 dB down**: -40 to -43
+  with all three on, -52 with echo cancelling alone, where the sound
+  uncancelled was -23 to -25 on this machine.
+- **It is not Web Audio that is slow** (measured): the loop of
+  WebRTC, measured first this time, let the first burst through
+  exactly as Web Audio did. The earlier doubt is gone.
+- **On the laptop nothing got through at all** that could be told
+  from the room.
+- **While the sound plays, the microphone goes quieter than the quiet
+  room** (measured, both machines: every level during a burst after
+  the first is at or below the level between bursts). The canceller
+  is not only taking the sound out; it is turning the microphone
+  down while there is something to cancel. "Follows" read 0.00 for
+  the third burst in most runs, which is the same thing seen another
+  way: that stretch of the sound has a long pause in it, and the
+  microphone came back up in the pause. **What this does to someone
+  speaking while another voice is playing is not measured**, and is
+  the thing most worth listening for now.
+- **"Follows" never read above 0.45**, and that only for the first
+  burst on the desktop. It was made to tell echo from other noise;
+  in these runs there was little echo to find. What it reads for a
+  plain echo in a real room was not tried, and the page now ends
+  with a burst that has nothing cancelled, which will show it.
+- **Found in the page on the way:** a second run's report was added
+  to the first's (Giles saw it); and the made-up voice went over full
+  scale at its peaks and was clipped. Both mended the same day. The
+  sound is 3 dB quieter from then on, so levels before and after are
+  not quite comparable.
+
+### A phone: a Samsung Galaxy Z Fold 6, in Brave (19 December 2026)
+
+Giles's phone, open, lying on a table, its own loudspeakers, no
+headset. Brave gives its version as Chrome 159. The microphone had
+first to be allowed to Brave in Android's settings: until then every
+page was refused without a question.
+
+**By ear, the phone page.** Opening the microphone made a gap in the
+page's sound of about a quarter of a second, "then it came back as
+before" (Giles). Closing it, another short gap and no other
+difference. The sound was not turned down, thinned or moved to the
+earpiece. The page's output latency went from 0 to 23 ms as the
+microphone opened, so the phone did change how it plays sound, with
+nothing to hear for it. A second after opening, with the babble
+playing and nobody speaking, the page was handed complete silence
+from the microphone; when Giles said "testing 123" over the babble,
+the level went to the top.
+
+**Measured, the bursts trial**, one run. With nothing cancelled, the
+quiet room read -60 and the sound -36 to -42, and "follows" read 0.77
+and 0.66: the first time that measure has been seen on a plain echo
+in a real room, and it reads as it was meant to.
+
+With echo cancelling on, in all three settings alike:
+
+- **While the sound played, the microphone gave complete silence**
+  (-117, which is the page's figure for nothing at all), from half a
+  second into each burst to its end. Not a quieter echo: nothing.
+- **The first half second of a burst** read between -40 and silence.
+  That is no louder than the room read between bursts, so it is the
+  room before the microphone shuts and not the sound coming back
+  ("follows" 0.30 at most).
+- **Between bursts** the room read -38 with all three on and -45 with
+  echo cancelling alone, against -60 with nothing on: the phone turns
+  a quiet room up by 15 to 22 dB.
+- **For about the first nine seconds after the microphone opened**,
+  the page was handed silence throughout, between bursts as well as
+  in them. Whether a voice gets through in those seconds is not
+  known.
+- Asking for echo cancelling alone gave the same as asking for all
+  three, so the phone is probably doing all of this itself whatever
+  the page asks for (a guess).
+
+What follows:
+
+- **Echo is not a problem on this phone.** Nothing that a page plays
+  comes back from it.
+- **It gets there by shutting the microphone while its loudspeaker is
+  sounding**, and opening it for a voice. Giles's voice did open it.
+  How well, the trial cannot say: whether the start of a word is
+  lost, and how he sounds to others while they are speaking. That is
+  the same question as the desktops left, and sharper.
+- **For the gate** ("Sending nothing while silent"): with the phone's
+  automatic gain, a quiet room reads -38. A threshold fixed at a
+  level would stay open on that. It has to follow the background, or
+  the page asks for no automatic gain.
+- **Brave did not get in the way**: the readings were plainly real.
+
+### The phone's microphone, heard while a voice played beside it (19 December 2026)
+
+The question the echo runs left. The phone (the Fold 6, in Brave, on
+the desk beside the desktop) sent its microphone through the trial
+server; the desktop sent it the babble to play, kept what came back
+without playing it, and played it afterwards. Giles counted aloud at
+the phone over the babble, and again in the quiet.
+
+What Giles heard, played back: "my own voice, no other sound over
+it. It was all pretty clear." Nothing dropped. "Sound quality was not
+bad, at least phone call quality or better." A slight click before he
+began to speak, which may have been the room.
+
+- **Speaking over another voice works on this phone** (heard, once,
+  by one person): the microphone that goes silent while the
+  loudspeaker sounds opens for a voice without losing the start of a
+  word, and none of the babble comes through with it.
+- **The whole path worked between two real devices for the first
+  time**: a phone's microphone, the browser's Opus encoder at
+  24 kbit/s, the server behind nginx, the decoder in another browser.
+  Until now only headless Chromium had done it.
+- **24 kbit/s is enough** for a voice, by this one hearing.
+- Not tried this way: the laptop and the desktop as the one whose
+  microphone is heard; two people speaking at once to each other,
+  which is a harder case than a voice over a babble.
+
+### The connection, a baseline: the phone on wifi to the desktop (19 December 2026)
+
+The desktop's figures from the run above, which is also the first
+measurement of sound over a real connection: the phone on the house's
+wifi, the desktop, and the server behind nginx on the deployed
+machine.
+
+- **From the phone, 2,143 packets** (about 43 s): each arrived a
+  median 3 ms later than the quickest, 6 ms at the 95th in a hundred,
+  8 ms at the 99th, 52 ms at worst, once. The longest wait between
+  two was 46 ms. **None would have been too late to play 60 ms
+  behind**, the shortest tried; played 120 ms behind, the sound never
+  ran dry and nothing was thrown away.
+- **From the desktop, as the server saw it**: a packet every 21 ms,
+  23 ms at the 99th, 27 ms the longest. No gap over 100 ms.
+- **Both real browsers hand over one 20 ms frame at a time.** Headless
+  Chromium had handed them over in pairs every 40 ms; that was the
+  test browser and not Opus.
+- **The desktop's babble came to 60 bytes a packet**, 1,078 packets
+  in 65,015 bytes: 24 kbit/s as the page counts it.
+- What Chrome says of a desktop's connection ("4g, 10 Mbit/s, 100 ms")
+  is a figure it gives everybody, and means nothing.
+
+This is the good case. The poor one, mobile data with a middling
+signal, is what the trial is for.
+
+### The connection on mobile data: two bars of 5G (19 December 2026)
+
+The same phone with its wifi off, "two bars of 5G" (Giles), and the
+desktop on its wire. Sound as Opus at 24 kbit/s, a packet every
+20 ms, over the WebSocket through nginx. "Late" is against the
+quickest packet of the run.
+
+| | Packets | Median | 95th | 99th | Worst | Longest wait | Too late at 60 / 120 / 200 ms behind |
+|---|---|---|---|---|---|---|---|
+| Timing only, to the phone, wifi (30 s) | 750 | 2 | 4 | 9 | 29 | 65 | 0 / 0 / 0 |
+| Timing only, to the phone, 5G (30 s) | 750 | 2 | 5 | 14 | 37 | 76 | 0 / 0 / 0 |
+| The tune, to the phone, 5G (64 s) | 3,201 | 3 | 7 | 11 | 123 | 142 | 4 / 1 / 0 |
+| The tune, from the phone, 5G (66 s) | 3,316 | 4 | 18 | 54 | 192 | 206 | 16 / 5 / 0 |
+| A voice, from the phone, wifi (43 s, above) | 2,143 | 3 | 6 | 8 | 52 | 46 | 0 / 0 / 0 |
+
+All in milliseconds. The timing packets come every 40 ms, so a wait
+of 65 is one of 25 more than usual.
+
+What Giles heard, playing 120 ms behind: to the phone, "clear, no
+gaps or stutters"; from the phone, "all clear apart from one brief
+glitch". The player ran dry once in that run and not at all in the
+other, so the page's count and his ear agree.
+
+- **A WebSocket carried a voice over this mobile connection well**
+  (measured and heard): one glitch in two minutes of sound, both
+  ways together.
+- **The stalls are short and rare**: one of 142 ms on the way to the
+  phone, one of 206 ms on the way from it, each followed by the
+  waiting packets in a bunch. Nothing over 500 ms. The one from the
+  phone was seen by the server as it arrived (a gap of 206.1 ms), so
+  it happened between the phone and the server.
+- **Sending from a phone on mobile data is rougher than receiving on
+  it** (measured, one run each): in most stretches of five seconds
+  the server saw gaps of 65 to 70 ms in the phone's packets, where
+  on wifi the same phone gave nothing like it. So it is the mobile
+  connection's way up, and not the phone's encoder.
+- **How far behind to play:** 60 ms is too little for a talker on
+  mobile data, whose ordinary lateness came to 58 ms. 120 ms covered
+  everything but the one stall each way. 200 ms would have covered
+  those too. A fixed figure is the wrong shape: the page should begin
+  near 120 ms, play further behind for a while after running dry, and
+  come back. (What the page's player does after running dry was not
+  looked at here, and is not a design.)
+- **Nothing here asks for a change to the draft**: sound on a
+  WebSocket stands (D3), and so does the page throwing away what is
+  too late (D9).
+- **This was not a poor connection.** Not tried: one bar, 4G or
+  worse, a phone on the move, a listener so slow that the server's
+  queue for them fills. The stalls that would break this are the
+  ones of half a second and more, and none was seen.
+- The phone's 3,316 packets came to 191,946 bytes, 58 bytes each:
+  23 kbit/s with the page's own eleven bytes of heading on each.
+
+### An iPhone, Safari: what it has, and nothing more yet (19 December 2026)
+
+A borrowed iPhone, for a minute. The phone page's first lines, and three
+seconds of its sound played with the microphone never opened:
+
+- Safari gives its version as 27.2.1, and **has `AudioEncoder`,
+  `AudioDecoder`, `AudioWorklet` and `navigator.audioSession`**
+  (the page's own report). That the encoder is there is not yet that
+  it takes Opus as the page asks for it: sending the tune from that
+  phone on the connection page would show it.
+- The page's sound began with the audio session at "auto". Whether it
+  was heard was not said.
+- **Not tried**: the microphone on, which is the whole of what the
+  phone page is for; the bursts of echo; sound sent from it and to it.
+
+Nothing an iPhone could show changes the server's side, which passes
+on bytes it never opens. It could change the page: another encoder if
+Safari's will not do, and the audio session set by the page if
+opening the microphone turns the sound down or sends it to the
+earpiece.
+
+### Where the trials stand (19 December 2026)
+
+Of the four things under "What to try first":
+
+1. **Echo: settled for Chrome on Linux (two machines) and for one
+   Android phone.** Sound that a page plays through Web Audio does
+   not come back. With the microphone kept open, the desktop lets
+   through part of the first second or so after it opens, and nothing
+   after; the laptop and the phone, nothing. WebSockets and Web Audio
+   stand, as far as echo goes.
+2. **An iPhone with the microphone on: not tried.** It has the
+   encoder and the decoder (above).
+3. **A poor connection: tried on a fair one.** Two bars of 5G carried
+   a voice over a WebSocket with one glitch in two minutes. Nothing
+   worse has been tried.
+4. **The measurements on the deployed machine: not done.**
+
+What they give the page's design, none of it decided:
+
+- The microphone is opened once when voice is turned on and kept
+  open; the gate decides what is sent, and its threshold follows the
+  background, since a phone's automatic gain brings a quiet room up
+  to -38.
+- Opening and closing the microphone each cost the page's own sound
+  a gap of a quarter of a second on the Android phone, and nothing
+  else.
+- Sound is played about 120 ms behind to begin with, and further
+  behind for a while after it runs dry.
+- 24 kbit/s is enough for a voice (one hearing).
+
+What they give the server's side: nothing to change. D2, D3 and D9
+of the draft were the ones a trial might have moved.
+
+Still to hear or try: a voice over another voice on the laptop and
+the desktop (every device turns its microphone down, or off, while
+sound is playing; on the phone, where it goes off altogether, a
+voice still came through clear and whole); two people speaking to
+each other at once; an iPhone; Safari on a Mac, Firefox, Windows; a
+connection that is really poor; PythonAnywhere.
 
 ## Appendix: the measuring scripts
 

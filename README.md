@@ -45,8 +45,9 @@ them a visitor signs in with Google and must be on that site's list.
 - `DESIGN.md` what is being built, what has been decided and why, what
   is open, the milestones, and what people have tried on real devices
 - `VOICE.md` voice chat, which is milestone 8: the idea, what it
-  would cost as measured in December 2026, and what has been agreed
-  so far. None of it is built
+  would cost as measured in December 2026, what has been agreed so
+  far, a draft of the server's side, and what trials on real devices
+  found. None of it is built
 - `CLAUDE.md` working rules for Claude Code
 
 To build or run one of these sites, start in its repository. To build

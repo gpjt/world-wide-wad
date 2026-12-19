@@ -56,6 +56,13 @@ Where things are, each beside this one under `~/Dev`:
 - `wwwad-site-template` and `wwwad-bot-template`
   (`gpjt/<name>`): what someone else starts a site or a bot from. Each
   keeps its instructions in `AGENTS.md`, for any coding agent.
+- `wwwad-voice-trials` (`gpjt/wwwad-voice-trials`): three throwaway
+  pages and a small server, written on 19 December 2026 to try voice
+  on real devices before any design (echo, a phone's microphone, a
+  poor connection). No part of core or of any site, and to be
+  dropped when the trials are done. Its pages sit under a made-up
+  word that the server prints when it starts: that word goes in no
+  repository.
 
 What is here:
 
@@ -66,9 +73,12 @@ What is here:
   `scenes/<name>/`, `test/`, `docs/`): read those as the matching files
   in the repositories above. It was `docs/DESIGN.md` until 14 December
   2026.
-- `VOICE.md`: voice chat, milestone 8, before any design. Giles's
+- `VOICE.md`: voice chat, milestone 8, before any decision. Giles's
   sketch, what was measured and looked up on 17 December 2026, what
-  was agreed, and what has not been worked out. Read it before
+  was agreed, what has not been worked out, a draft of the server's
+  side for Giles to answer (D1 to D15), and what the trial pages
+  found on his devices on 19 December ("Where the trials stand" is
+  the short of it). Read it before
   designing or building any of it. Its appendix lists the throwaway
   scripts the measurements were made with: listings in a note, not
   code that anything here runs.
@@ -178,9 +188,20 @@ Shelved by Giles on 18 December 2026, as likely a non-issue: a
 ceiling on how much the server may have on its way out at once
 ("Someday, maybe" in the design note).
 Milestone 8 is voice chat, made a milestone by
-Giles on 17 December 2026: not begun and not designed, and Giles has
-asked that no code be started until he says. Milestone 9 is a better
-chat box. The tests in every repository run in
+Giles on 17 December 2026, and taken up by him on 19 December: the
+server's side is to be built in core and the page's side in Amagasa
+Street first, then a second site, then made shareable. As of 19
+December nothing is built and nothing is decided. A draft of the
+server's side, D1 to D15 in `VOICE.md`, waits for Giles's answers,
+by number: **start no voice code in core or in a site until he has
+given them and said to begin.** Three trial pages
+(`wwwad-voice-trials`) were run by Giles that day on a desktop, a
+laptop and an Android phone, and found nothing against the draft:
+a page's own sound does not come back through the microphone, and a
+voice over a WebSocket on two bars of 5G had one glitch in two
+minutes. Untried: an iPhone beyond what its browser has, a really
+poor connection, any browser but Chrome and Brave. Milestone 9 is a
+better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 
