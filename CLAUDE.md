@@ -201,10 +201,14 @@ Amagasa Street, built and pushed the same day (`9366a1b`:
 cut"): two buttons, SEND MIC VOICE CHAT and LISTEN TO VOICE CHAT,
 ugly on purpose at Giles's word, with every question of design put
 off until it has been used. Do not tidy it up unasked. One headless
-browser hears another through it; no person has yet spoken or
-listened, and it was not yet deployed when this was written. Three
-points about it were put to Giles and left until then (listed
-there). Three trial pages
+browser hears another through it. Giles deployed it that evening,
+and he on his desktop and a second person on an iPhone heard each
+other through it: the first voices over the real thing, the first
+`/voice` behind nginx (nothing changed for it), the first iPhone.
+The delay was noticeable, in adjoining rooms where each also heard
+the other through the wall; not measured. Three points about the
+first cut were put to Giles and left until it has had more use
+(listed there). Three trial pages
 (`wwwad-voice-trials`) were run by Giles that day on a desktop, a
 laptop and an Android phone, and found nothing against the draft:
 a page's own sound does not come back through the microphone, and a

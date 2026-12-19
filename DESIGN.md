@@ -2067,8 +2067,9 @@ below on what each milestone was checked with are from when it was built.
    **The server's side is built in core** (19 December 2026, core
    `83a40e3`, and `1b399b4` for the client's asking), and a first
    cut of the page's side in Amagasa Street the same day
-   (`9366a1b`), not yet deployed: nobody has spoken or listened
-   through it. The server's side was decided that day
+   (`9366a1b`), which Giles deployed that evening: two people spoke
+   through it, a desktop and an iPhone, and heard each other ("Tried
+   by people"). The server's side was decided that day
    (decision 32), and Giles said to begin building it in
    core. He had asked on the 17th that no code
    be started while it was only an idea. On 19 December 2026 he took
@@ -2220,6 +2221,30 @@ was removed on 14 December 2026.)
   borrowed iPhone, for a minute: Safari has the browser's audio encoder and
   decoder; nothing else was tried on it. `VOICE.md`, "What the trials
   found", has every figure.
+- 19 December 2026, voice for real: the evening the first cut was
+  deployed in Amagasa Street, Giles on his desktop and a second
+  person on an iPhone (Safari) in the next room, neither with
+  headphones, spoke to each other through it. Sound went both ways, and Giles reports that "it worked really
+  well". The first time anyone spoke through it, the first time
+  `/voice` ran behind nginx (which needed nothing changed), and the
+  first iPhone to send or play a voice. The delay was noticeable:
+  Giles suspects only because, in adjoining rooms, each heard the
+  other both through the wall and through the page. Not measured.
+  Not recorded: whether the iPhone turned its sound down or moved
+  it when the microphone opened. Then Giles alone, with his phone
+  and his desktop in one room and no headphones: the voice grew
+  quieter with distance, which he reports "worked well", with an
+  echo, as expected in one room, and no howl. With headphones on
+  the desktop: the delay "isn't so bad", the edge of earshot is
+  smooth both ways, and no starts or ends of words were cut. Found:
+  a voice was too low against the street's rain for a listener
+  (the street now turns the rain down under a voice; the voice's
+  own loudness "felt about right" and is left alone), and with the rain on a phone's loudspeaker while its
+  microphone was open the sound went "underwatery", which Giles
+  accepts as a limit: keep a site's own sound off when using the
+  microphone without headphones. Not tried: two
+  speaking at once, more than two people, the two out of each
+  other's hearing, Firefox.
 
 ## Someday, maybe
 
@@ -2371,7 +2396,8 @@ make it worth doing.
   again: that each button works without the other; that volume is
   measured along the ground, so the catwalk is heard from under it;
   and that the page's code is one file that knows nothing of the
-  street. Not tried: any of it behind nginx, or by a person.
+  street. Deployed and tried by two people that evening, behind
+  nginx with nothing changed for it ("Tried by people").
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
