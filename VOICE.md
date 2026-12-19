@@ -1203,6 +1203,10 @@ of the draft were the ones a trial might have moved.
 machine they are served from, and drop `gpjt/wwwad-voice-trials`.
 They are kept until then (Giles, 19 December 2026), because the
 iPhone and the other things below still need them.
+Later that day, with voice deployed in Amagasa Street and being
+tuned: the trial site is still up, and Giles asked to be **reminded
+to remove it once the street's voice chat is sorted**. Whoever is
+working with him then: remind him.
 
 Still to hear or try: a voice over another voice on the laptop and
 the desktop (every device turns its microphone down, or off, while

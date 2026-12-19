@@ -2238,8 +2238,9 @@ was removed on 14 December 2026.)
   the desktop: the delay "isn't so bad", the edge of earshot is
   smooth both ways, and no starts or ends of words were cut. Found:
   a voice was too low against the street's rain for a listener
-  (the street now turns the rain down under a voice; the voice's
-  own loudness "felt about right" and is left alone), and with the rain on a phone's loudspeaker while its
+  (the street's rain was made four fifths as loud; turning it down
+  only under a voice was tried and was "very distracting", and the
+  voice's own loudness "felt about right" and is left alone), and with the rain on a phone's loudspeaker while its
   microphone was open the sound went "underwatery", which Giles
   accepts as a limit: keep a site's own sound off when using the
   microphone without headphones. Not tried: two
