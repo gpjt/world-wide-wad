@@ -1039,9 +1039,10 @@ and they find each other on the other side.
     reasons and what else could have been done; the letters are that
     draft's). This is milestone 8's protocol and server. What a page
     does with it (the gate, a button to talk, volume, muting, walls)
-    is left to be found out in Amagasa Street. **Not built.** Where
-    Giles changed the draft, or Claude put something back to him and
-    he answered, it says so.
+    is left to be found out in Amagasa Street. **The server's side
+    was built in core the same day** (core `83a40e3`; the end of
+    this decision has what was settled in the building). No page speaks it yet. Where Giles changed the draft,
+    or Claude put something back to him and he answered, it says so.
     - **The place file turns it on** (D1): `"voice": {"radius": 12,
       "voices": 4}`. The radius is in metres and is 0 when not given,
       which is no voice. `voices`, how many a listener is sent at
@@ -1122,6 +1123,44 @@ and they find each other on the other side.
     - **Muting one person is the page's own business** (D14).
     - **Tested** (D15) in Python with made-up bytes, and in two
       headless Chromiums with a made-up microphone.
+
+    **Settled in the building, by Claude, and for Giles to look
+    over**, since each is in the protocol or in what a page will see
+    (core's `docs/PROTOCOL.md`, "Voice", has them all):
+    - *A message of sound larger than the place allows closes the
+      voice connection*, where the draft had it dropped. The library
+      refuses it before the server sees it, as it does an oversized
+      message on the ordinary connection, and so it is never held in
+      memory. Sending too much in a second is dropped without a word,
+      as drafted.
+    - *Every message counts as at least 30 bytes* against what a page
+      may send. Without that, a limit on bytes lets a page send six
+      thousand messages of one byte a second, and each is work for
+      the server. A message of speech is about 60.
+    - *Someone is speaking while their page has sent sound in the
+      last half second.* "The nearest of those speaking" needed it
+      said.
+    - *The edge is one rule and does two things.* A voice already
+      heard counts as 1.15 times nearer than it is: so it is heard at
+      the radius and lost at 1.15 times it, as decided, and it is
+      also not pushed out of a listener's few voices by one only a
+      little nearer.
+    - *A bot is told nothing of voice in `welcome`*, and a place
+      without voice, or a bot, that asks all the same is refused with
+      a new error, `no_voice`. Asking is limited as chat is.
+    - *A second voice connection for one denizen takes the place of
+      the first*, which the server closes.
+    - Numbers are sent most significant byte first.
+    - **D9, measured, and it is not what was hoped** (one machine,
+      over the loopback, no web server in front): with a listener
+      who had stopped reading, about 9 MB went into the operating
+      system's buffers before anything at all waited in the server.
+      At the rate of voice that is many minutes. So leaving a slow
+      listener out at the server keeps its memory bounded (measured:
+      about 10,000 bytes held, where 36 MB were sent) and does
+      nothing for lateness. The page throwing away what is late is
+      the defence that counts, and the figure in the server, 4,000
+      bytes, stays a guess that matters little.
 
 ## Not in scope for now
 
@@ -2018,8 +2057,10 @@ below on what each milestone was checked with are from when it was built.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
-   **Not built.** The server's side was decided on 19 December 2026
-   (decision 32), and Giles said that day to begin building it in
+   **The server's side is built in core** (19 December 2026, core
+   `83a40e3`); no page speaks it, so nothing
+   can be heard yet. It was decided that day
+   (decision 32), and Giles said to begin building it in
    core. He had asked on the 17th that no code
    be started while it was only an idea. On 19 December 2026 he took
    it up: the server's side is to be built in core and the page's
@@ -2307,11 +2348,12 @@ make it worth doing.
   voice goes by radius; a place file with no radius means voice is
   off; and how the volume falls away within the radius is each
   page's business. Still open: everything under "Not yet worked out"
-  there. The server's side is decision 32 (19 December 2026), and
-  Giles said that day to begin building it in core. Not yet known,
-  and to be measured as it is built: how much of a slow listener's
-  queue the server can see behind nginx (D9). Not yet designed: the
-  page's side, which is to be found out in Amagasa Street.
+  there. The server's side is decision 32 (19 December 2026), built
+  in core that day. For Giles to look over: what was settled in the
+  building (the end of decision 32). Not yet designed: the page's
+  side, which is to be found out in Amagasa Street, and the few lines
+  core's client needs so that a page is told of voice and can ask
+  for it. Not tried: any of it behind nginx.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

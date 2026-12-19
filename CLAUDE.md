@@ -190,12 +190,13 @@ ceiling on how much the server may have on its way out at once
 Milestone 8 is voice chat, made a milestone by
 Giles on 17 December 2026, and taken up by him on 19 December: the
 server's side is to be built in core and the page's side in Amagasa
-Street first, then a second site, then made shareable. As of 19
-December nothing is built. The server's side is decided (decision
-32, Giles's answers to a draft of fifteen points in `VOICE.md`),
-and Giles said that day to begin building it in core. The page's
-side, in Amagasa Street, comes after it and is not designed: raise
-it with him before building. Three trial pages
+Street first, then a second site, then made shareable. The server's
+side is decided (decision 32, Giles's answers to a draft of fifteen
+points in `VOICE.md`) and was built in core on 19 December
+(`83a40e3`: `voice.py` there; its `docs/PROTOCOL.md`, "Voice", and
+`docs/VOICE.md`). No page speaks it, so nothing can be heard yet.
+The page's side, in Amagasa Street, comes next and is not designed:
+raise it with Giles before building. Three trial pages
 (`wwwad-voice-trials`) were run by Giles that day on a desktop, a
 laptop and an Android phone, and found nothing against the draft:
 a page's own sound does not come back through the microphone, and a
