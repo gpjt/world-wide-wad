@@ -1185,6 +1185,11 @@ What they give the page's design, none of it decided:
 What they give the server's side: nothing to change. D2, D3 and D9
 of the draft were the ones a trial might have moved.
 
+**To do when voice is live: take the trial pages down** from the
+machine they are served from, and drop `gpjt/wwwad-voice-trials`.
+They are kept until then (Giles, 19 December 2026), because the
+iPhone and the other things below still need them.
+
 Still to hear or try: a voice over another voice on the laptop and
 the desktop (every device turns its microphone down, or off, while
 sound is playing; on the phone, where it goes off altogether, a
