@@ -919,7 +919,8 @@ and they find each other on the other side.
       taller; and a place by each door for a visitor coming the other
       way (`palazzo-door` and so on, in its `place.json`). Deployed
       beside the others ("Tried by people").
-    - **Still to come: the way back.** None of the five sites has a
+    - **Still to come: the way back** (as written on 18 December,
+      before the entries that follow). None of the five sites has a
       portal to the Interstice, so the hub does half its work: a
       visitor who leaves it by a door returns only by the browser's
       Back button, and nobody arriving at another site can find it.
@@ -955,6 +956,42 @@ and they find each other on the other side.
       place by it renamed "Interstice gate". It asks the Interstice
       for `hainmoor-door`. The palace and the moor are now joined
       only through the hub.
+    - **The fourth: Nerathis** (18 and 19 December 2026), with two
+      more changes Giles asked for round it. The doorway in its
+      temple, which led to the palace, was given to the Interstice.
+      Its portal in the opening of the Light at the waterline, which
+      led to Amagasa Street, was given to the palace, and the place
+      by it took the name the palace's door asks for: the palace's
+      own door to Nerathis stands in its lake, so that way now meets
+      water at both ends. That left the street's gate to Nerathis,
+      at the back of its arcade, with nothing leading back, and it
+      was taken out. It asks the Interstice for `nerathis-door`.
+    - **How the four stand.** Each has three ways out, one of them to
+      the Interstice. Of the six ways among the four, four stand
+      (the street with the palace and with the moor; Nerathis with
+      the palace and with the moor) and two go through the hub (the
+      palace and the moor; the street and Nerathis). Only the street
+      gained a gate; the other three gave the Interstice a portal
+      they had.
+    - **Learned in the street** and worth knowing in any site laid
+      out from a seeded stream: taking something out, or putting it
+      back, in the middle of the build re-rolls what is built after
+      it unless it draws exactly what it drew before. The two arcade
+      machines put back where the gate to Nerathis had stood were
+      first given only their colours and still shifted the stream;
+      no walking route failed, and it was a comparison of every
+      vertex before and after that showed it (the street's design
+      note, "The gate to Nerathis").
+    - **The Interstice's side.** Each of its four doors asked for
+      the other site's first place, as built. Its session changed
+      them on 19 December 2026 to ask for the place by the portal
+      back (read in its repository at `fe7b403`): `interstice-gate`
+      in Amagasa Street and in Hainmoor, `interstice-door` in the
+      palace and in Nerathis. Both directions were then checked by
+      reading: each site's portal asks the Interstice for a place it
+      has, and each of its doors asks a site for a place that site
+      has. **Not done:** the round trip walked between real sites,
+      which needs all five deployed.
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site

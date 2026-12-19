@@ -139,20 +139,27 @@ other three sites moved their pictures the same way on 17 December
 right on a desktop and on a phone. All four of his sites now keep
 their pictures beside their pages.
 The Interstice (decision 31) is the hub, and the second trial of the
-site template: it has doors to the other five sites. The portals back are being
-added to Giles's four one at a time: Amagasa Street's is built and
-pushed (`2d2830a`, 18 December 2026, under the big screen; not yet
-deployed), and the other three have none yet. With it Giles had the
-street's gate to Tallowwick taken out again (`8dc1694`), a day after
-it was built: that way is now through the Interstice, and the street has
-four gates. Tallowwick's portal to the street stands, and puts its
-visitors at "The street". The Palazzo's is built and pushed too
-(`dbb056d`, not yet deployed): at Giles's word it took the place of the door to Hainmoor, in the
-tempietto, so the palace still has three doors. Hainmoor's is built and pushed
-(`499a7e6`, not yet deployed): its gate to the palace, in the great trilithon, was given to
-the Interstice the same way, so the palace and the moor are joined
-only through the hub. Nerathis is the last of the four. Tallowwick's is Codex's
-to add. Its notes on the template
+site template: it has doors to the other five sites. Each of Giles's
+four has a portal back to it, built on 18 and 19 December 2026 and
+pushed (`amagasa` `e1a1a5d`, `palazzo` `800b500`, `hainmoor` `499a7e6`,
+`nerathis` `17c1ca3`); none of it is deployed yet. Only the street's is
+a new gate, under the big screen. The others took the place of a
+portal to another site, at Giles's word, so each of the four still
+has three ways out:
+Amagasa Street to the palace, Hainmoor and the Interstice;
+the palace to the street, Nerathis and the Interstice;
+Hainmoor to the street, Nerathis and the Interstice;
+Nerathis to the palace, Hainmoor and the Interstice.
+What went: the palace and Hainmoor's portals to each other, the street
+and Nerathis's to each other, and the street's day-old gate to
+Tallowwick. Those pairs are joined through the hub. Tallowwick's
+portal to the street stands and puts its visitors at "The street";
+its portal to the Interstice is Codex's to add. The Interstice's
+four doors ask for the place by each portal back (`interstice-gate`
+in Amagasa and Hainmoor, `interstice-door` in the palace and
+Nerathis): its session made that change on 19 December (its
+`fe7b403`, read there). Nobody has yet walked the round trip between
+real sites. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
 core `73d34c3`, `wwwad-walk` `787e097`, to which the site template is
