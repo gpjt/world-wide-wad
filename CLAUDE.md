@@ -161,7 +161,11 @@ in Amagasa and Hainmoor, `interstice-door` in the palace and
 Nerathis): its session made that change on 19 December (its
 `fe7b403`, read there). Giles walked the round trips between the
 deployed sites on 19 December 2026: all right on a desktop, and
-spot-checked on a phone. Its notes on the template
+spot-checked on a phone. The site template's portal leads to the
+Interstice too, since 19 December (`504b740`; until then to Amagasa
+Street), and
+its README sends a builder to `gpjt/interstice` to ask for a doorway
+back. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
 core `73d34c3`, `wwwad-walk` `787e097`, to which the site template is

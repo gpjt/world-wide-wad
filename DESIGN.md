@@ -1002,6 +1002,22 @@ and they find each other on the other side.
       `tallowwick-door`). So all five sites are one step from the
       Interstice, and Tallowwick is reached from the other four only
       through it.
+    - **The site template's portal leads to the Interstice** (Giles,
+      19 December 2026; until then it led to Amagasa Street). A site
+      begun from the template was otherwise joined to the street and
+      not to the hub, and its README sent the builder to
+      `gpjt/amagasa` to ask for a gate back: the work for each pair of
+      sites that this decision is there to end. Now the README says to
+      open an issue on `gpjt/interstice`, giving the site's address,
+      the place to arrive at and, if possible, a picture for the
+      doorway. The template's portal asks the Interstice for
+      `concourse`, its first place, since a template has no doorway of
+      its own there; a builder puts the name of their own doorway's
+      place in its stead once they are given one. The picture in the
+      template's doorway, its worked example of a static file
+      (decision 30), is now of the Interstice. **Not settled:** how a
+      request for a doorway is handled on the Interstice's side, which
+      is that site's business and its session's.
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site
@@ -1419,7 +1435,9 @@ below on what each milestone was checked with are from when it was built.
    - A walking site on `wwwad-walk`, small but complete: a courtyard
      with a wall to bump into, steps to a second level, two Places and
      one portal, which leads to Amagasa Street. The way back is a
-     portal in the street, added by arrangement with Giles.
+     portal in the street, added by arrangement with Giles. (Since 19
+     December 2026 the portal leads to the Interstice, and the way
+     back is a doorway there: decision 31.)
    - Not realistic. Walls and floors in solid colours, with no
      textures, not even ones painted in code.
    - Its tests work from the first commit, with the shared tools.
