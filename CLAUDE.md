@@ -204,7 +204,15 @@ stereo, reverb, and controls designed point by point with Giles
 `49898cf`): pictures for buttons, a loudspeaker switch for the
 site's mix of its own sound and nearby voices, a menu of sliders
 behind an arrow, and a microphone switch that is never turned on
-from memory. Change how they behave only at his word. One headless
+from memory. Change how they behave only at his word. Tried by two
+people on 20 December, a desktop and an iPhone, and working, after
+one fault on the iPhone was cured (a far voice played at full: that
+site's notes have it; `amagasa` `42c1b50` is where it stands).
+**Next, as Giles set out that day**: he tests further and keeps a
+list of faults; those are fixed in the street; then voice is ported
+to Nerathis, the second site; then it is made something sites share.
+When the street's voice is sorted, remind him to take the trial site
+down (`VOICE.md`). One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each
 other through it: the first voices over the real thing, the first

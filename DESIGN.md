@@ -2414,7 +2414,16 @@ make it worth doing.
   the sound on. A site cannot tell the next that a microphone was
   on: that would travel in a link, which anyone can write. **Still
   open**: who is shown to be speaking, muting one person, the other
-  sites, and how the page's code is to be shared.
+  sites, and how the page's code is to be shared. Tried by two
+  people with those controls on 20 December, a desktop and an
+  iPhone: working, once a fault on the iPhone was cured (a voice did
+  not get quieter with distance there, the browser not doing what
+  the page asked of it; the page now sets volumes outright). The
+  street's rain came down to 48% of what it had been, so that nobody
+  has to shout over it. **The order of work from here** (Giles, 20
+  December): more testing by him, and the faults it finds fixed in
+  the street; then the second site, which is to be Nerathis; then
+  making it shareable.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
