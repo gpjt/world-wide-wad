@@ -2399,6 +2399,22 @@ make it worth doing.
   and that the page's code is one file that knows nothing of the
   street. Deployed and tried by two people that evening, behind
   nginx with nothing changed for it ("Tried by people").
+  **Since then, in the street** (its `docs/DESIGN.md` has each with
+  Giles's reasons): a voice comes from the side its speaker is on
+  (19 December); the place answers with reverb, made in the page,
+  stronger for far-off voices, one setting to a site (20 December);
+  and the design of what a visitor presses was settled with Giles
+  and built on 20 December ("The sound controls" there). In short:
+  the top buttons are pictures; the loudspeaker is a switch for the
+  site's own mix of its sound and nearby voices, so **listening is
+  on whenever a denizen's sound is**, remembered by the browser and
+  off on a first visit; an arrow beside it opens sliders, with the
+  voice code's numbers under "Advanced"; the microphone is a
+  switch, **never turned on from memory**, and turning it on turns
+  the sound on. A site cannot tell the next that a microphone was
+  on: that would travel in a link, which anyone can write. **Still
+  open**: who is shown to be speaking, muting one person, the other
+  sites, and how the page's code is to be shared.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

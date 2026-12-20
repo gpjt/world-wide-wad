@@ -198,11 +198,15 @@ points in `VOICE.md`) and was built in core on 19 December
 and ask for a connection). The page's side has a first cut in
 Amagasa Street, built and pushed the same day (`9366a1b`:
 `src/62-voice.js` there, and its `docs/DESIGN.md`, "Voice: a first
-cut"): two buttons, SEND MIC VOICE CHAT and LISTEN TO VOICE CHAT,
-ugly on purpose at Giles's word, with every question of design put
-off until it has been used. Do not tidy it up unasked. One headless
-browser hears another through it. Giles deployed it that evening,
-and he on his desktop and a second person on an iPhone heard each
+cut"), at first as two ugly buttons. Since 20 December it has
+stereo, reverb, and controls designed point by point with Giles
+(that site's `docs/DESIGN.md`, "The sound controls"; `amagasa`
+`49898cf`): pictures for buttons, a loudspeaker switch for the
+site's mix of its own sound and nearby voices, a menu of sliders
+behind an arrow, and a microphone switch that is never turned on
+from memory. Change how they behave only at his word. One headless
+browser hears another through it. Giles deployed the first cut on
+the evening of the 19th, and he on his desktop and a second person on an iPhone heard each
 other through it: the first voices over the real thing, the first
 `/voice` behind nginx (nothing changed for it), the first iPhone.
 The delay was noticeable, in adjoining rooms where each also heard
