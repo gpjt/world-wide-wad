@@ -56,13 +56,14 @@ Where things are, each beside this one under `~/Dev`:
 - `wwwad-site-template` and `wwwad-bot-template`
   (`gpjt/<name>`): what someone else starts a site or a bot from. Each
   keeps its instructions in `AGENTS.md`, for any coding agent.
-- `wwwad-voice-trials` (`gpjt/wwwad-voice-trials`): three throwaway
-  pages and a small server, written on 19 December 2026 to try voice
-  on real devices before any design (echo, a phone's microphone, a
-  poor connection). No part of core or of any site, and to be
-  dropped when the trials are done. Its pages sit under a made-up
-  word that the server prints when it starts: that word goes in no
-  repository.
+- `wwwad-voice-trials` (`gpjt/wwwad-voice-trials`, on GitHub only):
+  three throwaway pages and a small server, written on 19 December
+  2026 to try voice on real devices before any design (echo, a
+  phone's microphone, a poor connection). No part of core or of any
+  site. **Orphaned since 21 December 2026**: the trials are done, it
+  is served from nowhere, and there is no copy under `~/Dev`. Giles
+  kept the repository as a record. Nothing depends on it and nobody
+  keeps it; `VOICE.md` has what it found.
 
 What is here:
 
@@ -224,8 +225,7 @@ speed check's alone. Giles deployed and tried Nerathis's voice that
 day and called the second site done; the third step, sharing the
 code, is next. Queued by him for later: a background sound for
 Nerathis, and its reverb looked at again after.
-When the street's voice is sorted, remind him to take the trial site
-down (`VOICE.md`). One headless
+One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each
 other through it: the first voices over the real thing, the first

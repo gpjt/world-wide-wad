@@ -1210,6 +1210,12 @@ Later that day, with voice deployed in Amagasa Street and being
 tuned: the trial site is still up, and Giles asked to be **reminded
 to remove it once the street's voice chat is sorted**. Whoever is
 working with him then: remind him.
+**Done on 21 December 2026**, with voice working in the street and
+in Nerathis: Giles stopped the trial server and took away what
+served it on the deployed machine and in front of it. The
+repository `gpjt/wwwad-voice-trials` was kept on GitHub as a record
+of the trial, and is orphaned: served from nowhere, with no local
+copy, depended on by nothing.
 
 Still to hear or try: a voice over another voice on the laptop and
 the desktop (every device turns its microphone down, or off, while
