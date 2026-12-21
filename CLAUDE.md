@@ -211,6 +211,12 @@ site's notes have it; `amagasa` `42c1b50` is where it stands).
 **Next, as Giles set out that day**: he tests further and keeps a
 list of faults; those are fixed in the street; then voice is ported
 to Nerathis, the second site; then it is made something sites share.
+On 21 December he called the street's voice good enough and the port
+to Nerathis was built (its `docs/DESIGN.md`, "Voice, brought from
+Amagasa Street"): `src/62-voice.js` and `src/64-sound.js` there are
+the street's with options added for a place that is swum, and the
+street's were not touched. Until they are shared, a fix to either
+file belongs in both sites.
 When the street's voice is sorted, remind him to take the trial site
 down (`VOICE.md`). One headless
 browser hears another through it. Giles deployed the first cut on

@@ -2423,7 +2423,18 @@ make it worth doing.
   has to shout over it. **The order of work from here** (Giles, 20
   December): more testing by him, and the faults it finds fixed in
   the street; then the second site, which is to be Nerathis; then
-  making it shareable.
+  making it shareable. On 21 December he called the street's voice
+  good enough, and **the port to Nerathis was built** that day
+  (that site's `docs/DESIGN.md`, "Voice, brought from Amagasa
+  Street"): the street's two files with what a swum place needed,
+  each an option the street's calls do without. Distance counts
+  height there, as the server's earshot already did (`height_counts`);
+  a voice's side comes from the view's right-hand side in three
+  dimensions; and, the place being silent, its loudspeaker is voices
+  alone and is shown only to a denizen. The street was not touched.
+  The two sites now hold a copy each of those files, which is the
+  third step's to mend. In headless Chromium only: nobody has heard
+  it.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
