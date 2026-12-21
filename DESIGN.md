@@ -2463,7 +2463,13 @@ make it worth doing.
   addendum; `height_counts` is now `max_speed_counts_height` and is
   the speed check's alone). The street's fade counts height too, so
   the two sites' voice code no longer differs in that, and the
-  option the port had added for it is gone.
+  option the port had added for it is gone. Giles deployed Nerathis
+  that day and tried it: "That works well, and I think the reverb is
+  solid as a first cut." He called the second site done. Queued by
+  him for later: a background sound for Nerathis, which has none,
+  and its reverb looked at again once that is there. He deployed
+  the street with height counted too, and tried the catwalk: "the
+  street works well now."
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

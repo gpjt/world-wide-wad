@@ -220,7 +220,10 @@ file belongs in both sites. The same day, at Giles's word, earshot
 became a straight line with height counted in every place (decision
 32's addendum), the page's fade in both sites with it, and core's
 `height_counts` was renamed `max_speed_counts_height`, being the
-speed check's alone.
+speed check's alone. Giles deployed and tried Nerathis's voice that
+day and called the second site done; the third step, sharing the
+code, is next. Queued by him for later: a background sound for
+Nerathis, and its reverb looked at again after.
 When the street's voice is sorted, remind him to take the trial site
 down (`VOICE.md`). One headless
 browser hears another through it. Giles deployed the first cut on
