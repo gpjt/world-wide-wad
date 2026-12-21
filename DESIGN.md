@@ -1109,7 +1109,20 @@ and they find each other on the other side.
       let's go with that.")
     - **Earshot is the radius, measured as a move is** (D7), entered
       at the radius and left at 1.15 times it, worked out at most
-      four times a second.
+      four times a second. **Changed on 21 December 2026: earshot is
+      a straight line, height included, in every place.** Porting
+      the page's side to Nerathis showed what "as a move is" meant
+      on foot: someone on the street's catwalk was heard from under
+      it as if from beside. Giles asked whether the height setting
+      should simply always be on. For the speed check it should not:
+      on foot the ground decides how fast one rises, and a long
+      steep stair taken at a run would be refused. For voice Claude
+      found no place that would want the ground's measure. Giles: "I
+      agree... The fade from the catwalk is realistic and I think
+      would work well. Let's do it." So the setting is the speed
+      check's alone, under a name that says so, and a page that
+      fades a voice with distance measures the same straight line.
+      Nothing on the wire changes.
     - **A listener is sent the nearest of those speaking in earshot**
       (D8), up to the place's `voices`.
     - **A listener who falls behind is skipped, and the page throws
@@ -1240,6 +1253,16 @@ nothing changes for them. Nothing on the wire changes and the version is
 still 1. Counting height everywhere was the alternative, turned down
 because it risks refusing honest drops on the walking sites. In the same
 change core's wording stopped saying that a position is "of the feet".
+
+**On 21 December 2026 the setting was renamed
+`"max_speed_counts_height"`** (Giles: "so that it's crystal clear what
+it refers to"; the name is Claude's, to sit beside `max_speed`, the
+setting it qualifies). From 19 December it had done a second job,
+deciding how earshot is measured for voice (decision 32, D7), and that
+job was taken from it the same day: see decision 32's addendum. A place
+file that still says `height_counts` is refused when the server starts,
+with the new name in the message, so that no place loses its check
+unnoticed. Only Nerathis used it.
 
 One WebSocket per visitor per site, at `/ws`, JSON text frames. The
 authoritative description is the top of `server/wwwad_server/protocol.py`.
@@ -2395,7 +2418,8 @@ make it worth doing.
   for. Put to Giles on 19 December and left by him until it has been
   used ("Let's wait until we've tried it in anger"), to be asked
   again: that each button works without the other; that volume is
-  measured along the ground, so the catwalk is heard from under it;
+  measured along the ground, so the catwalk is heard from under it
+  (answered on 21 December: height counts, decision 32's addendum);
   and that the page's code is one file that knows nothing of the
   street. Deployed and tried by two people that evening, behind
   nginx with nothing changed for it ("Tried by people").
@@ -2434,7 +2458,12 @@ make it worth doing.
   alone and is shown only to a denizen. The street was not touched.
   The two sites now hold a copy each of those files, which is the
   third step's to mend. In headless Chromium only: nobody has heard
-  it.
+  it. The port raised the question of height, and the same day
+  **earshot became a straight line everywhere** (decision 32's
+  addendum; `height_counts` is now `max_speed_counts_height` and is
+  the speed check's alone). The street's fade counts height too, so
+  the two sites' voice code no longer differs in that, and the
+  option the port had added for it is gone.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

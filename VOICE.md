@@ -664,7 +664,10 @@ changed none of them ("Where the trials stand").
 - **D7. Earshot is the radius, measured as a move is**: along the
   ground, or in all three directions where the place file says
   `height_counts` (point 11), between the positions the server
-  already holds. A listener comes into a speaker's earshot at the
+  already holds. (Changed on 21 December 2026: a straight line,
+  height included, in every place, and the setting, renamed
+  `max_speed_counts_height`, has no part in it. `DESIGN.md`,
+  decision 32, has why.) A listener comes into a speaker's earshot at the
   radius and goes out of it at 1.15 times the radius, so that someone
   standing on the line does not flicker (point 2). The page is
   expected to bring the volume to nothing at the radius, so the edge

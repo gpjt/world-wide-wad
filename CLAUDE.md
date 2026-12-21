@@ -216,7 +216,11 @@ to Nerathis was built (its `docs/DESIGN.md`, "Voice, brought from
 Amagasa Street"): `src/62-voice.js` and `src/64-sound.js` there are
 the street's with options added for a place that is swum, and the
 street's were not touched. Until they are shared, a fix to either
-file belongs in both sites.
+file belongs in both sites. The same day, at Giles's word, earshot
+became a straight line with height counted in every place (decision
+32's addendum), the page's fade in both sites with it, and core's
+`height_counts` was renamed `max_speed_counts_height`, being the
+speed check's alone.
 When the street's voice is sorted, remind him to take the trial site
 down (`VOICE.md`). One headless
 browser hears another through it. Giles deployed the first cut on
