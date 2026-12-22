@@ -2114,6 +2114,12 @@ below on what each milestone was checked with are from when it was built.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
+   **Called done by Giles on 22 December 2026**, the day the last
+   of the six sites, Tallowwick, got voice: "I think we can call it
+   done." He means to try it with three people in the days after,
+   and whatever comes of that is a new milestone, not this one. What
+   had not been tried when it was called done is under "Open
+   questions for Giles", "Voice (milestone 8)".
    **The server's side is built in core** (19 December 2026, core
    `83a40e3`, and `1b399b4` for the client's asking), and a first
    cut of the page's side in Amagasa Street the same day
@@ -2384,6 +2390,22 @@ make it worth doing.
   doing when people who use the sites ask for it." The clause about
   proximity was Claude's own and was never discussed; `VOICE.md` says
   what it meant.
+- **Voices muffled by walls and floors.** From Codex's notes on
+  giving Tallowwick voice, 22 December 2026. The town's four lutes
+  are clearer through the pub's open door than through its wall; a
+  voice is the same either way, since earshot is a straight line
+  that knows nothing of walls (decision 32's addendum). Its sketch:
+  an optional hook in the listening page, through which a site
+  says, from the two positions and its own geometry, how much
+  quieter and how much duller a voice should be; with no hook,
+  distance and direction as now. It would be an effect in the
+  listener's page and nothing else. The server would still send
+  every voice within the radius, so a wall would keep nothing
+  private, and no site should suggest that it does. To be weighed
+  if it is ever taken up: what it costs a phone with several
+  speakers, and whether a site can tell cheaply that a door is
+  open. Giles, the same day: he likes the idea, and it is one to
+  consider later, after the sites have been played in.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
@@ -2675,6 +2697,50 @@ make it worth doing.
   stay on core `2d7a06a`, there being nothing in the newer one that
   they need. **Next**: Codex adds voice to Tallowwick from the
   template, the first trial by another model in another harness.
+  **Done the same day.** Codex gave Tallowwick voice from the
+  template at `fcbde4e` and its two libraries as pinned there, with
+  nothing else to go by (Tallowwick's `9375b0d`; its `d0d03fa` has
+  the owner's settings, copied whole, and a radius of twelve
+  metres). Its whole suite passed, and its notes say that Giles
+  confirmed on the deployed site: voices both ways through the
+  proxies already there, microphones off on arrival, the side a voice comes
+  from, the fade to nothing at twelve metres, and the mix beside
+  the town's four lutes and in the pub. Every site now has voice.
+  Its notes found nothing wrong in the code or in the order of the
+  steps, and three things beside. One: the steps asked the agent
+  to invite a listening trial, and only a later step, after
+  deploying, mentioned the settings, so it invited the owner to
+  listen without saying how to set the sound and send the numbers
+  back; and the note on what someone who has not joined in sees was
+  true only of a silent place (in a place with a sound of its own
+  they have the loudspeaker and a menu of one slider, which looked
+  like a menu with half missing). The template's `AGENTS.md` now
+  says both, with words for the owner, and steps 9 and 11 are
+  corrected, listed in a newer entry of its `CHANGES.md`. Two: on
+  the virtual machine Codex works in, the presence test timed out
+  at its first sign-in with two software-drawn copies of the town
+  running, and what cured it there was a test setting of the site's
+  own that draws the scene once every second and a half while the
+  page does everything else on every frame. The walking library's
+  presence test now gives that press two minutes, where it gave
+  thirty seconds, as core's voice test has since the palace needed
+  it, and its testing guide says what a site can do when two copies
+  are too much. (The fault did not show on Giles's machine, where
+  a copy of Tallowwick passes its presence test with the draw
+  setting off and the old thirty seconds: the longer wait is known
+  not to break anything, and is not known to be enough by itself on
+  a machine as slow as Codex's.) Three, an idea and no more: voices
+  muffled by walls and floors, which is under "Someday, maybe". In
+  the walking library at `6177e97`, to which the template is pinned;
+  Giles's three walking sites stay on `d1e4746`, by his word, there
+  being nothing in the newer one that they need. **Giles called
+  the milestone done that day.** Not tried when he did: more than
+  two people at once, which he means to try with three in the days
+  after, and whatever comes of it is a new milestone; voice on
+  PythonAnywhere; Firefox, and Safari on a Mac; a really poor
+  connection; and the delay has never been measured. Left for
+  later, as agreed along the way: showing who is speaking, muting
+  one person, and whether "Advanced" stays in the menu.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

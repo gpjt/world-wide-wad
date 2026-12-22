@@ -45,7 +45,8 @@ Where things are, each beside this one under `~/Dev`:
   16 and 17 December 2026, and deployed at `tallowwick.gpjt.dev`. It
   has its own `AGENTS.md`, and that agent keeps it: Giles passes
   changes for it to Codex (17 December 2026). Read it, do not change
-  it, unless he asks.
+  it, unless he asks. It has voice since 22 December 2026, added by
+  Codex from the site template's steps.
 - `interstice` (`gpjt/interstice`): the Interstice, a sixth site and
   the hub (decision 31): a tower with a doorway to each of the other
   sites, so that a new site needs only one portal, to it, to be joined
@@ -90,7 +91,7 @@ What is here:
   code that anything here runs.
 - `README.md`: what the project is and where its repositories are.
 
-Where the project stands: milestones 1 to 7 are done. Milestone 5 (a core
+Where the project stands: milestones 1 to 8 are done. Milestone 5 (a core
 that others can build on) was called finished by Giles on 14 December
 2026: core
 and `wwwad-walk` exist, Nerathis was built on core, and the three
@@ -185,7 +186,7 @@ back. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
 core `73d34c3`, `wwwad-walk` `787e097`; the site template has been
-pinned to `wwwad-walk` `d1e4746` since 22 December). Each template now has `CHANGES.md`, for the builder of an
+pinned to `wwwad-walk` `6177e97` since 22 December). Each template now has `CHANGES.md`, for the builder of an
 earlier copy, and `TEMPLATE-NOTES.md`, which a site's or bot's agent
 keeps for the templates' keeper. The four sites took that core and
 walking library the same day, with nothing in it to deploy. To record
@@ -198,7 +199,12 @@ emails is the only gate. Google's list of test users keeps nobody out
 of an app that asks only for a name, an email and a profile, so
 nobody need be listed there; the app stays in "Testing", unpublished,
 by Giles's choice (decision 21, and core's `docs/SIGN-IN-SETUP.md`).
-Milestone 8 is voice chat, made a milestone by
+Milestone 8 was voice chat, **called done by Giles on 22 December
+2026**, when the last of the six sites had it. He means to try it
+with three people in the days after, and whatever comes of that is
+a new milestone. Voices muffled by walls and floors, an idea from
+Tallowwick's trial, is under "Someday, maybe": he likes it, for
+after the sites have been played in. How it went: made a milestone by
 Giles on 17 December 2026, and taken up by him on 19 December: the
 server's side is to be built in core and the page's side in Amagasa
 Street first, then a second site, then made shareable. The server's
@@ -260,11 +266,17 @@ the design note, milestone 8, has the account; core `2d7a06a`, the
 site template `38cd362`, and the street, the palace and Nerathis
 moved to that core; the same agent then moved the Interstice and
 Hainmoor to it, each with Giles's copied settings as its mix, and
-its last notes were worked in); then Tallowwick, by Codex. Earshot does not go the shorter way round in a place that
+its last notes were worked in); then Tallowwick, by Codex (done
+that day from the template at `fcbde4e`, the first trial by another
+model in another harness, and tried by Giles on the deployed site;
+its notes found nothing wrong in the code and
+asked that the steps tell the owner, at the listening trial, how to
+set the sound and send the numbers back, which they now do; the
+design note has the rest). Every site has voice. Earshot does not
+go the shorter way round in a place that
 repeats, as the Interstice's tower does, and is not to (Giles, 22
 December 2026).
-Without voice still: Tallowwick, the bot template (which needs
-none).
+Without voice: the bot template (which needs none).
 Queued by him for later: a background sound for Nerathis, and its
 reverb looked at again after. The palace's radius, twelve metres,
 he thinks right for now. The street and Nerathis are deployed with
