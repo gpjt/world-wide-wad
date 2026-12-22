@@ -153,8 +153,10 @@ and they find each other on the other side.
     the link names. While the scene is being made the page shows a boot
     log, green monospaced text on black, one line for each step. If the
     3D view cannot start, the last line says why. Nothing needs a tap at
-    arrival: pointer lock is asked for on the first click in the view,
-    and sound and full screen have their own buttons. What went with the
+    arrival: sound and full screen have their own buttons. (Until 22
+    December 2026 a plain click in the view took hold of the mouse,
+    the browser's pointer lock; Giles had it taken out that day,
+    below.) What went with the
     title cards: each scene's paragraph about itself, the overview entry
     at the end of the Places menu, and the way for a denizen to step out
     short of reloading the page.
@@ -2308,17 +2310,21 @@ was removed on 14 December 2026.)
 Things thought about and put off. None is planned; each says what would
 make it worth doing.
 
-- **Take out the click that holds the mouse.** Giles, 22 December
-  2026: "It's never helpful, I've only ever engaged it accidentally."
-  Noted that day and not to be built until he says. Today a plain
-  click on the view takes the pointer (the browser's pointer lock), so
-  that moving the mouse looks round with no button held; a drag looks
-  round without it. Where it is: `wwwad-walk` for the sites that walk,
-  and Nerathis's own `src/60-swim.js`. With it would go the words "(or
-  click to hold the view)" in both hints, and the check in
+- **Take out the click that holds the mouse.** No longer here:
+  built on 22 December 2026, at Giles's word the same day he noted
+  it ("It's never helpful, I've only ever engaged it accidentally").
+  A plain click on the view took the pointer (the browser's pointer
+  lock), so that moving the mouse looked round with no button held.
+  Now the mouse looks round only while a button is held, as a drag
+  always did. Taken out of `wwwad-walk`, for the sites that walk,
+  and of Nerathis's own `src/60-swim.js`; with it went the words
+  "(or click to hold the view)" in both hints, and the check in
   `wwwad-walk`'s `test/tools/prod.cjs` that a plain click takes the
-  pointer, which every walking site runs. Tallowwick and the
-  Interstice get it through `wwwad-walk` when they move their pins.
+  pointer now checks that it does not (`wwwad-walk` `ebac33f`). The
+  street, the palace, Nerathis and the site template have it, each
+  passing its whole suite. Hainmoor, the Interstice
+  and Tallowwick get it when their agents move their pins of
+  `wwwad-walk`: until then a click there still holds the mouse.
 - **A ceiling on what the server may have on its way out at once.**
   Core's server gives a reply ten seconds to leave it and holds a file
   whole in memory for each visitor it is being sent to, so a big file
@@ -2732,8 +2738,10 @@ make it worth doing.
   a machine as slow as Codex's.) Three, an idea and no more: voices
   muffled by walls and floors, which is under "Someday, maybe". In
   the walking library at `6177e97`, to which the template is pinned;
-  Giles's three walking sites stay on `d1e4746`, by his word, there
-  being nothing in the newer one that they need. **Giles called
+  the street and the palace stayed on `d1e4746`, by Giles's word,
+  there being nothing in the newer one that they need (until later
+  that day, when both moved to `ebac33f` to lose the click that
+  held the mouse: "Someday, maybe" has it). **Giles called
   the milestone done that day.** Not tried when he did: more than
   two people at once, which he means to try with three in the days
   after, and whatever comes of it is a new milestone; voice on
@@ -2783,8 +2791,8 @@ make it worth doing.
 - Nothing forces sites to feel alike. Controls and quality will vary, as on
   the early web. The conventions and the reference kit are the only pull
   toward consistency.
-- The web platform requires a user gesture before audio, fullscreen or
-  pointer lock, and it does not carry across a navigation. So a visitor
-  who had the mouse held, sound on or the page full screen has to ask
+- The web platform requires a user gesture before audio or fullscreen,
+  and it does not carry across a navigation. So a visitor
+  who had sound on or the page full screen has to ask
   again after a portal. Walking needs none of them (decision 20).
   (Documented browser behaviour; not re-tested for this note.)

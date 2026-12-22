@@ -186,7 +186,7 @@ back. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
 core `73d34c3`, `wwwad-walk` `787e097`; the site template has been
-pinned to `wwwad-walk` `6177e97` since 22 December). Each template now has `CHANGES.md`, for the builder of an
+pinned to `wwwad-walk` `ebac33f` since 22 December). Each template now has `CHANGES.md`, for the builder of an
 earlier copy, and `TEMPLATE-NOTES.md`, which a site's or bot's agent
 keeps for the templates' keeper. The four sites took that core and
 walking library the same day, with nothing in it to deploy. To record
@@ -277,6 +277,12 @@ go the shorter way round in a place that
 repeats, as the Interstice's tower does, and is not to (Giles, 22
 December 2026).
 Without voice: the bot template (which needs none).
+A click on the view no longer takes hold of the mouse (the browser's
+pointer lock): taken out on 22 December 2026 at Giles's word, in
+`wwwad-walk` (`ebac33f`) and in Nerathis's own swimming code. The
+street, the palace, Nerathis and the site template have it;
+Hainmoor, the Interstice and Tallowwick get it when their agents
+move their pins of `wwwad-walk`.
 Queued by him for later: a background sound for Nerathis, and its
 reverb looked at again after. The palace's radius, twelve metres,
 he thinks right for now. The street and Nerathis are deployed with
