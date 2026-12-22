@@ -258,8 +258,9 @@ voices are, which he called a must-fix: cured in core by a site's
 own `mix`, core's `docs/VOICE.md`, "How loud to make it: the mix";
 the design note, milestone 8, has the account; core `2d7a06a`, the
 site template `38cd362`, and the street, the palace and Nerathis
-moved to that core; next the same agent moves the Interstice and
-Hainmoor to it); then Tallowwick, by Codex. Earshot does not go the shorter way round in a place that
+moved to that core; the same agent then moved the Interstice and
+Hainmoor to it, each with Giles's copied settings as its mix, and
+its last notes were worked in); then Tallowwick, by Codex. Earshot does not go the shorter way round in a place that
 repeats, as the Interstice's tower does, and is not to (Giles, 22
 December 2026).
 Without voice still: Tallowwick, the bot template (which needs

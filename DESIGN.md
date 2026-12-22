@@ -1145,7 +1145,8 @@ and they find each other on the other side.
       place that repeats.** The Interstice's tower comes round every
       twenty-one metres of height, so two people who see each other
       seven metres apart through the join are fourteen apart to the
-      server, and with its radius of twelve do not hear each other.
+      server: at its radius of twenty-four they hear each other as
+      from fourteen metres, and at twelve they would not at all.
       Its agent suggested a period for an axis in the place file.
       Giles: places that wrap "are an edge case that should not be
       baked into core".
@@ -2644,6 +2645,36 @@ make it worth doing.
   that keeps the Interstice and Hainmoor moves both to the pushed
   template, core and walking library; another round of notes if
   that finds anything; then Codex does Tallowwick.
+  **That round, done the same day**: both were moved, each given
+  its owner's copied settings whole (the Interstice's voices at
+  65%, with its own sound put back to what it was; Hainmoor's own
+  sound at 75%, moved out of its code into the mix), and the notes
+  on it were to be the last, by Giles's word, with no reply. "It
+  worked on both, and nothing here is a fault." What they changed,
+  all small: a number in `tune` that does not fit is named in a
+  console warning, where it was dropped without a word; the picture
+  tool can be a visitor who has asked for less motion (`"reduced"`
+  in a spec); the voice test prints the site's own sound's share of
+  the mix; the guides say that `background`'s first call may carry
+  a level other than 1, that "Reset the mix" is pressed so as not
+  to hear the mix twice and "Reset advanced" so that a browser
+  follows the site afterwards (the guide had given one reason for
+  both), and that a sound turned down in a site's own code may stay
+  there; the template's entry moves both pins, and a newer entry
+  lists what was corrected in published steps, for a copy that
+  followed them early, which is the habit from now on. Also two
+  older notes of the Interstice's, held back until voice was done:
+  what a test that listens at set moments must do about its timers
+  (the template's `AGENTS.md`), and the less-motion switch above.
+  In core `97a417a`, to which the template is pinned (`fcbde4e`). Put to
+  Giles
+  and settled that day: no notice when a copied mix of more than
+  double is given as 200 (it needs a site's mix and a slider both
+  well over full); the sound menu stays where it opens on a phone,
+  across the name in the palace and Hainmoor; and his three sites
+  stay on core `2d7a06a`, there being nothing in the newer one that
+  they need. **Next**: Codex adds voice to Tallowwick from the
+  template, the first trial by another model in another harness.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
