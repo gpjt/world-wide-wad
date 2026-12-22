@@ -2324,8 +2324,11 @@ make it worth doing.
   street, the palace, Nerathis and the site template have it, each
   passing its whole suite; Giles deployed the three sites that day
   and found each right. Hainmoor, the Interstice
-  and Tallowwick get it when their agents move their pins of
-  `wwwad-walk`: until then a click there still holds the mouse.
+  and Tallowwick followed the same day, each moved by its own agent
+  to that commit of `wwwad-walk` (read in their repositories:
+  `hainmoor` `ed5df1a`, `interstice` `46298f8`, `tallowwick`
+  `793b2a4`), and Giles reports all three deployed. No site holds
+  the mouse on a click any more.
 - **A ceiling on what the server may have on its way out at once.**
   Core's server gives a reply ten seconds to leave it and holds a file
   whole in memory for each visitor it is being sent to, so a big file

@@ -280,9 +280,9 @@ Without voice: the bot template (which needs none).
 A click on the view no longer takes hold of the mouse (the browser's
 pointer lock): taken out on 22 December 2026 at Giles's word, in
 `wwwad-walk` (`ebac33f`) and in Nerathis's own swimming code. The
-street, the palace, Nerathis and the site template have it;
-Hainmoor, the Interstice and Tallowwick get it when their agents
-move their pins of `wwwad-walk`.
+Every site and the site template have it, deployed: Hainmoor, the
+Interstice and Tallowwick were moved by their own agents the same
+day.
 Queued by him for later: a background sound for Nerathis, and its
 reverb looked at again after. The palace's radius, twelve metres,
 he thinks right for now. The street and Nerathis are deployed with
