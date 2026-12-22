@@ -193,6 +193,11 @@ a new walking route: `RECORD=new`; `RECORD=1` is refused.
 Shelved by Giles on 18 December 2026, as likely a non-issue: a
 ceiling on how much the server may have on its way out at once
 ("Someday, maybe" in the design note).
+Sign-in, found on 22 December 2026: a site's own list of allowed
+emails is the only gate. Google's list of test users keeps nobody out
+of an app that asks only for a name, an email and a profile, so
+nobody need be listed there; the app stays in "Testing", unpublished,
+by Giles's choice (decision 21, and core's `docs/SIGN-IN-SETUP.md`).
 Milestone 8 is voice chat, made a milestone by
 Giles on 17 December 2026, and taken up by him on 19 December: the
 server's side is to be built in core and the page's side in Amagasa

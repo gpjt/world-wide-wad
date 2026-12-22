@@ -198,6 +198,24 @@ and they find each other on the other side.
       client for development (`http://localhost` and the three ports) and
       one for the deployed sites: different keys, the same code. Each site also has a secret of its own
       for signing its session cookie.
+    - **The site's list is the only gate, and Google's list of test
+      users is none** (found on 22 December 2026). Giles signed in
+      with an account that was not among his project's test users
+      and had no part in the Google Cloud project, the app being in
+      "Testing", and came back refused by the site's own list. Google's page "Manage App Audience" says as much: an
+      app that asks only for a name, an email address and a profile
+      is not held to its test users. So nobody need be listed at
+      Google, and publishing the app ("In production") is not needed
+      to let friends in. It has not been done, and Giles holds off
+      for now: it would gain nothing, and Google's pages leave open
+      what its screen would then show, whether the console asks for
+      a home page and a privacy page, whether it can be undone, and
+      whether a limit of 100 users would apply. Core's
+      `docs/SIGN-IN-SETUP.md` said otherwise, from memory, and was
+      corrected. The server goes on logging the address of anyone it
+      refuses, which is how a friend's address is put right; Giles,
+      that day: "Given that this is friends only for now, I don't
+      think we need to change the logging."
     - As built: the server answers `/auth/google/login` (off to Google),
       `/auth/google/callback` (back from it) and `/auth/signout`. A
       session lasts 30 days. The cookie is signed with the site's secret
