@@ -2275,6 +2275,17 @@ was removed on 14 December 2026.)
 Things thought about and put off. None is planned; each says what would
 make it worth doing.
 
+- **Take out the click that holds the mouse.** Giles, 22 December
+  2026: "It's never helpful, I've only ever engaged it accidentally."
+  Noted that day and not to be built until he says. Today a plain
+  click on the view takes the pointer (the browser's pointer lock), so
+  that moving the mouse looks round with no button held; a drag looks
+  round without it. Where it is: `wwwad-walk` for the sites that walk,
+  and Nerathis's own `src/60-swim.js`. With it would go the words "(or
+  click to hold the view)" in both hints, and the check in
+  `wwwad-walk`'s `test/tools/prod.cjs` that a plain click takes the
+  pointer, which every walking site runs. Tallowwick and the
+  Interstice get it through `wwwad-walk` when they move their pins.
 - **A ceiling on what the server may have on its way out at once.**
   Core's server gives a reply ten seconds to leave it and holds a file
   whole in memory for each visitor it is being sent to, so a big file
