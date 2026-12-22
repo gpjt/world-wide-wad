@@ -167,6 +167,14 @@ Amagasa Street to the palace, Hainmoor and the Interstice;
 the palace to the street, Nerathis and the Interstice;
 Hainmoor to the street, Nerathis and the Interstice;
 Nerathis to the palace, Hainmoor and the Interstice.
+(Hainmoor's are different since it was made again by its own agent,
+from 20 December 2026: the Interstice always, and each of the other
+four sites as a dream that comes and goes by the clock, in the
+barrow or where the fog parts. The palace and Tallowwick have no
+way back to it, and that is meant: Giles, 22 December 2026, has it
+that portals sometimes open on places with no way back. The street
+and Nerathis, which do lead to the moor, had their pictures of it
+remade that day.)
 What went: the palace and Hainmoor's portals to each other, the street
 and Nerathis's to each other, and the street's day-old gate to
 Tallowwick. Those pairs are joined through the hub. Tallowwick's
