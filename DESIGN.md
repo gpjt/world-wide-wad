@@ -1140,7 +1140,15 @@ and they find each other on the other side.
       would work well. Let's do it." So the setting is the speed
       check's alone, under a name that says so, and a page that
       fades a voice with distance measures the same straight line.
-      Nothing on the wire changes.
+      Nothing on the wire changes. **Not to be built (Giles, 22
+      December 2026): earshot that goes the shorter way round in a
+      place that repeats.** The Interstice's tower comes round every
+      twenty-one metres of height, so two people who see each other
+      seven metres apart through the join are fourteen apart to the
+      server, and with its radius of twelve do not hear each other.
+      Its agent suggested a period for an axis in the place file.
+      Giles: places that wrap "are an edge case that should not be
+      baked into core".
     - **A listener is sent the nearest of those speaking in earshot**
       (D8), up to the place's `voices`.
     - **A listener who falls behind is skipped, and the page throws
@@ -2582,6 +2590,60 @@ make it worth doing.
   pinned. **Next, as Giles added that day**: the same
   agent does the Interstice by the corrected steps, as a second
   trial, before Codex does Tallowwick.
+  **The second trial, done on 22 December**: the Interstice has
+  voice, by the corrected steps, and its agent wrote a second set of
+  notes. Every accepted note of the first round had been taken up
+  rightly, it found. Giles tried the place with a second person and
+  **found a fault he called a must-fix: a site could not say how
+  loud voices are.** The Interstice is quiet on purpose, so he
+  turned voices down to 65% by ear and copied his settings, as the
+  guide says to; and there was nowhere in a site to write that
+  figure. The sound controls wrote the visitor's slider over the
+  voice code's `volume` every time, so a site that set it saw
+  nothing happen and no test fail. The Interstice had been made
+  louder to meet the voices instead, which is the wrong way round
+  for a quiet place. **Cured in core the same day: a site's own
+  mix.** `wwwadSound` takes `mix`, the two percentages that "Copy
+  settings as JSON" gives, and the copied JSON is put into a site
+  whole, in one constant given to both the voice code (`tune`) and
+  the controls (`mix`); each takes its own numbers. What is played
+  is the site's mix times the visitor's slider. Both sliders read
+  100% at the site's mix and "Reset the mix" goes back to it; a
+  browser remembers a percentage of the site's mix, as before.
+  "Copy settings as JSON" gives what is being heard, of full, so
+  that tuning a second time works as the first did. A `volume` in
+  `tune` is honoured as the same thing. A `mix` that is not a
+  percentage stops the page with words. An owner whose numbers go
+  into a site presses "Reset the mix" in their own browser after,
+  or hears the change twice. (The design of the cure was Claude's,
+  put to Giles with the rest; how the controls behave is his to
+  change.) Also from the notes: the voice test waits for a site's
+  sound that fades in, says what is likely wrong when a hook or a
+  sound is missing, checks that voices play at the site's level,
+  and takes a third picture, of a phone with its menu open, which
+  on a narrow screen may lie over a title; the steps warn of names
+  the template's file declares, of a site that is silent under
+  test, of what an old button left in the browser, and that
+  deploying voice is a whole update; an eleventh step asks the
+  owner for their settings. Not done: renaming the template's
+  `sound`, and earshot that goes the shorter way round in a place
+  that repeats (decision 32, by Giles's word). A reply to the
+  notes was written for the Interstice's agent to check before
+  anything was pushed, at Giles's asking, so that the cure is known
+  to be the one it meant. It was content that the cure does what
+  its site needs; it had further ideas, none of them in the way,
+  which Giles and it agreed can wait. Pushed after that: core
+  `2d7a06a`, and the site template `38cd362` pinned to it. The
+  street, the palace and Nerathis were moved to that core the same
+  day by the template's entry for a copy that already has voice
+  (the two that walk to `wwwad-walk` `d1e4746` as well): nothing in
+  their pages changed, since none of the three has a mix to give
+  (the street's rain is turned down in its own code, the palace's
+  and Nerathis's `tune` are written out by hand), and each passes
+  its whole suite. **Next, as Giles set out that day**: the agent
+  that keeps the Interstice and Hainmoor moves both to the pushed
+  template, core and walking library; another round of notes if
+  that finds anything; then Codex does Tallowwick.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

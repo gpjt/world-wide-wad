@@ -252,9 +252,18 @@ well"; its sixteen notes on the steps were worked into the template,
 core and the walking library; a site does not turn its own sound
 down when a voice is heard, by his decision that day); then,
 added by Giles that day, the Interstice by the same agent, as a
-second trial of the corrected steps; then Tallowwick, by Codex.
-Without voice still: Tallowwick, the Interstice, the bot template
-(which needs none).
+second trial of the corrected steps (done that day; Giles tried it
+with a second person and found that a site could not say how loud
+voices are, which he called a must-fix: cured in core by a site's
+own `mix`, core's `docs/VOICE.md`, "How loud to make it: the mix";
+the design note, milestone 8, has the account; core `2d7a06a`, the
+site template `38cd362`, and the street, the palace and Nerathis
+moved to that core; next the same agent moves the Interstice and
+Hainmoor to it); then Tallowwick, by Codex. Earshot does not go the shorter way round in a place that
+repeats, as the Interstice's tower does, and is not to (Giles, 22
+December 2026).
+Without voice still: Tallowwick, the bot template (which needs
+none).
 Queued by him for later: a background sound for Nerathis, and its
 reverb looked at again after. The palace's radius, twelve metres,
 he thinks right for now. The street and Nerathis are deployed with
