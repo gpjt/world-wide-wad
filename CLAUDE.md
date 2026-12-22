@@ -23,7 +23,8 @@ Where things are, each beside this one under `~/Dev`:
 - `wwwad-core` (`gpjt/wwwad-core`): the presence and chat server, in
   Python; the protocol and its client; the chat box, the visitors code
   and portal links; sign-in with Google; the sign-in guide. Also bots:
-  how a site lets one in (`docs/BOTS.md`). Also static files: a site's
+  how a site lets one in (`docs/BOTS.md`). Also voice chat, both the
+  server's side and the page's (`docs/VOICE.md`). Also static files: a site's
   pictures, models and sounds, served beside its page
   (`docs/STATIC.md`, decision 30). Giles reads
   the server code: keep it plain and commented.
@@ -216,15 +217,17 @@ On 21 December he called the street's voice good enough and the port
 to Nerathis was built (its `docs/DESIGN.md`, "Voice, brought from
 Amagasa Street"): `src/62-voice.js` and `src/64-sound.js` there are
 the street's with options added for a place that is swum, and the
-street's were not touched. Until they are shared, a fix to either
-file belongs in both sites. The same day, at Giles's word, earshot
+street's were not touched. The same day, at Giles's word, earshot
 became a straight line with height counted in every place (decision
 32's addendum), the page's fade in both sites with it, and core's
 `height_counts` was renamed `max_speed_counts_height`, being the
 speed check's alone. Giles deployed and tried Nerathis's voice that
-day and called the second site done; the third step, sharing the
-code, is next. Queued by him for later: a background sound for
-Nerathis, and its reverb looked at again after.
+day and called the second site done. The third step followed that
+day: the page's side is core's `client/wwwad-voice.js` and
+`client/wwwad-sound.js` (its `docs/VOICE.md`, "The page's side"),
+and the two sites keep no copy. Without voice still: the palace,
+Hainmoor, the two templates. Queued by him for later: a background
+sound for Nerathis, and its reverb looked at again after.
 One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each

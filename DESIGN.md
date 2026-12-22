@@ -2469,7 +2469,18 @@ make it worth doing.
   him for later: a background sound for Nerathis, which has none,
   and its reverb looked at again once that is there. He deployed
   the street with height counted too, and tried the catwalk: "the
-  street works well now."
+  street works well now." **The third step, the same day: the
+  page's side is in core** (`client/wwwad-voice.js` and
+  `client/wwwad-sound.js` there; its `docs/VOICE.md`, "The page's
+  side", is the guide). Both sites use those and keep no copy. The
+  controls make their own buttons, notice and menu and bring their
+  own styles, as the chat box does: a site gives two empty elements
+  and its colours. Which side a voice is on is said one way, by the
+  view's right-hand side in three dimensions. Core has a test of
+  its own, in two browsers on the Plain, which has voice for that.
+  Not done in this step: the palace, Hainmoor and the two templates,
+  none of which has voice; and Tallowwick and the Interstice, which
+  are other agents'.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
