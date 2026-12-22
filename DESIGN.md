@@ -2478,9 +2478,24 @@ make it worth doing.
   and its colours. Which side a voice is on is said one way, by the
   view's right-hand side in three dimensions. Core has a test of
   its own, in two browsers on the Plain, which has voice for that.
-  Not done in this step: the palace, Hainmoor and the two templates,
-  none of which has voice; and Tallowwick and the Interstice, which
-  are other agents'.
+  On 22 December the pictures on the buttons went to core as well
+  (`client/wwwad-icons.js`): the sound controls' three, and a pin
+  and full screen for a site's own buttons, which a site with no
+  voice can use. That file draws and does nothing else: what Places
+  and Full screen do stays with the walking library, or with the
+  site. A browser remembers a visitor's sound settings by the page's
+  address (scheme, host and port), so two sites on one host would
+  share them; Giles: "a scene per domain is reasonable. If we need
+  to change it later, we can."
+  **What follows, in the order Giles set on 22 December 2026:**
+  (1) the site template gets voice and the pictures, tested there
+  and written up for a builder; (2) the palace is given voice and
+  the pictures by this session, using only what the template
+  documents, and whatever more it turns out to need is added to the
+  template's documents; (3) the agent that keeps Hainmoor is pointed
+  at the changed template and adds both there, and reports what it
+  found; (4) the template is corrected if need be; (5) Codex tries
+  the same with Tallowwick, as a last check.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

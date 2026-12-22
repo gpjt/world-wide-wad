@@ -36,6 +36,9 @@ Where things are, each beside this one under `~/Dev`:
   `docs/DESIGN.md` (the place, how it is built, what was checked) and
   `docs/DEPLOY.md`. Each pins core, and the three that walk pin
   `wwwad-walk`, by commit.
+  **Hainmoor is kept by another Claude Code session** (Giles, 22
+  December 2026, when it had work of its own in hand there): read
+  it, do not change it, unless he asks.
 - `tallowwick` (`gpjt/tallowwick`): a fifth site, a market town, built
   from the site template by Giles with another coding agent, Codex, on
   16 and 17 December 2026, and deployed at `tallowwick.gpjt.dev`. It
@@ -225,9 +228,16 @@ speed check's alone. Giles deployed and tried Nerathis's voice that
 day and called the second site done. The third step followed that
 day: the page's side is core's `client/wwwad-voice.js` and
 `client/wwwad-sound.js` (its `docs/VOICE.md`, "The page's side"),
-and the two sites keep no copy. Without voice still: the palace,
-Hainmoor, the two templates. Queued by him for later: a background
-sound for Nerathis, and its reverb looked at again after.
+and the two sites keep no copy. The pictures on the buttons are
+core's too since 22 December (`client/wwwad-icons.js`), for a site's
+own Places and Full-screen buttons as well. Without voice still: the
+palace, Hainmoor, the two templates. **Next, in the order Giles set
+on 22 December** (the design note, milestone 8, has it in full): the
+site template gets voice and the pictures; then the palace, by this
+session, using only what the template documents; then Hainmoor, by
+the agent that keeps it; then Tallowwick, by Codex. Queued by him
+for later: a background sound for Nerathis, and its reverb looked at
+again after.
 One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each
