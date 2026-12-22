@@ -230,14 +230,20 @@ day: the page's side is core's `client/wwwad-voice.js` and
 `client/wwwad-sound.js` (its `docs/VOICE.md`, "The page's side"),
 and the two sites keep no copy. The pictures on the buttons are
 core's too since 22 December (`client/wwwad-icons.js`), for a site's
-own Places and Full-screen buttons as well. Without voice still: the
-palace, Hainmoor, the two templates. **Next, in the order Giles set
+own Places and Full-screen buttons as well. **The order Giles set
 on 22 December** (the design note, milestone 8, has it in full): the
-site template gets voice and the pictures; then the palace, by this
-session, using only what the template documents; then Hainmoor, by
-the agent that keeps it; then Tallowwick, by Codex. Queued by him
-for later: a background sound for Nerathis, and its reverb looked at
-again after.
+site template gets voice and the pictures (done that day:
+`wwwad-site-template` `b4129c7`, with ten steps in its `CHANGES.md`
+for an earlier copy, and core's `test/tools/voice.cjs`, a test of
+voice any site can run); then the palace, by this session, using
+only what the template documents (built that day; its
+`docs/DESIGN.md`, "Voice chat", has what the steps left out, which
+went back into the template); then Hainmoor, by the agent that
+keeps it; then Tallowwick, by Codex. Without voice still: Hainmoor,
+Tallowwick, the Interstice, the bot template (which needs none).
+Queued by him for later: a background sound for Nerathis, and its
+reverb looked at again after; the palace's radius and reverb, which
+nobody has set by ear.
 One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each

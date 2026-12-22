@@ -2496,6 +2496,24 @@ make it worth doing.
   at the changed template and adds both there, and reports what it
   found; (4) the template is corrected if need be; (5) Codex tries
   the same with Tallowwick, as a last check.
+  **Step 1, done on 22 December**: the site template has voice and
+  the pictures (`wwwad-site-template` `77c1ebf`, then `b4129c7`),
+  with a section on voice in its `AGENTS.md` (what is a builder's to
+  change, the rules about microphones, what no test can tell) and,
+  in its `CHANGES.md`, ten steps for adding both to an earlier copy.
+  Core gained a test of voice that any site can run
+  (`test/tools/voice.cjs`, core `cdb0feb`): two browsers of the site,
+  one with a sound file for a microphone. Nobody has spoken or
+  listened in the template itself.
+  **Step 2, built the same day**: the palace has voice and the
+  pictures, added by those ten steps and nothing else. Three things
+  the steps had not said were written back into the template or
+  core: the row of buttons is wider and a title must get out of its
+  way on a phone; the voice test gave a heavy page too little time
+  to leave for sign-in (core `a73b154`); and a heavy scene gives the
+  voice test the settings it gives the presence test. The palace's
+  radius (twelve metres) and its reverb (the shared code's own) are
+  Giles's to set by ear.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
