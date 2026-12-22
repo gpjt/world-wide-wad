@@ -2532,6 +2532,38 @@ make it worth doing.
   several people in these sites is likely in the last days of
   December 2026**, which would be the first use by more than two at
   once: Giles is getting what he feels is needed done before it.
+  **Step 3, done on 22 December**: the agent that keeps Hainmoor
+  added voice there by the template's ten steps, having seen none of
+  the voice code before, and wrote sixteen notes on them. Giles
+  tried Hainmoor's voice that day: he turned its own sound down a
+  little, "but after that it worked really well". The
+  steps were enough, it reports, for a site not made from the
+  template, and its voice test passed the first time it ran. What
+  the notes changed: a shared check of a site's own sound under the
+  sound controls (`ownSound`, in core's voice test; Hainmoor had had
+  to write its own, and the Interstice has a sound too); the steps
+  say to remove every use of an old sound button, what a new file
+  may be called, and that a remembered choice is new for visitors;
+  the walking library refuses in words a button that is no longer in
+  the page, where the page used to stop; core's guide no longer says
+  nginx is untried, and says how a site's sound and voices sit
+  together (two paths, mixed by ear by the owner) and that the
+  slider's upper half can distort a full mix. Put to Giles, and
+  settled by him that day. **A site does not turn its own sound
+  down when a voice is heard**: "I think that this is a bad idea...
+  It is a noisy environment, and having the sound continue at the
+  same level means that people need to huddle together in order to
+  talk, which is perfect in-world." Core's guide says so. The chat's
+  newest lines lay across the walking hint on a phone, which is
+  older than voice: worth curing, he said, and the hint now sits
+  higher on a narrow screen in the template, the street and the
+  palace (Nerathis keeps its hint at the top, clear of it). A
+  loudspeaker that hides itself in a browser with no Web Audio: not
+  to be done, "essentially an impossible combination". In core
+  `9ea1d72` and `wwwad-walk` `d1e4746`, to which the template is
+  pinned. **Next, as Giles added that day**: the same
+  agent does the Interstice by the corrected steps, as a second
+  trial, before Codex does Tallowwick.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

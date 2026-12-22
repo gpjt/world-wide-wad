@@ -37,8 +37,9 @@ Where things are, each beside this one under `~/Dev`:
   `docs/DEPLOY.md`. Each pins core, and the three that walk pin
   `wwwad-walk`, by commit.
   **Hainmoor is kept by another Claude Code session** (Giles, 22
-  December 2026, when it had work of its own in hand there): read
-  it, do not change it, unless he asks.
+  December 2026, when it had work of its own in hand there), the
+  same one that keeps the Interstice: read it, do not change it,
+  unless he asks.
 - `tallowwick` (`gpjt/tallowwick`): a fifth site, a market town, built
   from the site template by Giles with another coding agent, Codex, on
   16 and 17 December 2026, and deployed at `tallowwick.gpjt.dev`. It
@@ -183,8 +184,8 @@ its README sends a builder to `gpjt/interstice` to ask for a doorway
 back. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
-core `73d34c3`, `wwwad-walk` `787e097`, to which the site template is
-pinned). Each template now has `CHANGES.md`, for the builder of an
+core `73d34c3`, `wwwad-walk` `787e097`; the site template has been
+pinned to `wwwad-walk` `d1e4746` since 22 December). Each template now has `CHANGES.md`, for the builder of an
 earlier copy, and `TEMPLATE-NOTES.md`, which a site's or bot's agent
 keeps for the templates' keeper. The four sites took that core and
 walking library the same day, with nothing in it to deploy. To record
@@ -240,8 +241,15 @@ only what the template documents (built and deployed that day, with
 a reverb Giles set by ear: `palazzo` `ff2b42b`; its
 `docs/DESIGN.md`, "Voice chat", has what the steps left out, which
 went back into the template); then Hainmoor, by the agent that
-keeps it; then Tallowwick, by Codex. Without voice still: Hainmoor,
-Tallowwick, the Interstice, the bot template (which needs none).
+keeps it (done that day by the template's steps, and tried by Giles,
+who turned its own sound down a little and found it "worked really
+well"; its sixteen notes on the steps were worked into the template,
+core and the walking library; a site does not turn its own sound
+down when a voice is heard, by his decision that day); then,
+added by Giles that day, the Interstice by the same agent, as a
+second trial of the corrected steps; then Tallowwick, by Codex.
+Without voice still: Tallowwick, the Interstice, the bot template
+(which needs none).
 Queued by him for later: a background sound for Nerathis, and its
 reverb looked at again after. The palace's radius, twelve metres,
 he thinks right for now. The street and Nerathis are deployed with
