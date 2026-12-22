@@ -2522,9 +2522,16 @@ make it worth doing.
   core: the row of buttons is wider and a title must get out of its
   way on a phone; the voice test gave a heavy page too little time
   to leave for sign-in (core `a73b154`); and a heavy scene gives the
-  voice test the settings it gives the presence test. The palace's
-  radius (twelve metres) and its reverb (the shared code's own) are
-  Giles's to set by ear.
+  voice test the settings it gives the presence test. Giles deployed
+  the palace that day and set its reverb by ear in the sound menu
+  (less of it than the shared code's own, shorter and brighter);
+  those numbers are in the palace's page (`palazzo` `ff2b42b`) and
+  deployed. Its radius is the twelve metres it began with, which he
+  thinks right "for now. We might tweak." The street and Nerathis
+  were deployed with the shared code that day too. **A gathering of
+  several people in these sites is likely in the last days of
+  December 2026**, which would be the first use by more than two at
+  once: Giles is getting what he feels is needed done before it.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

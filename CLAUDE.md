@@ -236,14 +236,19 @@ site template gets voice and the pictures (done that day:
 `wwwad-site-template` `b4129c7`, with ten steps in its `CHANGES.md`
 for an earlier copy, and core's `test/tools/voice.cjs`, a test of
 voice any site can run); then the palace, by this session, using
-only what the template documents (built that day; its
+only what the template documents (built and deployed that day, with
+a reverb Giles set by ear: `palazzo` `ff2b42b`; its
 `docs/DESIGN.md`, "Voice chat", has what the steps left out, which
 went back into the template); then Hainmoor, by the agent that
 keeps it; then Tallowwick, by Codex. Without voice still: Hainmoor,
 Tallowwick, the Interstice, the bot template (which needs none).
 Queued by him for later: a background sound for Nerathis, and its
-reverb looked at again after; the palace's radius and reverb, which
-nobody has set by ear.
+reverb looked at again after. The palace's radius, twelve metres,
+he thinks right for now. The street and Nerathis are deployed with
+the shared code (22 December). Several people at once are likely to
+use the sites in the last days of December 2026, the first time
+more than two have: Giles is getting what he feels is needed done
+before then.
 One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each
