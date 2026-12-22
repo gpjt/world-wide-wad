@@ -2322,7 +2322,8 @@ make it worth doing.
   `wwwad-walk`'s `test/tools/prod.cjs` that a plain click takes the
   pointer now checks that it does not (`wwwad-walk` `ebac33f`). The
   street, the palace, Nerathis and the site template have it, each
-  passing its whole suite. Hainmoor, the Interstice
+  passing its whole suite; Giles deployed the three sites that day
+  and found each right. Hainmoor, the Interstice
   and Tallowwick get it when their agents move their pins of
   `wwwad-walk`: until then a click there still holds the mouse.
 - **A ceiling on what the server may have on its way out at once.**
