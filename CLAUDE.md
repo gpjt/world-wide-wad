@@ -297,7 +297,15 @@ he thinks right for now. The street and Nerathis are deployed with
 the shared code (22 December). Several people at once are likely to
 use the sites in the last days of December 2026, the first time
 more than two have: Giles is getting what he feels is needed done
-before then.
+before then. For that, core has a test with four speaking at once
+since 23 December (`39b4d7e`). Its first run found that someone who
+turned their microphone off and on was not heard again by those who
+had heard them, for up to twenty-two minutes: cured in that commit,
+which a site has only once it pins it and is built again (the
+design note, "Open questions for Giles", "Voice (milestone 8)").
+The site template, the street, the palace and Nerathis are pinned
+to it; none is deployed with it yet, and the other three sites are
+for their own agents.
 One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each

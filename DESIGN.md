@@ -2753,6 +2753,28 @@ make it worth doing.
   connection; and the delay has never been measured. Left for
   later, as agreed along the way: showing who is speaking, muting
   one person, and whether "Advanced" stays in the menu.
+  **Several speaking at once, tested on 23 December 2026** (core
+  `39b4d7e`, `test/voices.test.cjs`): four browsers on core's plain
+  test page, all speaking and listening. Each plays the other three
+  together, each from its own distance and side, and the rest carry
+  on when one turns a microphone off and on, walks out of earshot,
+  leaves, or loads the page again. Its first run found a fault that
+  two browsers never had: someone who turned their microphone off
+  and on was not heard again by anyone who had heard them before,
+  until some twenty-two minutes after they first turned it on (the
+  count in each message of sound begins again, and the listening
+  page took that for a long pause). Cured in core in the same
+  commit, with nothing sent changed. A site has the cure once it
+  pins that core and is built again. The site template is pinned to
+  it, with an entry in its `CHANGES.md` for an earlier copy, and so
+  are the street, the palace and Nerathis, each with its whole
+  suite passing; none of the three is deployed with it yet.
+  Hainmoor, the Interstice and Tallowwick are for their own agents.
+  Also seen, and nothing done: several voices are simply added,
+  with nothing to hold the sum down. The test's stand-in voices,
+  three within a metre and a half, came to 0.93 of what a device
+  can play. What real microphones make of it is for the trial with
+  three people to find.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
