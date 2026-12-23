@@ -2768,7 +2768,8 @@ make it worth doing.
   pins that core and is built again. The site template is pinned to
   it, with an entry in its `CHANGES.md` for an earlier copy, and so
   are the street, the palace and Nerathis, each with its whole
-  suite passing; none of the three is deployed with it yet.
+  suite passing. Giles deployed those three on 23 December 2026,
+  checked them, and found them working.
   Hainmoor, the Interstice and Tallowwick are for their own agents.
   Also seen, and nothing done: several voices are simply added,
   with nothing to hold the sum down. The test's stand-in voices,

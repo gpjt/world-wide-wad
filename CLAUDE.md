@@ -304,8 +304,8 @@ had heard them, for up to twenty-two minutes: cured in that commit,
 which a site has only once it pins it and is built again (the
 design note, "Open questions for Giles", "Voice (milestone 8)").
 The site template, the street, the palace and Nerathis are pinned
-to it; none is deployed with it yet, and the other three sites are
-for their own agents.
+to it, and Giles deployed those three sites on 23 December and
+found them working; the other three sites are for their own agents.
 One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each
