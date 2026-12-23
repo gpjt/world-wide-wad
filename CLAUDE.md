@@ -305,7 +305,8 @@ which a site has only once it pins it and is built again (the
 design note, "Open questions for Giles", "Voice (milestone 8)").
 The site template, the street, the palace and Nerathis are pinned
 to it, and Giles deployed those three sites on 23 December and
-found them working; the other three sites are for their own agents.
+found them working; the other three sites were moved by their own
+agents and deployed the same day. Every site has the cure.
 One headless
 browser hears another through it. Giles deployed the first cut on
 the evening of the 19th, and he on his desktop and a second person on an iPhone heard each

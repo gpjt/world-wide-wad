@@ -2770,7 +2770,10 @@ make it worth doing.
   are the street, the palace and Nerathis, each with its whole
   suite passing. Giles deployed those three on 23 December 2026,
   checked them, and found them working.
-  Hainmoor, the Interstice and Tallowwick are for their own agents.
+  Hainmoor, the Interstice and Tallowwick were moved to it by their
+  own agents the same day (`hainmoor` `8e5cb05`, `interstice`
+  `166c53f`, `tallowwick` `94df997`, read there), and Giles reports
+  all three deployed: every site has the cure.
   Also seen, and nothing done: several voices are simply added,
   with nothing to hold the sum down. The test's stand-in voices,
   three within a metre and a half, came to 0.93 of what a device
