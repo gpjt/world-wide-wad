@@ -1039,6 +1039,15 @@ and they find each other on the other side.
       request for a doorway is handled on the Interstice's side, which
       is that site's business; Giles is seeing to it himself (19
       December 2026).
+    - **A seventh site, Vaporum Base** (`gpjt/vaporum`), was begun
+      from the site template by Giles with Codex on 23 December 2026:
+      a holiday on the Moon in the year 2000, as imagined in 1979.
+      Its one portal leads to the Interstice and asks for `concourse`,
+      as the template's does, and its place for coming back is
+      "Interstice door". The Interstice has no doorway to it yet
+      (read in both repositories on 26 December 2026), and it is not
+      yet deployed: it runs only on Giles's own machine (Giles, that
+      day). It is Codex's to keep, like Tallowwick.
     - **Its inhabitant, the Cartographer, is a bot not yet written.**
       The site already draws every bot as him. That is a site handling
       bots as a kind, which decision 29 encourages, and not a site
@@ -2416,6 +2425,16 @@ make it worth doing.
   speakers, and whether a site can tell cheaply that a door is
   open. Giles, the same day: he likes the idea, and it is one to
   consider later, after the sites have been played in.
+  **Taken up for discussion on 26 December 2026**, when a second
+  site wanted something like it: Vaporum Base, where a voice should
+  not pass between the air inside and the vacuum outside, and an
+  airlock's doors decide who hears whom. Each site's agent wrote
+  down what it would need (`docs/VOICE-ACOUSTICS.md` in `tallowwick`
+  and in `vaporum`, 25 and 26 December). Both ask for the same thing
+  first: the listening page asks the site, for each voice, what lies
+  between the two people, and core makes that one voice quieter,
+  duller or silent, in the voice and in its echo alike; no change to
+  the protocol, the server or the controls. Nothing is decided.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the

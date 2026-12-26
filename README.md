@@ -21,6 +21,7 @@ project's history and road map.
 | `gpjt/nerathis` | Nerathis, a drowned city one swims through: `nerathis.gpjt.dev` |
 | `gpjt/tallowwick` | Tallowwick, a market town on several levels, built from the site template with another coding agent: `tallowwick.gpjt.dev` |
 | `gpjt/interstice` | The Interstice, the hub: an endless tower drawn as an old engraving, with a doorway to each of the other sites, built from the site template with a second Claude Code session: `interstice.gpjt.dev` |
+| `gpjt/vaporum` | Vaporum Base, a holiday on the Moon in the year 2000 as imagined in 1979, being built from the site template with another coding agent since 23 December 2026; not yet deployed |
 | `gpjt/ivo-bot` | Ivo, a bot: the cook at the street's noodle counter, whose lines a Claude model writes |
 | `gpjt/wwwad-site-template` | A small site to start your own from: a courtyard in flat colours, with instructions for a coding agent |
 | `gpjt/wwwad-bot-template` | A small bot to start your own from: it stands or walks a round, and repeats what is said to it |
@@ -37,7 +38,8 @@ other three. Four of those six ways stand: Amagasa Street with the
 Palazzo and with Hainmoor, and Nerathis with the Palazzo and with
 Hainmoor. The Palazzo and Hainmoor, and Amagasa Street and Nerathis,
 are joined through the Interstice, as Amagasa Street and Tallowwick
-are. To join in at any of
+are. Vaporum Base, the newest, has its portal to the Interstice and
+no doorway there yet. To join in at any of
 them a visitor signs in with Google and must be on that site's list.
 
 ## Here

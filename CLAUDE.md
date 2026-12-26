@@ -55,6 +55,23 @@ Where things are, each beside this one under `~/Dev`:
   `interstice.gpjt.dev`. That session keeps it and was still at work
   on it on 18 December: read it, do not change it, unless Giles asks.
   Run locally it uses port 8780, which is the site template's too.
+- `vaporum` (`gpjt/vaporum`): Vaporum Base, a seventh site: a holiday
+  on the Moon in the year 2000, as imagined in 1979. Begun from the
+  site template by Giles with Codex on 23 December 2026, and still
+  being built on 26 December: a district to walk (arrivals, a
+  promenade, a garden, a lounge up a tower, and the lunar surface by
+  an airlock whose doors do not yet open and shut), with sounds of
+  its own and voice. Codex's, like Tallowwick: read it, do not change
+  it, unless Giles asks. Its `docs/VAPORUM-BRIEF.md` is what it is to
+  be and its `docs/DESIGN.md` what is built. It pins core `39b4d7e`
+  and `wwwad-walk` `ebac33f`. Its one portal leads to the Interstice,
+  which has no doorway to it yet (read in both on 26 December 2026),
+  and it is not yet deployed: it runs only on Giles's own machine
+  (Giles, that day). Run locally it uses port 8780 too. It and Tallowwick have each written down what they
+  would need of core for voices that walls, floors and vacuum change
+  (`docs/VOICE-ACOUSTICS.md` in each, 25 and 26 December 2026): under
+  discussion with Giles, nothing decided (the design note, "Someday,
+  maybe", "Voices muffled by walls and floors").
 - `bert-shortmeasure-bot` (`gpjt/bert-shortmeasure-bot`): Bert, the
   landlord of Tallowwick's tavern, made from the bot template by Giles
   with Codex on 17 December 2026. Codex's, like Tallowwick: read it,
