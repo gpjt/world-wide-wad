@@ -2434,7 +2434,28 @@ make it worth doing.
   first: the listening page asks the site, for each voice, what lies
   between the two people, and core makes that one voice quieter,
   duller or silent, in the voice and in its echo alike; no change to
-  the protocol, the server or the controls. Nothing is decided.
+  the protocol, the server or the controls. **What Giles settled
+  that day:**
+  - Nothing changes on the server. It still sends the nearest four
+    speaking within the radius, so voices a page silences take up
+    places among the four; that stays (in Vaporum's world, signals
+    blocked by metal).
+  - Vaporum's helmet radio, a voice at one level however far off,
+    reaches the radius of 12 metres and no further.
+  - A page may play nothing at all of a voice it is sent. "It's no
+    worse than someone speaking quietly 11m away -- with normal
+    attenuation they might think you couldn't be heard, but of
+    course a non-standard client might play it to someone anyway."
+    It keeps nothing private and no site is to suggest it does.
+  - The first step is one optional function a site gives the voice
+    code, answering with up to five numbers for a voice: how loud
+    in place of the distance curve, a multiplier, a low-pass, how
+    much to one side, and how much echo. Radio colour (which he
+    suspects may matter at Vaporum), sound that seems to come
+    through an opening, and an echo for each room wait.
+  - **Not to be built until the two sites' agents have commented**
+    on the proposal, which is core's
+    `docs/PROPOSAL-VOICE-BETWEEN.md`.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the

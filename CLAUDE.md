@@ -69,8 +69,10 @@ Where things are, each beside this one under `~/Dev`:
   and it is not yet deployed: it runs only on Giles's own machine
   (Giles, that day). Run locally it uses port 8780 too. It and Tallowwick have each written down what they
   would need of core for voices that walls, floors and vacuum change
-  (`docs/VOICE-ACOUSTICS.md` in each, 25 and 26 December 2026): under
-  discussion with Giles, nothing decided (the design note, "Someday,
+  (`docs/VOICE-ACOUSTICS.md` in each, 25 and 26 December 2026). A
+  proposal for it is core's `docs/PROPOSAL-VOICE-BETWEEN.md`, which
+  is **not to be built until both agents have commented** (Giles, 26
+  December 2026; what he settled is in the design note, "Someday,
   maybe", "Voices muffled by walls and floors").
 - `bert-shortmeasure-bot` (`gpjt/bert-shortmeasure-bot`): Bert, the
   landlord of Tallowwick's tavern, made from the bot template by Giles
