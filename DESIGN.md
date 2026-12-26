@@ -2496,7 +2496,7 @@ make it worth doing.
   the commit it pins; the site template's `AGENTS.md`, "Voice", is
   where a site's agent learns that it exists, with a rule that a
   voice made quieter is not made private, and its `CHANGES.md` has
-  an entry for an earlier copy (`wwwad-site-template` `133d8b2`); each site that uses it keeps its
+  an entry for an earlier copy (`wwwad-site-template` `133d8b2`, then `56a69c4`); each site that uses it keeps its
   own numbers and what was heard. The template's courtyard has no
   such wall, so that a new site does not begin with a muffling
   nobody chose. **Not yet done:** either site using it (their own
@@ -2504,6 +2504,33 @@ make it worth doing.
   in headless Chromium alone. Giles's own sites need not move for
   it. Still waiting, as above: more radio colour than a band, sound
   through an opening, an echo for each room.
+
+  **The guide tried on paper, the same day.** Giles being away from
+  his two browsers until 28 December, each agent was asked to plan
+  its `between` and its test cases from the guide alone, change
+  nothing, and list where it had to guess
+  (`docs/VOICE-BETWEEN-PLAN.md` in each repository). Both could
+  plan from it, and both lists found faults in the guide: it said
+  "four people at most" where it meant the place's `voices`; it did
+  not say that a gain of nothing glides like any other change, nor
+  that a door shut and opened wholly while a piece of sound waits
+  is not remembered; its advice to keep an answer for a tenth of a
+  second was wrong for someone crossing a doorway; its airlock
+  example did not meet its own radio. Core's guide now has a
+  timeline and a worked example (`9dee63a`, and `a740d69` for one
+  number Tallowwick's agent then caught). Two things changed
+  beyond words: while someone is speaking and played at nothing,
+  every number but the gain is set outright, so that they come
+  back into hearing already in the right band; and a site's test
+  case may say where each of the two should be, since a distance
+  cannot tell two floors apart (Vaporum's point). The site
+  template is pinned to `a740d69`. **Giles's answers that day:**
+  Vaporum's airlock is to be built as its agent proposes (the
+  chamber as vacuum, both doors shut to sound though open to walk
+  through), and Tallowwick's first pass may model its four rooms,
+  bridge and gallery and leave the rest clear; he will play each
+  and they will be changed from what he hears. Neither is to be
+  built until he asks.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the

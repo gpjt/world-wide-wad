@@ -71,13 +71,16 @@ Where things are, each beside this one under `~/Dev`:
   would need of core for voices that walls, floors and vacuum change
   (`docs/VOICE-ACOUSTICS.md` in each, 25 and 26 December 2026).
   Both commented on a proposal for it, and it was **built in core on
-  26 December 2026** (`ee5e0f0`): a site may give the voice code a
+  26 December 2026** (`ee5e0f0`, and its guide corrected at
+  `a740d69` from the two agents' plans on paper): a site may give the voice code a
   function, `between`, saying what lies between two people (core's
   `docs/VOICE.md`, "What lies between two people"; what Giles
   settled is in the design note, "Someday, maybe", "Voices muffled
   by walls and floors"). The site template is pinned to that core
-  and tells a site's agent of it (`wwwad-site-template` `133d8b2`). Neither site uses it yet: that is
-  their own agents' work. Nobody has yet heard it.
+  and tells a site's agent of it (`wwwad-site-template` `56a69c4`).
+  Neither site uses it yet: each has a plan
+  (`docs/VOICE-BETWEEN-PLAN.md`), and is to build it when Giles
+  asks, from 28 December. Nobody has yet heard it.
 - `bert-shortmeasure-bot` (`gpjt/bert-shortmeasure-bot`): Bert, the
   landlord of Tallowwick's tavern, made from the bot template by Giles
   with Codex on 17 December 2026. Codex's, like Tallowwick: read it,
