@@ -2531,6 +2531,114 @@ make it worth doing.
   bridge and gallery and leave the rest clear; he will play each
   and they will be changed from what he hears. Neither is to be
   built until he asks.
+- **Bots that find their own way about, and a coding agent to walk
+  beside.** Two ideas of Giles's, 26 December 2026, that want much the
+  same things of core. Neither is planned and nothing here is decided:
+  it is what was said, so that it need not be worked out again. He would
+  extend ordinary bots first, and come to the agent after.
+
+  **A roaming bot: Cornélia.** A bot that lives in the places as a
+  visitor does, and is no part of any scene: a large, mostly white cat,
+  named for Giles's own. She roams, looks into things and keeps to the
+  walls; comes up to someone standing still, and runs from a stranger
+  who walks at her; grows easier with those she knows; sits, rests, or
+  pointedly takes no notice of anybody; and paws at a portal, going
+  through where she has a key for the site beyond. He worked the idea
+  out with another assistant, and what follows of it is from the summary
+  he passed on. The point of it is a way for any bot to be in a place
+  roughly as a person is, without having to look at pictures: something
+  like a text adventure, but moved through freely and not from room to
+  room. Beside the picture a place draws, it would give an account in
+  words, from where the bot stands: how the place looks, what can be
+  seen and how far off, the surfaces near by, who else is there. What is
+  hidden behind something, or too far away, is left out: a bot is not
+  handed a list of everything in the place. Sensing and moving are kept
+  apart from deciding. The bot keeps to the walls and floors a visitor
+  keeps to, with a body of its own size, and learns a place by going
+  about in it. Her first behaviour could be a plain state machine, with
+  something learned, or a language model, tried later. Further off: bots
+  that learn by having a body of a sort, and a few agents that meet and
+  talk in a place instead of in a chat channel.
+
+  **A coding agent to walk beside.** Giles: "It would be amazing to be
+  able to walk around scenes side by side with coding agents": with the
+  session that keeps the shared code, from place to place, talking over
+  changes to all of them, or round one place with the agent that keeps
+  it, asking for changes there. Who may change what would stay as it is:
+  an agent in a place it does not keep can look and take notes, and no
+  more.
+
+  **What both would need, none of it built** (core's `docs/BOTS.md`,
+  "Not done", has the first and the fifth already):
+
+  1. *To know a place.* Only the page knows what is solid and what
+     things are; the server knows a place's bounds and how fast anyone
+     may go, and a bot that walks is given a fixed round. Two ways were
+     talked of and neither chosen. A site could write out, when it is
+     built, a file a bot can fetch: the lists of what is solid and what
+     can be stood on that it already gives the walking library, and its
+     things by name, each with where it is and a few words. The bot
+     would then walk by the library's own rules and work out for itself
+     what can be seen from where it stands. Or the bot's body could be a
+     copy of the page run without a screen, which sees and walks for
+     nothing and is heavy. Either way a bot keeps to the walls on its
+     honour, as a page does: the server checks speed and bounds alone.
+     The same account of a place would tell a coding agent what its
+     owner is looking at.
+  2. *A shape to be drawn in.* Decision 29 stands: no site draws one
+     particular bot specially. So a cat would have to be something any
+     visitor or bot may ask for, a shape named from a short list, which
+     each site draws in its own manner or takes no notice of. Never a
+     model sent by the bot, which would be someone else's file drawn in
+     everybody's page. A change to the protocol.
+  3. *To know someone again.* An id lasts for one connection. Growing
+     used to a person, or obeying one owner, needs something that lasts
+     longer and gives nothing away. Not thought through: a bot that
+     knows people again from visit to visit, or from site to site, is
+     keeping track of them, and they should be able to know it.
+  4. *To go through a portal.* A key at each site, as now (decision 27),
+     and to know where a place's portals are and where they lead.
+  5. *Words for one person.* Giles: what the agent says should be seen
+     by him alone, and it should be sent everyone else's words as `…`,
+     as someone watching is, so that nobody can talk it into anything.
+     The server knows who has signed in, so a site's list of bots could
+     name a bot's owner and the server do the matching, with the bot
+     never told an address. A change to the protocol. The cat needs none
+     of it: she reads nothing and says nothing.
+  6. *Voice.* To talk aloud with an agent, what is said has to be turned
+     into words, and its answers into speech. Giles has heard of good
+     results from a model costing cents for hours, and both would have
+     to be built in. Decision 32 gives a bot no voice (D12, "would
+     definitely be nice for the future"), and nothing said aloud is
+     kept: this would change both, and is his to decide when it comes to
+     it. The narrowest form talked of: the owner's own voice, to the
+     owner's own bot, by the owner's choice, and nobody else's ever.
+  7. *More about the person beside it.* Where someone stands and the way
+     they look, up and down as well as round, are sent to everyone
+     already. What they are looking at is not, and Giles expects a good
+     deal more to be wanted.
+  8. *For the coding agent alone: joining it to its harness.* A small
+     program on the owner's machine that holds the bot's connection and
+     hands the agent what was said, and takes its answers and its moves.
+     Whether Claude Code and Codex can each be driven so has not been
+     looked into. An agent takes from seconds to minutes to answer, so
+     the bot would need to show that it is thinking, and say little,
+     with the rest left in the agent's own record. On the owner's own
+     machine first: an agent that can change a repository, listening in
+     a place that strangers can enter, is a question for later.
+
+  **A small first step that needs none of this**, put by Claude and
+  listed here at Giles's word: a control, shown only when asked for, as
+  a site's sliders for its sounds are, that keeps where the owner
+  stands, the way they face, a line they type and a picture, in a file
+  on their own machine. They walk, mark what is
+  wrong, and then ask the agent to go through the marks. Another that
+  stands alone: after a change, the page loads again with the visitor
+  where they stood.
+
+  Giles expects this to be several milestones for bots, not one. The
+  first two items are most of what the cat needs, so she would be the
+  first trial of them.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
