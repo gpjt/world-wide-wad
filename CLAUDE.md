@@ -69,11 +69,15 @@ Where things are, each beside this one under `~/Dev`:
   and it is not yet deployed: it runs only on Giles's own machine
   (Giles, that day). Run locally it uses port 8780 too. It and Tallowwick have each written down what they
   would need of core for voices that walls, floors and vacuum change
-  (`docs/VOICE-ACOUSTICS.md` in each, 25 and 26 December 2026). A
-  proposal for it is core's `docs/PROPOSAL-VOICE-BETWEEN.md`, which
-  is **not to be built until both agents have commented** (Giles, 26
-  December 2026; what he settled is in the design note, "Someday,
-  maybe", "Voices muffled by walls and floors").
+  (`docs/VOICE-ACOUSTICS.md` in each, 25 and 26 December 2026).
+  Both commented on a proposal for it, and it was **built in core on
+  26 December 2026** (`ee5e0f0`): a site may give the voice code a
+  function, `between`, saying what lies between two people (core's
+  `docs/VOICE.md`, "What lies between two people"; what Giles
+  settled is in the design note, "Someday, maybe", "Voices muffled
+  by walls and floors"). The site template is pinned to that core
+  and tells a site's agent of it (`wwwad-site-template` `133d8b2`). Neither site uses it yet: that is
+  their own agents' work. Nobody has yet heard it.
 - `bert-shortmeasure-bot` (`gpjt/bert-shortmeasure-bot`): Bert, the
   landlord of Tallowwick's tavern, made from the bot template by Giles
   with Codex on 17 December 2026. Codex's, like Tallowwick: read it,
@@ -230,8 +234,12 @@ Milestone 8 was voice chat, **called done by Giles on 22 December
 2026**, when the last of the six sites had it. He means to try it
 with three people in the days after, and whatever comes of that is
 a new milestone. Voices muffled by walls and floors, an idea from
-Tallowwick's trial, is under "Someday, maybe": he likes it, for
-after the sites have been played in. How it went: made a milestone by
+Tallowwick's trial, was taken up on 26 December 2026 when Vaporum
+Base wanted it too, and built in core that day (the `vaporum` entry
+above; "Someday, maybe" has the account). It changes what a
+listening page plays and nothing on the server, and **it keeps
+nothing private, which no site may say or suggest it does**. How
+voice itself went: made a milestone by
 Giles on 17 December 2026, and taken up by him on 19 December: the
 server's side is to be built in core and the page's side in Amagasa
 Street first, then a second site, then made shareable. The server's

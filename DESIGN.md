@@ -2454,8 +2454,56 @@ make it worth doing.
     suspects may matter at Vaporum), sound that seems to come
     through an opening, and an echo for each room wait.
   - **Not to be built until the two sites' agents have commented**
-    on the proposal, which is core's
-    `docs/PROPOSAL-VOICE-BETWEEN.md`.
+    on the proposal (core's `docs/PROPOSAL-VOICE-BETWEEN.md`, as it
+    stood at core `26d8fff`; since removed, the guide having taken
+    its place).
+
+  **Both commented that day, and both said yes**
+  (`docs/VOICE-BETWEEN-REVIEW.md` in `tallowwick`,
+  `docs/VOICE-BETWEEN-FEEDBACK.md` in `vaporum`). Both found the
+  same fault in the proposal: it said that a door opening lets
+  through only what is said after, but sound waits up to four tenths
+  of a second between arriving and being played, and what it
+  described acted on whatever was playing, so opening would have
+  let out words that arrived while the door was shut, and a door
+  shut just after someone's last word would never have been asked
+  about. Giles agreed five points that day:
+  1. For how loud and how dull, a piece of sound is heard only as
+     far as the path allowed both when it arrived and while it is
+     played: the lower of the two answers. The page asks the site
+     again every fiftieth of a second while anything of a voice is
+     waiting to be played.
+  2. The site is also given how loud distance alone would make the
+     voice (Vaporum, for an airlock that goes from radio to air).
+  3. A sixth number, a high-pass, is in the first step: with the
+     low-pass it is the narrow band of a radio (Vaporum; Giles had
+     suspected radio colour would matter there).
+  4. Under "Advanced" in the sound menu, the line about the nearest
+     voice tells the site's part from distance's, in Tallowwick's
+     form: "played at 50% for distance × 30% from the site = 15%
+     direct".
+  5. Build it in core.
+
+  **Built in core that day** (`ee5e0f0`): `between`, an option of
+  `wwwadVoice`; core's `docs/VOICE.md`, "What lies between two
+  people", is the guide, and its `test/between.test.cjs` the test
+  (each number by what reaches a listener's ears, beside a listener
+  whose page has none of it, and the timing). The server, the
+  protocol and the place file did not change, and a site that gives
+  no function sounds as it did. A site's own test of voice checks
+  pairs of spots it lists. **Where it is written down**, as Giles
+  asked: core's guide is the reference, since every site has it at
+  the commit it pins; the site template's `AGENTS.md`, "Voice", is
+  where a site's agent learns that it exists, with a rule that a
+  voice made quieter is not made private, and its `CHANGES.md` has
+  an entry for an earlier copy (`wwwad-site-template` `133d8b2`); each site that uses it keeps its
+  own numbers and what was heard. The template's courtyard has no
+  such wall, so that a new site does not begin with a muffling
+  nobody chose. **Not yet done:** either site using it (their own
+  agents'), and anybody hearing it, in any browser; the tests run
+  in headless Chromium alone. Giles's own sites need not move for
+  it. Still waiting, as above: more radio colour than a band, sound
+  through an opening, an echo for each room.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
