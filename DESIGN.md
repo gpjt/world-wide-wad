@@ -2316,17 +2316,173 @@ below on what each milestone was checked with are from when it was built.
      ticks every tenth of a thousandth of a second, fine enough.
    After that reading "Measure" was made to time the posing apart
    from the copying of points to each triangle's corners, since which
-   of the two costs most says what the fourth step should spare; no
-   device has yet given that. The button that copies worked on the
-   Fold. Once he is home Giles means to try his desktop (a fast one,
-   and the first with a graphics card of its own), the old phone, a
-   laptop (a ThinkPad X1 Carbon of 2024, running Arch Linux, with no
-   graphics card but its processor's; what it has for saving its
-   battery is to be looked at first), and a second person's iPhone
-   16 Pro, which would be the first browser to meet any of this that
-   is not Chromium. For the iPhone the page is to be put on a
-   website for a while, as the voice trials were, and taken down
-   after.
+   of the two costs most says what the fourth step should spare. The
+   button that copies worked on the Fold.
+
+   The page was put on a website that evening by Giles, for a while,
+   as the voice trials were: one file, served by nginx, to be taken
+   down when the readings are in. The Fold, run again from there as
+   the reading to set the others against:
+   - Sixty frames a second in every case, as before, and the two
+     costs together as before (6.1 thousandths of a second for
+     sixty-four figures, 8.1 for 128).
+   - **Posing is about five parts in eight of it and copying three.**
+     For sixteen figures 1.0 and 0.5 thousandths of a second; for
+     thirty-two, 1.9 and 1.1; for sixty-four, 3.9 and 2.2; for 128,
+     5.1 and 2.9. That is 60 millionths a figure to pose and 34 to
+     copy, up to sixty-four. The headless desktop takes about 10 and
+     5: the phone is six or seven times slower at both alike, which
+     fits a processor running slowly, and does not fit either one
+     being badly written for a phone.
+   - So neither cost alone is the one to spare. Copying could be done
+     away with (the points sent as they are and each corner told
+     which point is its own, for the graphics chip to fetch), which
+     would save a third. Handing the bones over, which this design
+     keeps in reserve, would save more: the copying, and that part
+     of the posing which moves the points (below). Not decided: the
+     old phone is to say how much has to be saved.
+   - Brave said seven processors this time and four the last: what
+     it says of the device is not to be relied on.
+
+   **A page with little to do is run slowly, and that had been
+   measured as the cost.** Giles's desktop, the same evening (an
+   Intel Core i7-13700KF, which has eight fast cores and eight slow,
+   and an RTX 3090; Chrome): sixty frames a second in every case, and
+   the same posing code four times slower in the first half of one
+   run than in the second (2.3 thousandths of a second for
+   sixty-four figures, then 0.6), where nothing differs but the
+   shader, which the graphics card runs. In the next run the same
+   case measured twice differed by half. So "Measure" was changed
+   again, twice:
+   - It ends with one case over again, to show a device changing
+     speed, and two with the page kept busy, as a site with a scene
+     of its own would be.
+   - Every frame of a run also does a little work whose cost was
+     timed when the page loaded (the walker posed twenty times), and
+     each row has a "speed": how fast that went against then. A busy
+     run does as much of that work every frame as took 8 thousandths
+     of a second timed alone. The first try kept the page busy for a
+     fixed time instead, which changed nothing in the Fold's reading:
+     a device going slowly was not made to speed up by it (how a
+     phone decides is a guess). So the Fold's figures above are what
+     a nearly idle page costs there. Its reading with a speed in it,
+     later that evening, bore that out: the idle page was run at 0.16
+     to 0.29 of the phone's speed and the busy one at 0.71 to 0.79,
+     and sixty-four figures took 1.0 thousandths of a second to pose
+     and 0.6 to copy on the busy page, against 3.8 and 2.1 on the
+     idle one. Sixteen took 0.33 and 0.17.
+
+   The laptop, that evening (a ThinkPad X1 Carbon of 2024, Arch
+   Linux, Intel graphics and no other, Chrome 147, a screen that
+   shows 120 frames a second; on mains, with its battery empty and
+   charging: not yet tried on battery):
+   - At first it drew no figure. A fault in the trial page: a frame's
+     own time can be earlier than the clock was read when the page
+     started, and time then ran backward once and every figure was
+     lost. Cured in the page, and the cure worked there.
+   - About 96 frames a second of the screen's 120, with one figure
+     (98.6) as with 128 (94.9). What it misses frames on is the page
+     itself at 2880 by 1668, not the figures.
+   - The speed says it outright: 0.31 with one figure, 0.42 with
+     sixteen, 0.54 with thirty-two, 0.84 with sixty-four, 0.92 with
+     128, and 0.98 in both busy runs. Sixteen figures took 0.47
+     thousandths of a second to pose and 0.24 to copy on the idle
+     page, and 0.22 and 0.11 on the busy one.
+   - At full speed, then, 12 to 14 millionths of a second a figure
+     to pose and 6 to 7 to copy: little more than the 11 that timing
+     one alone gives. The same on the desktop's busy runs (10 and 5
+     to 7).
+
+   **The old phone**, that evening: a Samsung Galaxy A04s, bought for
+   110 euros to be the slow one (eight small processor cores, a
+   Mali-G52 graphics chip, 3 GB of memory; Chrome 121). Giles: "It
+   actually looked OK, which was a surprise because the phone is
+   barely usable."
+   - It is fourteen times slower than the others at the sum itself:
+     a figure timed alone takes 36 to 300 millionths of a second
+     (148 on average, against 11).
+   - It was run at near its full speed throughout (0.8 to 0.95 from
+     sixteen figures up), so here the idle page and the busy one
+     agree: about 0.2 to 0.3 thousandths of a second a figure to
+     pose and 0.07 to 0.1 to copy. Sixteen figures took 4 to 5 and
+     1.2 to 1.6; thirty-two, 7 and 2.5 to 3; sixty-four, 12 to 18
+     and 4.5 to 5.5; 128, 22 to 26 and 9 to 11. Posing is three
+     parts in four of it there, more than on the Fold.
+   - The call that draws took 2.2 to 2.7 thousandths of a second
+     with one figure and 5 with sixty-four: each figure's points are
+     sent to the graphics chip every frame.
+   - Frames: 50 a second with one figure, so the page's own ground
+     and view are already more than it can draw at sixty; 46 to 48
+     with sixteen and with thirty-two; 27 to 38 with sixty-four; 20
+     to 22 with 128. Up to thirty-two the figures cost it little
+     that could be seen. Ink and plain colours came out alike.
+   - What it says for the fourth step: on a phone of this kind a
+     figure costs about a third of a thousandth of a second a frame
+     to pose, copy and send, so ten of them take a fifth of a frame.
+     A page can afford to work out every point itself there for
+     about as many people as have yet been in one place together,
+     and not for a crowd.
+
+   **An iPhone**, that evening: a second person's iPhone 16 Pro,
+   Safari on iOS 18.7, and the first browser to meet any of this
+   that is not Chromium.
+   - It ran all of it: the reader, the posing, both ways of drawing,
+     and the buttons, the one that copies included. Giles: "it all
+     looked fine", in ink as in plain colours. Sixty frames a second
+     in every case, which is all Safari asks for.
+   - **Safari's clock ticks only every thousandth of a second**, a
+     tenth as fine as Chrome's. Timing one figure alone gave 8, 4, 0
+     and 4 millionths of a second, which is the clock's steps and not
+     the figures, and the "speed" worked out from it is right only
+     row against row (it read 1.3 on the busy page). Times summed
+     over a run's 180 frames still hold, to about 0.05 thousandths
+     of a second. For the fourth step: core's page code cannot time
+     one figure's posing in every browser, only sums over many
+     frames.
+   - It is the fastest of the five: sixty-four figures posed and
+     copied in 0.36 thousandths of a second on the busy page, and
+     sixteen in too little for its clock to show.
+   - Like the Fold, it runs an idle page slowly: about a fifth of
+     the speed it gave the busy one (2.0 thousandths of a second for
+     sixty-four figures on the idle page).
+
+   The five devices side by side, posing and copying together on a
+   busy page, in thousandths of a second a frame: for sixteen
+   figures, the desktop 0.26, the laptop 0.33, the Fold 0.49, the
+   old phone 5.0 and the iPhone under 0.1; for sixty-four, 1.1, 1.1,
+   1.6, 16 and 0.36. The old phone is ten times the Fold. And a
+   thing to mind in the fourth step: a page that times its own
+   posing to decide how many figures it can afford would be misled
+   on all but the old phone, where an idle page is run at a fifth to
+   a third of the speed. It has to go by frames that come late, and
+   not by the time posing took alone.
+
+   How much handing the bones over would save, timed in Node on the
+   desktop (not on a phone) by posing each trial figure with its
+   points taken away: working out the bones is 14 to 53 parts in a
+   hundred of the posing, most for the figure of a hundred boxes and
+   least for the Cartographer, and 41 over the four. So bones in the
+   shader would spare a page three fifths of the posing, all the
+   copying and the sending of points: about two thirds of the whole
+   on the old phone, not nearly all, as was first written here. The
+   trial's posing code is not tuned, and what is left could be made
+   quicker.
+
+   **The old phone is not the least a site must run on** (Giles,
+   that evening): "we need to be careful not to worry too much about
+   the A04s. It is a terrible phone and runs the Interstice at about
+   2 fps, not much better on Hainmoor. It's an interesting
+   experiment, but I think we can set the minimum hardware for the
+   WWWAD somewhere higher." Where, he has not said. So the fourth
+   step is not to be shaped by it: on every other device tried,
+   sixty-four figures cost under 2 thousandths of a second a frame.
+   What was put to him before he said so (core cutting back by
+   itself as frames come late, and the bones in reserve) is more
+   than that needs, and is left on paper with the old phone's
+   figures, should a slower device ever matter.
+
+   Still to try: the laptop on its battery; a file from a modelling
+   program; and any of it in Firefox.
 
    **The third step, the same day: the reader and checker, in core**
    (`server/wwwad_server/avatar.py` there, with `docs/AVATARS.md`). It
