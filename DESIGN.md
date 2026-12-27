@@ -2215,8 +2215,8 @@ below on what each milestone was checked with are from when it was built.
    What it showed:
    - Working the points out in the page is cheap there: 2 to 19
      millionths of a second a figure, and 0.6 thousandths of a second a
-     frame for thirty-two figures, copying included. A phone has not
-     been tried.
+     frame for thirty-two figures, copying included. No phone has
+     been timed (below).
    - A shader that is handed points and knows nothing of bones can draw
      a shape nobody at the site made. What the ink wanted of each corner
      (how far it is from each inked edge of its triangle, where it was
@@ -2276,11 +2276,57 @@ below on what each milestone was checked with are from when it was built.
    white all over and her build is made up, both guesses. Looked at in
    stills, standing, walking and running, in both ways of drawing.
 
-   Not shown: anything on a phone; the Interstice's own shader; and a
+   Not shown: the Interstice's own shader; and a
    file from a modelling program, since all three were written by the
    same script, and the reader has met only what that script writes.
    Giles means to have Blender put on his desktop for that, once he is
    home.
+
+   On a phone: Giles, away from home, watched the page through that
+   day on his own, a Samsung Galaxy Z Fold 6 with Brave, and it drew
+   and moved there. That is the only device a person has seen it on,
+   and it is a fast one. The page was then given two buttons, since
+   its panel is hard to copy off a phone: "Measure", which goes
+   through the same ten cases on any device (all four figures walking,
+   1, 16, 32, 64 and 128 of them, in each way of drawing, three
+   seconds each), and one that copies the readings as text. What the
+   Fold gave:
+   - Sixty frames a second in every case, 128 figures included, with
+     no frame late. Sixty is all its browser asked for, so this does
+     not say how much it had in hand.
+   - **Working the points out costs far more in a running page than
+     when timed alone.** Alone, in a tight loop, a figure took 4 to 21
+     millionths of a second there, much as on the desktop. In the
+     frame, posing and copying together took 0.26 thousandths of a
+     second for one figure, 1.6 to 2.1 for sixteen, 2.9 to 3.5 for
+     thirty-two, 5.8 for sixty-four and 8 for 128: 60 to 100
+     millionths a figure, six to eight times the other. On the
+     desktop, headless, sixty-four took about 1. Why is not shown.
+     Likely: a phone runs its processor slowly while little is asked
+     of it (one figure cost four times what each of 128 did), and many
+     figures do not fit in the processor's nearest memory as one
+     timed over and over does. So "cheap", above, is true of the
+     desktop and of the tight loop only. On this fast phone,
+     sixty-four figures took a third of a frame before the site had
+     drawn anything of its own.
+   - The call that draws took under 2 thousandths of a second in
+     every case. What the graphics chip itself spent is not known.
+   - Brave would not say what the graphics chip is, and said four
+     processors: its own guard against being told apart. Its clock
+     ticks every tenth of a thousandth of a second, fine enough.
+   After that reading "Measure" was made to time the posing apart
+   from the copying of points to each triangle's corners, since which
+   of the two costs most says what the fourth step should spare; no
+   device has yet given that. The button that copies worked on the
+   Fold. Once he is home Giles means to try his desktop (a fast one,
+   and the first with a graphics card of its own), the old phone, a
+   laptop (a ThinkPad X1 Carbon of 2024, running Arch Linux, with no
+   graphics card but its processor's; what it has for saving its
+   battery is to be looked at first), and a second person's iPhone
+   16 Pro, which would be the first browser to meet any of this that
+   is not Chromium. For the iPhone the page is to be put on a
+   website for a while, as the voice trials were, and taken down
+   after.
 
    **The third step, the same day: the reader and checker, in core**
    (`server/wwwad_server/avatar.py` there, with `docs/AVATARS.md`). It
