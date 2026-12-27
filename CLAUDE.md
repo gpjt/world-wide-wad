@@ -97,6 +97,14 @@ Where things are, each beside this one under `~/Dev`:
   kept the repository as a record. Nothing depends on it and nobody
   keeps it; `VOICE.md` has what it found.
 
+- `wwwad-avatar-trials` (`gpjt/wwwad-avatar-trials`): a throwaway
+  page and four avatar files made by script, written on 27 December
+  2026 to try avatars from files before any of it was built
+  (milestone 9). It builds the page as one file for a phone to open.
+  No part of core or of any site, and nothing depends on it; the
+  design note has what it found. The reader in it, in JavaScript, was
+  the trial's: the real one is core's.
+
 What is here:
 
 - `DESIGN.md`: the project's decisions, by number, which the other
@@ -358,7 +366,9 @@ the wearer's page sends to the site's server, which checks it and
 serves a plain form that each site draws in its own manner (the
 design note, "Someday, maybe", "Avatars of a visitor's own", is the
 design, and milestone 9 has the order of work and what a first trial
-in a scratch folder showed). Nothing of it is in any repository yet.
+in a scratch folder showed). Of it, only the reader and checker is
+built, in core (`server/wwwad_server/avatar.py` and `docs/AVATARS.md`
+there): nothing sends, stores, serves or draws an avatar yet.
 Milestone 10 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.

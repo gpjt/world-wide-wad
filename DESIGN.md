@@ -2281,6 +2281,49 @@ below on what each milestone was checked with are from when it was built.
    same script, and the reader has met only what that script writes.
    Giles means to have Blender put on his desktop for that, once he is
    home.
+
+   **The third step, the same day: the reader and checker, in core**
+   (`server/wwwad_server/avatar.py` there, with `docs/AVATARS.md`). It
+   is handed the bytes of a file and gives back the plain form, or
+   refuses with the reason; the same check runs from a command line
+   for someone making a figure. Plain Python, with nothing added to
+   what core depends on. Nothing calls it yet. It reads the trial's
+   four files and measures them as the trial page did. Its tests
+   build small files whose sizes can be worked out by hand, break
+   them in each way thought of, and damage the four files at random
+   2,100 times: each is taken or refused and nothing else. What it
+   brought up, for Giles:
+   - *The plain form now exists, as a draft*: a short header in JSON,
+     then rows of numbers a page can use as they are (the top of
+     `avatar.py` has it exactly). Colours are a list of parts, each
+     `#rrggbb` with a count of triangles. It is not yet part of the
+     protocol.
+   - *A sixth limit, on keys*: 20,000 over all movements. A file
+     within 256 KB that stores each row of keys once cannot reach it;
+     it is there because one row may be named by any number of tracks,
+     and each is written out in full. One shape used by many nodes is
+     held by the limit on triangles in the same way. Giles: reasonable,
+     as provisional as the rest.
+   - *Names of movements are taken whatever their capitals.* Agreed by
+     Giles.
+   - *The same point twice becomes one.* A modelling program that
+     writes three points for every triangle would otherwise treble
+     what a page has to work out.
+   - *The box is checked at sixteen moments of each movement* (and
+     eight of `always` for each). That finds the reach of an honest
+     file; one made to cheat could be bigger between them. Giles
+     agreed to leave that to a ban, as with any avatar nobody likes.
+   - *How long reading takes*: 3 to 190 thousandths of a second for
+     the four files, and 4.6 seconds for a file built to be slow, on
+     Giles's desktop.
+   The old phone is not needed for this step. It is needed before the
+   fourth, the page's side, since it says whether a page can afford
+   to work out every point itself.
+
+   **The trial is kept**, at Giles's word that day, in a repository of
+   its own as the voice trials were: `wwwad-avatar-trials`, beside the
+   others under `~/Dev`. It builds the page as one file for a phone to
+   open. No part of core or of any site.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
