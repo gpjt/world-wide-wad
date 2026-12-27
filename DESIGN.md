@@ -2586,11 +2586,12 @@ make it worth doing.
      The same account of a place would tell a coding agent what its
      owner is looking at.
   2. *A shape to be drawn in.* Decision 29 stands: no site draws one
-     particular bot specially. So a cat would have to be something any
-     visitor or bot may ask for, a shape named from a short list, which
-     each site draws in its own manner or takes no notice of. Never a
-     model sent by the bot, which would be someone else's file drawn in
-     everybody's page. A change to the protocol.
+     particular bot specially. So a cat has to be something any visitor
+     or bot may ask for. Claude's first thought was a shape named from a
+     short list, and never a model sent by the bot. Talked through the
+     next day, it became a file of the wearer's own, checked by the
+     site's server: the entry after this one, "Avatars of a visitor's
+     own".
   3. *To know someone again.* An id lasts for one connection. Growing
      used to a person, or obeying one owner, needs something that lasts
      longer and gives nothing away. Not thought through: a bot that
@@ -2639,6 +2640,145 @@ make it worth doing.
   Giles expects this to be several milestones for bots, not one. The
   first two items are most of what the cat needs, so she would be the
   first trial of them.
+- **Avatars of a visitor's own.** Talked through by Giles and Claude on
+  27 December 2026, from a list of starting points of his. Nothing is
+  built, it is not yet a milestone, and every number is provisional.
+  This is where the talk came to, so that it need not be had again;
+  taking it up is a change to the protocol, and a decision to be
+  numbered then.
+
+  **What it is.** Someone joining in at a site may ask to be drawn as a
+  figure of their own in place of the site's. People and bots ask the
+  same way. A site takes avatars or it does not, for both alike; where
+  it does not, and in a page from before, the site's figure is drawn as
+  now. Someone watching is shown the site's figures always (decision 19:
+  an avatar would tell them who is who).
+
+  **The file** is a glTF binary, and only this much of it is read:
+  shapes in flat colours, bones, and movements with agreed names. No
+  pictures on the surfaces, no code, and nothing packed that grows when
+  unpacked, so that the size of the file bounds all it can cost. The
+  names: `stand`, `walk`, `run`, `swim`, and `always` for one that never
+  stops and plays beside whichever of the others is current (orbiting
+  parts, a tail). A file without `run` is drawn walking, without `walk`
+  standing, and with none of them as a still figure. Movements under
+  other names are left alone until a name is agreed. Sitting, which
+  someone has to say they are doing, and things done once, like a wave,
+  are left out of the first version (Giles: bringing sitting in may show
+  the best way to do it, and the cat's needs are a long way downstream).
+
+  **Where it comes from.** The wearer gives an address or picks a file
+  on their device, when they join in or from the You panel, as they give
+  a name and a colour. Their own page reads it and sends the bytes, as
+  they are, to the site's server. An address must be https and on a host
+  that lets other sites' pages read from it; someone keeping avatars on
+  a site of their own can see to that. It is read again only when the
+  wearer says so, as a file from a device can only be. The address never
+  leaves the wearer's browser. It is set once at each site, and not
+  carried through a portal at first.
+
+  **Why through the site's server**, and not fetched by each viewer from
+  where the wearer keeps it. A viewer's page would tell that host who
+  came within sight, and when. Giles thought of allowing only GitHub,
+  which keeps that from the wearer though not from GitHub, and turned
+  from it: the worry stayed with him, he did not want a hard
+  dependence on GitHub, and he wanted the limits set in one place.
+  This way a viewer's page talks to the site alone, and the server
+  asks nothing of anywhere, which also suits a host that lets a server
+  reach only the addresses on a list. Fixing a file to one version was
+  dropped too: Giles holds that to wear someone else's avatar is to
+  trust them already, and whoever does not can take a copy.
+
+  **The server's part.** The bytes come over a WebSocket of their own,
+  as voice does, whose largest message is the limit on size. The server
+  reads and checks the file in plain Python, away from its main loop so
+  that voice is not held up; joins parts that move separately into one
+  shape with a bone each, so that a figure made of a hundred boxes is
+  drawn in one go (proposed, not yet tried); and writes out a plain form
+  of core's own, with room for shapes, colours, bones and movements and
+  nothing else. It keeps that under a hash of what was sent, as a store
+  it may empty, with a limit on how many, and serves it as it serves
+  static files. Only denizens may send one, and not often. A wearer's
+  hello names the hash in its `appearance`, which the server already
+  passes on as it is; the server takes the hash out if it has no such
+  file or the site takes none. Nothing is kept for an account: the
+  wearer's page keeps its own copy and sends it again if the server has
+  let it go. Changing avatar reconnects, as changing a name does. A file
+  refused is refused with the number that was over, since whoever chose
+  it can often mend it, and the same check can be run by someone making
+  one.
+
+  **How big.** At most 1 m wide, with height and length up to 2 m and
+  1.5 m either way round, so that a tall person fits and so does a long
+  animal; width is held because a wide figure sinks into every wall its
+  wearer walks beside. A file is in metres: drawn as it is if it fits,
+  made smaller if not, and made larger only if its greatest measure is
+  under about 0.3 m. The check is over every moment of every movement.
+  An avatar changes how someone is drawn and nothing else: where they
+  collide, where they see from and where their voice comes from stay the
+  site's.
+
+  **Limits, provisional:** 256 KB, 5,000 triangles, 128 bones, 8
+  movements of 10 seconds each, and a limit on how many avatars a page
+  draws at once, with the site's figure for the rest. They are to be
+  settled by making avatars (Giles and Claude, and the other agents) and
+  by a cheap phone that Giles means to get. The bones were 48 until he
+  described one he would like, a figure of a hundred black boxes in
+  orbit about its head, body and limbs: it is well inside the rest and
+  needs about 115.
+
+  **Drawing it.** Core's page code fetches the plain form by its hash,
+  checks it, picks the movement from how fast the person is going (the
+  site says when they swim), works out each moment where every point of
+  the figure is, and hands the site plain lists: the points as moved,
+  the triangles, a colour for each part. The site draws that in its own
+  manner, with its own material, and may change it to suit the place;
+  what survives is the outline, and the wearer should expect to be
+  redrawn. Bones are not handed over. They may be later, if working the
+  points out in the page proves too slow on a phone, since with them the
+  graphics card does it. The site template is to carry the worked
+  example. Core puts each name at its own figure's height, where now all
+  are at one.
+
+  That shape came of reading how each site draws people now (27 December
+  2026, at each repository's head). Every one draws them all as one
+  instanced shape. Three use shaders of their own that know nothing of
+  bones: the street's, lit from its lamps; the moor's, "painted as a
+  stone is"; and the Interstice's ink, which also wants each corner's
+  distance from the inked edges of its face, and draws every figure nine
+  times because its tower repeats. The palace, Tallowwick, Nerathis and
+  the template use three.js's ordinary materials, and Vaporum's printed
+  look is laid over the whole picture, so those are easy. Nerathis
+  places a figure by its middle and tilts it, where an avatar stands on
+  its feet.
+
+  **Colour.** Giles: colours were a way to tell people apart before
+  there were avatars. What a site does with a wearer's colour is its own
+  affair; the name and the chat keep it. Three sites hang it on
+  something carried (an umbrella of light, a parasol, a lantern), and
+  the moor's lantern is part of how the place works: he and its agent
+  will find an answer in the place.
+
+  **Seeing yourself.** The sites are seen through one's own eyes, so a
+  wearer cannot tell how they look. While the You panel is open the page
+  stands their own figure a little way in front of them in the place
+  itself, turning, drawn as everyone else is and so in the site's
+  manner, inside a frame that core draws so that it is plain what it is.
+  Tallowwick already shows a portrait in its join panel.
+
+  **Avatars nobody likes** are no part of this. Giles: whoever would
+  wear one has every other way to be unpleasant already, and the answer
+  is to be able to put someone out ("Admins", below).
+
+  **The Interstice's Cartographer**, as which that site draws every bot,
+  is left from older code and waits on this: he is to become a file his
+  bot brings, and making him is to be an early trial of the format, in
+  the site whose manner is hardest to redraw a shape in.
+
+  **Not yet talked of:** the plain form itself; how a site says that it
+  takes avatars; how many the server keeps; an avatar template with the
+  checker, which Claude put forward; and what Nerathis does with a
+  figure that stands.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
