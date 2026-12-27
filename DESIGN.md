@@ -2244,14 +2244,25 @@ below on what each milestone was checked with are from when it was built.
      page must find it out. And a site does not move people at those
      speeds: the walking library's are 2.7 m a second walking and 5.6
      running (read in `wwwad-walk.js`; the palace sets the same), near
-     twice a real person's, and a site may set its own. **Open, and
-     being talked through with Giles.**
-   - *Where the box is measured from has not been said.* The trial
+     twice a real person's, and a site may set its own. **Settled
+     by Giles that day**: the file says what speed each movement suits
+     and core's page code plays it faster or slower to match ("Feet
+     that keep step" in the design). The trial page then did so: each
+     file but the Cartographer states its speeds, and moved at the
+     walking library's 2.7 m a second the plain figure is drawn running
+     at 0.71 of the rate, and the cat running at 1.12, galloping to
+     keep up. A check by arithmetic of how fast each foot travels
+     backward under the body agreed with the speeds stated for the two
+     walks (1.60 against 1.5, 0.54 against 0.57) and less well for the
+     runs. It also showed these script-made feet straying from their
+     own average by about a third of it, which no rate can cure.
+     Nobody has yet watched it to judge by eye.
+   - *Where the box is measured from had not been said.* The trial
      measures width and length about the point the figure stands on,
      doubling whichever side reaches further, since that is the point
      the site turns it about. A cat a metre long, whose tail reaches
      further back than her nose does forward, measures 1.34 m that way.
-     Not yet put to Giles as a choice.
+     **Giles, the same day: keep it so.**
 
    **A fourth file, the same day**, at Giles's asking and out of
    interest: a cat, for Cornélia (the bots entry under "Someday,
@@ -2268,6 +2279,8 @@ below on what each milestone was checked with are from when it was built.
    Not shown: anything on a phone; the Interstice's own shader; and a
    file from a modelling program, since all three were written by the
    same script, and the reader has met only what that script writes.
+   Giles means to have Blender put on his desktop for that, once he is
+   home.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -2751,6 +2764,33 @@ make it worth doing.
   are left out of the first version (Giles: bringing sitting in may show
   the best way to do it, and the cat's needs are a long way downstream).
 
+  **Feet that keep step** (Giles, 27 December 2026, after the trial
+  under milestone 9). A foot on the ground should stay where it is
+  while the body passes over it; moved faster than its legs are
+  stepping, a figure skids, and slower, it walks on the spot. A site
+  sets its own speeds (the walking library's are 2.7 m a second walking
+  and 5.6 running, near twice a real person's), so no file can be made
+  right for every site. So: the file says, for `walk`, `run` and `swim`,
+  the speed in metres a second that the movement suits when played as
+  made, and the plain form carries that number for each. Core's page
+  code, which already picks the movement and poses the figure, divides
+  how fast the wearer is in fact going by that number and plays the
+  movement so much faster or slower, between half and twice its own
+  rate (provisional, like the other limits); of `walk` and `run` it
+  plays whichever needs the least change. It goes by the speed it sees
+  and not by the site's set speeds, so it holds for a joystick pushed
+  half way and for a bot at a pace of its own. A movement whose file
+  gives no number plays as made, which is right for a figure with no
+  feet. The server is not to guess the number from how the feet move:
+  that fails for anything without legs, and its maker could not put it
+  right. It cannot mend a foot that drifts while planted, which is the
+  maker's craft. Giles has it that Tallowwick's own townsfolk slide
+  and that it is on his list to cure: core is to offer the same sum
+  for a site's own figures, not only for avatars from files. Where in
+  the file the number goes is not settled: the trial put it in the
+  movement's `extras`, and whether a modelling program writes that out
+  has not been checked.
+
   **Where it comes from.** The wearer gives an address or picks a file
   on their device, when they join in or from the You panel, as they give
   a name and a colour. Their own page reads it and sends the bytes, as
@@ -2800,7 +2840,11 @@ make it worth doing.
   longer than 1.5 m, and Giles made it 2 m of length whatever the
   height, the same day.) A file is in metres: drawn as it is if it fits,
   made smaller if not, and made larger only if its greatest measure is
-  under about 0.3 m. The check is over every moment of every movement.
+  under about 0.3 m. The check is over every moment of every movement,
+  and width and length are measured about the point the figure stands
+  on, twice whichever side reaches further: the site turns the figure
+  about that point, so this bounds how far anything of it reaches from
+  its wearer (1 m fore and aft, half a metre to either side).
   An avatar changes how someone is drawn and nothing else: where they
   collide, where they see from and where their voice comes from stay the
   site's.
