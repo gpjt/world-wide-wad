@@ -2186,13 +2186,96 @@ below on what each milestone was checked with are from when it was built.
    Voice will change the protocol. That is a design decision of its
    own, to be raised with Giles and written here and in core when it
    is made.
-9. **A better chat box.** Set as a milestone by Giles on 15 December
-   2026: "The UI needs work." In particular, the chat box goes away
-   once a message is sent, which makes it hard to keep a conversation
-   going. Not begun; what else it needs has not been worked out. It
-   was milestone 8 until 17 December 2026, when Giles made voice
-   milestone 8.
-10. Later, in no fixed order: richer appearance, remembering where you
+9. **Avatars of a visitor's own.** Made a milestone by Giles on 27
+   December 2026, to come before the better chat box. What was talked
+   through is under "Someday, maybe", "Avatars of a visitor's own", and
+   is the design until a decision is numbered. The order agreed that
+   day: three avatar files made by script; a throwaway page that poses
+   them, draws them two ways and times it; the reader and checker in
+   core's Python; the page's side in core; the site template; the
+   protocol and the upload, which is where it becomes a numbered
+   decision; then the sites, the palace first, by the session that keeps
+   the shared code and from the template's notes alone, then the
+   Interstice with its Cartographer by its own agent, then the rest by
+   their keepers. Nothing deployed changes before the sites.
+
+   **The trial, the same day** (the first two steps; in a scratch
+   folder, in no repository). Three files: a plain figure with a skin
+   over twelve bones; Giles's figure of a hundred dark boxes, in rings
+   that turn about the head and body and sliding along the limbs; and
+   the Cartographer, from the outlines in the Interstice's source. Each
+   has `stand`, `walk` and `run`, and the boxes `always`. A page read
+   them, worked out each frame where every point was, and drew them with
+   three.js's ordinary material and with an ink shader written for the
+   trial, of the Interstice's kind (not that site's own): edges inked,
+   tone laid as hatching that stays on the surface. Run in headless
+   Chromium on Giles's desktop, drawing in software, and looked at in
+   pictures.
+
+   What it showed:
+   - Working the points out in the page is cheap there: 2 to 19
+     millionths of a second a figure, and 0.6 thousandths of a second a
+     frame for thirty-two figures, copying included. A phone has not
+     been tried.
+   - A shader that is handed points and knows nothing of bones can draw
+     a shape nobody at the site made. What the ink wanted of each corner
+     (how far it is from each inked edge of its triangle, where it was
+     at rest) was worked out once for each file, by rule: an edge is
+     inked where the surface ends, turns by more than fifty degrees or
+     changes colour.
+   - Parts that move separately join into one shape: the boxes' 130
+     nodes came to 94 bones and one draw.
+   - The files are small: 12, 40 and 86 KB of the 256 allowed, and 336
+     to 1,200 triangles of 5,000.
+
+   What it found wrong, for Giles:
+   - *The box, measured over every movement, made an ordinary person
+     smaller.* The plain figure standing is well inside it; running, its
+     stride makes it 1.61 m long where 1.5 was allowed, and it was drawn
+     at 0.93 of its size. The boxes came to 0.96 the same way. **Settled
+     by Giles that day: 2 m of length whatever the height.** Both are
+     then drawn at their own size. The Cartographer, 2.14 m to the top
+     of his hat, is still drawn at 0.94 of his.
+   - *A page cannot tell how fast a file's walk is meant to go.* The
+     trial moved its figures at speeds worked out from the files' own
+     strides (1.5 m a second walking and 3.8 running for the three that
+     stand upright). A figure moved at any other speed slides over the
+     ground. The file must say what speed each movement suits, or the
+     page must find it out. And a site does not move people at those
+     speeds: the walking library's are 2.7 m a second walking and 5.6
+     running (read in `wwwad-walk.js`; the palace sets the same), near
+     twice a real person's, and a site may set its own. **Open, and
+     being talked through with Giles.**
+   - *Where the box is measured from has not been said.* The trial
+     measures width and length about the point the figure stands on,
+     doubling whichever side reaches further, since that is the point
+     the site turns it about. A cat a metre long, whose tail reaches
+     further back than her nose does forward, measures 1.34 m that way.
+     Not yet put to Giles as a choice.
+
+   **A fourth file, the same day**, at Giles's asking and out of
+   interest: a cat, for Cornélia (the bots entry under "Someday,
+   maybe"), a metre from her nose to the tip of her tail stretched out
+   behind, with a skin over seventeen bones, four of them her tail. 45
+   KB and 722 triangles; drawn at her own size, a third the height of
+   the figures beside her. Her walk suits 0.57 m a second by the same
+   arithmetic, a third of theirs and a fifth of what the walking
+   library moves a person at, so the page had to be told her speeds
+   apart from the others': the second point above, made sharper. She is
+   white all over and her build is made up, both guesses. Looked at in
+   stills, standing, walking and running, in both ways of drawing.
+
+   Not shown: anything on a phone; the Interstice's own shader; and a
+   file from a modelling program, since all three were written by the
+   same script, and the reader has met only what that script writes.
+10. **A better chat box.** Set as a milestone by Giles on 15 December
+    2026: "The UI needs work." In particular, the chat box goes away
+    once a message is sent, which makes it hard to keep a conversation
+    going. Not begun; what else it needs has not been worked out. It
+    was milestone 8 until 17 December 2026, when Giles made voice
+    milestone 8, and milestone 9 until 27 December, when he put
+    avatars before it.
+11. Later, in no fixed order: richer appearance, remembering where you
     were, a list of who is where. Proximity chat is under "Someday,
     maybe".
 
@@ -2642,7 +2725,8 @@ make it worth doing.
   first trial of them.
 - **Avatars of a visitor's own.** Talked through by Giles and Claude on
   27 December 2026, from a list of starting points of his. Nothing is
-  built, it is not yet a milestone, and every number is provisional.
+  built, and every number is provisional. He made it milestone 9 the
+  same day (above, with what a first trial showed).
   This is where the talk came to, so that it need not be had again;
   taking it up is a change to the protocol, and a decision to be
   numbered then.
@@ -2708,10 +2792,13 @@ make it worth doing.
   it can often mend it, and the same check can be run by someone making
   one.
 
-  **How big.** At most 1 m wide, with height and length up to 2 m and
-  1.5 m either way round, so that a tall person fits and so does a long
-  animal; width is held because a wide figure sinks into every wall its
-  wearer walks beside. A file is in metres: drawn as it is if it fits,
+  **How big.** At most 1 m wide, 2 m tall and 2 m long, so that a tall
+  person fits and so does a long animal; width is held because a wide
+  figure sinks into every wall its wearer walks beside. (As first talked
+  through, height and length were 2 m and 1.5 m either way round. The
+  trial under milestone 9 found that a person's running stride is
+  longer than 1.5 m, and Giles made it 2 m of length whatever the
+  height, the same day.) A file is in metres: drawn as it is if it fits,
   made smaller if not, and made larger only if its greatest measure is
   under about 0.3 m. The check is over every moment of every movement.
   An avatar changes how someone is drawn and nothing else: where they

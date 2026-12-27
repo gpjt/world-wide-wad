@@ -351,8 +351,15 @@ laptop and an Android phone, and found nothing against the draft:
 a page's own sound does not come back through the microphone, and a
 voice over a WebSocket on two bars of 5G had one glitch in two
 minutes. Untried: an iPhone beyond what its browser has, a really
-poor connection, any browser but Chrome and Brave. Milestone 9 is a
-better chat box. The tests in every repository run in
+poor connection, any browser but Chrome and Brave. Milestone 9 is
+avatars of a visitor's own, made a milestone by Giles on 27 December
+2026 and talked through with him that day: a figure in a file that
+the wearer's page sends to the site's server, which checks it and
+serves a plain form that each site draws in its own manner (the
+design note, "Someday, maybe", "Avatars of a visitor's own", is the
+design, and milestone 9 has the order of work and what a first trial
+in a scratch folder showed). Nothing of it is in any repository yet.
+Milestone 10 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
 
