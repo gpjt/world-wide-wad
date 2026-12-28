@@ -75,8 +75,8 @@ Where things are, each beside this one under `~/Dev`:
   `a740d69` from the two agents' plans on paper): a site may give the voice code a
   function, `between`, saying what lies between two people (core's
   `docs/VOICE.md`, "What lies between two people"; what Giles
-  settled is in the design note, "Someday, maybe", "Voices muffled
-  by walls and floors"). The site template is pinned to that core
+  settled is in the design note, "Milestones", "Done outside any
+  milestone", "Voices muffled by walls and floors"). The site template is pinned to that core
   and tells a site's agent of it (`wwwad-site-template` `56a69c4`).
   Neither site uses it yet: each has a plan
   (`docs/VOICE-BETWEEN-PLAN.md`), and is to build it when Giles
@@ -114,7 +114,9 @@ What is here:
   `scenes/<name>/`, `test/`, `docs/`): read those as the matching files
   in the repositories above. It was `docs/DESIGN.md` until 14 December
   2026.
-- `VOICE.md`: voice chat, milestone 8, before any decision. Giles's
+- `VOICE.md`: voice chat, milestone 8, as it was worked out before
+  it was decided and built (its first paragraph says where it stands
+  now). Giles's
   sketch, what was measured and looked up on 17 December 2026, what
   was agreed, what has not been worked out, a draft of the server's
   side for Giles to answer (D1 to D15), and what the trial pages
@@ -247,7 +249,8 @@ with three people in the days after, and whatever comes of that is
 a new milestone. Voices muffled by walls and floors, an idea from
 Tallowwick's trial, was taken up on 26 December 2026 when Vaporum
 Base wanted it too, and built in core that day (the `vaporum` entry
-above; "Someday, maybe" has the account). It changes what a
+above; the design note has the account, under "Done outside any
+milestone"). It changes what a
 listening page plays and nothing on the server, and **it keeps
 nothing private, which no site may say or suggest it does**. How
 voice itself went: made a milestone by
@@ -364,8 +367,7 @@ avatars of a visitor's own, made a milestone by Giles on 27 December
 2026 and talked through with him that day: a figure in a file that
 the wearer's page sends to the site's server, which checks it and
 serves a plain form that each site draws in its own manner (the
-design note, "Someday, maybe", "Avatars of a visitor's own", is the
-design, and milestone 9 has the order of work, what a first trial
+design note's milestone 9 has the design, the order of work, what a first trial
 showed, and what that trial measured on five devices). Of it, the two
 ends are built in core and nothing joins them: the reader and checker
 (`server/wwwad_server/avatar.py`) and the page's side, which works out

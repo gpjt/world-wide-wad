@@ -1,5 +1,11 @@
 # Voice chat: findings and discussion before any design
 
+**Status, 28 December 2026: voice chat is built, and every site has
+it.** Milestone 8 was called done by Giles on 22 December 2026. This
+file is the background from before it was designed, kept as it was
+written; `DESIGN.md` (decision 32, and milestone 8) and core's
+`docs/VOICE.md` say what was built.
+
 Notes from 17 December 2026, the day voice went from "Someday, maybe"
 to milestone 8 (`DESIGN.md`, "Milestones"). **Nothing here is built,
 and nothing here is a design.** This file records Giles's sketch, what
@@ -491,7 +497,8 @@ page; and then a decision on how to make it something sites share.
 
 **What "would want proximity settled first" meant.** The design
 note's entry for voice under "Someday, maybe" said that from 15
-December 2026. Giles had asked that day for voice to be listed there
+December 2026 (the entry is quoted in that note's milestone 8 since
+28 December, when it was taken off the list). Giles had asked that day for voice to be listed there
 ("Do we already have voice chat there? If not, we should."). Claude
 wrote the entry and added the clause unasked; the two never discussed
 it. Its sense there: the entry called voice "talking aloud to the

@@ -10,9 +10,20 @@ repositories. `docs/SIGN-IN-SETUP.md` and `docs/DEPLOY.md` are now
 core's, and this note was itself `docs/DESIGN.md` until 14 December
 2026.
 
-Status: agreed in discussion on 7 December 2026. Milestones 1 to 5 are
-done (the fifth on 14 December 2026), and so is milestone 6, the bot
-(15 December 2026). All of the project's repositories are public (Giles,
+Status: agreed in discussion on 7 December 2026. **Milestones 1 to 8
+are done**: presence and chat (7 December 2026), a second site and
+portals (8 December), a third site and the shared libraries (8
+December), sign-in and a first deployment (10 December), a core that
+others can build on (14 December), bots (15 December), the two
+templates (18 December) and voice chat, which every site has (22
+December). **Milestone 9, avatars of a visitor's own, is under way**:
+the reader, the page's side and a draft in the site template are
+built, and the protocol and the upload are decided and not yet built
+(decision 33, 28 December). Milestone 10, a better chat box, is not
+begun. (Brought up to date on 28 December 2026: until then this
+paragraph stopped at milestone 6, and several headings below still
+said "begun" or "nothing built" of things long finished.)
+All of the project's repositories are public (Giles,
 15 December 2026), so anyone may read core and depend on it. See "Milestones" for what stands. Items under "Decided" are settled; items marked
 "proposed" are a starting point that the implementer may improve, with
 reasons; items under "Open" need Giles.
@@ -49,11 +60,15 @@ and they find each other on the other side.
    including the connection to the old site, stops at the door. A portal may
    show a still picture of where it leads (see 18).
 4. **Text chat first.** Voice comes later, if at all. (It became
-   milestone 8 on 17 December 2026.)
+   milestone 8 on 17 December 2026, and was built: every site has
+   had voice chat since 22 December 2026. Decision 32.)
 5. **Bots are ordinary clients** of the same protocol. No special bot API.
 6. **Avatars are parameters for now**: a display name and a colour, carried in
    an `appearance` field. Each site decides how to draw people. User-supplied
-   models or code are out of scope.
+   models or code are out of scope. (A figure of a visitor's own, in a
+   file, became milestone 9 on 27 December 2026: decision 33. Each
+   site still decides how to draw it, and code from a visitor is as
+   far out of scope as ever.)
 7. **Access is gated** so that a public URL cannot be used without limit.
    Google sign-in was the suggestion for a first version.
 8. **Something working beats something complete.** Get presence and chat
@@ -264,7 +279,9 @@ and they find each other on the other side.
     faster.
 
 23. **A core that other people can build on, found by building a fourth
-    scene** (decided 10 December 2026; nothing built yet). A friend wants
+    scene** (decided 10 December 2026, when nothing of it was built;
+    built since, and called finished by Giles on 14 December 2026:
+    milestone 5). A friend wants
     to build a site of his own, hosted by him, with an agent as Giles
     does. That needs the shared code somewhere he can depend on. The plan:
     - Two new repositories: `wwwad-core` (the name is tentative) and one
@@ -528,8 +545,10 @@ and they find each other on the other side.
       manage bots ("Someday, maybe").
 
 28. **Provisional: a template bot repository, made with the template
-    scene, and the echo bot moves there** (Giles, 15 December 2026;
-    nothing built). When the template scene's repository is made, a
+    scene, and the echo bot moves there** (Giles, 15 December 2026,
+    when nothing of it was built; both templates exist since 16
+    December 2026 and the echo bot is in the bot's: milestone 7,
+    finished 18 December). When the template scene's repository is made, a
     template bot's is made with it, as the thing to copy when writing
     a bot, and the echo bot leaves core to be its sample. Core keeps
     how a bot gets in, the mark and the guide. What makes the move
@@ -947,7 +966,8 @@ and they find each other on the other side.
       Four of those portals are in Giles's sites; Tallowwick's is its
       own agent's to add.
     - **The first way back: Amagasa Street** (18 December 2026, its
-      `2d2830a`; built and pushed, not yet deployed). Giles is taking
+      `2d2830a`; built and pushed, and deployed with the other
+      three on 19 December: "Deployed and walked", below). Giles is taking
       the four one at a time and chose the spot: the door under the
       big screen. The gate asks the Interstice for `amagasa-door`.
       The Interstice's door to the street asks for "The street", and
@@ -1066,12 +1086,16 @@ and they find each other on the other side.
 32. **Voice: the server's side** (Giles, 19 December 2026, answering
     the fifteen points of the draft in `VOICE.md`, which has the
     reasons and what else could have been done; the letters are that
-    draft's). This is milestone 8's protocol and server. What a page
-    does with it (the gate, a button to talk, volume, muting, walls)
-    is left to be found out in Amagasa Street. **The server's side
+    draft's). This is milestone 8's protocol and server. **All of it
+    is built, and so is the page's side: every site has voice chat,
+    from code in core, and Giles called milestone 8 done on 22
+    December 2026** (the milestone has the account). As decided,
+    what a page does with it (the gate, a button to talk, volume,
+    muting, walls) was left to be found out in Amagasa Street, and
+    was. **The server's side
     was built in core the same day** (core `83a40e3`; the end of
     this decision has what was settled in the building). The first
-    page to speak it is Amagasa Street's, a first cut the same day.
+    page to speak it was Amagasa Street's, a first cut the same day.
     Where Giles changed the draft,
     or Claude put something back to him and he answered, it says so.
     - **The place file turns it on** (D1): `"voice": {"radius": 12,
@@ -1226,9 +1250,9 @@ and they find each other on the other side.
     milestone 9's protocol and server, and what core's page code does
     with them. Milestone 9, "The sixth step", has each point with
     its reasons, what was measured and what was left on paper; the
-    design this rests on is under "Someday, maybe", "Avatars of a
-    visitor's own". **Not yet built.** Where Giles changed what was
-    put to him, it says so.
+    design this rests on is in milestone 9 too, as "The design".
+    **Not yet built.** Where Giles changed what was put to him, it
+    says so.
     - **The place file turns it on**: `"avatars": true`. Without it a
       site takes none, so no site changes until its keeper adds the
       line. (Put to him as an empty list of settings; Giles made it
@@ -1306,7 +1330,10 @@ and they find each other on the other side.
 
 - Video. (Voice was listed here with it until 17 December 2026, when
   it became milestone 8.)
-- User-supplied avatars, models, scripts or any uploaded content.
+- User-supplied models, scripts or any uploaded content, with one
+  exception since 27 December 2026: a figure of a visitor's own, in a
+  file of shapes, flat colours and movements, which is milestone 9
+  (decision 33). It carries no pictures and no code.
 - A shared rendering engine, a level format, or converting scenes to data.
 - An identity that is carried between sites by a protocol of its own.
 - Anything a server would need to be authoritative about (physics, items,
@@ -1461,15 +1488,22 @@ How it behaves:
 
 ## The pieces to build
 
+(As written in the project's first days, and all built. Since then:
+sign-in is done, decision 21; each piece lives in a repository of its
+own, decision 24; there are seven sites, six of them deployed and
+joined through a hub, decision 31; and voice chat, bots, static files and the start of
+avatars have been added, which this list does not show. Serving
+several places from one process has not been done.)
+
 - **`server/`** (built): the presence and chat relay, in Python. One process
-  serves one place and its page. Serving several places from one process,
-  and the sign-in flow, are still to do.
+  serves one place and its page. Serving several places from one process
+  is still to do; the sign-in flow was built on 9 December 2026.
 - **`client/`** (built): `client/wwwad.js`, a small library with no rendering
   in it. It connects, sends the local position, and emits events (`join`,
   `move`, `say`, `leave`) that the site turns into figures and chat. It
   reconnects by itself, and gives up quietly if there was never a server.
   A site's build includes it; it does not assume three.js, and it runs in
-  Node for bots. Sign-in is still to do. Beside it, `client/wwwad-chat.js`
+  Node for bots. Sign-in was built on 9 December 2026. Beside it, `client/wwwad-chat.js`
   is the chat box: it needs a page and the client and no scene, cleans and
   shows everything as text, and takes its colours from CSS variables.
   `client/wwwad-visitors.js` is everything about other people except how
@@ -1507,7 +1541,9 @@ below on what each milestone was checked with are from when it was built.
    desktop page and a phone page against the real server and asserts that
    each sees the other. First tried by two people on 10 December 2026, on
    the deployed sites: a friend joined and Giles showed him round.
-2. **The palace as a second site, with a portal each way.** Served from a
+2. **The palace as a second site, with a portal each way.** Done, 8
+   December 2026, and used by people on the deployed sites since 10
+   December. Served from a
    different origin, even if only a different port or subdomain, so that the
    "everything stops at the door" behaviour is real. Arrival points work.
    Built so far (8 December 2026): the street's gate takes the browser to
@@ -1517,8 +1553,10 @@ below on what each milestone was checked with are from when it was built.
    there and back, and each portal lands the visitor just outside the
    portal that leads back. The palace has presence and chat, copied from
    the street, with a figure under a parasol. Done in headless Chromium on
-   8 December 2026; not yet tried by people on real devices.
-3. **A third scene, Hainmoor, and then the refactor.** Added on 8 December
+   8 December 2026; not tried by people on real devices when this was
+   written, and tried since ("Tried by people").
+3. **A third scene, Hainmoor, and then the refactor.** Done, 8
+   December 2026. Added on 8 December
    2026, ahead of sign-in, for two reasons: three copies of the walking and
    visitor code show what the shared libraries of decision 16 should hold,
    and it gives Giles something more to show friends. Hainmoor is a slight
@@ -1637,7 +1675,9 @@ below on what each milestone was checked with are from when it was built.
    deployed depends on this repository any more.)
 6. **A bot**: a headless client that stands somewhere and answers when
    spoken to. It needs to know where it may walk; the scenes' floor and
-   collider lists are the source for that. **Begun 14 December 2026.**
+   collider lists are the source for that. **Begun 14 December 2026,
+   and called finished by Giles on 15 December** (the end of this
+   entry).
    Giles's reason for doing it now: a bot in a scene or two makes it
    more compelling for a friend to build a site of his own. First cut,
    built that day (decision 27): bots in core, the echo bot, and the
@@ -1706,9 +1746,11 @@ below on what each milestone was checked with are from when it was built.
    consequences").
 7. **Two templates** (decision 28): a repository to start a site from,
    and one to start a bot from, the second being the echo bot moved out
-   of core. Set as a milestone by Giles on 15 December 2026. The
+   of core. Set as a milestone by Giles on 15 December 2026. **Both
+   were built by 16 December 2026, and Giles called the milestone
+   finished on 18 December** ("Finished", below). The
    template site comes first (Giles, 15 December 2026); under
-   discussion, nothing built. Settled with Giles that day for the
+   discussion that day, with nothing built. Settled with Giles then for the
    template site, `wwwad-site-template`:
    - A walking site on `wwwad-walk`, small but complete: a courtyard
      with a wall to bump into, steps to a second level, two Places and
@@ -1819,7 +1861,8 @@ below on what each milestone was checked with are from when it was built.
      135), but the palace's two-browser test failed once in four runs:
      the phone saw the desktop visitor 11 cm from where it stopped,
      against an allowance of 10 cm. Not diagnosed; it passed three
-     times after. Not yet deployed by Giles.
+     times after. Not deployed by Giles when this was written; every
+     site has been deployed several times since, from 17 December.
    - Found on the way: the walking library gives the fade sheet its
      style only when it starts, so a page that does not make `#fade`
      clear beforehand shows its first view fading in from dark. The
@@ -2207,12 +2250,22 @@ below on what each milestone was checked with are from when it was built.
 8. **Voice chat.** Made a milestone by Giles on 17 December 2026: "I
    feel it might be game changing." Until that day it was under
    "Someday, maybe", and decision 4 had it coming "later, if at all".
+   (The entry there, put by Giles on 15 December 2026, read: "Talking
+   aloud to the people near you. Text chat came first (decision 4)
+   and voice is not in scope for now. It would want proximity
+   settled first, and brings its own costs: audio between browsers,
+   permissions on phones, and moderation of something that leaves no
+   text. Worth doing when people who use the sites ask for it." The
+   clause about proximity was Claude's own and was never discussed;
+   `VOICE.md` says what it meant.)
    **Called done by Giles on 22 December 2026**, the day the last
    of the six sites, Tallowwick, got voice: "I think we can call it
    done." He means to try it with three people in the days after,
    and whatever comes of that is a new milestone, not this one. What
    had not been tried when it was called done is under "Open
-   questions for Giles", "Voice (milestone 8)".
+   questions for Giles", "Voice (milestone 8)". Built since, and no
+   part of this milestone: voices muffled by walls and floors ("Done
+   outside any milestone", below).
    **The server's side is built in core** (19 December 2026, core
    `83a40e3`, and `1b399b4` for the client's asking), and a first
    cut of the page's side in Amagasa Street the same day
@@ -2267,11 +2320,15 @@ below on what each milestone was checked with are from when it was built.
 
    Voice will change the protocol. That is a design decision of its
    own, to be raised with Giles and written here and in core when it
-   is made.
+   is made. (It was made on 19 December 2026: decision 32.)
 9. **Avatars of a visitor's own.** Made a milestone by Giles on 27
-   December 2026, to come before the better chat box. What was talked
-   through is under "Someday, maybe", "Avatars of a visitor's own", and
-   is the design until a decision is numbered. The order agreed that
+   December 2026, to come before the better chat box. **Under way.
+   Built: the avatar files, the trial, the reader, the page's side
+   and a draft in the site template (the first five steps below).
+   Decided and not built: the protocol and the upload, decision 33
+   of 28 December. No deployed site has avatars.** What was talked
+   through is "The design", below, and was the whole of the design
+   until that decision was numbered. The order agreed that
    day: three avatar files made by script; a throwaway page that poses
    them, draws them two ways and times it; the reader and checker in
    core's Python; the page's side in core; the site template; the
@@ -2280,6 +2337,204 @@ below on what each milestone was checked with are from when it was built.
    the shared code and from the template's notes alone, then the
    Interstice with its Cartographer by its own agent, then the rest by
    their keepers. Nothing deployed changes before the sites.
+
+   **Where it began.** From 15 December 2026 there was an entry
+   under "Someday, maybe", "Avatars people choose", which read: "A
+   visitor is a name and a colour (decision 6), and each site draws
+   every visitor its own way. Giles, 15 December 2026: to be thought
+   about, not yet. Two things wait on it. How a bot's figure should
+   differ from a person's, if at all: the street's bot holds an
+   umbrella under a roof because the street draws every visitor
+   with one, and that is left alone until then. And whether a site
+   may give a visitor a look of its own choosing, which would pull
+   against a look the visitor chose. Uploaded models and pictures
+   stay out of scope, as listed below." Claude's reading of where
+   those two stand, which Giles has not been asked: the design
+   below answers the first in part (a bot may bring a figure as a
+   person may, and the street's bot is still left alone) and the
+   second in part (a site takes avatars or it does not, and draws
+   them in its own manner). What a site that gives each visitor a
+   character of its own choosing does with a wearer is not settled.
+
+   **The design**, talked through by Giles and Claude on 27 December
+   2026, from a list of starting points of his, when nothing was
+   built. Every number in it is provisional. This is where the talk
+   came to, so that it need not be had again. Decision 33, of 28
+   December, settles the sending, the keeping and the serving, and
+   where it differs from what follows, the decision holds. (This
+   was under "Someday, maybe" as "Avatars of a visitor's own" until
+   28 December 2026.)
+
+   **What it is.** Someone joining in at a site may ask to be drawn as a
+   figure of their own in place of the site's. People and bots ask the
+   same way. A site takes avatars or it does not, for both alike; where
+   it does not, and in a page from before, the site's figure is drawn as
+   now. Someone watching is shown the site's figures always (decision 19:
+   an avatar would tell them who is who).
+
+   **The file** is a glTF binary, and only this much of it is read:
+   shapes in flat colours, bones, and movements with agreed names. No
+   pictures on the surfaces, no code, and nothing packed that grows when
+   unpacked, so that the size of the file bounds all it can cost. The
+   names: `stand`, `walk`, `run`, `swim`, and `always` for one that never
+   stops and plays beside whichever of the others is current (orbiting
+   parts, a tail). A file without `run` is drawn walking, without `walk`
+   running, slowed (standing, as first talked through: changed by
+   decision 33), and with none of them as a still figure. Movements under
+   other names are left alone until a name is agreed. Sitting, which
+   someone has to say they are doing, and things done once, like a wave,
+   are left out of the first version (Giles: bringing sitting in may show
+   the best way to do it, and the cat's needs are a long way downstream).
+
+   **Feet that keep step** (Giles, 27 December 2026, after the trial
+   under milestone 9). A foot on the ground should stay where it is
+   while the body passes over it; moved faster than its legs are
+   stepping, a figure skids, and slower, it walks on the spot. A site
+   sets its own speeds (the walking library's are 2.7 m a second walking
+   and 5.6 running, near twice a real person's), so no file can be made
+   right for every site. So: the file says, for `walk`, `run` and `swim`,
+   the speed in metres a second that the movement suits when played as
+   made, and the plain form carries that number for each. Core's page
+   code, which already picks the movement and poses the figure, divides
+   how fast the wearer is in fact going by that number and plays the
+   movement so much faster or slower, between half and twice its own
+   rate (provisional, like the other limits); of `walk` and `run` it
+   plays whichever needs the least change. It goes by the speed it sees
+   and not by the site's set speeds, so it holds for a joystick pushed
+   half way and for a bot at a pace of its own. A movement whose file
+   gives no number plays as made, which is right for a figure with no
+   feet. The server is not to guess the number from how the feet move:
+   that fails for anything without legs, and its maker could not put it
+   right. It cannot mend a foot that drifts while planted, which is the
+   maker's craft. Giles has it that Tallowwick's own townsfolk slide
+   and that it is on his list to cure: core is to offer the same sum
+   for a site's own figures, not only for avatars from files. Where in
+   the file the number goes is not settled: the trial put it in the
+   movement's `extras`, and whether a modelling program writes that out
+   has not been checked.
+
+   **Where it comes from.** The wearer gives an address or picks a file
+   on their device, when they join in or from the You panel, as they give
+   a name and a colour. Their own page reads it and sends the bytes, as
+   they are, to the site's server. An address must be https and on a host
+   that lets other sites' pages read from it; someone keeping avatars on
+   a site of their own can see to that. It is read again only when the
+   wearer says so, as a file from a device can only be. The address never
+   leaves the wearer's browser. It is set once at each site, and not
+   carried through a portal at first.
+
+   **Why through the site's server**, and not fetched by each viewer from
+   where the wearer keeps it. A viewer's page would tell that host who
+   came within sight, and when. Giles thought of allowing only GitHub,
+   which keeps that from the wearer though not from GitHub, and turned
+   from it: the worry stayed with him, he did not want a hard
+   dependence on GitHub, and he wanted the limits set in one place.
+   This way a viewer's page talks to the site alone, and the server
+   asks nothing of anywhere, which also suits a host that lets a server
+   reach only the addresses on a list. Fixing a file to one version was
+   dropped too: Giles holds that to wear someone else's avatar is to
+   trust them already, and whoever does not can take a copy.
+
+   **The server's part.** The bytes come over a WebSocket of their own,
+   as voice does, whose largest message is the limit on size. The server
+   reads and checks the file in plain Python, away from its main loop so
+   that voice is not held up; joins parts that move separately into one
+   shape with a bone each, so that a figure made of a hundred boxes is
+   drawn in one go (proposed, not yet tried); and writes out a plain form
+   of core's own, with room for shapes, colours, bones and movements and
+   nothing else. It keeps that under a hash of what was sent, as a store
+   it may empty, with a limit on how many, and serves it as it serves
+   static files. Only denizens may send one, and not often. A wearer's
+   hello names the hash in its `appearance`, which the server already
+   passes on as it is; the server takes the hash out if it has no such
+   file or the site takes none. Nothing is kept for an account: the
+   wearer's page keeps its own copy and sends it again if the server has
+   let it go. Changing avatar reconnects, as changing a name does. A file
+   refused is refused with the number that was over, since whoever chose
+   it can often mend it, and the same check can be run by someone making
+   one.
+
+   **How big.** At most 1 m wide, 2 m tall and 2 m long, so that a tall
+   person fits and so does a long animal; width is held because a wide
+   figure sinks into every wall its wearer walks beside. (As first talked
+   through, height and length were 2 m and 1.5 m either way round. The
+   trial under milestone 9 found that a person's running stride is
+   longer than 1.5 m, and Giles made it 2 m of length whatever the
+   height, the same day.) A file is in metres: drawn as it is if it fits,
+   made smaller if not, and made larger only if its greatest measure is
+   under about 0.3 m. The check is over every moment of every movement,
+   and width and length are measured about the point the figure stands
+   on, twice whichever side reaches further: the site turns the figure
+   about that point, so this bounds how far anything of it reaches from
+   its wearer (1 m fore and aft, half a metre to either side).
+   An avatar changes how someone is drawn and nothing else: where they
+   collide, where they see from and where their voice comes from stay the
+   site's.
+
+   **Limits, provisional:** 256 KB, 5,000 triangles, 128 bones, 8
+   movements of 10 seconds each, and a limit on how many avatars a page
+   draws at once, with the site's figure for the rest. They are to be
+   settled by making avatars (Giles and Claude, and the other agents) and
+   by a cheap phone that Giles means to get. The bones were 48 until he
+   described one he would like, a figure of a hundred black boxes in
+   orbit about its head, body and limbs: it is well inside the rest and
+   needs about 115.
+
+   **Drawing it.** Core's page code fetches the plain form by its hash,
+   checks it, picks the movement from how fast the person is going (the
+   site says when they swim), works out each moment where every point of
+   the figure is, and hands the site plain lists: the points as moved,
+   the triangles, a colour for each part. The site draws that in its own
+   manner, with its own material, and may change it to suit the place;
+   what survives is the outline, and the wearer should expect to be
+   redrawn. Bones are not handed over. They may be later, if working the
+   points out in the page proves too slow on a phone, since with them the
+   graphics card does it. The site template is to carry the worked
+   example. Core puts each name at its own figure's height, where now all
+   are at one.
+
+   That shape came of reading how each site draws people now (27 December
+   2026, at each repository's head). Every one draws them all as one
+   instanced shape. Three use shaders of their own that know nothing of
+   bones: the street's, lit from its lamps; the moor's, "painted as a
+   stone is"; and the Interstice's ink, which also wants each corner's
+   distance from the inked edges of its face, and draws every figure nine
+   times because its tower repeats. The palace, Tallowwick, Nerathis and
+   the template use three.js's ordinary materials, and Vaporum's printed
+   look is laid over the whole picture, so those are easy. Nerathis
+   places a figure by its middle and tilts it, where an avatar stands on
+   its feet.
+
+   **Colour.** Giles: colours were a way to tell people apart before
+   there were avatars. What a site does with a wearer's colour is its own
+   affair; the name and the chat keep it. Three sites hang it on
+   something carried (an umbrella of light, a parasol, a lantern), and
+   the moor's lantern is part of how the place works: he and its agent
+   will find an answer in the place.
+
+   **Seeing yourself.** The sites are seen through one's own eyes, so a
+   wearer cannot tell how they look. While the You panel is open the page
+   stands their own figure a little way in front of them in the place
+   itself, turning, drawn as everyone else is and so in the site's
+   manner, inside a frame that core draws so that it is plain what it is.
+   Tallowwick already shows a portrait in its join panel.
+
+   **Avatars nobody likes** are no part of this. Giles: whoever would
+   wear one has every other way to be unpleasant already, and the answer
+   is to be able to put someone out ("Admins", below).
+
+   **The Interstice's Cartographer**, as which that site draws every bot,
+   is left from older code and waits on this: he is to become a file his
+   bot brings, and making him is to be an early trial of the format, in
+   the site whose manner is hardest to redraw a shape in.
+
+   **Not yet talked of:** the plain form itself; how a site says that it
+   takes avatars; how many the server keeps; an avatar template with the
+   checker, which Claude put forward; and what Nerathis does with a
+   figure that stands.
+   (Since then: the plain form exists, as a draft, and decision 33
+   says how a site takes avatars and how many the server keeps. The
+   template with the checker and Nerathis are still not talked of.)
 
    **The trial, the same day** (the first two steps; in a scratch
    folder, in no repository). Three files: a plain figure with a skin
@@ -2850,8 +3105,158 @@ below on what each milestone was checked with are from when it was built.
     milestone 8, and milestone 9 until 27 December, when he put
     avatars before it.
 11. Later, in no fixed order: richer appearance, remembering where you
-    were, a list of who is where. Proximity chat is under "Someday,
-    maybe".
+    were, a list of who is where. Proximity for text chat is under
+    "Someday, maybe".
+
+**Done outside any milestone.** Things that were under "Someday,
+maybe", were taken up and built, and belong to no numbered milestone.
+Moved here on 28 December 2026.
+
+- **The click that holds the mouse, taken out.** Done on 22
+  December 2026, at Giles's word the same day he noted it ("It's
+  never helpful, I've only ever engaged it accidentally").
+  A plain click on the view took the pointer (the browser's pointer
+  lock), so that moving the mouse looked round with no button held.
+  Now the mouse looks round only while a button is held, as a drag
+  always did. Taken out of `wwwad-walk`, for the sites that walk,
+  and of Nerathis's own `src/60-swim.js`; with it went the words
+  "(or click to hold the view)" in both hints, and the check in
+  `wwwad-walk`'s `test/tools/prod.cjs` that a plain click takes the
+  pointer now checks that it does not (`wwwad-walk` `ebac33f`). The
+  street, the palace, Nerathis and the site template have it, each
+  passing its whole suite; Giles deployed the three sites that day
+  and found each right. Hainmoor, the Interstice
+  and Tallowwick followed the same day, each moved by its own agent
+  to that commit of `wwwad-walk` (read in their repositories:
+  `hainmoor` `ed5df1a`, `interstice` `46298f8`, `tallowwick`
+  `793b2a4`), and Giles reports all three deployed. No site holds
+  the mouse on a click any more.
+- **Voices muffled by walls and floors.** **Built in core on 26
+  December 2026** (`ee5e0f0`, its guide corrected at `a740d69`). No
+  site uses it yet, and nobody has heard it: Tallowwick and Vaporum
+  each have a plan and build when Giles asks. The account, as it
+  was written under "Someday, maybe": from Codex's notes on
+  giving Tallowwick voice, 22 December 2026. The town's four lutes
+  are clearer through the pub's open door than through its wall; a
+  voice is the same either way, since earshot is a straight line
+  that knows nothing of walls (decision 32's addendum). Its sketch:
+  an optional hook in the listening page, through which a site
+  says, from the two positions and its own geometry, how much
+  quieter and how much duller a voice should be; with no hook,
+  distance and direction as now. It would be an effect in the
+  listener's page and nothing else. The server would still send
+  every voice within the radius, so a wall would keep nothing
+  private, and no site should suggest that it does. To be weighed
+  if it is ever taken up: what it costs a phone with several
+  speakers, and whether a site can tell cheaply that a door is
+  open. Giles, the same day: he likes the idea, and it is one to
+  consider later, after the sites have been played in.
+  **Taken up for discussion on 26 December 2026**, when a second
+  site wanted something like it: Vaporum Base, where a voice should
+  not pass between the air inside and the vacuum outside, and an
+  airlock's doors decide who hears whom. Each site's agent wrote
+  down what it would need (`docs/VOICE-ACOUSTICS.md` in `tallowwick`
+  and in `vaporum`, 25 and 26 December). Both ask for the same thing
+  first: the listening page asks the site, for each voice, what lies
+  between the two people, and core makes that one voice quieter,
+  duller or silent, in the voice and in its echo alike; no change to
+  the protocol, the server or the controls. **What Giles settled
+  that day:**
+  - Nothing changes on the server. It still sends the nearest four
+    speaking within the radius, so voices a page silences take up
+    places among the four; that stays (in Vaporum's world, signals
+    blocked by metal).
+  - Vaporum's helmet radio, a voice at one level however far off,
+    reaches the radius of 12 metres and no further.
+  - A page may play nothing at all of a voice it is sent. "It's no
+    worse than someone speaking quietly 11m away -- with normal
+    attenuation they might think you couldn't be heard, but of
+    course a non-standard client might play it to someone anyway."
+    It keeps nothing private and no site is to suggest it does.
+  - The first step is one optional function a site gives the voice
+    code, answering with up to five numbers for a voice: how loud
+    in place of the distance curve, a multiplier, a low-pass, how
+    much to one side, and how much echo. Radio colour (which he
+    suspects may matter at Vaporum), sound that seems to come
+    through an opening, and an echo for each room wait.
+  - **Not to be built until the two sites' agents have commented**
+    on the proposal (core's `docs/PROPOSAL-VOICE-BETWEEN.md`, as it
+    stood at core `26d8fff`; since removed, the guide having taken
+    its place).
+
+  **Both commented that day, and both said yes**
+  (`docs/VOICE-BETWEEN-REVIEW.md` in `tallowwick`,
+  `docs/VOICE-BETWEEN-FEEDBACK.md` in `vaporum`). Both found the
+  same fault in the proposal: it said that a door opening lets
+  through only what is said after, but sound waits up to four tenths
+  of a second between arriving and being played, and what it
+  described acted on whatever was playing, so opening would have
+  let out words that arrived while the door was shut, and a door
+  shut just after someone's last word would never have been asked
+  about. Giles agreed five points that day:
+  1. For how loud and how dull, a piece of sound is heard only as
+     far as the path allowed both when it arrived and while it is
+     played: the lower of the two answers. The page asks the site
+     again every fiftieth of a second while anything of a voice is
+     waiting to be played.
+  2. The site is also given how loud distance alone would make the
+     voice (Vaporum, for an airlock that goes from radio to air).
+  3. A sixth number, a high-pass, is in the first step: with the
+     low-pass it is the narrow band of a radio (Vaporum; Giles had
+     suspected radio colour would matter there).
+  4. Under "Advanced" in the sound menu, the line about the nearest
+     voice tells the site's part from distance's, in Tallowwick's
+     form: "played at 50% for distance × 30% from the site = 15%
+     direct".
+  5. Build it in core.
+
+  **Built in core that day** (`ee5e0f0`): `between`, an option of
+  `wwwadVoice`; core's `docs/VOICE.md`, "What lies between two
+  people", is the guide, and its `test/between.test.cjs` the test
+  (each number by what reaches a listener's ears, beside a listener
+  whose page has none of it, and the timing). The server, the
+  protocol and the place file did not change, and a site that gives
+  no function sounds as it did. A site's own test of voice checks
+  pairs of spots it lists. **Where it is written down**, as Giles
+  asked: core's guide is the reference, since every site has it at
+  the commit it pins; the site template's `AGENTS.md`, "Voice", is
+  where a site's agent learns that it exists, with a rule that a
+  voice made quieter is not made private, and its `CHANGES.md` has
+  an entry for an earlier copy (`wwwad-site-template` `133d8b2`, then `56a69c4`); each site that uses it keeps its
+  own numbers and what was heard. The template's courtyard has no
+  such wall, so that a new site does not begin with a muffling
+  nobody chose. **Not yet done:** either site using it (their own
+  agents'), and anybody hearing it, in any browser; the tests run
+  in headless Chromium alone. Giles's own sites need not move for
+  it. Still waiting, as above: more radio colour than a band, sound
+  through an opening, an echo for each room.
+
+  **The guide tried on paper, the same day.** Giles being away from
+  his two browsers until 28 December, each agent was asked to plan
+  its `between` and its test cases from the guide alone, change
+  nothing, and list where it had to guess
+  (`docs/VOICE-BETWEEN-PLAN.md` in each repository). Both could
+  plan from it, and both lists found faults in the guide: it said
+  "four people at most" where it meant the place's `voices`; it did
+  not say that a gain of nothing glides like any other change, nor
+  that a door shut and opened wholly while a piece of sound waits
+  is not remembered; its advice to keep an answer for a tenth of a
+  second was wrong for someone crossing a doorway; its airlock
+  example did not meet its own radio. Core's guide now has a
+  timeline and a worked example (`9dee63a`, and `a740d69` for one
+  number Tallowwick's agent then caught). Two things changed
+  beyond words: while someone is speaking and played at nothing,
+  every number but the gain is set outright, so that they come
+  back into hearing already in the right band; and a site's test
+  case may say where each of the two should be, since a distance
+  cannot tell two floors apart (Vaporum's point). The site
+  template is pinned to `a740d69`. **Giles's answers that day:**
+  Vaporum's airlock is to be built as its agent proposes (the
+  chamber as vacuum, both doors shut to sound though open to walk
+  through), and Tallowwick's first pass may model its four rooms,
+  bridge and gallery and leave the rest clear; he will play each
+  and they will be changed from what he hears. Neither is to be
+  built until he asks.
 
 ## Tried by people
 
@@ -3034,25 +3439,13 @@ was removed on 14 December 2026.)
 Things thought about and put off. None is planned; each says what would
 make it worth doing.
 
-- **Take out the click that holds the mouse.** No longer here:
-  built on 22 December 2026, at Giles's word the same day he noted
-  it ("It's never helpful, I've only ever engaged it accidentally").
-  A plain click on the view took the pointer (the browser's pointer
-  lock), so that moving the mouse looked round with no button held.
-  Now the mouse looks round only while a button is held, as a drag
-  always did. Taken out of `wwwad-walk`, for the sites that walk,
-  and of Nerathis's own `src/60-swim.js`; with it went the words
-  "(or click to hold the view)" in both hints, and the check in
-  `wwwad-walk`'s `test/tools/prod.cjs` that a plain click takes the
-  pointer now checks that it does not (`wwwad-walk` `ebac33f`). The
-  street, the palace, Nerathis and the site template have it, each
-  passing its whole suite; Giles deployed the three sites that day
-  and found each right. Hainmoor, the Interstice
-  and Tallowwick followed the same day, each moved by its own agent
-  to that commit of `wwwad-walk` (read in their repositories:
-  `hainmoor` `ed5df1a`, `interstice` `46298f8`, `tallowwick`
-  `793b2a4`), and Giles reports all three deployed. No site holds
-  the mouse on a click any more.
+Moved out of this list on 28 December 2026, being done or under way
+(until then an entry stayed here after it was taken up): the click
+that holds the mouse, and voices muffled by walls and floors, are
+under "Milestones", "Done outside any milestone"; voice is milestone
+8; "Avatars people choose" and "Avatars of a visitor's own" are in
+milestone 9, the second as "The design".
+
 - **A ceiling on what the server may have on its way out at once.**
   Core's server gives a reply ten seconds to leave it and holds a file
   whole in memory for each visitor it is being sent to, so a big file
@@ -3093,16 +3486,9 @@ make it worth doing.
   small interface), or Google's part in a package a site opts into. The
   second needs some way for the server to load a provider, which must
   not become the test-only path that decision 21 forbids.
-- **Avatars people choose.** A visitor is a name and a colour
-  (decision 6), and each site draws every visitor its own way. Giles,
-  15 December 2026: to be thought about, not yet. Two things wait on
-  it. How a bot's figure should differ from a person's, if at all: the
-  street's bot holds an umbrella under a roof because the street draws
-  every visitor with one, and that is left alone until then. And
-  whether a site may give a visitor a look of its own choosing, which
-  would pull against a look the visitor chose. Uploaded models and
-  pictures stay out of scope, as listed below.
-- **Proximity and chat.** Everything said in a place is heard by
+- **Proximity for text chat.** This is about what is typed, not
+  what is spoken: voice chat is built and is heard by radius
+  (milestone 8). Everything typed in a place is read by
   everyone in it, bots included. Giles, 15 December 2026: something
   wants doing about this in the long term. Ivo listens only within
   2.5 m by his own choice; nothing stops another bot from sending all
@@ -3111,141 +3497,9 @@ make it worth doing.
   Moved here from the open questions on 15 December 2026. Worth doing
   when places are busy enough that one conversation drowns another, or
   when bots that listen are run by people the site's owner does not
-  know. Since 17 December 2026 voice (milestone 8) is to be heard by
-  radius, which would give the server its first rule for who is near
+  know. Voice (milestone 8, done 22 December 2026) is heard by
+  radius, which gave the server its first rule for who is near
   whom. Whether text chat should follow that rule is still open here.
-- **Voice.** No longer here: Giles made it milestone 8 on 17 December
-  2026 (see "Milestones", and `VOICE.md` beside this note). The entry
-  was put here by Giles on 15 December 2026, and read: "Talking aloud
-  to the people near you. Text chat came first (decision 4) and voice
-  is not in scope for now. It would want proximity settled first, and
-  brings its own costs: audio between browsers, permissions on
-  phones, and moderation of something that leaves no text. Worth
-  doing when people who use the sites ask for it." The clause about
-  proximity was Claude's own and was never discussed; `VOICE.md` says
-  what it meant.
-- **Voices muffled by walls and floors.** From Codex's notes on
-  giving Tallowwick voice, 22 December 2026. The town's four lutes
-  are clearer through the pub's open door than through its wall; a
-  voice is the same either way, since earshot is a straight line
-  that knows nothing of walls (decision 32's addendum). Its sketch:
-  an optional hook in the listening page, through which a site
-  says, from the two positions and its own geometry, how much
-  quieter and how much duller a voice should be; with no hook,
-  distance and direction as now. It would be an effect in the
-  listener's page and nothing else. The server would still send
-  every voice within the radius, so a wall would keep nothing
-  private, and no site should suggest that it does. To be weighed
-  if it is ever taken up: what it costs a phone with several
-  speakers, and whether a site can tell cheaply that a door is
-  open. Giles, the same day: he likes the idea, and it is one to
-  consider later, after the sites have been played in.
-  **Taken up for discussion on 26 December 2026**, when a second
-  site wanted something like it: Vaporum Base, where a voice should
-  not pass between the air inside and the vacuum outside, and an
-  airlock's doors decide who hears whom. Each site's agent wrote
-  down what it would need (`docs/VOICE-ACOUSTICS.md` in `tallowwick`
-  and in `vaporum`, 25 and 26 December). Both ask for the same thing
-  first: the listening page asks the site, for each voice, what lies
-  between the two people, and core makes that one voice quieter,
-  duller or silent, in the voice and in its echo alike; no change to
-  the protocol, the server or the controls. **What Giles settled
-  that day:**
-  - Nothing changes on the server. It still sends the nearest four
-    speaking within the radius, so voices a page silences take up
-    places among the four; that stays (in Vaporum's world, signals
-    blocked by metal).
-  - Vaporum's helmet radio, a voice at one level however far off,
-    reaches the radius of 12 metres and no further.
-  - A page may play nothing at all of a voice it is sent. "It's no
-    worse than someone speaking quietly 11m away -- with normal
-    attenuation they might think you couldn't be heard, but of
-    course a non-standard client might play it to someone anyway."
-    It keeps nothing private and no site is to suggest it does.
-  - The first step is one optional function a site gives the voice
-    code, answering with up to five numbers for a voice: how loud
-    in place of the distance curve, a multiplier, a low-pass, how
-    much to one side, and how much echo. Radio colour (which he
-    suspects may matter at Vaporum), sound that seems to come
-    through an opening, and an echo for each room wait.
-  - **Not to be built until the two sites' agents have commented**
-    on the proposal (core's `docs/PROPOSAL-VOICE-BETWEEN.md`, as it
-    stood at core `26d8fff`; since removed, the guide having taken
-    its place).
-
-  **Both commented that day, and both said yes**
-  (`docs/VOICE-BETWEEN-REVIEW.md` in `tallowwick`,
-  `docs/VOICE-BETWEEN-FEEDBACK.md` in `vaporum`). Both found the
-  same fault in the proposal: it said that a door opening lets
-  through only what is said after, but sound waits up to four tenths
-  of a second between arriving and being played, and what it
-  described acted on whatever was playing, so opening would have
-  let out words that arrived while the door was shut, and a door
-  shut just after someone's last word would never have been asked
-  about. Giles agreed five points that day:
-  1. For how loud and how dull, a piece of sound is heard only as
-     far as the path allowed both when it arrived and while it is
-     played: the lower of the two answers. The page asks the site
-     again every fiftieth of a second while anything of a voice is
-     waiting to be played.
-  2. The site is also given how loud distance alone would make the
-     voice (Vaporum, for an airlock that goes from radio to air).
-  3. A sixth number, a high-pass, is in the first step: with the
-     low-pass it is the narrow band of a radio (Vaporum; Giles had
-     suspected radio colour would matter there).
-  4. Under "Advanced" in the sound menu, the line about the nearest
-     voice tells the site's part from distance's, in Tallowwick's
-     form: "played at 50% for distance × 30% from the site = 15%
-     direct".
-  5. Build it in core.
-
-  **Built in core that day** (`ee5e0f0`): `between`, an option of
-  `wwwadVoice`; core's `docs/VOICE.md`, "What lies between two
-  people", is the guide, and its `test/between.test.cjs` the test
-  (each number by what reaches a listener's ears, beside a listener
-  whose page has none of it, and the timing). The server, the
-  protocol and the place file did not change, and a site that gives
-  no function sounds as it did. A site's own test of voice checks
-  pairs of spots it lists. **Where it is written down**, as Giles
-  asked: core's guide is the reference, since every site has it at
-  the commit it pins; the site template's `AGENTS.md`, "Voice", is
-  where a site's agent learns that it exists, with a rule that a
-  voice made quieter is not made private, and its `CHANGES.md` has
-  an entry for an earlier copy (`wwwad-site-template` `133d8b2`, then `56a69c4`); each site that uses it keeps its
-  own numbers and what was heard. The template's courtyard has no
-  such wall, so that a new site does not begin with a muffling
-  nobody chose. **Not yet done:** either site using it (their own
-  agents'), and anybody hearing it, in any browser; the tests run
-  in headless Chromium alone. Giles's own sites need not move for
-  it. Still waiting, as above: more radio colour than a band, sound
-  through an opening, an echo for each room.
-
-  **The guide tried on paper, the same day.** Giles being away from
-  his two browsers until 28 December, each agent was asked to plan
-  its `between` and its test cases from the guide alone, change
-  nothing, and list where it had to guess
-  (`docs/VOICE-BETWEEN-PLAN.md` in each repository). Both could
-  plan from it, and both lists found faults in the guide: it said
-  "four people at most" where it meant the place's `voices`; it did
-  not say that a gain of nothing glides like any other change, nor
-  that a door shut and opened wholly while a piece of sound waits
-  is not remembered; its advice to keep an answer for a tenth of a
-  second was wrong for someone crossing a doorway; its airlock
-  example did not meet its own radio. Core's guide now has a
-  timeline and a worked example (`9dee63a`, and `a740d69` for one
-  number Tallowwick's agent then caught). Two things changed
-  beyond words: while someone is speaking and played at nothing,
-  every number but the gain is set outright, so that they come
-  back into hearing already in the right band; and a site's test
-  case may say where each of the two should be, since a distance
-  cannot tell two floors apart (Vaporum's point). The site
-  template is pinned to `a740d69`. **Giles's answers that day:**
-  Vaporum's airlock is to be built as its agent proposes (the
-  chamber as vacuum, both doors shut to sound though open to walk
-  through), and Tallowwick's first pass may model its four rooms,
-  bridge and gallery and leave the rest clear; he will play each
-  and they will be changed from what he hears. Neither is to be
-  built until he asks.
 - **Bots that find their own way about, and a coding agent to walk
   beside.** Two ideas of Giles's, 26 December 2026, that want much the
   same things of core. Neither is planned and nothing here is decided:
@@ -3355,183 +3609,6 @@ make it worth doing.
   Giles expects this to be several milestones for bots, not one. The
   first two items are most of what the cat needs, so she would be the
   first trial of them.
-- **Avatars of a visitor's own.** Talked through by Giles and Claude on
-  27 December 2026, from a list of starting points of his. Nothing is
-  built, and every number is provisional. He made it milestone 9 the
-  same day (above, with what a first trial showed).
-  This is where the talk came to, so that it need not be had again;
-  taking it up is a change to the protocol, and a decision to be
-  numbered then. **It is numbered: decision 33**, 28 December 2026,
-  which settles the sending, the keeping and the serving, and where
-  it differs from what follows, the decision holds.
-
-  **What it is.** Someone joining in at a site may ask to be drawn as a
-  figure of their own in place of the site's. People and bots ask the
-  same way. A site takes avatars or it does not, for both alike; where
-  it does not, and in a page from before, the site's figure is drawn as
-  now. Someone watching is shown the site's figures always (decision 19:
-  an avatar would tell them who is who).
-
-  **The file** is a glTF binary, and only this much of it is read:
-  shapes in flat colours, bones, and movements with agreed names. No
-  pictures on the surfaces, no code, and nothing packed that grows when
-  unpacked, so that the size of the file bounds all it can cost. The
-  names: `stand`, `walk`, `run`, `swim`, and `always` for one that never
-  stops and plays beside whichever of the others is current (orbiting
-  parts, a tail). A file without `run` is drawn walking, without `walk`
-  running, slowed (standing, as first talked through: changed by
-  decision 33), and with none of them as a still figure. Movements under
-  other names are left alone until a name is agreed. Sitting, which
-  someone has to say they are doing, and things done once, like a wave,
-  are left out of the first version (Giles: bringing sitting in may show
-  the best way to do it, and the cat's needs are a long way downstream).
-
-  **Feet that keep step** (Giles, 27 December 2026, after the trial
-  under milestone 9). A foot on the ground should stay where it is
-  while the body passes over it; moved faster than its legs are
-  stepping, a figure skids, and slower, it walks on the spot. A site
-  sets its own speeds (the walking library's are 2.7 m a second walking
-  and 5.6 running, near twice a real person's), so no file can be made
-  right for every site. So: the file says, for `walk`, `run` and `swim`,
-  the speed in metres a second that the movement suits when played as
-  made, and the plain form carries that number for each. Core's page
-  code, which already picks the movement and poses the figure, divides
-  how fast the wearer is in fact going by that number and plays the
-  movement so much faster or slower, between half and twice its own
-  rate (provisional, like the other limits); of `walk` and `run` it
-  plays whichever needs the least change. It goes by the speed it sees
-  and not by the site's set speeds, so it holds for a joystick pushed
-  half way and for a bot at a pace of its own. A movement whose file
-  gives no number plays as made, which is right for a figure with no
-  feet. The server is not to guess the number from how the feet move:
-  that fails for anything without legs, and its maker could not put it
-  right. It cannot mend a foot that drifts while planted, which is the
-  maker's craft. Giles has it that Tallowwick's own townsfolk slide
-  and that it is on his list to cure: core is to offer the same sum
-  for a site's own figures, not only for avatars from files. Where in
-  the file the number goes is not settled: the trial put it in the
-  movement's `extras`, and whether a modelling program writes that out
-  has not been checked.
-
-  **Where it comes from.** The wearer gives an address or picks a file
-  on their device, when they join in or from the You panel, as they give
-  a name and a colour. Their own page reads it and sends the bytes, as
-  they are, to the site's server. An address must be https and on a host
-  that lets other sites' pages read from it; someone keeping avatars on
-  a site of their own can see to that. It is read again only when the
-  wearer says so, as a file from a device can only be. The address never
-  leaves the wearer's browser. It is set once at each site, and not
-  carried through a portal at first.
-
-  **Why through the site's server**, and not fetched by each viewer from
-  where the wearer keeps it. A viewer's page would tell that host who
-  came within sight, and when. Giles thought of allowing only GitHub,
-  which keeps that from the wearer though not from GitHub, and turned
-  from it: the worry stayed with him, he did not want a hard
-  dependence on GitHub, and he wanted the limits set in one place.
-  This way a viewer's page talks to the site alone, and the server
-  asks nothing of anywhere, which also suits a host that lets a server
-  reach only the addresses on a list. Fixing a file to one version was
-  dropped too: Giles holds that to wear someone else's avatar is to
-  trust them already, and whoever does not can take a copy.
-
-  **The server's part.** The bytes come over a WebSocket of their own,
-  as voice does, whose largest message is the limit on size. The server
-  reads and checks the file in plain Python, away from its main loop so
-  that voice is not held up; joins parts that move separately into one
-  shape with a bone each, so that a figure made of a hundred boxes is
-  drawn in one go (proposed, not yet tried); and writes out a plain form
-  of core's own, with room for shapes, colours, bones and movements and
-  nothing else. It keeps that under a hash of what was sent, as a store
-  it may empty, with a limit on how many, and serves it as it serves
-  static files. Only denizens may send one, and not often. A wearer's
-  hello names the hash in its `appearance`, which the server already
-  passes on as it is; the server takes the hash out if it has no such
-  file or the site takes none. Nothing is kept for an account: the
-  wearer's page keeps its own copy and sends it again if the server has
-  let it go. Changing avatar reconnects, as changing a name does. A file
-  refused is refused with the number that was over, since whoever chose
-  it can often mend it, and the same check can be run by someone making
-  one.
-
-  **How big.** At most 1 m wide, 2 m tall and 2 m long, so that a tall
-  person fits and so does a long animal; width is held because a wide
-  figure sinks into every wall its wearer walks beside. (As first talked
-  through, height and length were 2 m and 1.5 m either way round. The
-  trial under milestone 9 found that a person's running stride is
-  longer than 1.5 m, and Giles made it 2 m of length whatever the
-  height, the same day.) A file is in metres: drawn as it is if it fits,
-  made smaller if not, and made larger only if its greatest measure is
-  under about 0.3 m. The check is over every moment of every movement,
-  and width and length are measured about the point the figure stands
-  on, twice whichever side reaches further: the site turns the figure
-  about that point, so this bounds how far anything of it reaches from
-  its wearer (1 m fore and aft, half a metre to either side).
-  An avatar changes how someone is drawn and nothing else: where they
-  collide, where they see from and where their voice comes from stay the
-  site's.
-
-  **Limits, provisional:** 256 KB, 5,000 triangles, 128 bones, 8
-  movements of 10 seconds each, and a limit on how many avatars a page
-  draws at once, with the site's figure for the rest. They are to be
-  settled by making avatars (Giles and Claude, and the other agents) and
-  by a cheap phone that Giles means to get. The bones were 48 until he
-  described one he would like, a figure of a hundred black boxes in
-  orbit about its head, body and limbs: it is well inside the rest and
-  needs about 115.
-
-  **Drawing it.** Core's page code fetches the plain form by its hash,
-  checks it, picks the movement from how fast the person is going (the
-  site says when they swim), works out each moment where every point of
-  the figure is, and hands the site plain lists: the points as moved,
-  the triangles, a colour for each part. The site draws that in its own
-  manner, with its own material, and may change it to suit the place;
-  what survives is the outline, and the wearer should expect to be
-  redrawn. Bones are not handed over. They may be later, if working the
-  points out in the page proves too slow on a phone, since with them the
-  graphics card does it. The site template is to carry the worked
-  example. Core puts each name at its own figure's height, where now all
-  are at one.
-
-  That shape came of reading how each site draws people now (27 December
-  2026, at each repository's head). Every one draws them all as one
-  instanced shape. Three use shaders of their own that know nothing of
-  bones: the street's, lit from its lamps; the moor's, "painted as a
-  stone is"; and the Interstice's ink, which also wants each corner's
-  distance from the inked edges of its face, and draws every figure nine
-  times because its tower repeats. The palace, Tallowwick, Nerathis and
-  the template use three.js's ordinary materials, and Vaporum's printed
-  look is laid over the whole picture, so those are easy. Nerathis
-  places a figure by its middle and tilts it, where an avatar stands on
-  its feet.
-
-  **Colour.** Giles: colours were a way to tell people apart before
-  there were avatars. What a site does with a wearer's colour is its own
-  affair; the name and the chat keep it. Three sites hang it on
-  something carried (an umbrella of light, a parasol, a lantern), and
-  the moor's lantern is part of how the place works: he and its agent
-  will find an answer in the place.
-
-  **Seeing yourself.** The sites are seen through one's own eyes, so a
-  wearer cannot tell how they look. While the You panel is open the page
-  stands their own figure a little way in front of them in the place
-  itself, turning, drawn as everyone else is and so in the site's
-  manner, inside a frame that core draws so that it is plain what it is.
-  Tallowwick already shows a portrait in its join panel.
-
-  **Avatars nobody likes** are no part of this. Giles: whoever would
-  wear one has every other way to be unpleasant already, and the answer
-  is to be able to put someone out ("Admins", below).
-
-  **The Interstice's Cartographer**, as which that site draws every bot,
-  is left from older code and waits on this: he is to become a file his
-  bot brings, and making him is to be an early trial of the format, in
-  the site whose manner is hardest to redraw a shape in.
-
-  **Not yet talked of:** the plain form itself; how a site says that it
-  takes avatars; how many the server keeps; an avatar template with the
-  checker, which Claude put forward; and what Nerathis does with a
-  figure that stands.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
@@ -3584,7 +3661,11 @@ make it worth doing.
   its way out to be built before any site carries files of several
   megabytes. Decision 30 has that, and what is still to be tried.
   On 18 December 2026 he shelved the ceiling ("Someday, maybe").
-- **Voice (milestone 8).** When to begin: on 17 December 2026 Giles
+- **Voice (milestone 8).** The milestone is done: every site has
+  voice chat, since 22 December 2026. What follows is the record of
+  how each question about it was answered, in the order they came
+  up, and near its end, what was still untried when it was called
+  done. When to begin: on 17 December 2026 Giles
   asked that no code be started, and on 19 December he took it up as
   the next thing, beginning with how to go about it. Three things in
   `VOICE.md` ("What was agreed") that were Claude's reading or
@@ -3856,12 +3937,13 @@ make it worth doing.
   setting off and the old thirty seconds: the longer wait is known
   not to break anything, and is not known to be enough by itself on
   a machine as slow as Codex's.) Three, an idea and no more: voices
-  muffled by walls and floors, which is under "Someday, maybe". In
+  muffled by walls and floors (built since: "Done outside any
+  milestone", under "Milestones"). In
   the walking library at `6177e97`, to which the template is pinned;
   the street and the palace stayed on `d1e4746`, by Giles's word,
   there being nothing in the newer one that they need (until later
   that day, when both moved to `ebac33f` to lose the click that
-  held the mouse: "Someday, maybe" has it). **Giles called
+  held the mouse: "Done outside any milestone" has it). **Giles called
   the milestone done that day.** Not tried when he did: more than
   two people at once, which he means to try with three in the days
   after, and whatever comes of it is a new milestone; voice on

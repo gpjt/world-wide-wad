@@ -27,6 +27,7 @@ project's history and road map.
 | `gpjt/wwwad-bot-template` | A small bot to start your own from: it stands or walks a round, and repeats what is said to it |
 | `gpjt/flavio-bot` | Flavio, a bot: the palace's gardener, who walks between the rose beds on its terrace |
 | `gpjt/bert-shortmeasure-bot` | Bert Shortmeasure, a bot: the landlord of Tallowwick's tavern, built from the bot template with another coding agent |
+| `gpjt/wwwad-avatar-trials` | A throwaway page and four figures made by script, written to try avatars from files on real devices before any of it was built. Nothing depends on it |
 
 The Interstice is there so that sites need not all be joined to each
 other directly: it has a doorway to each of the other five, and a new
@@ -53,6 +54,12 @@ them a visitor signs in with Google and must be on that site's list.
   and by 22 December every site had voice, from code they share in
   core: the milestone was called done that day
 - `CLAUDE.md` working rules for Claude Code
+
+Where it stands, 28 December 2026: presence, chat, portals, sign-in,
+bots, the two templates and voice chat are built and in use (milestones
+1 to 8). Under way is milestone 9, a figure of a visitor's own, brought
+in a file: the parts in core are built, how a file is sent and kept is
+decided (`DESIGN.md`, decision 33), and no deployed site has it yet.
 
 To build or run one of these sites, start in its repository. To build
 a site of your own, start from `gpjt/wwwad-site-template`, and a bot
