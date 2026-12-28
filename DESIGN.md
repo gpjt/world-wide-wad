@@ -17,9 +17,10 @@ December), sign-in and a first deployment (10 December), a core that
 others can build on (14 December), bots (15 December), the two
 templates (18 December) and voice chat, which every site has (22
 December). **Milestone 9, avatars of a visitor's own, is under way**:
-the reader, the page's side and a draft in the site template are
-built, and the protocol and the upload are decided and not yet built
-(decision 33, 28 December). Milestone 10, a better chat box, is not
+the reader, the page's side, the protocol and the upload (decision
+33) are built in core, and the site template takes avatars and has
+the steps for an earlier copy (28 December). No deployed site has
+them, and no person has yet put a figure on. Milestone 10, a better chat box, is not
 begun. (Brought up to date on 28 December 2026: until then this
 paragraph stopped at milestone 6, and several headings below still
 said "begun" or "nothing built" of things long finished.)
@@ -1251,8 +1252,12 @@ and they find each other on the other side.
     with them. Milestone 9, "The sixth step", has each point with
     its reasons, what was measured and what was left on paper; the
     design this rests on is in milestone 9 too, as "The design".
-    **Not yet built.** Where Giles changed what was put to him, it
-    says so.
+    **Built in core on 28 December 2026** (`ddd4cc6`), and in the
+    site template (`830d61c`); no deployed site has it. Where Giles changed what was put to
+    him, it says so. Three things were settled by him after it was
+    built, the same day: the thread made to give way sooner, six
+    seconds for a check and not three, and a figure put on by the
+    panel's Change (milestone 9, "The sixth step, built").
     - **The place file turns it on**: `"avatars": true`. Without it a
       site takes none, so no site changes until its keeper adds the
       line. (Put to him as an empty list of settings; Giles made it
@@ -1291,8 +1296,13 @@ and they find each other on the other side.
       proves wrong.)
     - **The file is checked in a thread of the server, one at a
       time**, and the reader gives up on one that takes more than
-      about three seconds. Not a process of its own. (Giles: as
-      simple as can be unless more proves necessary.)
+      six seconds (about three, as first decided). Not a process of
+      its own. (Giles: as
+      simple as can be unless more proves necessary.) **Found in
+      building it:** as Python comes, a check on a thread cost four
+      people speaking two fifths of their sound. The thread stays,
+      and the server now makes it give way sooner, which cured it
+      in the test (Giles: "Sounds reasonable").
     - **The plain forms are kept in memory**, at most 100. When
       full, the one longest unasked for goes, and never one that
       someone present is wearing. A file sent a second time is not
@@ -2948,12 +2958,13 @@ below on what each milestone was checked with are from when it was built.
      in a figure: worn, named over its top, walking when he moves,
      refused when the bytes are damaged, taken off.
    - *Not done*: the steps for a site made from an earlier copy of
-     the template. They are held until the sixth step, when they
-     can be whole. The template says so.
+     the template. They were held until the sixth step, so as to
+     be whole, and were written with it (below).
 
    **The sixth step, decided point by point with Giles on 28
-   December 2026, and now decision 33.** Not yet built. Each point,
-   with its reasons and what was measured:
+   December 2026, and now decision 33.** Built the same day ("The
+   sixth step, built", after these points). Each point, with its
+   reasons and what was measured:
    - *A site takes avatars if its place file says `"avatars": true`*,
      and not otherwise, so that no site changes until its keeper adds
      the line. `true` and not an empty list of settings (Giles: an
@@ -3097,6 +3108,111 @@ below on what each milestone was checked with are from when it was built.
      0.7, and its walk is seen mostly from a thumb stick held part
      way. A figure made for these sites does better to say its walk
      suits about 2.7.
+
+   **The sixth step, built** (28 December 2026, in core, `ddd4cc6`,
+   and in the site template, `830d61c`, which is pinned to it;
+   nothing deployed). As decided above, with these
+   things to say of it.
+   - *What there is.* In core's server: `avatars.py` (the store,
+     the tickets and the limit on how often), `tickets.py` (the
+     tickets, which voice and avatars now share: voice's own were
+     moved there, and its tests pass unchanged), the place file's
+     setting, and in `app.py` the connection a file comes in on
+     and the address a plain form is served at. In core's client:
+     `net.sendAvatar(bytes)` for pages and bots alike. In the
+     visitors code: the fetching and the row in the You panel. Its
+     guides: `docs/AVATARS.md`, and `docs/PROTOCOL.md`, "Avatars".
+   - *A check and voices at once: the agreed test failed, and one
+     line cured it.* The point about the thread, above, asked that
+     core's test of four voices be run with a check going on. It
+     was (`test/voices.test.cjs`: four speak, each heard by the
+     other three, while two files made to be slow are checked for
+     six seconds). With the thread as Python comes, two fifths of
+     everyone's sound came too late to play, twice running: of
+     some 800 pieces of sound for each listener in those seconds,
+     300 to 340 were thrown away. The figure of "about 5
+     thousandths late" in that point was true of one thing due on
+     the loop and missed what matters: Python runs one thread at a
+     time, a thread may keep going 5 thousandths of a second before
+     it gives way, and the server waits that long at each step of
+     passing one piece of sound on, not once. Made to give way
+     after 2 thousandths, a twelfth was lost; after 1, after a
+     half and after a tenth, nothing. So the server sets a tenth
+     when it starts, where the place takes avatars
+     (`GIVE_WAY_SECONDS` in `avatars.py`; Python's
+     `sys.setswitchinterval`), and the test is part of core's
+     suite, where it fails without the line. **The thread stays,
+     as decided; the setting was Claude's, put to Giles after it
+     was built, and he took it ("Sounds reasonable").** Not known: more than four speaking, a slower
+     machine, one processor. A process of its own is still the
+     cure on paper.
+   - *Six seconds for a check, and not three* (Giles, on being
+     told the following). The file made to be slow, which is the
+     heaviest the limits allow as far as is known, takes 4.3 to
+     4.8 seconds to check on his desktop, so a limit of three
+     seconds refused there a file that is within every other
+     limit. Every honest figure tried takes under a fifth of a
+     second (3 to 164 thousandths). At six it is taken there.
+     What that costs: someone on a site's list who sends five such
+     files at once keeps the checking busy for thirty seconds and
+     not fifteen, while anyone else's file waits its turn, and
+     after that for six seconds in every thirty. The four voices
+     lost nothing through nine seconds of it without a break (two
+     such files, each taken, in the test above). What it does not
+     cure: the time limit is a clock and the other limits are
+     counts, so a server a third slower than that desktop still
+     refuses the heaviest file, and a heavy figure could be taken
+     by one site's server and refused by another's, which the
+     limits being core's alone was meant to prevent. Nobody has
+     timed it on the deployed machine. Written down in the guide.
+   - *Chosen in the building, and Giles's to change.* The messages'
+     names: a page asks with `avatar` and is answered with an
+     address; on the connection for sending, the answer is `taken`
+     (the hash, and the reader's report) or `refused` (a reason).
+     The error codes `no_avatars` and `slow_down`. `welcome` tells
+     a denizen `avatars: { max_bytes, held }`, `held` being whether
+     the server has the figure their hello named. A hash is 64 hex
+     characters in lower case and no other. A page has 60 seconds
+     to send its file once the connection is open. A bot's limit is
+     kept by a hash of its key, which is sent nowhere and not
+     logged. Giles was told of these and changed none ("Sounds
+     reasonable" of the shared tickets and of the 60 seconds).
+   - *The row, as Giles settled it once he had seen it described.*
+     It was built to act at once. He had it act on the panel's
+     Change, like the name and the colour beside it: a file chosen
+     is sent straight away to be checked, so that the row can say
+     how heavy it is or why it was not taken, and it is worn, or
+     taken off, and kept in the browser, only when Change is
+     pressed. Cancel forgets it, and so does an answer that comes
+     after the panel has closed. And he had what a visitor reads
+     say "avatar" (Giles: "I think people will understand
+     'Avatar'"): "Your avatar: walker.glb, 702 triangles" and
+     "Your avatar: site default", with "Choose a file", "Take it
+     off" and "Not taken:" and the reason as they were. The
+     server's own words to a visitor say "avatar" too. The guides
+     still say "figure" for the thing drawn. Where the browser
+     will keep nothing, a line in the chat says that it will have
+     to be chosen again next time (the panel has closed by then).
+   - *The site template* takes avatars (`"avatars": true` in its
+     place file), its `AGENTS.md` and deploy guides say what that
+     means, and its `CHANGES.md` has eight steps for a site made
+     from an earlier copy: the seventh is the line in the place
+     file, which is what turns it on, and the eighth is deploying
+     and trying it as a person. Core's test of a site's
+     drawing (`test/tools/avatar.cjs`) has a second part, against
+     the real server: someone sends a file and comes in wearing
+     it, and a visitor puts one on through the row.
+   - *What was checked.* Core's server tests, 388, pass; 29 of its
+     safeguards were taken out one at a time and a test failed
+     each time. Core's whole suite passes, and the template's
+     on that core, installed afresh from its pin. Pictures looked at: the row on a desktop
+     and at a phone's width on core's test page, and in the
+     template the one who came in wearing a figure, and the row
+     after a file was chosen. All in headless Chromium. **Not
+     checked:** any of it by a person, on a real device, behind
+     nginx or on PythonAnywhere; a figure from a modelling
+     program; more than one figure being sent at once by real
+     people.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
