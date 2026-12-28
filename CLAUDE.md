@@ -375,9 +375,16 @@ sends, stores or serves an avatar yet, the protocol says nothing of
 them, and no deployed site draws one. The site template draws one as
 a draft (28 December 2026): core's visitors code hands a site
 `v.avatar`, which only a test fills, and core has a test of a site's
-drawing that any site can run. Next in the order of work: the
-protocol and the upload, which is a numbered decision; the
-template's steps for an earlier copy are held until then.
+drawing that any site can run. The protocol and the upload are
+**decided and not yet built: decision 33** (28 December 2026), which
+Giles answered point by point: a site takes avatars by `"avatars":
+true` in its place file; a wearer's `appearance` names the figure by
+the hash of its file; the file goes up a WebSocket of its own, is
+checked in a thread and kept in memory, and its plain form is served
+at `/avatar/<hash>`. Next in the order of work: building that in
+core, then the template's steps for an earlier copy, then seeing
+yourself and a figure from an address as a fast follow, then the
+sites.
 Milestone 10 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.

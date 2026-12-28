@@ -1220,6 +1220,88 @@ and they find each other on the other side.
       the defence that counts, and the figure in the server, 4,000
       bytes, stays a guess that matters little.
 
+33. **Avatars: sending, keeping and serving a figure** (Giles, 28
+    December 2026, answering nine points put to him one at a time,
+    and three left over from building the page's side). This is
+    milestone 9's protocol and server, and what core's page code does
+    with them. Milestone 9, "The sixth step", has each point with
+    its reasons, what was measured and what was left on paper; the
+    design this rests on is under "Someday, maybe", "Avatars of a
+    visitor's own". **Not yet built.** Where Giles changed what was
+    put to him, it says so.
+    - **The place file turns it on**: `"avatars": true`. Without it a
+      site takes none, so no site changes until its keeper adds the
+      line. (Put to him as an empty list of settings; Giles made it
+      `true`.) The limits on a figure are core's alone and no site
+      sets its own, so that a figure taken at one site is taken at
+      every site.
+    - **A wearer's `appearance` names their figure**: `"avatar"`, the
+      SHA-256 of the file as they sent it, in 64 hex characters. The
+      server passes it on to denizens only if it is exactly that,
+      the site takes avatars, and the server holds that figure;
+      otherwise it takes it out. A watcher is told of nobody's
+      (decision 19). The protocol's version stays 1: a page from
+      before does not look at it, and a server from before passes it
+      on unread, where it finds nothing at the address and the
+      site's figure is drawn.
+    - **The page is told in `welcome`**, as `avatars`: the largest
+      file the server takes, and whether it holds the figure this
+      page's hello named. Where a site takes none, `welcome` has no
+      `avatars` and a page offers none. A watcher is told nothing.
+    - **A page sends its file only when the server lacks it.** Told
+      that its figure is not held, it sends the file and, when that
+      is taken, reconnects, as it does to change a name. That is all
+      that happens on a first wearing, and after a server restart.
+    - **Sending is on a WebSocket of its own**, asked for as voice
+      is: the page sends `{"type": "avatar"}` on its ordinary
+      connection and is sent back an address with a ticket in it,
+      good for one use and for thirty seconds. Only a denizen may
+      ask, and a bot asks the same way. One message in, the file,
+      which may be no bigger than the limit on a file; one message
+      out, the hash and what the reader found, or a refusal with
+      the reader's reason; and the server closes. A reason may hold
+      a name from the file, so a page shows it as text.
+    - **How often: by account**, a bot's by its key, and not by
+      connection, since changing figure reconnects. Five straight
+      away, then one every 30 seconds. (Giles: to be changed if it
+      proves wrong.)
+    - **The file is checked in a thread of the server, one at a
+      time**, and the reader gives up on one that takes more than
+      about three seconds. Not a process of its own. (Giles: as
+      simple as can be unless more proves necessary.)
+    - **The plain forms are kept in memory**, at most 100. When
+      full, the one longest unasked for goes, and never one that
+      someone present is wearing. A file sent a second time is not
+      checked again. A restart empties the store.
+    - **A plain form is served at `/avatar/<hash>`** by the site's
+      own server, to anyone who asks, to be kept by a browser for a
+      year. 404 when it is not held or the site takes none. No
+      site's nginx changes.
+    - **Core's page code**: the visitors code fetches each wearer's
+      plain form, checks it, and fills `avatar` on the visitor it
+      hands the site's `draw`, as drafted in the fifth step, whose
+      `net.wear` goes. No limit on how many are drawn. (Thirty-two
+      was put to him; Giles asked for the fifty a place holds, which
+      is no limit.) The protocol client gains one function that
+      sends a file, for pages and bots alike. A hash is untrusted
+      text: used only if it is 64 hex characters.
+    - **The wearer's copy** is kept by their page in `localStorage`,
+      one figure a site, with its hash and its name. **The picker**
+      is a row core makes in the You panel: choose a file, what is
+      worn and how heavy, take it off.
+    - **How a figure moves**, settled from the fourth step: one with
+      `run` and no `walk` runs at every speed, slowed to half at the
+      least (Giles: "gliding will always look wrong"; this changes
+      what the design had); a swimmer in a figure with no `swim`
+      moves as on land, to be looked at again in Nerathis; and
+      nothing holds a figure to its movement when a speed hovers
+      between two, until a playtest shows whether it must.
+    - **Left for a step straight after** (Giles: a fast follow):
+      seeing yourself, and a figure read from an address. **On
+      paper**, for if they are needed: a limit on figures drawn, by
+      a site's own number or by points worked out; the store on
+      disk; the check in a process of its own.
+
 ## Not in scope for now
 
 - Video. (Voice was listed here with it until 17 December 2026, when
@@ -2613,6 +2695,153 @@ below on what each milestone was checked with are from when it was built.
    - *Not done*: the steps for a site made from an earlier copy of
      the template. They are held until the sixth step, when they
      can be whole. The template says so.
+
+   **The sixth step, decided point by point with Giles on 28
+   December 2026, and now decision 33.** Not yet built. Each point,
+   with its reasons and what was measured:
+   - *A site takes avatars if its place file says `"avatars": true`*,
+     and not otherwise, so that no site changes until its keeper adds
+     the line. `true` and not an empty list of settings (Giles: an
+     empty object as a yes is an ugly thing to ask for, and it can
+     change later if settings are ever wanted). A denizen's `welcome`
+     says so, as it does of voice, and a watcher is told nothing.
+     Where a site takes none, the server takes the avatar out of a
+     wearer's `appearance` and the address for sending one answers
+     404.
+   - *The limits are core's alone.* A site cannot set its own, so
+     that a figure taken at one site is taken at every site.
+   - *A file is checked in a thread of the server*, one at a time,
+     and the reader gives up on a file that takes it more than about
+     three seconds. Not in a process of its own (Giles: keep the
+     code as simple as can be unless more proves necessary).
+     Measured that day on his desktop, with something due on the
+     server's main loop every 5 thousandths of a second: it ran
+     about 0.7 late with nothing else going on, about 5 late while
+     files were checked in a thread (one time in twenty, 10 to 23),
+     and 700 late when they were checked on the loop itself. A
+     second busy process made no difference to it. A process is the
+     cure, on paper, if that lateness is ever heard in a voice;
+     core's test of four voices is to be run with a check going on.
+   - *The plain forms are kept in the server's memory and nowhere
+     else.* A restart empties the store, and each wearer's page
+     sends its figure again, as it must whenever the server has let
+     one go. Not on disk, which would want a folder, a setting and
+     a section in every guide to deploying (Giles: it can be added
+     later). At most 100 are kept, twice what a place holds. When
+     full, the one longest unasked for is dropped, and never one
+     that someone present is wearing. A file sent a second time is
+     not checked again, and two people in the same figure share one
+     copy. The four test figures' plain forms are 10 to 99 KB; the
+     largest the limits allow is put at about 1 MB, by arithmetic
+     and not by building one.
+   - *A plain form is served by the site's own server at
+     `/avatar/<hash>`*, the hash being SHA-256 of the file as its
+     wearer sent it, in 64 hex characters. So a wearer's page can
+     work the hash out for itself and name its figure in its hello,
+     and the server knows a file it has had before without reading
+     it. Core's nginx file already passes such an address to the
+     server (read there): no site's nginx changes. Anyone who knows
+     a hash may fetch it, with no check of who asks: it cannot be
+     guessed, only denizens are told one, and the server leaves it
+     out of what watchers are told (decision 19). It is served to be
+     kept by a browser for a year, as a thing that never changes;
+     when the store has let it go the answer is 404 and that
+     viewer draws the site's figure. Where a page is not served by
+     its own server, the address answers the origins the server
+     already allows and no others.
+   - *Sending one.* Only a denizen may, by a ticket asked for on the
+     ordinary connection, as for voice; bots the same way. One file
+     in, one answer out, and the server closes: the hash, or a
+     refusal with the reader's reason, which a page shows as text
+     and never as markup, since it can hold a name from the file.
+     The limit on how often is by account (a bot's by its key) and
+     not by connection, since changing figure reconnects: five
+     straight away, then one every 30 seconds, to be changed if it
+     proves wrong (Giles). A page sends its file only when the
+     server lacks it: its hello names the hash, `welcome` says
+     whether the server holds it, and if not the page sends the
+     file and, once it is taken, reconnects. That is the whole of
+     what happens after a restart, and for a first wearing.
+   - *The wearer's page keeps its copy in the browser's
+     `localStorage` for that site*, where the name and colour are
+     kept: the file written as text (some 700 KB at the most, of
+     about 5 MB a site has), its hash, and what to call it, the
+     file's name or the address it was read from. One figure a
+     site or none, with no wardrobe; taking it off forgets it. A
+     figure from an address is read again only when the wearer
+     presses to. Where the browser will not keep it, it is worn
+     for that visit and the panel says it will not be remembered.
+     Not IndexedDB, which is more code than this size earns.
+     Recalled and not looked up again: Safari empties what a site
+     has kept when the site goes a week unvisited, so a wearer on
+     an iPhone who comes back later than that chooses their file
+     again.
+   - *No limit, at first, on how many figures a page draws.*
+     Everyone present who wears one is drawn in it, which is at
+     most the fifty a place holds, and a page fetches each wearer's
+     plain form as they come. Thirty-two had been in mind; Giles
+     asked whether fifty, the limit on denizens, was not the
+     consistent number, and a limit of everyone is no limit, so
+     none is built. The readings of milestone 9 have 64 ordinary
+     figures at 1 to 1.6 thousandths of a second a frame on every
+     device but the cheapest. On paper, if a site ever needs
+     fewer: a number the site gives, the nearest to the viewer
+     first by distance alone, chosen again once a second with
+     whoever is in keeping their place unless someone outside is
+     nearer by two metres, the rest drawn as the site's figure
+     (the visitors code leaving their `avatar` empty), and a plain
+     form fetched only for someone about to be drawn in it. And
+     what a count does not guard against: the heaviest figure the
+     limits allow (9,900 points, each held by four of 128 bones)
+     takes 237 millionths of a second a frame to work out, in Node
+     on Giles's desktop, against 3 to 18 for the four test
+     figures, some 27 times an ordinary one. Fifty of those is
+     about 12 thousandths a frame there, and frames would be
+     dropped; thirty-two would be little better. The limit for
+     that is on the points worked out in a frame, not on a count
+     of figures, and it is on paper too: it would take fifty
+     people on a site's own list each choosing such a figure, and
+     the answer to that is a ban.
+   - *Choosing one, in this step: a plain picker in the You panel.*
+     A button to choose a file from the device, the name of the
+     figure worn and how heavy it is as the server read it
+     ("walker.glb, 702 triangles"), a button to take it off, and
+     the server's reason under it when a file is refused. Only for
+     someone who has joined in, where the site takes avatars. Core
+     makes the row itself, beside the colours, so that a site's
+     page needs no new element. *Left for a step straight after*
+     (Giles: a fast follow): seeing yourself, which touches every
+     site's drawing and wants looking at in each; and reading a
+     figure from an address, which has failures of its own to
+     test. Until then a wearer knows how they look from a friend
+     or a second browser. For trying it on a phone a file will do:
+     Giles can send himself one and save it there.
+   - *The seam of the fifth step, settled.* Kept: a site's `draw`
+     is handed the seconds since the last frame, and each visitor
+     has `avatar`, which the visitors code now fills itself: it
+     reads the hash from the wearer's `appearance`, fetches the
+     plain form, checks it and puts it on. No site's drawing code
+     changes between the draft and this. Dropped: `net.wear`,
+     which was only ever for a test, once a real second visitor
+     can send a real file. Added to core's protocol client, which
+     bots use as well as pages: one function that asks for the
+     ticket, sends the bytes and gives back the hash or the
+     refusal. And a hash is untrusted text like a name: a page
+     uses one only if it is exactly 64 hex characters, since it
+     goes into an address, and the server holds it to the same.
+   - *Three things left from the fourth step, settled as built.* A
+     figure with `run` and no `walk` runs at every speed, slowed to
+     half at the least (Giles: "Gliding will always look wrong, a
+     slow jog won't look great but is better than nothing"). A
+     swimmer in a figure with no `swim` moves as on land, to be
+     looked at again when Nerathis has avatars. Nothing holds a
+     figure to its movement when a speed hovers between two (Giles:
+     "we need a playtest"). Noticed in checking the last: the
+     walker's walk suits 1.5 m a second and its run 3.8, so at a
+     site's walking pace of 2.7 it plays its run, slowed to about
+     0.7, and its walk is seen mostly from a thumb stick held part
+     way. A figure made for these sites does better to say its walk
+     suits about 2.7.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -3132,7 +3361,9 @@ make it worth doing.
   same day (above, with what a first trial showed).
   This is where the talk came to, so that it need not be had again;
   taking it up is a change to the protocol, and a decision to be
-  numbered then.
+  numbered then. **It is numbered: decision 33**, 28 December 2026,
+  which settles the sending, the keeping and the serving, and where
+  it differs from what follows, the decision holds.
 
   **What it is.** Someone joining in at a site may ask to be drawn as a
   figure of their own in place of the site's. People and bots ask the
@@ -3148,7 +3379,8 @@ make it worth doing.
   names: `stand`, `walk`, `run`, `swim`, and `always` for one that never
   stops and plays beside whichever of the others is current (orbiting
   parts, a tail). A file without `run` is drawn walking, without `walk`
-  standing, and with none of them as a still figure. Movements under
+  running, slowed (standing, as first talked through: changed by
+  decision 33), and with none of them as a still figure. Movements under
   other names are left alone until a name is agreed. Sitting, which
   someone has to say they are doing, and things done once, like a wave,
   are left out of the first version (Giles: bringing sitting in may show
