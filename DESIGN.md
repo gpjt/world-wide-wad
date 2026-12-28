@@ -2526,6 +2526,93 @@ below on what each milestone was checked with are from when it was built.
    its own as the voice trials were: `wwwad-avatar-trials`, beside the
    others under `~/Dev`. It builds the page as one file for a phone to
    open. No part of core or of any site.
+
+   **The fourth step, that night: the page's side, in core**
+   (`client/wwwad-avatar.js` there; its `docs/AVATARS.md`, "The page's
+   side", is the guide). Begun once the five devices had been read,
+   and built to what was put to Giles after his word on the old
+   phone: the points worked out in the page, no cutting back by
+   itself, no bones handed over. It is handed the plain form and
+   gives a site, each frame, where every point of the figure is, with
+   the triangles and a colour for each part. No three.js and nothing
+   of the network. Nothing calls it yet: which people wear what waits
+   for the protocol, the sixth step.
+   - *It does the server's sums.* Its tests measure each of the four
+     figures from the plain form and hold it to the size the reader
+     said, which it meets to a fifth of a millimetre: two programs in
+     two languages agreeing on what was checked.
+   - *Feet that keep step* is in it as decided, and offered as a sum
+     of its own (`wwwadPace`) for a site's own figures. A movement
+     that does not say what speed it suits is taken to suit the
+     site's own pace and played as made.
+   - *The plain form is checked again in the page*, though the site's
+     own server made it: a damaged one is refused with a reason, and a
+     figure whose numbers multiply to something that cannot be drawn
+     gives nothing, so that a site is never handed a number that is
+     not one (which is what lost every figure on the laptop in the
+     trial, by another road).
+   - *A fault the trial page had, and nobody had seen*: a change of
+     movement that came while the last change was still under way made
+     the figure leap, half a metre in one case. A test written to look
+     for leaps found it. The figure now goes on from how it stood.
+   - *Quicker than the trial's*: a fifth to two fifths less time a
+     figure, in Node.
+   - *Looked at*: a browser draws the four from it, flat on a canvas
+     with no 3D, standing, walking and running. They are the figures
+     the trial drew.
+   - *Its tests*: twenty, with small figures made by hand for each
+     rule of the sums, the plain form spoiled in each way thought of,
+     and 2,000 copies damaged at random. Thirty-six of its guards and
+     rules were each broken in turn and a test failed for every one;
+     six were not caught at first, and tests were added for them.
+   - *Not in it*: the limit on how many figures a page works out,
+     nearest first, with the site's figure for the rest. That belongs
+     with the list of who wears what. Thirty-two is the number in
+     mind, provisional like the rest.
+   Three things in it are Giles's to settle, each done the way that
+   seemed least surprising (core's guide lists them): a file with
+   `run` and no `walk` runs at every speed, where this note has it
+   standing; a swimmer in a figure with no `swim` moves as on land;
+   and nothing yet holds a figure to its movement when the wearer's
+   speed hovers between two.
+
+   **The fifth step, 28 December 2026: the site template draws one,
+   as a draft.** Begun while replies about phones were coming in
+   ("Tried by people"). The template cannot be finished before the
+   sixth step, since nothing yet tells a page who wears what; what
+   could be built is the part a site owns, which is the drawing, and
+   a seam for the sixth step to fill.
+   - *The seam, in core's visitors code, a draft*: each visitor
+     handed to a site's `draw` has `avatar`, which is nothing for
+     most and, for a wearer, the thing that gives the figure's
+     points; `draw` is also handed the seconds since the last frame;
+     the wearer's name goes over the figure's own top; and
+     `net.wear(id, bytes)` puts a figure on someone, which only a
+     test calls until the protocol does. A site that looks at none
+     of it draws everyone as before. Whether this is the seam is
+     part of the sixth step's decision.
+   - *The template* draws a wearer as a mesh of their own in flat
+     colours under the courtyard's two lights, does not scale it,
+     and does not work out anyone outside the camera's view.
+     Someone whose figure cannot be worked out is drawn as anyone
+     is.
+   - *A test any site can run*, in core beside the voice test: four
+     made-up visitors wearing the four figures, pictures of them
+     standing, walking, running and from the side, and checks of
+     what a picture cannot show (each drawn whole, the site's own
+     figure when one cannot be worn, nothing left when they go).
+   - *Looked at*: the pictures from the template. The walker, the
+     boxes, the Cartographer and the cat stand and move in the
+     courtyard, the right size beside its own figure. Stills, from
+     a headless browser drawing in software: nobody has seen one
+     move in a site on a device.
+   - *The plainest page* (core's test page, seen from above) draws
+     a wearer too, and core's test of it has a second visitor put
+     in a figure: worn, named over its top, walking when he moves,
+     refused when the bytes are damaged, taken off.
+   - *Not done*: the steps for a site made from an earlier copy of
+     the template. They are held until the sixth step, when they
+     can be whole. The template says so.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -2654,6 +2741,64 @@ was removed on 14 December 2026.)
   microphone without headphones. Not tried: two
   speaking at once, more than two people, the two out of each
   other's hearing, Firefox.
+- 28 December 2026, how old a phone will do: Giles asked friends who
+  are not programmers to open the Interstice on their phones, look
+  and walk about, and say whether it was smooth and what the phone
+  was. He takes the Interstice to be the heaviest of the sites: the
+  cheap phone of milestone 9's trial, a Galaxy A04s, draws it at
+  about two frames a second. This is towards a least phone that a
+  site must run on, which he has not yet set. Judged by eye, so it
+  tells smooth from juddering and no finer. Replies so far:
+  - an iPhone 12 (2020): "it worked well".
+  - an iPhone Duo (Apple's folding phone, on sale since October
+    2026, with the chip of that year's best iPhones): "nice and
+    smooth". Not said: folded or open. It is as far from the least
+    phone as any, and says only that the newest Safari draws the
+    site.
+  - the same person, on an iPhone Air, a thin phone of that year
+    or the one before: "not quite as smooth. Still quite usable",
+    smooth with a few frames dropped once or twice a second. And
+    both the Duo and the Air "got quite noticeably hot very
+    quickly".
+  - an iPhone SE of 2022, Apple's cheapest phone of that year, with
+    a small screen of few pixels: "pretty awesome". Nothing said
+    of judder.
+  - a Xiaomi Mi 11 Lite 5G (model M2101K9G, on MIUI 14.0.6): a
+    middling phone of spring 2021, some 300 to 350 euros new, with
+    a Snapdragon 780G: "the view moves smoothly", and "no
+    juddering". The first Android phone in these replies that is
+    neither new nor dear. Its owner, who had not walked a site
+    before, also
+    found: that looking about is easy but that only the left of
+    the screen moves you, which had to be found out; that walking
+    with a thumb is "smooth but very fast"; and that on the
+    tower's stairs "you have to learn to move until a path is
+    directly ahead before you can go down it, otherwise you crash
+    into the side walls". They got up the stairs. Asked again,
+    they saw nothing wrong with the drawing: the trouble was being
+    new to this kind of thing.
+  - a phone not yet named, which Giles expects to be neither a
+    flagship nor very new: "it works great! Looks as smooth as it
+    did on yours", from someone who had seen the site on Giles's
+    Fold. They too walked into walls.
+  - no heat to speak of on Giles's Galaxy Z Fold 6, nor on a second
+    person's iPhone 16 Pro (Giles, that day; on which sites and
+    for how long at a stretch is not recorded).
+  What the heat says, on the newest phones there are: it is what
+  the site asks for, not what the phone lacks, though two other
+  fast phones do not warm, so it is not the whole of it. What
+  sets the two that warmed apart is not known. Thinness will not
+  do alone: the Fold is a thin folding phone too. Read in the
+  Interstice's source that day: it draws at one and a half times
+  a phone's own pixels, as fast as the browser will let it, and
+  does not draw fewer pixels when frames come late, as Giles's
+  four older sites do. Why frames dropped is not known: a phone
+  slowing itself as it warms would do it, and so would something
+  the page does once a second. Nobody has looked.
+  What two of five people said unasked: that steering on a phone
+  is hard at first. One found walking by thumb very fast and the
+  stairs hard to line up with, and another walked into walls. Both
+  were new to it, and both got about.
 
 ## Someday, maybe
 

@@ -365,10 +365,19 @@ avatars of a visitor's own, made a milestone by Giles on 27 December
 the wearer's page sends to the site's server, which checks it and
 serves a plain form that each site draws in its own manner (the
 design note, "Someday, maybe", "Avatars of a visitor's own", is the
-design, and milestone 9 has the order of work and what a first trial
-in a scratch folder showed). Of it, only the reader and checker is
-built, in core (`server/wwwad_server/avatar.py` and `docs/AVATARS.md`
-there): nothing sends, stores, serves or draws an avatar yet.
+design, and milestone 9 has the order of work, what a first trial
+showed, and what that trial measured on five devices). Of it, the two
+ends are built in core and nothing joins them: the reader and checker
+(`server/wwwad_server/avatar.py`) and the page's side, which works out
+where a figure's points are each frame for a site to draw
+(`client/wwwad-avatar.js`; `docs/AVATARS.md` there has both). Nothing
+sends, stores or serves an avatar yet, the protocol says nothing of
+them, and no deployed site draws one. The site template draws one as
+a draft (28 December 2026): core's visitors code hands a site
+`v.avatar`, which only a test fills, and core has a test of a site's
+drawing that any site can run. Next in the order of work: the
+protocol and the upload, which is a numbered decision; the
+template's steps for an earlier copy are held until then.
 Milestone 10 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
