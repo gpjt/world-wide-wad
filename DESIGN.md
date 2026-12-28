@@ -18,9 +18,10 @@ others can build on (14 December), bots (15 December), the two
 templates (18 December) and voice chat, which every site has (22
 December). **Milestone 9, avatars of a visitor's own, is under way**:
 the reader, the page's side, the protocol and the upload (decision
-33) are built in core, and the site template takes avatars and has
-the steps for an earlier copy (28 December). No deployed site has
-them, and no person has yet put a figure on. Milestone 10, a better chat box, is not
+33) are built in core, with seeing yourself and an avatar from an
+address after them, and the site template takes avatars and has the
+steps for an earlier copy (28 December). No deployed site has them,
+and no person has yet put a figure on. Milestone 10, a better chat box, is not
 begun. (Brought up to date on 28 December 2026: until then this
 paragraph stopped at milestone 6, and several headings below still
 said "begun" or "nothing built" of things long finished.)
@@ -1331,7 +1332,8 @@ and they find each other on the other side.
       nothing holds a figure to its movement when a speed hovers
       between two, until a playtest shows whether it must.
     - **Left for a step straight after** (Giles: a fast follow):
-      seeing yourself, and a figure read from an address. **On
+      seeing yourself, and a figure read from an address. Both were
+      built the same day (milestone 9, "The fast follow"). **On
       paper**, for if they are needed: a limit on figures drawn, by
       a site's own number or by points worked out; the store on
       disk; the check in a process of its own.
@@ -2528,6 +2530,8 @@ below on what each milestone was checked with are from when it was built.
    itself, turning, drawn as everyone else is and so in the site's
    manner, inside a frame that core draws so that it is plain what it is.
    Tallowwick already shows a portrait in its join panel.
+   (As built, on 28 December 2026, it is stood by the screen and not on
+   the ground in front of them: "The fast follow", below, has why.)
 
    **Avatars nobody likes** are no part of this. Giles: whoever would
    wear one has every other way to be unpleasant already, and the answer
@@ -3213,6 +3217,100 @@ below on what each milestone was checked with are from when it was built.
      nginx or on PythonAnywhere; a figure from a modelling
      program; more than one figure being sent at once by real
      people.
+
+   **The fast follow: seeing yourself, and an avatar from an
+   address** (28 December 2026). Twelve points were put to Giles and
+   he took them all as put ("I think that all sounds correct!").
+   Built that day in core (`2c21414`) and in the site template
+   (`baef950`, pinned to that core). Neither changes the protocol or
+   the server: both are the page's own doing.
+   - *Seeing yourself: one more in the list.* While the You panel is
+     open, core's visitors code adds the visitor's own figure to the
+     list it hands a site's `draw`, marked `v.self`. So it is drawn
+     in the site's manner by the code the site has. Nobody else is
+     told of it, and it is not among `net.visitors`.
+   - *What it shows* is what the panel has at that moment: the
+     colour picked, and the avatar chosen, before Change is pressed.
+     That is the use of it: a figure is seen before it is worn. The
+     page fetches its plain form from the site's server like
+     anyone's, which holds it already, since a file chosen is
+     checked at once. Where the visitor wears none, it is the site's
+     own figure.
+   - *Where it stands: by the screen, not on the ground.* The design
+     had it "a little way in front of them in the place itself". On
+     a phone held upright the You panel is the full width of the
+     view and its lower two fifths (seen in a picture of core's test
+     page at 390 by 780), so a figure standing on the ground ahead
+     would have had its legs behind the panel. It is put in the
+     middle of whichever is larger of the parts of the view the
+     panel leaves free, above it or beside it, far enough off that a
+     square 2.3 m across fits, and a small figure is put in the
+     middle of that square. Its feet may be off the ground. Core
+     draws a frame round the square with the words "You, as others
+     see you".
+   - *Walls.* Core knows no geometry, so a wall nearer than the
+     figure hides it. Left so in core. The site template draws
+     `v.self` over everything, as the worked example: last of all,
+     with what the scene left of how near things are wiped first,
+     for a figure from a file and for its own figure too (the
+     second was added when a picture showed an empty frame for a
+     visitor with no avatar who faced a wall).
+   - *What it does.* It turns, and stands, walks and runs by turns,
+     three and a half seconds each, at the speed that plays each of
+     the figure's movements as made.
+   - *A site asks for it*, with `self: true` to the visitors code,
+     and gets nothing otherwise: a site's drawing may take everyone
+     in the list for a real person (the moor's lanterns, the
+     Interstice drawing each figure nine times), and it should not
+     appear because a pin moved. Found in building: the place is
+     worked out from the camera, which must see in perspective, and
+     core's own test page is a map with no such camera. So a page
+     may say where the figure goes itself (`selfAt`), given the
+     square on the screen. That may suit a site that is swum, too.
+   - *An avatar from an address: a third button in the row*, "From
+     an address", which shows a box and "Fetch". The visitor's own
+     page reads the file and from there it is as a file from the
+     device: checked at once, worn at Change.
+   - *What is allowed.* Only `https`, and only a host that lets
+     other sites' pages read from it, which is the browser's rule.
+     GitHub's address for a file as it is does (looked up that day:
+     it answers `Access-Control-Allow-Origin: *`). No more than the
+     limit on size is read, and the page gives up after thirty
+     seconds. No cookie is sent and the host is not told which page
+     asks: it learns a network address and a time.
+   - *Reading again.* The address is kept in the browser beside the
+     file and is sent to nobody, the site's server included. The box
+     shows it when opened again, and Fetch reads it afresh. Nothing
+     is read without that press.
+   - *Failures, in words.* A browser does not say why a read from
+     another host failed, so one message serves: "it could not be
+     read: check the address, and that its host lets other sites
+     read it". That is what a real refusal gave when it was tried
+     against a host that sends no such header. Others for an address
+     that is not one, not `https`, not found, too big, or too slow.
+   - *GitHub's page for a file* is what people will paste, and it
+     cannot be read. It is not rewritten for them (Giles had not
+     wanted GitHub treated specially): the row says that it is the
+     file's page and to use the address its Raw button gives.
+   - *What was checked.* Core's page test, on its map: the figure is
+     handed over marked as the visitor's own, in the colour picked,
+     in a frame clear of the panel at a desktop's size and at a
+     phone's; it turns, takes the avatar chosen before Change, and
+     stands, walks and runs; it goes at Cancel; a site that does not
+     ask gets none. And for an address, against a made-up host:
+     each refusal, a file taken and worn, the address kept and shown
+     again, nothing read until Fetch, no cookie or referrer sent,
+     and an address tampered with in the browser left out. Core's
+     whole suite and the template's pass. Pictures looked at, in
+     the template: the frame beside the panel on a desktop, above it
+     on a phone upright and beside it on a phone on its side; a
+     figure and the courtyard's own, each drawn over a wall a metre
+     and a half off; the address box open at both sizes.
+   - *Known against it.* On a phone upright, lines of chat above the
+     panel can lie over the foot of the frame until they fade. A
+     site whose drawing stops at a number of visitors drops the
+     visitor's own figure first. **No person has seen themselves or
+     fetched an avatar from an address, on any device.**
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation

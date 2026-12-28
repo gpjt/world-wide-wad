@@ -371,9 +371,10 @@ avatars of a visitor's own, made a milestone by Giles on 27 December
 the wearer's page sends to the site's server, which checks it and
 serves a plain form that each site draws in its own manner (the
 design note's milestone 9 has the design, the order of work, what a first trial
-showed, and what that trial measured on five devices). Of it, the two
-whole of it is built in core (`ddd4cc6`) and in the site template
-(`830d61c`, pinned to that core), and **no deployed site has it and no person has yet put a figure on**: the
+showed, and what that trial measured on five devices). The whole of
+it is built in core (`ddd4cc6`) and in the site template (`830d61c`,
+pinned to that core), and **no deployed site has it and no person
+has yet put a figure on**: the
 reader and checker (`server/wwwad_server/avatar.py`); the page's
 side, which works out where a figure's points are each frame for a
 site to draw (`client/wwwad-avatar.js`); and the protocol and the
@@ -393,9 +394,14 @@ server makes the thread give way sooner, which Giles took; the
 design note, milestone 9, "The sixth step, built", has the numbers,
 and what else he settled once it was built: six seconds for a check,
 a figure put on by the panel's Change, and "avatar" in what a visitor
-reads). Next in the order of work: seeing yourself and a figure
-from an address, as a fast follow; a figure from Blender through the
-reader; then the sites, the palace first.
+reads). The fast follow is built too (28 December 2026, core
+`2c21414` and the site template `baef950`, pinned to it; the design
+note, milestone 9, "The fast follow"): an avatar from an address,
+which the visitor's own page reads; and seeing yourself, which a
+site asks for with `self: true` and which stands the visitor's own
+figure in a frame while the You panel is open. Next in the order of
+work: a figure from Blender through the reader; then the sites, the
+palace first.
 Milestone 10 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.
