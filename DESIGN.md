@@ -1341,6 +1341,48 @@ and they find each other on the other side.
       a site's own number or by points worked out; the store on
       disk; the check in a process of its own.
 
+34. **Joining in with an avatar** (Giles, 29 December 2026, after
+    putting a figure on in the palace, the one site with avatars).
+    Until now a page learnt that a site takes avatars only when the
+    server let it in, and the server took a file only from someone
+    already in. So the box for joining in could say what a browser
+    remembered and no more: no picture, no choosing. He wanted the
+    box for joining in "as close to identical to the You box as
+    possible in all aspects, including the preview frame": seen
+    after signing out and in again, it should be indistinguishable
+    from the You panel but for its main button. Made now, while one
+    site has avatars; **no care was taken for servers or pages from
+    before**, at his word, since none will be left once the palace
+    is updated.
+    - **Everyone who connects is told that a site takes avatars.**
+      The server's first message, `watching`, has `avatars` with the
+      largest file taken, where the site takes them. To every
+      watcher, signed in or not: it is no secret (Giles: "perfectly
+      reasonable").
+    - **Anyone who has signed in may send a file**, before joining
+      in as well as after. Who has signed in is who the owner has
+      let in, so nobody may send one who could not join in, and how
+      often is still counted by account. Someone not signed in is
+      refused, as for anything they send.
+    - **One panel.** Before joining in it has what the You panel
+      has: the avatar row with its buttons, the frame with the
+      visitor's own figure, the tick for showing their position,
+      "Cancel" and "Sign out". Its main button says "Join in" where
+      the other says "Change", and that is the whole difference. A
+      figure chosen there is checked at once and worn on joining
+      in.
+    - **A remembered figure the server no longer holds is sent as
+      the box opens**, not at joining in (Giles: "the preview frame
+      is valuable"). The others then see the figure from the moment
+      its wearer joins in, with no coming and going.
+    - **The keyboard** goes to the name box only for someone who has
+      never given a name in this browser; anyone else may have come
+      for their colour or avatar, and a phone's keyboard would cover
+      their figure.
+    - Unchanged: what a watcher is told of other people (nobody's
+      figure, decision 19); the limits; the hash; `welcome`, which
+      still says whether the figure a hello named is held.
+
 ## Not in scope for now
 
 - Video. (Voice was listed here with it until 17 December 2026, when
@@ -3446,7 +3488,39 @@ below on what each milestone was checked with are from when it was built.
        the figure.
      All four were built on 29 December 2026 and looked at in
      pictures (core `2aed125`, the site template `ccc0910`, the
-     palace `87bad2e`); none has yet been tried by a person.
+     palace `87bad2e`). Giles deployed the palace again that
+     evening and tried them, on a desktop and the folding phone:
+     the panel stayed open after a file was chosen and the file
+     was worn, so the first is cured; the box for joining in and
+     the frame with its wash were as meant. Two things more, on
+     the phone: the box for an address sometimes shut when he
+     went to another app to copy one, and the keyboard covered
+     half the frame with the phone open. For those, core keeps
+     the row as it was while the connection is down; finds the
+     frame's place in the part of the view a keyboard leaves; and
+     no longer puts the cursor in the name box when the panel is
+     opened by You, so that no keyboard comes up unasked. Seen in
+     his pictures and left for milestone 10: with the keyboard up,
+     the raised panel lies over a site's title and its buttons.
+     Pushed as core `309d048`, the site template `f3c2de0` and the
+     palace `c32c6f5`; not deployed by itself, since the next came
+     straight after.
+     **Joining in with an avatar** was his to settle next, and he
+     settled it the same day: **decision 34**. The box for joining
+     in is the You panel, frame and all, which took a change to the
+     protocol, made while one site has avatars: the server tells
+     every page that a site takes them, and takes a file from
+     anyone signed in. Built that day in core, with the template's
+     and the palace's notes. **Found in building it**: core's
+     client threw away a file that was asked for just before the
+     server's `welcome` came, as now happens whenever a connection
+     comes back with a file waiting; it does so no longer, and a
+     test fails without the cure. Looked at in the palace, in
+     pictures of the two boxes side by side on a desktop and at a
+     phone's width: alike but for the one button. Core `081245f`,
+     the site template `62ca039`, the palace `69a5869`, each whole
+     suite passing on that pin. Not yet deployed or tried by a
+     person.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -3783,6 +3857,35 @@ was removed on 14 December 2026.)
   is hard at first. One found walking by thumb very fast and the
   stairs hard to line up with, and another walked into walls. Both
   were new to it, and both got about.
+- 29 December 2026: a friend of Giles's tried Vaporum Base on two
+  iPhones (as passed on: "new duo and air") and in Safari on a Mac.
+  - **On both iPhones there was no sound**, after pressing the
+    loudspeaker and walking about, until he pressed the microphone
+    button, when the place's own sound began. On the Mac all was as
+    expected. On Amagasa Street he did hear the rain with the
+    microphone off, and with it on the same sounds were "louder
+    /clearer". Giles: the two may be one fault, the street's rain
+    being loud and Vaporum's hum and talk quiet. **Not understood.**
+    Both sites make their sound the same way (Web Audio, read in
+    both that day), so one cause should fit both. Looked up: an
+    iPhone set to silent mutes all that a page plays through Web
+    Audio until the page has the microphone (WebKit's bug 237322),
+    and Safari alone lets a page say its sound is for playing
+    (`navigator.audioSession.type`), which nothing here does. That
+    would explain Vaporum and not the street, where the rain was
+    heard. What would explain both, and is only plausible: with
+    the microphone open an iPhone plays a page's sound as it does
+    a call, at another volume and with other treatment. Two things
+    to ask him first: whether the phones were set to silent, and
+    whether Vaporum is heard with the microphone off and the
+    phone's volume right up. Nobody here has an iPhone to try a
+    cure on.
+  - **The arrow keys.** He found that W, A, S and D walk and the
+    mouse looks, while of the arrows left and right turn and up and
+    down walk, as W and S do; and asked that the arrows look, all
+    four. Read in `wwwad-walk` that day: that is how it is built,
+    and Nerathis's swimming has the same. Giles thinks the request
+    reasonable. Not decided.
 
 ## Someday, maybe
 

@@ -414,10 +414,25 @@ it on 29 December 2026 and put a figure on there, on a desktop and
 a phone, with a second visitor: it worked, and what he found
 against it is in that part of the design note (the You panel gone
 after choosing a file on a phone; no word of an avatar in the box
-for joining in; a faint frame). Each has a cure, built that day
-(core `2aed125`, the site template `ccc0910`, `palazzo` `87bad2e`)
-and not yet tried by a person; the first is a likely cause cured, not a
-proven one. The frame round a visitor's own figure is each site's
+for joining in; a faint frame). Each had a cure, built that day
+(core `2aed125`, the site template `ccc0910`, `palazzo` `87bad2e`),
+which he deployed and tried that evening: all three cured. That
+second trial found two things more on the phone (the box for an
+address shutting, the keyboard over the frame), cured in core
+`309d048` (the site template `f3c2de0`, `palazzo` `c32c6f5`).
+**Decision 34**, the same day: the box for joining in is the You
+panel, frame and all, for which the server tells every page that
+a site takes avatars and takes a file from anyone signed in. No
+care was taken for what came before, at Giles's word, with one
+site to update. Built in core (`081245f`), with the site template
+(`62ca039`) and `palazzo` (`69a5869`) pinned to it; the server and
+the page must be deployed together. Not yet deployed, and what
+Giles is to try on the phone includes the cures of `309d048`.
+A friend's trial that day, on two iPhones, is in the design note's
+"Tried by people": no sound in Vaporum until the microphone was
+on, not understood; and a wish that the arrow keys look, not
+decided.
+The frame round a visitor's own figure is each site's
 to dress (the palace's is gilt), with the scene inside it washed
 out. After it: the Interstice, with the
 Cartographer, by its own agent; then the rest by their keepers.
