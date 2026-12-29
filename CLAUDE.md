@@ -399,9 +399,18 @@ reads). The fast follow is built too (28 December 2026, core
 note, milestone 9, "The fast follow"): an avatar from an address,
 which the visitor's own page reads; and seeing yourself, which a
 site asks for with `self: true` and which stands the visitor's own
-figure in a frame while the You panel is open. Next in the order of
-work: a figure from Blender through the reader; then the sites, the
-palace first.
+figure in a frame while the You panel is open. A figure made in
+Blender 5.3.1 by a script has been through the reader (28 December
+2026, core `e6f24ec`; the design note, milestone 9, "A figure from
+Blender"): taken
+as the exporter comes, and one fault was cured for it, a movement
+now beginning at its first key. The sites are next, and **the
+palace is built and not yet deployed** (28 December 2026, by the
+template's steps: `palazzo` `71e74b6`, and the site template at
+`c9c53f1` with what it found; the design note, milestone 9, "The
+seventh step", and the palace's `docs/DESIGN.md`): it is to be the first site a
+person puts a figure on in. After it: the Interstice, with the
+Cartographer, by its own agent; then the rest by their keepers.
 Milestone 10 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
 sites on desktops and phones, one of them an iPhone.

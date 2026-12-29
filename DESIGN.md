@@ -2423,7 +2423,9 @@ below on what each milestone was checked with are from when it was built.
    for a site's own figures, not only for avatars from files. Where in
    the file the number goes is not settled: the trial put it in the
    movement's `extras`, and whether a modelling program writes that out
-   has not been checked.
+   has not been checked. (Checked on 28 December 2026: Blender writes
+   an action's custom property there, if a box is ticked when
+   exporting. "A figure from Blender", below.)
 
    **Where it comes from.** The wearer gives an address or picks a file
    on their device, when they join in or from the You panel, as they give
@@ -2631,7 +2633,7 @@ below on what each milestone was checked with are from when it was built.
    file from a modelling program, since all three were written by the
    same script, and the reader has met only what that script writes.
    Giles means to have Blender put on his desktop for that, once he is
-   home.
+   home. (Done on 28 December 2026: "A figure from Blender", below.)
 
    On a phone: Giles, away from home, watched the page through that
    day on his own, a Samsung Galaxy Z Fold 6 with Brave, and it drew
@@ -3311,6 +3313,87 @@ below on what each milestone was checked with are from when it was built.
      site whose drawing stops at a number of visitors drops the
      visitor's own figure first. **No person has seen themselves or
      fetched an avatar from an address, on any device.**
+
+   **A figure from Blender** (28 December 2026, Blender 5.3.1 on
+   Giles's desktop; core `e6f24ec`). Until then the reader had met only files this
+   project's own script wrote. A figure was made in Blender, by a
+   script doing what someone following a tutorial would (boxes joined
+   into one mesh, an armature, automatic weights, three materials,
+   three actions keyed at a few frames) and exported as Blender's
+   glTF exporter comes. Core keeps the script and what it wrote
+   (`test/avatars/blender.py` and `blender.glb`), and its
+   `docs/AVATARS.md`, "A figure from Blender", has what a maker is to
+   do and a table of what was tried.
+   - *It was taken at the first go*, with nothing changed: 72 KB, 672
+     triangles, twelve bones, and all three movements. Put on in the
+     site template and looked at in pictures, it faces the way it
+     goes, and its limbs swing as made.
+   - *One fault, cured in the reader.* Blender numbers frames from
+     one, so every key it writes is a frame late, and the reader
+     played a movement from nought: a walk of one second took a
+     twenty-fourth longer and the figure stood still for that long at
+     every turn. **A movement now begins at its first key.** Blender
+     has a box that does the same ("Set all glTF Animation starting
+     at 0"), not ticked as it comes; nobody should need to find it.
+     Raised here and not put to Giles first, being a fault in how a
+     movement is played and no change to what a file may be. He was
+     told of it with the rest, and had it committed the next day.
+   - *The speed a movement suits*, which the file is to say and
+     which had not been looked for in a modelling program, is a
+     custom property of the action in Blender, called `speed`. The
+     exporter writes it only if "Custom Properties" is ticked, which
+     it is not as Blender comes. That is the one box a maker must
+     tick.
+   - *Taken as well:* smooth shading (the same figure), Blender's own
+     camera and light left in, a picture on a material (noted, and
+     drawn in white), a shape key and an action for it (left out by
+     name), an armature turned and scaled and never applied (read as
+     Blender shows it), actions kept and not pushed down.
+   - *Refused, each with words that say what to do:* Draco
+     compression, movements not sampled (keys joined by curves), and
+     glTF in separate files.
+   - *Not tried:* a figure made by a person at Blender's windows; a
+     modifier left on the mesh, which the exporter does not apply
+     unless told to; a rig with bones that only steer others; any
+     other program, or any other Blender.
+
+   **The seventh step, the sites: the palace first** (28 December
+   2026, built and not yet deployed: `palazzo` `71e74b6`, on core
+   `e6f24ec`; the site template, with what the palace found, is
+   `c9c53f1`). The palace takes avatars, by
+   the site template's two entries of that day followed in order, as
+   the first trial of them (its `docs/DESIGN.md`, "Figures of a
+   visitor's own", has the account).
+   - *How it draws one:* in the material of its linen coats, under
+     its sun, darkened by the palace's shadow, left out of the
+     lake's reflection, with a small patch of shade painted at the
+     feet. No parasol, so a wearer's chosen colour shows only round
+     their name: whether a wearer should keep a parasol is put to
+     Giles.
+   - *The steps held.* Each did what it said, and the test failed
+     where the steps said it would until the place file was changed.
+     Three things they left out went back into the template and
+     core: the test hook must add what a site's `dress` adds; a site
+     that builds once for all its tests must build before this one;
+     and the test's live page may be thinned out for a heavy scene
+     (`avatars.cfg`), after a picture of the whole palace timed out
+     once.
+   - *One fault in core, cured there.* Shown their own figure, a
+     visitor under the palace's parasol stood out of the top of the
+     frame, and off the top of a phone's screen: core took a site's
+     own figure to be no taller than a figure from a file may be. The
+     frame now takes in a site's figure up to where its name goes.
+     Amagasa Street's people, under umbrellas, are over two metres
+     as well.
+   - *Known against it there:* the frame is a thin pale line and the
+     palace's façade is pale and busy, so the visitor's own figure
+     reads as standing in the scene, very large, more than as a
+     picture of oneself. Put to Giles.
+   - *The palace also moved past the core that lets a site muffle
+     voices by walls* (26 December), and does not use it.
+   - **Nobody has put a figure on there**: it is to be the first
+     site deployed with avatars, the first behind nginx, and the
+     first a person tries.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -3823,6 +3906,39 @@ milestone 9, the second as "The design".
   Giles expects this to be several milestones for bots, not one. The
   first two items are most of what the cat needs, so she would be the
   first trial of them.
+- **An avatar posed by its wearer's own page, as it goes.** Giles, 29
+  December 2026, as a thought and no decision: the wearer's browser
+  could work the figure's pose out and send it to those watching,
+  through the server, so that a figure is not held to the movements
+  in its file (milestone 9) and may take any pose at all. What it
+  would cost was worked out that day from the limits and from the
+  test figures, and nothing was measured. One pose of a usual figure
+  (about 400 points, 12 to 17 bones) is about 2,400 bytes as its
+  points and about 100 as the turning of its bones, each number
+  packed into two bytes. Sent ten times a second, as where people
+  stand is, that is about 190 kbit/s for the points and about 7 for
+  the bones; a voice is about 25. A figure at the limits (5,000
+  triangles, 128 bones) is 2.4 to 7.2 Mbit/s as points and about 60
+  kbit/s as bones. The server sends each wearer's poses to everyone
+  who can see them, so ten people wearing usual figures are 1.7
+  Mbit/s to each as points, and about 70 kbit/s as bones. So: bones
+  and not points. Every page already holds a figure's bones and
+  works its points out from them (core's `client/wwwad-avatar.js`),
+  and poses sent would take the place only of the part that plays a
+  file's movements. What it would change: the server checks a file
+  once today, and nothing sent after can alter a figure's shape;
+  poses sent would each need checking, by the server or by the page
+  that draws them (bones that only turn cannot reach further than
+  they are long). A movement played by the watching page is smooth
+  whatever the network does, and a pose sent is not. The movements
+  in the file would have to stay, for bots, for a poor connection
+  and for a page that is not in front: this would be added, not put
+  in their place. A change to the protocol, and so a decision of its
+  own. A cheaper thing that gives some of it: more movements in the
+  file, by name (a wave, sitting down), begun by one short message.
+  Worth doing when the wearer's page has poses to send that no file
+  holds: worked out as it goes (looking where the visitor looks,
+  feet on a stair), or taken from a camera.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
