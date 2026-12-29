@@ -3315,8 +3315,9 @@ below on what each milestone was checked with are from when it was built.
      fetched an avatar from an address, on any device.**
 
    **A figure from Blender** (28 December 2026, Blender 5.3.1 on
-   Giles's desktop; core `e6f24ec`). Until then the reader had met only files this
-   project's own script wrote. A figure was made in Blender, by a
+   Giles's desktop; core `e6f24ec`). Until then the reader had met
+   only files this project's own script wrote. A figure was made in
+   Blender, by a
    script doing what someone following a tutorial would (boxes joined
    into one mesh, an armature, automatic weights, three materials,
    three actions keyed at a few frames) and exported as Blender's

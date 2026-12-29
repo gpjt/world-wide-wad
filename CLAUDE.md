@@ -408,8 +408,8 @@ now beginning at its first key. The sites are next, and **the
 palace is built and not yet deployed** (28 December 2026, by the
 template's steps: `palazzo` `71e74b6`, and the site template at
 `c9c53f1` with what it found; the design note, milestone 9, "The
-seventh step", and the palace's `docs/DESIGN.md`): it is to be the first site a
-person puts a figure on in. After it: the Interstice, with the
+seventh step", and the palace's `docs/DESIGN.md`): it is to be the
+first site a person puts a figure on in. After it: the Interstice, with the
 Cartographer, by its own agent; then the rest by their keepers.
 Milestone 10 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
