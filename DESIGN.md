@@ -20,9 +20,11 @@ December). **Milestone 9, avatars of a visitor's own, is under way**:
 the reader, the page's side, the protocol and the upload (decision
 33) are built in core, with seeing yourself and an avatar from an
 address after them, and the site template takes avatars and has the
-steps for an earlier copy (28 December). No deployed site has them,
-and no person has yet put a figure on. Milestone 10, a better chat box, is not
-begun. (Brought up to date on 28 December 2026: until then this
+steps for an earlier copy (28 December). The palace is the first
+site to take them: deployed on 29 December, when Giles put a figure
+on there, the first person to. The other sites have none yet.
+Milestone 10, a better chat box, is not begun. (Brought up to date
+on 28 December 2026: until then this
 paragraph stopped at milestone 6, and several headings below still
 said "begun" or "nothing built" of things long finished.)
 All of the project's repositories are public (Giles,
@@ -1254,8 +1256,9 @@ and they find each other on the other side.
     its reasons, what was measured and what was left on paper; the
     design this rests on is in milestone 9 too, as "The design".
     **Built in core on 28 December 2026** (`ddd4cc6`), and in the
-    site template (`830d61c`); no deployed site has it. Where Giles changed what was put to
-    him, it says so. Three things were settled by him after it was
+    site template (`830d61c`); the palace was the first site
+    deployed with it, on 29 December. Where Giles changed what was
+    put to him, it says so. Three things were settled by him after it was
     built, the same day: the thread made to give way sooner, six
     seconds for a check and not three, and a figure put on by the
     panel's Change (milestone 9, "The sixth step, built").
@@ -2338,7 +2341,9 @@ below on what each milestone was checked with are from when it was built.
    Built: the avatar files, the trial, the reader, the page's side
    and a draft in the site template (the first five steps below).
    Decided and not built: the protocol and the upload, decision 33
-   of 28 December. No deployed site has avatars.** What was talked
+   of 28 December. No deployed site has avatars.** (As that stood
+   on 28 December: all of it is built since, and the palace is
+   deployed with avatars; "The seventh step", below.) What was talked
    through is "The design", below, and was the whole of the design
    until that decision was numbered. The order agreed that
    day: three avatar files made by script; a throwaway page that poses
@@ -3311,8 +3316,10 @@ below on what each milestone was checked with are from when it was built.
    - *Known against it.* On a phone upright, lines of chat above the
      panel can lie over the foot of the frame until they fade. A
      site whose drawing stops at a number of visitors drops the
-     visitor's own figure first. **No person has seen themselves or
-     fetched an avatar from an address, on any device.**
+     visitor's own figure first. No person had seen themselves or
+     fetched an avatar from an address when this was written; Giles
+     did both in the palace on 29 December ("The seventh step",
+     below).
 
    **A figure from Blender** (28 December 2026, Blender 5.3.1 on
    Giles's desktop; core `e6f24ec`). Until then the reader had met
@@ -3359,7 +3366,8 @@ below on what each milestone was checked with are from when it was built.
      other program, or any other Blender.
 
    **The seventh step, the sites: the palace first** (28 December
-   2026, built and not yet deployed: `palazzo` `71e74b6`, on core
+   2026, and deployed by Giles the next day: `palazzo` `71e74b6`, on
+   core
    `e6f24ec`; the site template, with what the palace found, is
    `c9c53f1`). The palace takes avatars, by
    the site template's two entries of that day followed in order, as
@@ -3389,12 +3397,56 @@ below on what each milestone was checked with are from when it was built.
    - *Known against it there:* the frame is a thin pale line and the
      palace's façade is pale and busy, so the visitor's own figure
      reads as standing in the scene, very large, more than as a
-     picture of oneself. Put to Giles.
+     picture of oneself. Put to Giles, who found it so on the
+     deployed site (below).
    - *The palace also moved past the core that lets a site muffle
      voices by walls* (26 December), and does not use it.
-   - **Nobody has put a figure on there**: it is to be the first
-     site deployed with avatars, the first behind nginx, and the
-     first a person tries.
+   - **Deployed and tried by Giles on 29 December 2026**: the first
+     site with avatars, the first behind nginx (nothing was changed
+     for them), and the first time a person put a figure on. On a
+     desktop and on his folding phone, open and shut, with a second
+     visitor. As expected: the row and the frame in the You panel; a
+     figure fetched from GitHub's raw address; a file chosen from
+     the device; the walker, the cat and the Blender figure seen by
+     the second visitor, facing the way they went with their feet on
+     the ground; voice while a figure was put on; and a figure
+     coming back by itself after the server was restarted. The
+     heaviest test figure (94 bones) took about two seconds by eye
+     from being chosen to being named in the row, on the deployed
+     machine. Someone watching and not signed in is shown no
+     avatars, which is as decision 33 has it. What he found against
+     it:
+     - *On the phone, the You panel was gone when he came back from
+       choosing a file*, twice, with him standing where he had been
+       and the file not worn. Read in core: the panel was shut only
+       by its own buttons or by a lost connection, and a file chosen
+       as it shut was forgotten. So a connection lost while the
+       phone's file chooser was in front is the likely cause, though
+       it was not reproduced. Core no longer shuts the panel for a
+       lost connection, and a file chosen while it is down waits for
+       it. Whether that cures what he saw is for him to find.
+     - *The box for joining in had no row for an avatar*, and he was
+       then drawn in the one his browser remembered, unasked. It now
+       says what will be worn, with "Take it off". It shows no
+       picture of it, and a file cannot be chosen there: until
+       someone has joined in, the page is not told that a site takes
+       avatars, and the server takes a file from nobody else. To
+       change either would be a change to the protocol.
+     - *The frame was faint.* His thought: thicker, and a site's own
+       to draw, so that it is in keeping (an ornate picture frame in
+       the palace, carved stone on the moor). Core's frame is three
+       pixels wide now, and is an element a site dresses in its own
+       styles, with a border as wide as it likes. The palace's is a
+       gilt picture frame.
+     - *Seen in its new frame, the figure still looked artificial*
+       (Giles, of a picture): the scene inside the frame should be
+       washed out, seen and plainly different. Core hands a site
+       the frame's four corners in the place (`v.square`), and the
+       site template and the palace lay a pale sheet there, behind
+       the figure.
+     All four were built on 29 December 2026 and looked at in
+     pictures (core `2aed125`, the site template `ccc0910`, the
+     palace `87bad2e`); none has yet been tried by a person.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation

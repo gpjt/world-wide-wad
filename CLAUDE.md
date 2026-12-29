@@ -373,8 +373,9 @@ serves a plain form that each site draws in its own manner (the
 design note's milestone 9 has the design, the order of work, what a first trial
 showed, and what that trial measured on five devices). The whole of
 it is built in core (`ddd4cc6`) and in the site template (`830d61c`,
-pinned to that core), and **no deployed site has it and no person
-has yet put a figure on**: the
+pinned to that core); the palace alone is deployed with it, and
+Giles is the one person who has put a figure on (29 December,
+below): the
 reader and checker (`server/wwwad_server/avatar.py`); the page's
 side, which works out where a figure's points are each frame for a
 site to draw (`client/wwwad-avatar.js`); and the protocol and the
@@ -405,11 +406,20 @@ Blender 5.3.1 by a script has been through the reader (28 December
 Blender"): taken
 as the exporter comes, and one fault was cured for it, a movement
 now beginning at its first key. The sites are next, and **the
-palace is built and not yet deployed** (28 December 2026, by the
+palace was built and then deployed** (28 December 2026, by the
 template's steps: `palazzo` `71e74b6`, and the site template at
 `c9c53f1` with what it found; the design note, milestone 9, "The
-seventh step", and the palace's `docs/DESIGN.md`): it is to be the
-first site a person puts a figure on in. After it: the Interstice, with the
+seventh step", and the palace's `docs/DESIGN.md`). Giles deployed
+it on 29 December 2026 and put a figure on there, on a desktop and
+a phone, with a second visitor: it worked, and what he found
+against it is in that part of the design note (the You panel gone
+after choosing a file on a phone; no word of an avatar in the box
+for joining in; a faint frame). Each has a cure, built that day
+(core `2aed125`, the site template `ccc0910`, `palazzo` `87bad2e`)
+and not yet tried by a person; the first is a likely cause cured, not a
+proven one. The frame round a visitor's own figure is each site's
+to dress (the palace's is gilt), with the scene inside it washed
+out. After it: the Interstice, with the
 Cartographer, by its own agent; then the rest by their keepers.
 Milestone 10 is a better chat box. The tests in every repository run in
 headless Chromium only; Giles and a few friends have used the deployed
