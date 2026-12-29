@@ -3519,8 +3519,29 @@ below on what each milestone was checked with are from when it was built.
      pictures of the two boxes side by side on a desktop and at a
      phone's width: alike but for the one button. Core `081245f`,
      the site template `62ca039`, the palace `69a5869`, each whole
-     suite passing on that pin. Not yet deployed or tried by a
-     person.
+     suite passing on that pin. **Giles deployed the palace and
+     tried all of it that evening**, on a desktop and the folding
+     phone open and shut, with a second visitor: the box for
+     joining in matched the You panel; a figure chosen there was
+     seen from the first; a figure the server had forgotten was
+     sent as the box opened, too quickly for its message to be
+     read; and the cures of `309d048` held on the phone (the box
+     for an address kept, three times in three; the frame above
+     the keyboard; no keyboard at You). "I think that's success
+     there!" One thing seen: when he joined in after the server
+     had forgotten his figure, the second visitor saw "a very
+     short blink" of the palace's own figure before his. Likely,
+     not shown: the moments in which that visitor's page fetches
+     a newcomer's figure, during which it has always drawn the
+     site's own. Not cured, and Giles is content to leave it ("I
+     think that the blink is fine").
+     **What comes next** (Giles, that evening): every site moves
+     to the newest of both shared libraries, without avatars, the
+     palace alone having them; and when all are deployed, avatars
+     are added to the others, as a separate round. This session's
+     three were moved that evening (the street `27e2f91`, Nerathis
+     `d70da18`, the palace `156b1ea`, which has the arrow keys of
+     "Tried by people" too); the other four are their keepers'.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -3884,8 +3905,14 @@ was removed on 14 December 2026.)
     mouse looks, while of the arrows left and right turn and up and
     down walk, as W and S do; and asked that the arrows look, all
     four. Read in `wwwad-walk` that day: that is how it is built,
-    and Nerathis's swimming has the same. Giles thinks the request
-    reasonable. Not decided.
+    and Nerathis's swimming has the same. **Agreed by Giles and
+    built that day**: the four arrows look, in `wwwad-walk` and in
+    Nerathis's own swimming code, and the hint a visitor is shown
+    says so. Walking by the arrows alone is gone with it. A site
+    has it once it pins that `wwwad-walk` (`a6aa1fd`), which needs
+    nothing of the newer core. The site template is pinned to it
+    (`b021204`), and so are the street, the palace and Nerathis,
+    none yet deployed with it.
 
 ## Someday, maybe
 

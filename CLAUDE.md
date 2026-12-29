@@ -233,7 +233,7 @@ back. Its notes on the template
 (`TEMPLATE-NOTES.md` there) were worked into core, the walking library
 and both templates on 18 December 2026 (milestone 7 has the list;
 core `73d34c3`, `wwwad-walk` `787e097`; the site template has been
-pinned to `wwwad-walk` `ebac33f` since 22 December). Each template now has `CHANGES.md`, for the builder of an
+pinned to `wwwad-walk` `ebac33f` from 22 December, and to `a6aa1fd` since the 29th). Each template now has `CHANGES.md`, for the builder of an
 earlier copy, and `TEMPLATE-NOTES.md`, which a site's or bot's agent
 keeps for the templates' keeper. The four sites took that core and
 walking library the same day, with nothing in it to deploy. To record
@@ -426,12 +426,23 @@ a site takes avatars and takes a file from anyone signed in. No
 care was taken for what came before, at Giles's word, with one
 site to update. Built in core (`081245f`), with the site template
 (`62ca039`) and `palazzo` (`69a5869`) pinned to it; the server and
-the page must be deployed together. Not yet deployed, and what
-Giles is to try on the phone includes the cures of `309d048`.
-A friend's trial that day, on two iPhones, is in the design note's
-"Tried by people": no sound in Vaporum until the microphone was
-on, not understood; and a wish that the arrow keys look, not
-decided.
+the page must be deployed together. Giles deployed the palace
+with it that evening and tried all of it, the cures of `309d048`
+too, on a desktop and the folding phone: "I think that's success
+there!" A friend's trial that day, on two iPhones, is in the
+design note's "Tried by people": no sound in Vaporum until the
+microphone was on, not understood; and a wish that the arrow keys
+look, which Giles agreed and which was built that day: W, A, S
+and D walk and the four arrows look, in `wwwad-walk` (`a6aa1fd`)
+and in Nerathis's own swimming code. **Where the sites stand, as
+Giles set it out that evening**: every site is to move to the
+newest of both shared libraries (core `081245f`, `wwwad-walk`
+`a6aa1fd`; the site template `b021204` is pinned to both) with
+**avatars in the palace alone for now**, and avatars come to the
+others in a separate round once all are deployed. The street
+(`27e2f91`), Nerathis (`d70da18`) and the palace (`156b1ea`) are
+moved and pushed, and not yet deployed at those commits; the
+other four are their keepers' to move.
 The frame round a visitor's own figure is each site's
 to dress (the palace's is gilt), with the scene inside it washed
 out. After it: the Interstice, with the
