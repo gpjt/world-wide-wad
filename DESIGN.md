@@ -4129,12 +4129,21 @@ was removed on 14 December 2026.)
   the palace's camera drew nothing nearer than 0.25 m and the
   eye was 0.17 m from the pilaster's base, which stops nobody.
   Cured in the palace by a nearer limit, 0.1 m (its
-  `docs/DESIGN.md`, "Done since the move", 16). Read in each
+  `docs/DESIGN.md`, "Done since the move", 16; `f46401b`), which
+  he deployed that day: the hall was right, and the houses
+  across the lake flickered as he moved. That is z-fighting, a
+  far wall against the slope behind it, and was there in small
+  at 0.25 m; the houses are now drawn a little nearer in depth
+  (17 there; `18e90c9`), which he has not yet seen. The site
+  template tells a site of the limit (`17fe0c0`). Read in each
   site that day: the template, the Interstice and Vaporum have
   0.1 m, the street and Nerathis 0.12 m, Tallowwick 0.06 m, and
   Hainmoor 0.2 m, which may show the same fault there. He queued
   three things from it for later ("Open questions for Giles",
-  "From the palace's trial of 30 December 2026").
+  "From the palace's trial of 30 December 2026"). The street,
+  deployed and tried by him the same day (`amagasa` `e024b00`),
+  passed both its checks, and showed him that nobody's gaze up
+  or down can be seen there either.
 
 ## Someday, maybe
 
@@ -4771,8 +4780,16 @@ milestone 9, the second as "The design".
   - **Which way an avatar looks cannot be seen.** The cat's wearer
     sees from its eyes and looks up at someone, and the cat's head
     does not tilt, so the other cannot tell. Giles: "We'll need
-    to think about that." A site's own figure may have the same
-    fault: the palace's has no face at all.
+    to think about that." **The sites' own figures too**: after
+    trying the street the same day he found it "another site
+    where you can't see the pitch of someone's gaze", and added
+    to the list that every site show it where it does not. Read
+    in each that day. A figure shows where its visitor looks up
+    or down in Tallowwick and Vaporum (the head) and in
+    Nerathis (the whole dolphin). The site template and the
+    Interstice send it and draw nothing of it. The street, the
+    palace and Hainmoor do not send it at all: each tells the
+    shared code only which way it faces.
   - **"Take it off" is the builder's idea of an avatar, not the
     visitor's.** Giles: "Technically there is a distinction
     between using the site's default and using your own custom
@@ -4785,6 +4802,21 @@ milestone 9, the second as "The design".
     panel and not with avatars, so a site without them may need
     no more than `self: true`, a frame of its own and a look at
     the result. Not tried.
+- **Anyone may sign in, but for a list of those who may not** (Giles,
+  30 December 2026, queued: he means to write about the project in
+  public on the 31st). Decision 21 has a list of allowed emails as
+  each site's only gate; he would turn it round, in every site: a
+  list of emails kept out, and everyone else with a Google account
+  let in. Not designed. To settle with him first: what a stranger
+  may then do that only friends could (chat, speak, and in the
+  palace send a file to be checked); that a kept-out email is a
+  weak bar, a new account being free; and whether Google's limit
+  of 100 users for the life of an unverified project applies to an
+  app left in "Testing" that asks only for a name, an email and a
+  profile, which its pages do not say either way (core's
+  `docs/SIGN-IN-SETUP.md`). What is known: Google's list of test
+  users keeps nobody out of such an app (decision 21, found on 22
+  December with one account that was not on it).
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

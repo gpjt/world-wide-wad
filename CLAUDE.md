@@ -483,12 +483,17 @@ alone. Giles deployed the palace that day and tried it on a
 desktop and a phone: right, but that the cat's head does not
 tilt, so its gaze cannot be seen, and that a pilaster's base
 was cut open by the view from a cat's height (the palace's
-camera drew nothing nearer than 0.25 m; now 0.1 m). He queued
-three things to talk through after this round (the design
-note, "Open questions for Giles", "From the palace's trial of
-30 December 2026"): which way an avatar looks, "take it off"
-in the You panel, and the frame round a visitor's own figure
-in every site, avatars or none.
+camera drew nothing nearer than 0.25 m; now 0.1 m, `f46401b`,
+with the far houses drawn nearer in depth so that the
+hillside does not eat them, `18e90c9`, which he has yet to
+see). The street is deployed and tried too. He queued things
+to talk through after this round (the design note, "Open
+questions for Giles"): which way a figure looks up or down,
+an avatar's or a site's own, in every site; "take it off" in
+the You panel; the frame round a visitor's own figure in
+every site, avatars or none; and, before he writes about the
+project in public, a list of emails kept out in place of the
+list of those let in (decision 21).
 **The order Giles set that day**: the palace, the street and
 Nerathis deployed; then Tallowwick and Vaporum Base ported by
 their agents from the template's entry of 30 December in
