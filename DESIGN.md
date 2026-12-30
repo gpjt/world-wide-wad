@@ -3557,6 +3557,108 @@ below on what each milestone was checked with are from when it was built.
      shared libraries, with avatars in the palace alone**, which
      is where the round of adding avatars to the others starts
      from.
+     **Seeing from its eyes** (30 December 2026). From the long
+     talk of the 29th: in the cat Giles saw from a person's
+     height, far above his figure, "and likewise in a short
+     avatar on Vaporum", so that "everyone appears to be looking
+     down". He wanted it dealt with before the templates and the
+     sites moved again. What he settled, point by point:
+     - **A file says where its eyes are**, as a place and not
+       only a height: a node called `eyes` that carries no shape,
+       which in Blender is an Empty put there, exported as it
+       comes with no box to tick (tried that day in Blender
+       5.3.1, as a child of the head bone). A file with none is
+       taken to see from nine tenths of its height, over its
+       middle. Only where the mark is counts, as the figure
+       stands. Movement is out of scope: the eyes do not nod
+       with a walk.
+     - **The body does not change** ("for now. Might need
+       revisiting later"): its width, the step it climbs and its
+       speed are the site's, whatever is worn. A cat does not
+       walk under tables.
+     - **A floor of 0.35 m** on how low a view may be.
+     - **Worn, not chosen**: the view moves when the others see
+       the figure, on Change or Join in.
+     - **A long body is kept out of walls**, his asking: with the
+       view ahead of the middle and only the middle kept clear,
+       someone on the far side of a thin wall would see half a
+       body through it.
+     - **A site whose own figures differ in height should say
+       so**, avatars or none: in Vaporum the colour chosen picks
+       a build, and two people there could not meet each other's
+       eyes. The same call serves, and the site template's guide
+       and its change list tell a site's agent of it.
+     - **Nerathis is left for a step of its own.** A swimmer's
+       view is at the middle of a dolphin 2.6 m long, a metre
+       behind its eyes, and its nose is through any wall it
+       faces now (the body that collides is a ball of half a
+       metre). Its swimming is its own code.
+     **As built.** In core: the reader takes the mark, with a
+     test for each way a stranger's file could get it wrong (a
+     mark outside the figure is brought inside, with a note; a
+     shape called `eyes` is not the mark; two are refused); the
+     plain form's header gains `eyes` and `reach`, how far the
+     figure reaches ahead of its middle and behind it as it
+     stands, with the version left at 1; the page's reader keeps
+     both inside the figure's box whoever made the form; and
+     `wwwadVisitors` tells a site what its own visitor is seen as
+     (`worn`). In `wwwad-walk`: `setBody`, which eases the view
+     to the eyes, keeps it 0.35 m over the ground under them (a
+     stair ahead lifts it), moves a long body out of what is
+     solid from nose to tail, and holds the view back toward the
+     middle wherever something solid is closer to the eyes than
+     the body's radius. A site joins the two with one line. Core
+     knows nothing of walking and the walking library nothing of
+     avatars, as before. No message of the protocol changed.
+     **Found in building it:**
+     - Measured over every movement, an upright figure reached
+       0.8 m ahead and behind, from its running stride, and
+       would have stopped that far from every wall. Reach is
+       measured as the figure stands.
+     - A body cannot always be got out of the walls: across a
+       passage narrower than it is long there is nowhere to go.
+       It is left there, ends in the walls, sooner than have
+       anyone unable to turn round. That is why the view is
+       held back on its own account, and not left to follow
+       from the body being clear.
+     - The test cat's eyes are 0.34 m up, under the floor: she
+       sees from 0.35 m.
+     - While a server that was restarted has lost a figure, the
+       site is told its visitor wears none, and then the figure
+       again when the file has been sent: the view rises and
+       falls once. Left so, being true and rare.
+     **Checked:** the walking library's tests (ten new; those of
+     the long body, the view held back and the lift over a slope
+     each fail with that code taken out), the reader's and the
+     page's, and core's browser test of the page. Pictures in the
+     site template and the palace, a visitor in the cat beside a
+     second one: looking up at the other from 0.35 m, and seen
+     looking at them; whole views nose to a wall, to a
+     balustrade, straight down at the terrace and on the
+     palace's water steps; her tail stopping at a wall she backs
+     into. **No person has yet tried it**, and nothing has been
+     looked at on a phone.
+     **Where it stands** (30 December 2026): `wwwad-walk`
+     `59b59ac` and core `6f94661`, which has the microphone's cure
+     of `2986a6e` too. The site template is pinned to both
+     (`23fd133`), with the joining line, the steps for an earlier
+     copy, and a check in the avatar test that any site runs: a
+     wearer's view must drop to the cat's eyes, which fails
+     without the line. The palace has it (`9b550e7`). The street
+     and Nerathis are on the same pins for the microphone alone
+     (`f4b0112`, `b90b9b1`), taking no avatars. None of
+     the four is deployed with it yet. **Next, in the order Giles
+     gave:** Vaporum Base sets the view for its own figures,
+     whose eyes run from 1.51 m to 1.68 m by the colour chosen
+     while every visitor sees from 1.68 m (read in its source;
+     its agent's to build); then where a swimmer sees from in
+     Nerathis; then avatars in the other sites.
+     **Noticed in passing:** the small size core gives each
+     visitor at random (`s` and `tall`) is as much as 9 per cent
+     shorter or 8 per cent taller, the two multiplying, so 14 cm
+     either way at the eyes. A visitor's own page is not told
+     its own, so no site can yet put the view there. Left until
+     Vaporum is cured and what remains has been seen.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -4588,9 +4690,10 @@ milestone 9, the second as "The design".
     core's client says which kind of coming back it is. The others
     hear the speaker again as the newcomer they are to their
     pages, after the moment the change takes. Core `2986a6e`,
-    with a test in a browser that fails without it. **No site has
-    it yet**: Giles would have the wearer's point of view, below,
-    dealt with first, and the pins moved once for both.
+    with a test in a browser that fails without it. Giles would
+    have the wearer's point of view, below, dealt with first, and
+    the pins moved once for both: they were, the same day
+    (milestone 9, "Seeing from its eyes", "Where it stands").
   - **The microphone is off on coming back to a site.** He asks
     whether that is for a technical reason or as good practice.
     What he would like: that it comes back on by itself, unless
@@ -4603,7 +4706,10 @@ milestone 9, the second as "The design".
     from the height it always was, whatever is worn: in the cat he
     looked down on his own body from far above, "and likewise in
     a short avatar on Vaporum". In his words, "everyone appears to
-    be looking down".
+    be looking down". **Built on 30 December 2026**: milestone 9,
+    "Seeing from its eyes". Still open from it: Nerathis, where a
+    swimmer sees from the middle of a dolphin; and whether a small
+    figure's body should be small too.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

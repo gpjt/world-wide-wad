@@ -459,12 +459,27 @@ Vaporum last, by Codex (`vaporum` `7d7f9cd`, read there, the same
 pins and no avatars), deployed and tried by him too. **Every one
 of the seven sites is on core `081245f` and `wwwad-walk`
 `a6aa1fd`, deployed, with avatars in the palace alone** (30
-December 2026). Core has gone one commit further since
-(`2986a6e`: a change of name, colour or avatar no longer turns
-the microphone off, the first cure from the long talk), which
-**no site or template pins yet, on purpose**: Giles wants an
-avatar's wearer to see from its eyes first, and one move of the
-pins for both.
+December 2026). **Two cures from the long talk were built that
+day and are deployed nowhere yet**: a change of name, colour or
+avatar no longer turns the microphone off (core `2986a6e`); and
+an avatar's wearer sees from its eyes (core `6f94661`,
+`wwwad-walk` `59b59ac`; the design note, milestone 9, "Seeing
+from its eyes"). A file marks its eyes with a node called
+`eyes`, an Empty in Blender; core tells a site what its own
+visitor is seen as (`worn`); the walking library's `setBody`
+puts the view there, keeps a long body out of walls and holds
+the view back near one; and a site joins the two with one line.
+The body's width, step and drop do not change (Giles: "for
+now"). The site template (`23fd133`) and the palace (`9b550e7`)
+have it; the street (`f4b0112`) and Nerathis
+(`b90b9b1`) are on the same pins for the microphone alone.
+**The order Giles set that day**: those four deployed; then
+Vaporum Base sets the view for its own figures, whose eyes are
+at different heights by colour (its agent's; a site whose own
+figures differ in height should, avatars or none); then where a
+swimmer sees from in Nerathis, which is the middle of a dolphin
+now; then avatars in the other sites; and then the list is
+looked at again.
 On the night of the 29th he and a friend talked by voice for a
 long while across four deployed sites, the sound
 "impeccable throughout": the design note's "Tried by people" has
