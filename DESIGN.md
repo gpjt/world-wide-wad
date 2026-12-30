@@ -319,7 +319,20 @@ and they find each other on the other side.
     of those kept out was turned away; and the log gave him the
     address behind a name. The app is still in "Testing". Not
     shown: more than a handful of different people, which is what
-    would find a limit at Google if there is one.
+    would find a limit at Google if there is one. **Hainmoor and
+    the Interstice followed that day**, moved by the agent that
+    keeps them (`hainmoor` `07ed66e`, `interstice` `ddd157b`,
+    read there: both pinned to core `55b4e5f`, and each one's
+    notes say it is deployed and open), and updated and tested by
+    Giles. **Tallowwick followed**, by Codex (`tallowwick`
+    `24aa7ad`, read there: core `55b4e5f`), deployed and tested
+    by Giles the same day; its commit speaks of eye contact too,
+    so the view from its figures' eyes went with it. **Vaporum
+    last**, by Codex (`vaporum` `a7381bc`, read there: pinned to
+    core `55b4e5f`, with the view matched to each visitor's eyes
+    by its commit's account), deployed and tested by Giles that
+    day. **Every one of the seven sites is open to anyone with a
+    Google account**, on core `55b4e5f` (30 December 2026).
 
 22. **Hosting: one VM, three processes, behind nginx** (decided 10
     December 2026, and carried out by Giles the same day). The sites are
@@ -4833,7 +4846,14 @@ milestone 9, the second as "The design".
 - **From the palace's trial of 30 December 2026** ("Tried by
   people"). Three things Giles queued that day, to be talked
   through once Tallowwick and Vaporum see from their figures'
-  eyes; none has been designed.
+  eyes; none has been designed. Both do since that day, by
+  their agents' commits (decision 21's addendum has them),
+  deployed and tested by Giles; this session has not read that
+  code or seen it tried. **Gaze first, in Vaporum** (Giles,
+  that day): he is working on it there with its agent, it
+  being "the best testbed for gaze", and will bring back what
+  is of use to the rest. Nothing of gaze is to be designed in
+  core or the other sites before he does.
   - **Which way an avatar looks cannot be seen.** The cat's wearer
     sees from its eyes and looks up at someone, and the cat's head
     does not tilt, so the other cannot tell. Giles: "We'll need
@@ -4862,11 +4882,15 @@ milestone 9, the second as "The design".
 - **Anyone may sign in, but for a list of those who may not** (Giles,
   30 December 2026: he means to write about the project in public
   on the 31st). Decided and built that day: decision 21's
-  addendum, and the street, the palace and Nerathis are open.
-  Still open: whether Google limits how many different people
-  may sign in, which only numbers will show; and what a visitor
-  is told, if anything, about their address being kept in the
-  server's log.
+  addendum, and all seven sites are open. Still open: whether
+  Google limits how many different people may sign in, which
+  only numbers will show; and what a visitor is told on a site
+  about their address being kept in the server's log, which is
+  nothing. His post about the project, drafted that day, tells
+  its readers: the name and address from Google, the address in
+  the log so that someone can be kept out, voice and chat kept
+  nowhere by the server, and what each bot does with the chat
+  it is sent.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

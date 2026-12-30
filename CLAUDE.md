@@ -504,13 +504,28 @@ and opened those three that day and tried them with the real
 Google: all right. The other four sites are their keepers' to
 move, one at a time, since the machine cannot carry several
 agents' tests at once (Giles, that day); until each is moved
-and opened it is for friends only.
+and opened it is for friends only. **Hainmoor and the
+Interstice are moved** (`hainmoor` `07ed66e`, `interstice`
+`ddd157b`, read there: core `55b4e5f`, and their notes say
+deployed and open), updated and tested by Giles that day.
+**Tallowwick too**, by Codex (`tallowwick` `24aa7ad`, read
+there: core `55b4e5f`, and the view from its figures' eyes
+by its commit's account), deployed and tested by Giles that
+day. Vaporum last (`vaporum` `a7381bc`, read there: the same
+pin and the eyes), deployed and tested by him too. **All
+seven sites are open to anyone with a Google account, on core
+`55b4e5f`** (30 December 2026), ahead of his post about the
+project. **Gaze is being worked on in Vaporum first**, by
+Giles with its agent, as the best place to try it; he will
+bring back what is of use, and nothing of it is to be
+designed elsewhere before then.
 **The order Giles set that day**: the palace, the street and
 Nerathis deployed; then Tallowwick and Vaporum Base ported by
 their agents from the template's entry of 30 December in
 `CHANGES.md` (Vaporum's builds go by colour, Tallowwick's
 figures by the shared sizes), for a trial with figures that
-look like people; then where a
+look like people (both ported with the open-site round, by
+their commits' account); then where a
 swimmer sees from in Nerathis, which is the middle of a dolphin
 now; then avatars in the other sites; and then the list is
 looked at again.
