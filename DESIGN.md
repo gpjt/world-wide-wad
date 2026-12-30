@@ -4134,7 +4134,9 @@ was removed on 14 December 2026.)
   across the lake flickered as he moved. That is z-fighting, a
   far wall against the slope behind it, and was there in small
   at 0.25 m; the houses are now drawn a little nearer in depth
-  (17 there; `18e90c9`), which he has not yet seen. The site
+  (17 there; `18e90c9`), which he deployed too: the houses hold
+  still, and "a tiny amount of flicker, around the shoreline" is
+  left, queued and not looked into. The site
   template tells a site of the limit (`17fe0c0`). Read in each
   site that day: the template, the Interstice and Vaporum have
   0.1 m, the street and Nerathis 0.12 m, Tallowwick 0.06 m, and
@@ -4813,8 +4815,13 @@ milestone 9, the second as "The design".
   weak bar, a new account being free; and whether Google's limit
   of 100 users for the life of an unverified project applies to an
   app left in "Testing" that asks only for a name, an email and a
-  profile, which its pages do not say either way (core's
-  `docs/SIGN-IN-SETUP.md`). What is known: Google's list of test
+  profile. Read in Google's pages that day ("Manage App
+  Audience", and its questions and answers on verification): the
+  limit is on users who grant "unapproved sensitive or restricted
+  scopes", which ours are not, so by its own words it does not
+  apply; not shown by any trial. If strangers are turned away at
+  Google all the same, "Publish app" needs no review for these
+  scopes. What is known: Google's list of test
   users keeps nobody out of such an app (decision 21, found on 22
   December with one account that was not on it).
 - **Who you are across sites.** With no shared identity, the palace cannot

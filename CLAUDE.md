@@ -478,15 +478,16 @@ second thing, how the site's own figure is drawn for this
 visitor (`{ s, tall, colour }`), and a site puts the view at
 its figure's eyes times that. The site template (`a189e29`),
 the palace (`3207c00`) and the street (`e024b00`) have it;
-Nerathis (`b90b9b1`) is on core `6f94661` for the microphone
-alone. Giles deployed the palace that day and tried it on a
+Nerathis is on core `6f94661` for the microphone alone,
+deployed and tried by him that day. Giles deployed the palace that day and tried it on a
 desktop and a phone: right, but that the cat's head does not
 tilt, so its gaze cannot be seen, and that a pilaster's base
 was cut open by the view from a cat's height (the palace's
 camera drew nothing nearer than 0.25 m; now 0.1 m, `f46401b`,
 with the far houses drawn nearer in depth so that the
-hillside does not eat them, `18e90c9`, which he has yet to
-see). The street is deployed and tried too. He queued things
+hillside does not eat them, `18e90c9`; he deployed both, and
+a little flicker is left at the far shoreline, queued). The
+street is deployed and tried too. He queued things
 to talk through after this round (the design note, "Open
 questions for Giles"): which way a figure looks up or down,
 an avatar's or a site's own, in every site; "take it off" in
