@@ -3653,12 +3653,45 @@ below on what each milestone was checked with are from when it was built.
      while every visitor sees from 1.68 m (read in its source;
      its agent's to build); then where a swimmer sees from in
      Nerathis; then avatars in the other sites.
-     **Noticed in passing:** the small size core gives each
-     visitor at random (`s` and `tall`) is as much as 9 per cent
-     shorter or 8 per cent taller, the two multiplying, so 14 cm
-     either way at the eyes. A visitor's own page is not told
-     its own, so no site can yet put the view there. Left until
-     Vaporum is cured and what remains has been seen.
+     **The site's own figures too** (30 December 2026). The
+     small size core gives each visitor (`s` and `tall`, made
+     from the id of their stay) is as much as 9 per cent shorter
+     or 8 per cent taller, the two multiplying, so some 15 cm
+     either way at the eyes, and a visitor's own page never
+     worked its own out: every view was from the middle height.
+     Put to Giles as two ways out, telling the page or dropping
+     the difference in height, he chose the first: "humans have
+     millions of years of evolution driving them to know where
+     other creatures are looking. Gaze being misdirected will be
+     immediately obvious and disconcerting." Built that day
+     (core `01b5c9c`): `worn` is handed a second thing, how the
+     site's own figure is drawn for this visitor (`{ s, tall,
+     colour }`, after the site's `dress`, which is now called
+     for the visitor's own figure too), each time they come in.
+     The figure in the You panel's frame is that size as well.
+     No message of the protocol changed. The site template
+     (`a189e29`) and the palace (`3207c00`) put the view at
+     their figure's eyes times that size, and each found its
+     view had been above its own figure's eyes all along (1.68
+     m against a visor at 1.63 m and a head at 1.61 m): the
+     height is now one number kept beside the figure. Core's
+     avatar test checks that the view moves with the size.
+     Looked at in both with three visitors of three sizes: the
+     taller sees the other's eyes below the middle of the view
+     and the shorter above it. The street followed the same day
+     (`amagasa` `e024b00`): the view at its figure's visor, 1.6
+     m where it had been 1.66 m, times the size, with a check of
+     its own that fails without the line. It takes no avatars.
+     Tallowwick and Hainmoor size their figures the same way,
+     and Vaporum's builds go by colour (the template's entry of
+     30 December in `CHANGES.md` is for all of them). The
+     palace's figure has no face, so which way it looks is read
+     from its body alone: not new, and not touched.
+     **Tried by Giles in the deployed palace that day** ("Tried
+     by people"): right for the palace's own figures and for
+     the cat's wearer, with one fault, a pilaster's base cut
+     open by the view from a cat's height, which was the
+     palace's camera and not the walking library.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -4081,6 +4114,27 @@ was removed on 14 December 2026.)
   under "Open questions for Giles", "From the long talk of 29
   December 2026"; ideas under "Someday, maybe", with the same
   name.
+- 30 December 2026: **the palace, seeing from a figure's eyes.**
+  Giles, on a desktop and a phone, with a second visitor, in the
+  deployed palace (`palazzo` `3207c00`), by a list of seven
+  checks. Two in the palace's own figures looked at each other as
+  they should; the view moved with a change of colour; the frame
+  in the You panel showed the coat the other saw; the microphone
+  stayed on across the change; in the cat the view sank to the
+  pavement and rose again when it was taken off. The same on the
+  phone. **Two things against it.** The cat does not tilt its
+  head, so the other cannot see where its wearer is looking:
+  "We'll need to think about that." And in the great hall, nose
+  to the wall beside a pilaster, "I could see through the wall":
+  the palace's camera drew nothing nearer than 0.25 m and the
+  eye was 0.17 m from the pilaster's base, which stops nobody.
+  Cured in the palace by a nearer limit, 0.1 m (its
+  `docs/DESIGN.md`, "Done since the move", 16). Read in each
+  site that day: the template, the Interstice and Vaporum have
+  0.1 m, the street and Nerathis 0.12 m, Tallowwick 0.06 m, and
+  Hainmoor 0.2 m, which may show the same fault there. He queued
+  three things from it for later ("Open questions for Giles",
+  "From the palace's trial of 30 December 2026").
 
 ## Someday, maybe
 
@@ -4710,6 +4764,27 @@ milestone 9, the second as "The design".
     "Seeing from its eyes". Still open from it: Nerathis, where a
     swimmer sees from the middle of a dolphin; and whether a small
     figure's body should be small too.
+- **From the palace's trial of 30 December 2026** ("Tried by
+  people"). Three things Giles queued that day, to be talked
+  through once Tallowwick and Vaporum see from their figures'
+  eyes; none has been designed.
+  - **Which way an avatar looks cannot be seen.** The cat's wearer
+    sees from its eyes and looks up at someone, and the cat's head
+    does not tilt, so the other cannot tell. Giles: "We'll need
+    to think about that." A site's own figure may have the same
+    fault: the palace's has no face at all.
+  - **"Take it off" is the builder's idea of an avatar, not the
+    visitor's.** Giles: "Technically there is a distinction
+    between using the site's default and using your own custom
+    avatar, but from a user's perspective they're actually
+    similar. So 'take it off' makes technical sense but is not
+    really coherent from the user's perspective."
+  - **"You, as others see you" in every site, avatars or none.** A
+    friend of his was surprised to learn that he had an umbrella
+    in the street. Read in core that day: the frame goes with the
+    panel and not with avatars, so a site without them may need
+    no more than `self: true`, a frame of its own and a look at
+    the result. Not tried.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

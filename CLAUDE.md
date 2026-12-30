@@ -470,13 +470,31 @@ visitor is seen as (`worn`); the walking library's `setBody`
 puts the view there, keeps a long body out of walls and holds
 the view back near one; and a site joins the two with one line.
 The body's width, step and drop do not change (Giles: "for
-now"). The site template (`23fd133`) and the palace (`9b550e7`)
-have it; the street (`f4b0112`) and Nerathis
-(`b90b9b1`) are on the same pins for the microphone alone.
-**The order Giles set that day**: those four deployed; then
-Vaporum Base sets the view for its own figures, whose eyes are
-at different heights by colour (its agent's; a site whose own
-figures differ in height should, avatars or none); then where a
+now"). **The site's own figures matter as much** (Giles, the
+same day: a gaze that misses is seen at once): each visitor's
+is drawn up to 9 per cent shorter or 8 per cent taller, and
+every view was from one height. Core `01b5c9c` hands `worn` a
+second thing, how the site's own figure is drawn for this
+visitor (`{ s, tall, colour }`), and a site puts the view at
+its figure's eyes times that. The site template (`a189e29`),
+the palace (`3207c00`) and the street (`e024b00`) have it;
+Nerathis (`b90b9b1`) is on core `6f94661` for the microphone
+alone. Giles deployed the palace that day and tried it on a
+desktop and a phone: right, but that the cat's head does not
+tilt, so its gaze cannot be seen, and that a pilaster's base
+was cut open by the view from a cat's height (the palace's
+camera drew nothing nearer than 0.25 m; now 0.1 m). He queued
+three things to talk through after this round (the design
+note, "Open questions for Giles", "From the palace's trial of
+30 December 2026"): which way an avatar looks, "take it off"
+in the You panel, and the frame round a visitor's own figure
+in every site, avatars or none.
+**The order Giles set that day**: the palace, the street and
+Nerathis deployed; then Tallowwick and Vaporum Base ported by
+their agents from the template's entry of 30 December in
+`CHANGES.md` (Vaporum's builds go by colour, Tallowwick's
+figures by the shared sizes), for a trial with figures that
+look like people; then where a
 swimmer sees from in Nerathis, which is the middle of a dolphin
 now; then avatars in the other sites; and then the list is
 looked at again.
