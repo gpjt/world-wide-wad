@@ -65,11 +65,13 @@ Where things are, each beside this one under `~/Dev`:
   it, unless Giles asks. Its `docs/VAPORUM-BRIEF.md` is what it is to
   be and its `docs/DESIGN.md` what is built. It pins core `39b4d7e`
   and `wwwad-walk` `ebac33f`. Its one portal leads to the Interstice,
-  which has no doorway to it yet (read in both on 26 December 2026),
+  which had no doorway to it then (read in both on 26 December 2026),
   and it was not deployed then: it ran only on Giles's own machine
-  (Giles, that day). It is served to others since: a friend of his
-  visited it on 29 December 2026, and the two talked in its Artemis
-  Lounge that night. Where and how is its keeper's to record. Run locally it uses port 8780 too. It and Tallowwick have each written down what they
+  (Giles, that day). **It is deployed since, at `vaporum.gpjt.dev`**
+  (Giles, 30 December 2026): a friend of his visited it on 29
+  December, and the two talked in its Artemis Lounge that night.
+  The Interstice has a doorway to it (read in the Interstice's
+  source on 30 December, as it stood on the 28th). Run locally it uses port 8780 too. It and Tallowwick have each written down what they
   would need of core for voices that walls, floors and vacuum change
   (`docs/VOICE-ACOUSTICS.md` in each, 25 and 26 December 2026).
   Both commented on a proposal for it, and it was **built in core on
