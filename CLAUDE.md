@@ -66,8 +66,10 @@ Where things are, each beside this one under `~/Dev`:
   be and its `docs/DESIGN.md` what is built. It pins core `39b4d7e`
   and `wwwad-walk` `ebac33f`. Its one portal leads to the Interstice,
   which has no doorway to it yet (read in both on 26 December 2026),
-  and it is not yet deployed: it runs only on Giles's own machine
-  (Giles, that day). Run locally it uses port 8780 too. It and Tallowwick have each written down what they
+  and it was not deployed then: it ran only on Giles's own machine
+  (Giles, that day). It is served to others since: a friend of his
+  visited it on 29 December 2026, and the two talked in its Artemis
+  Lounge that night. Where and how is its keeper's to record. Run locally it uses port 8780 too. It and Tallowwick have each written down what they
   would need of core for voices that walls, floors and vacuum change
   (`docs/VOICE-ACOUSTICS.md` in each, 25 and 26 December 2026).
   Both commented on a proposal for it, and it was **built in core on
@@ -441,8 +443,14 @@ newest of both shared libraries (core `081245f`, `wwwad-walk`
 **avatars in the palace alone for now**, and avatars come to the
 others in a separate round once all are deployed. The street
 (`27e2f91`), Nerathis (`d70da18`) and the palace (`156b1ea`) are
-moved and pushed, and not yet deployed at those commits; the
-other four are their keepers' to move.
+moved and pushed, and Giles deployed all three and tried them,
+reporting on 30 December 2026 that every check passed; the other
+four are their keepers' to move. That night he and a friend talked
+by voice for a long while across four deployed sites, the sound
+"impeccable throughout": the design note's "Tried by people" has
+it, and what they noticed is filed under "Open questions for
+Giles" and "Someday, maybe", each as "From the long talk of 29
+December 2026".
 The frame round a visitor's own figure is each site's
 to dress (the palace's is gilt), with the scene inside it washed
 out. After it: the Interstice, with the

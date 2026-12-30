@@ -3541,7 +3541,9 @@ below on what each milestone was checked with are from when it was built.
      are added to the others, as a separate round. This session's
      three were moved that evening (the street `27e2f91`, Nerathis
      `d70da18`, the palace `156b1ea`, which has the arrow keys of
-     "Tried by people" too); the other four are their keepers'.
+     "Tried by people" too), and Giles deployed and tried all
+     three, reporting on 30 December that every check passed; the
+     other four are their keepers'.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -3886,21 +3888,38 @@ was removed on 14 December 2026.)
     expected. On Amagasa Street he did hear the rain with the
     microphone off, and with it on the same sounds were "louder
     /clearer". Giles: the two may be one fault, the street's rain
-    being loud and Vaporum's hum and talk quiet. **Not understood.**
-    Both sites make their sound the same way (Web Audio, read in
-    both that day), so one cause should fit both. Looked up: an
-    iPhone set to silent mutes all that a page plays through Web
-    Audio until the page has the microphone (WebKit's bug 237322),
-    and Safari alone lets a page say its sound is for playing
-    (`navigator.audioSession.type`), which nothing here does. That
-    would explain Vaporum and not the street, where the rain was
-    heard. What would explain both, and is only plausible: with
-    the microphone open an iPhone plays a page's sound as it does
-    a call, at another volume and with other treatment. Two things
-    to ask him first: whether the phones were set to silent, and
-    whether Vaporum is heard with the microphone off and the
-    phone's volume right up. Nobody here has an iPhone to try a
-    cure on.
+    being loud and Vaporum's hum and talk quiet. **So it proved,
+    and it is the phone's volume**: asked, he turned the phone's
+    volume up with its buttons and heard Vaporum with the
+    microphone off; turning the microphone on made it louder
+    still. He also heard the sound cut out for a moment each time
+    the microphone went on or off. His phones are always set to
+    silent, and played the sites' sound all the same.
+    What that shows: with the microphone off an iPhone plays a
+    page's sound at its volume for music and video, which he keeps
+    low, and with it on at another and louder setting. That it
+    then treats the page as a call, with a call's volume, and
+    stops and starts the sound to change over, is the likely
+    reason and was not looked into further. He found later that
+    the sound stays loud once the microphone has been on: after it
+    is turned off, and after the page is loaded again in the same
+    tab. Read in core that day: the page lets go of the microphone
+    altogether when it is turned off, asks for none when it loads,
+    and nowhere names a kind of sound, so the staying loud is the
+    browser's own doing. He had not met the like in an app made
+    for the phone, which chooses its kind of sound at the start.
+    **Nothing in the shared code is at fault and nothing was
+    changed.** A guess
+    made before he answered was wrong: that the silent switch
+    muted the page (WebKit's bug 237322 says it mutes Web Audio;
+    on his phones it did not). What could be done and was not:
+    Vaporum's own sounds are quiet beside the street's rain, which
+    is its mix to set; keeping the microphone open while it is
+    switched off would stop the cut, and is not wanted, since off
+    must be off; and Safari lets a page name the kind of sound it
+    makes (`navigator.audioSession.type`), which might even the
+    two volumes out or might make every site sound like a phone
+    call, and which nobody here has an iPhone to try.
   - **The arrow keys.** He found that W, A, S and D walk and the
     mouse looks, while of the arrows left and right turn and up and
     down walk, as W and S do; and asked that the arrows look, all
@@ -3912,7 +3931,22 @@ was removed on 14 December 2026.)
     has it once it pins that `wwwad-walk` (`a6aa1fd`), which needs
     nothing of the newer core. The site template is pinned to it
     (`b021204`), and so are the street, the palace and Nerathis,
-    none yet deployed with it.
+    which Giles deployed and tried, reporting on 30 December 2026
+    that all three were right.
+- The night of 29 December 2026: **a long talk by voice across four
+  deployed sites**, unplanned. Giles was trying the You button in
+  Amagasa Street when the same friend walked by. They talked there,
+  then in the palace (for the friend to see an avatar), then in
+  Hainmoor, which he had not seen, and ended in the Artemis Lounge
+  of Vaporum Base. Giles: the sound was "impeccable throughout
+  within the bounds of how we've implemented it", and the delay
+  that the design accepts "was no issue at all". The longest use
+  of voice yet, and the first across several sites in one sitting.
+  On which devices is not recorded. What they noticed and thought
+  of is filed, undecided, in two places: faults and a question
+  under "Open questions for Giles", "From the long talk of 29
+  December 2026"; ideas under "Someday, maybe", with the same
+  name.
 
 ## Someday, maybe
 
@@ -4122,6 +4156,22 @@ milestone 9, the second as "The design".
   Worth doing when the wearer's page has poses to send that no file
   holds: worked out as it goes (looking where the visitor looks,
   feet on a stair), or taken from a camera.
+- **From the long talk of 29 December 2026: four ideas.** Noted by
+  Giles after talking by voice with a friend across four sites
+  ("Tried by people"), to be filed and not yet weighed. None is
+  planned and nothing here is decided.
+  - **People you are talking to, heard from further off.** The
+    friend's: name particular people, for whom earshot is longer,
+    so that a group can wander while it talks. Giles is not sure:
+    "it kind of breaks the world view", though worth considering.
+  - **A crowd's babble.** The friend's: where many are talking and
+    only the nearest four are heard (which he thinks right), some
+    murmur made in the listener's own page to stand for the rest.
+  - **A talking movement for avatars**, so that it is easy to see
+    who is speaking. Giles: "it would be really good".
+  - **Keeping a phone from locking** while its owner is in a place.
+    Giles knows that apps can; whether a web page can is to be
+    found out.
 - **Managing bots from inside a place.** Giles, 14 December 2026:
   something like Telegram's BotFather, where a bot is made and its key
   issued by talking to a bot. For now the list of bots is a file the
@@ -4490,6 +4540,26 @@ milestone 9, the second as "The design".
   three within a metre and a half, came to 0.93 of what a device
   can play. What real microphones make of it is for the trial with
   three people to find.
+- **From the long talk of 29 December 2026.** Noticed by Giles
+  while talking by voice with a friend across four sites ("Tried by
+  people"). Filed as he gave them; none has been looked into.
+  - **Changing avatar turns the microphone off**, and it has to be
+    turned on again. Giles: "We should fix this." (Putting a
+    figure on comes back into the place, as a change of name
+    does.)
+  - **The microphone is off on coming back to a site.** He asks
+    whether that is for a technical reason or as good practice.
+    What he would like: that it comes back on by itself, unless
+    the visitor has been away from the place for some while, ten
+    minutes say, when it is as now. This is against what was
+    settled for the sound controls on 20 December 2026, a
+    microphone "never turned on from memory", so it is his to
+    decide and not a fault.
+  - **An avatar's wearer does not see from its eyes.** The view is
+    from the height it always was, whatever is worn: in the cat he
+    looked down on his own body from far above, "and likewise in
+    a short avatar on Vaporum". In his words, "everyone appears to
+    be looking down".
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
