@@ -63,8 +63,9 @@ Where things are, each beside this one under `~/Dev`:
   an airlock whose doors do not yet open and shut), with sounds of
   its own and voice. Codex's, like Tallowwick: read it, do not change
   it, unless Giles asks. Its `docs/VAPORUM-BRIEF.md` is what it is to
-  be and its `docs/DESIGN.md` what is built. It pins core `39b4d7e`
-  and `wwwad-walk` `ebac33f`. Its one portal leads to the Interstice,
+  be and its `docs/DESIGN.md` what is built. It pinned core `39b4d7e`
+  and `wwwad-walk` `ebac33f` until 30 December 2026, and the newest
+  of both since (below). Its one portal leads to the Interstice,
   which had no doorway to it then (read in both on 26 December 2026),
   and it was not deployed then: it ran only on Giles's own machine
   (Giles, that day). **It is deployed since, at `vaporum.gpjt.dev`**
@@ -447,8 +448,25 @@ others in a separate round once all are deployed. The street
 (`27e2f91`), Nerathis (`d70da18`) and the palace (`156b1ea`) are
 moved and pushed, and Giles deployed all three and tried them,
 reporting on 30 December 2026 that every check passed; the other
-four are their keepers' to move. That night he and a friend talked
-by voice for a long while across four deployed sites, the sound
+four are their keepers' to move. **The Interstice and Hainmoor
+are moved too** (`interstice` `203a982`, `hainmoor` `801d968`,
+read there: both pins the newest, and neither place file asks
+for avatars), deployed by Giles on 30 December 2026 and passing
+the same checks as the street. Tallowwick followed, by Codex
+(`tallowwick` `cbdadd9`, read there, the same pins and no
+avatars), deployed and tried by Giles that day: all right.
+Vaporum last, by Codex (`vaporum` `7d7f9cd`, read there, the same
+pins and no avatars), deployed and tried by him too. **Every one
+of the seven sites is on core `081245f` and `wwwad-walk`
+`a6aa1fd`, deployed, with avatars in the palace alone** (30
+December 2026). Core has gone one commit further since
+(`2986a6e`: a change of name, colour or avatar no longer turns
+the microphone off, the first cure from the long talk), which
+**no site or template pins yet, on purpose**: Giles wants an
+avatar's wearer to see from its eyes first, and one move of the
+pins for both.
+On the night of the 29th he and a friend talked by voice for a
+long while across four deployed sites, the sound
 "impeccable throughout": the design note's "Tried by people" has
 it, and what they noticed is filed under "Open questions for
 Giles" and "Someday, maybe", each as "From the long talk of 29

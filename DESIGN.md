@@ -3543,7 +3543,20 @@ below on what each milestone was checked with are from when it was built.
      `d70da18`, the palace `156b1ea`, which has the arrow keys of
      "Tried by people" too), and Giles deployed and tried all
      three, reporting on 30 December that every check passed; the
-     other four are their keepers'.
+     other four are their keepers'. The Interstice and Hainmoor
+     followed that day (`interstice` `203a982`, `hainmoor`
+     `801d968`, read there: both shared libraries at the newest,
+     no avatars), deployed by Giles, who put them through the
+     street's checks and found them right. Tallowwick followed,
+     by its own agent (`tallowwick` `cbdadd9`, read there: the
+     same pins, no avatars), deployed and tried by Giles that
+     day, "all OK". Vaporum Base last, by the same agent
+     (`vaporum` `7d7f9cd`, read there: the same pins, no avatars),
+     deployed and tried by him. **So on 30 December 2026 every
+     one of the seven sites is deployed on the newest of both
+     shared libraries, with avatars in the palace alone**, which
+     is where the round of adding avatars to the others starts
+     from.
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -3908,6 +3921,25 @@ was removed on 14 December 2026.)
     and nowhere names a kind of sound, so the staying loud is the
     browser's own doing. He had not met the like in an app made
     for the phone, which chooses its kind of sound at the start.
+    More from him the same night, in Amagasa Street's rain, some of
+    it through wireless earphones (AirPods Pro): at each press of
+    the microphone, on or off, a split second of static, then
+    half a second to a second of silence, then static again as the
+    sound comes back, once with the two ears a moment apart. With
+    such earphones that is very likely their change between the
+    link that plays music and the one that carries a call, which
+    any use of the microphone forces; whether it is the same on
+    the phone's own loudspeaker he did not say. He also saw the
+    notice that the microphone had been on go and come back, the
+    button with it, which is what a connection lost and found
+    again looks like (a phone lets go of one when its owner is in
+    another app); and found, on coming back to the page, the
+    loudspeaker shown as on and no sound until he switched it off
+    and on. Read in core: the sound is woken by the first touch
+    or key anywhere on the page, since a browser will not start
+    it otherwise, so a first touch on the loudspeaker itself
+    switches it off. Whether that is all he met is not known. He
+    means to try more, and asked that it be left for now.
     **Nothing in the shared code is at fault and nothing was
     changed.** A guess
     made before he answered was wrong: that the silent switch
@@ -4546,7 +4578,19 @@ milestone 9, the second as "The design".
   - **Changing avatar turns the microphone off**, and it has to be
     turned on again. Giles: "We should fix this." (Putting a
     figure on comes back into the place, as a change of name
-    does.)
+    does.) **Cured in core on 30 December 2026**, at his word: the
+    voice code let a microphone go the moment its owner stopped
+    being a denizen, which a change of name, colour or avatar does
+    for a fraction of a second. It now keeps the microphone open
+    across a change the visitor has just made themselves, for
+    eight seconds at the most, and lets it go as before when they
+    leave or the connection is lost. No change to the protocol:
+    core's client says which kind of coming back it is. The others
+    hear the speaker again as the newcomer they are to their
+    pages, after the moment the change takes. Core `2986a6e`,
+    with a test in a browser that fails without it. **No site has
+    it yet**: Giles would have the wearer's point of view, below,
+    dealt with first, and the pins moved once for both.
   - **The microphone is off on coming back to a site.** He asks
     whether that is for a technical reason or as good practice.
     What he would like: that it comes back on by itself, unless
