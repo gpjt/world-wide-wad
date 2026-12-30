@@ -312,8 +312,14 @@ and they find each other on the other side.
     (`852d22c`) and Nerathis (`b817ea3`) are pinned to it, each
     passing its whole suite, and each still a site for friends
     until a line of its settings is changed on the machine; the
-    other four sites are their keepers' to move. Tried only
-    against the tests' stand-in for Google.
+    other four sites are their keepers' to move. **Giles deployed
+    the three and opened them that day**, and tried it with the
+    real Google: an account that was on no list (the one he used
+    on the 22nd) signed in and joined; an address put in the list
+    of those kept out was turned away; and the log gave him the
+    address behind a name. The app is still in "Testing". Not
+    shown: more than a handful of different people, which is what
+    would find a limit at Google if there is one.
 
 22. **Hosting: one VM, three processes, behind nginx** (decided 10
     December 2026, and carried out by Giles the same day). The sites are
@@ -4856,9 +4862,11 @@ milestone 9, the second as "The design".
 - **Anyone may sign in, but for a list of those who may not** (Giles,
   30 December 2026: he means to write about the project in public
   on the 31st). Decided and built that day: decision 21's
-  addendum. Still open: nobody on no list has yet tried the real
-  Google against an open site; and what a visitor is told, if
-  anything, about their address being kept in the server's log.
+  addendum, and the street, the palace and Nerathis are open.
+  Still open: whether Google limits how many different people
+  may sign in, which only numbers will show; and what a visitor
+  is told, if anything, about their address being kept in the
+  server's log.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

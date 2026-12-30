@@ -499,10 +499,12 @@ about the project in public): a list of emails kept out in
 place of the list of those let in, chosen by one line of a
 site's settings (core `55b4e5f`). The site template
 (`839a834`), the street (`c6981f1`), the palace (`852d22c`)
-and Nerathis (`b817ea3`) are pinned to it and pushed; none is
-deployed with it or opened yet, and the other four sites are
-their keepers' to move, one at a time: the machine cannot
-carry several agents' tests at once (Giles, that day).
+and Nerathis (`b817ea3`) are pinned to it, and Giles deployed
+and opened those three that day and tried them with the real
+Google: all right. The other four sites are their keepers' to
+move, one at a time, since the machine cannot carry several
+agents' tests at once (Giles, that day); until each is moved
+and opened it is for friends only.
 **The order Giles set that day**: the palace, the street and
 Nerathis deployed; then Tallowwick and Vaporum Base ported by
 their agents from the template's entry of 30 December in
