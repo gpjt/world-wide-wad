@@ -479,7 +479,8 @@ visitor (`{ s, tall, colour }`), and a site puts the view at
 its figure's eyes times that. The site template (`a189e29`),
 the palace (`3207c00`) and the street (`e024b00`) have it;
 Nerathis is on core `6f94661` for the microphone alone,
-deployed and tried by him that day. Giles deployed the palace that day and tried it on a
+deployed and tried by him that day. Giles deployed the palace
+that day and tried it on a
 desktop and a phone: right, but that the cat's head does not
 tilt, so its gaze cannot be seen, and that a pilaster's base
 was cut open by the view from a cat's height (the palace's
