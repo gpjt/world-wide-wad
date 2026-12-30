@@ -493,9 +493,16 @@ to talk through after this round (the design note, "Open
 questions for Giles"): which way a figure looks up or down,
 an avatar's or a site's own, in every site; "take it off" in
 the You panel; the frame round a visitor's own figure in
-every site, avatars or none; and, before he writes about the
-project in public, a list of emails kept out in place of the
-list of those let in (decision 21).
+every site, avatars or none. **A site may be open to
+everyone** (decision 21's addendum, that day, for his writing
+about the project in public): a list of emails kept out in
+place of the list of those let in, chosen by one line of a
+site's settings (core `55b4e5f`). The site template
+(`839a834`), the street (`c6981f1`), the palace (`852d22c`)
+and Nerathis (`b817ea3`) are pinned to it and pushed; none is
+deployed with it or opened yet, and the other four sites are
+their keepers' to move, one at a time: the machine cannot
+carry several agents' tests at once (Giles, that day).
 **The order Giles set that day**: the palace, the street and
 Nerathis deployed; then Tallowwick and Vaporum Base ported by
 their agents from the template's entry of 30 December in

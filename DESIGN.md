@@ -266,6 +266,55 @@ and they find each other on the other side.
     2026; the rest of what Google provides is from memory of its
     documentation: check it when building.)
 
+    **Addendum, 30 December 2026: a site may be open to everyone.**
+    Giles means to write about the project in public, and friends
+    of friends cannot each be listed first. Put to him as eight
+    points and answered that day:
+    - A site has one list, of one of two kinds, and says which in
+      its settings: those who may join in and nobody else
+      (`WWWAD_ALLOWED_EMAILS`, as it was), or those who may not,
+      and anyone else with a Google account may
+      (`WWWAD_BLOCKED_EMAILS`). With both, or with neither, the
+      server does not start: being open to strangers is a line its
+      owner writes, never what a forgotten line does. The first
+      kind stays, for a site among friends.
+    - A list of those kept out that cannot be read lets nobody
+      join in, as the other does. An empty one keeps nobody out.
+    - Someone added while they are here stays until their
+      connection ends, as someone taken off the other list always
+      has; restarting the site puts them out at once. Giles agreed
+      to live with that.
+    - The owner finds whose account a name was in the server's log,
+      which now has the address beside the name on each arrival.
+      His word of 22 December, that the logging need not change
+      "given that this is friends only for now", was for the other
+      case: the log of an open site holds strangers' addresses.
+      A bot's key is never logged, as before.
+    - One wording for whoever is turned away, whichever list did
+      it: "That Google account may not join in here, so you are
+      still watching."
+    - What a stranger may then do is what a friend may: chat,
+      speak, take one of a place's fifty, and send a figure to be
+      checked where a site takes them. There is no other tool:
+      the list is all the moderation there is, and it is a low
+      fence, a new Google account being free. Giles: "If we get
+      issues, then we can respond, and that will help us learn
+      much better than speculating about abuse vectors up front."
+    - Nothing changes at Google, by its own pages (the limit of
+      100 users is for sensitive and restricted scopes). Not
+      tried: if strangers are turned away there, "Publish app"
+      needs no review for these scopes.
+    - Each site moves to the new core by its own keeper, one at a
+      time, the machine being too small for their tests at once.
+    Built in core that day (`55b4e5f`; `auth.py`: `BlockList`,
+    `who_may_join`). No message of the protocol changed. The
+    site template (`839a834`), the street (`c6981f1`), the palace
+    (`852d22c`) and Nerathis (`b817ea3`) are pinned to it, each
+    passing its whole suite, and each still a site for friends
+    until a line of its settings is changed on the machine; the
+    other four sites are their keepers' to move. Tried only
+    against the tests' stand-in for Google.
+
 22. **Hosting: one VM, three processes, behind nginx** (decided 10
     December 2026, and carried out by Giles the same day). The sites are
     `amagasa.gpjt.dev`, `palazzo.gpjt.dev` and
@@ -4805,25 +4854,11 @@ milestone 9, the second as "The design".
     no more than `self: true`, a frame of its own and a look at
     the result. Not tried.
 - **Anyone may sign in, but for a list of those who may not** (Giles,
-  30 December 2026, queued: he means to write about the project in
-  public on the 31st). Decision 21 has a list of allowed emails as
-  each site's only gate; he would turn it round, in every site: a
-  list of emails kept out, and everyone else with a Google account
-  let in. Not designed. To settle with him first: what a stranger
-  may then do that only friends could (chat, speak, and in the
-  palace send a file to be checked); that a kept-out email is a
-  weak bar, a new account being free; and whether Google's limit
-  of 100 users for the life of an unverified project applies to an
-  app left in "Testing" that asks only for a name, an email and a
-  profile. Read in Google's pages that day ("Manage App
-  Audience", and its questions and answers on verification): the
-  limit is on users who grant "unapproved sensitive or restricted
-  scopes", which ours are not, so by its own words it does not
-  apply; not shown by any trial. If strangers are turned away at
-  Google all the same, "Publish app" needs no review for these
-  scopes. What is known: Google's list of test
-  users keeps nobody out of such an app (decision 21, found on 22
-  December with one account that was not on it).
+  30 December 2026: he means to write about the project in public
+  on the 31st). Decided and built that day: decision 21's
+  addendum. Still open: nobody on no list has yet tried the real
+  Google against an open site; and what a visitor is told, if
+  anything, about their address being kept in the server's log.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in
