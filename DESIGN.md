@@ -4891,6 +4891,55 @@ milestone 9, the second as "The design".
   the log so that someone can be kept out, voice and chat kept
   nowhere by the server, and what each bot does with the chat
   it is sent.
+- **A privacy page, and a link to it from every site** (Giles,
+  30 December 2026, settled point by point that day). The page
+  is at `wwwad.gpjt.dev/privacy.html`, for the seven sites he
+  runs and no other, from a repository of its own
+  (`gpjt/wwwad.gpjt.dev`: a Markdown file and a small Flask app
+  that serves it). Plain and not formal: "We're not a
+  business." Written from the code that day, and checked
+  against it in two passes by the agents that keep the other
+  four sites and Bert, which found a good deal: that a portal
+  hands a visitor's name and colour to the next site, that a
+  browser which has joined in joins in again by itself, what
+  else the log notes, and that nothing in a scene makes a
+  voice private. It must be changed whenever what a site
+  keeps, logs or sends changes. Logs on his machines are kept
+  seven days, set that day (they had never been cleared
+  before), with no backups. His post points at the page and
+  no longer carries the detail.
+  **Agreed and not yet built:**
+  - A site gives core's page code the address of its privacy
+    page, as an option beside the words on its buttons. No
+    change to the server or the protocol. With none given, no
+    link is shown.
+  - The link is in the bottom row, beside "Sign in with
+    Google", where a watcher sees it before any data moves;
+    someone who has joined in sees Chat, the count of watchers
+    and You, as now.
+  - A short document in core of what the server keeps and
+    sends, kept in step with the code, for his page and anyone
+    else's to be written from.
+  - The site template tells a builder's agent that the owner
+    may give an address, at the step where a site is opened to
+    everyone, and does not insist: a site for a few friends
+    needs none.
+  **Queued with it, for the same release of core so that each
+  site is pinned once** (Giles: "queue the hashing"): an email
+  address is never stored. The server keeps a keyed hash of
+  it, made as soon as Google gives the address: in the log, in
+  the list of those kept out, and in the cookie. One key for
+  all his sites, so that one list still serves them; a small
+  command turns an address into its hash; a list of friends
+  stays as addresses in its file. Everyone signs in once more.
+  A design decision under 21, to be written down in full when
+  it is built.
+  **Queued after that, to be talked through:** each site
+  carrying its own copy of three.js and its fonts, perhaps
+  served once from `wwwad.gpjt.dev` for all of them. Every
+  page fetches three.js from jsDelivr now, and four fetch
+  fonts from Google, so both are told each visitor's address;
+  the privacy page says so until this is done.
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

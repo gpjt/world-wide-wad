@@ -93,6 +93,14 @@ Where things are, each beside this one under `~/Dev`:
 - `wwwad-site-template` and `wwwad-bot-template`
   (`gpjt/<name>`): what someone else starts a site or a bot from. Each
   keeps its instructions in `AGENTS.md`, for any coding agent.
+- `wwwad.gpjt.dev` (`gpjt/wwwad.gpjt.dev`): the privacy page of
+  the seven sites Giles runs, at `wwwad.gpjt.dev/privacy.html`
+  (30 December 2026): a Markdown file and a small Flask app that
+  serves it. **A change to what any site, bot or core keeps,
+  logs or sends anywhere means a change to that page.** No part
+  of core, and no site depends on it; each site is to link to it
+  (the design note, "Open questions for Giles", "A privacy
+  page").
 - `wwwad-voice-trials` (`gpjt/wwwad-voice-trials`, on GitHub only):
   three throwaway pages and a small server, written on 19 December
   2026 to try voice on real devices before any design (echo, a
