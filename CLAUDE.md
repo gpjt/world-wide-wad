@@ -98,8 +98,13 @@ Where things are, each beside this one under `~/Dev`:
   (30 December 2026): a Markdown file and a small Flask app that
   serves it. **A change to what any site, bot or core keeps,
   logs or sends anywhere means a change to that page.** No part
-  of core, and no site depends on it; each site is to link to it
-  (the design note, "Open questions for Giles", "A privacy
+  of core, and no site depends on it. Each site links to it by
+  a "Privacy" link beside the button that signs in (core
+  `149a785`, the site template `95b570c`; the street, the palace
+  and Nerathis have it, not yet deployed, and the other four are
+  their keepers' to move). Queued: an email address kept only as
+  a keyed hash, and each site carrying its own three.js and
+  fonts (the design note, "Open questions for Giles", "A privacy
   page").
 - `wwwad-voice-trials` (`gpjt/wwwad-voice-trials`, on GitHub only):
   three throwaway pages and a small server, written on 19 December

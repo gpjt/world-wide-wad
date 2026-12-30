@@ -4907,8 +4907,13 @@ milestone 9, the second as "The design".
   keeps, logs or sends changes. Logs on his machines are kept
   seven days, set that day (they had never been cleared
   before), with no backups. His post points at the page and
-  no longer carries the detail.
-  **Agreed and not yet built:**
+  no longer carries the detail. **Deployed by Giles that
+  evening and live.**
+  **Agreed that day, and built that evening** (core `149a785`;
+  the site template `95b570c`; the street, the palace and
+  Nerathis pinned to it with the address, each passing its
+  whole suite and looked at in pictures; none deployed yet,
+  and the other four sites are their keepers' to move):
   - A site gives core's page code the address of its privacy
     page, as an option beside the words on its buttons. No
     change to the server or the protocol. With none given, no
@@ -4916,25 +4921,46 @@ milestone 9, the second as "The design".
   - The link is in the bottom row, beside "Sign in with
     Google", where a watcher sees it before any data moves;
     someone who has joined in sees Chat, the count of watchers
-    and You, as now.
+    and You, as now. As built, it stands beside "Join in" too,
+    for someone signed in who has not yet joined in; and only
+    an `http` or `https` address makes a link.
   - A short document in core of what the server keeps and
     sends, kept in step with the code, for his page and anyone
-    else's to be written from.
+    else's to be written from (`docs/PRIVACY.md` there).
   - The site template tells a builder's agent that the owner
     may give an address, at the step where a site is opened to
     everyone, and does not insist: a site for a few friends
     needs none.
-  **Queued with it, for the same release of core so that each
-  site is pinned once** (Giles: "queue the hashing"): an email
-  address is never stored. The server keeps a keyed hash of
-  it, made as soon as Google gives the address: in the log, in
-  the list of those kept out, and in the cookie. One key for
-  all his sites, so that one list still serves them; a small
-  command turns an address into its hash; a list of friends
-  stays as addresses in its file. Everyone signs in once more.
-  A design decision under 21, to be written down in full when
-  it is built.
-  **Queued after that, to be talked through:** each site
+  **Queued, apart from the link** (Giles, that evening: "Let's
+  put the hashing on the queue"; first meant for the same
+  release of core): an email address is never stored. The
+  server keeps a keyed hash of it, made as soon as Google
+  gives the address: in the log, in the list of those kept
+  out, and in the cookie. A design decision under 21. Nothing
+  of it is built. Seven points were put to him and are not
+  yet answered, each with what was suggested:
+  1. The hash: HMAC-SHA256 of the lower-cased address, shown
+     as 16 hex characters.
+  2. The key: a new setting, `WWWAD_EMAIL_KEY`, without which
+     a server with sign-in does not start; one key for all
+     his sites, so that one list still serves them. (The
+     other way, falling back on the session secret, breaks a
+     list without a word when that secret is changed.)
+  3. A line of a list with an `@` in it is an address, hashed
+     as the file is read; any other line is a hash. Both
+     kinds of list take both.
+  4. A note may follow a hash on its line.
+  5. The cookie holds the hash and the first name, and no
+     longer the address or Google's number for the account,
+     which nothing uses. Everyone signs in once more.
+  6. Every log line that has an address has the hash instead.
+  7. A command that turns an address into its hash, asked for
+     at a prompt so that it is in no shell history.
+  It does not help against someone with both the log and the
+  key, who can try addresses; and the web server's log still
+  has IP addresses. The privacy page changes when it is done.
+  **Queued too, to be talked through** (Giles: with
+  everything else on the queue): each site
   carrying its own copy of three.js and its fonts, perhaps
   served once from `wwwad.gpjt.dev` for all of them. Every
   page fetches three.js from jsDelivr now, and four fetch
