@@ -562,8 +562,10 @@ in the page's address) and says so in its `AGENTS.md`, "Showing
 the owner" (`8ec527e`, pinned to core `0c841be`, both pushed
 that day once Vaporum's agent had read it three times, its
 points were taken, and it called it done; the design note,
-"Done outside any milestone", has the account). None of his
-own sites has a tour yet.
+"Done outside any milestone", has the account). The palace
+has a tour since that day, as a trial of the steps on an older
+site (`?tour=palace`; not deployed); the other six sites have
+none yet.
 **Queued by him for
 discussion once avatars have settled**: a repository or
 template of its own for making an avatar, since someone who

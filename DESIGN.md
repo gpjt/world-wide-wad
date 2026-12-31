@@ -4111,6 +4111,20 @@ Moved here on 28 December 2026.
   brings back useful views and keeps what the owner liked, and
   whether it finds a manner of its own with its owner and does
   not copy Vaporum's.
+  **The palace took the steps the same day**, at Giles's
+  suggestion, as a trial on an older site whose files are not
+  the template's: about an hour, with three things the steps
+  had left out, which went back into them (the tour's file must
+  come before the one that starts the visitors code; the bar's
+  colours go by the page's own names; a site whose `npm run
+  shot` does not build must say so). Four stops, one of them
+  the far shore brought near, for the flicker queued there. Its
+  suite passes on core `0c841be`. Giles was sent the links and
+  looked from his phone. Pushed (`palazzo` `32593a9`, the site
+  template `493cc12`); not deployed. The other six sites are
+  as they were: each takes it when its keeper next has
+  something to show, Tallowwick being the next trial of the
+  steps by another model.
 
 ## Tried by people
 
@@ -4395,7 +4409,9 @@ was removed on 14 December 2026.)
   at 0.25 m; the houses are now drawn a little nearer in depth
   (17 there; `18e90c9`), which he deployed too: the houses hold
   still, and "a tiny amount of flicker, around the shoreline" is
-  left, queued and not looked into. The site
+  left, queued and not looked into (on 31 December 2026, with a
+  stop of a tour that brings that shore near, he found it "not
+  visible from my phone"; he first saw it on a desktop). The site
   template tells a site of the limit (`17fe0c0`). Read in each
   site that day: the template, the Interstice and Vaporum have
   0.1 m, the street and Nerathis 0.12 m, Tallowwick 0.06 m, and
@@ -4824,7 +4840,10 @@ milestone 9, the second as "The design".
   babble; chosen people heard further; the iPhone's sound
   faults; walls that muffle voices, which nobody has heard;
   Nerathis's background sound and reverb; phones locking;
-  milestone 10; the palace's shoreline flicker; Dowland and
+  milestone 10; the palace's shoreline flicker; in the palace,
+  a door's label lying over the palace's name on a narrow phone
+  (queued by him on 31 December 2026; the other sites not looked
+  at for it); Dowland and
   koi; and whether Google limits how many may sign in.
   **Off this list**: the view from a figure's own eyes in
   Hainmoor and the Interstice, and Hainmoor's near limit of
