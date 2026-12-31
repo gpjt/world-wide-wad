@@ -4471,7 +4471,10 @@ was removed on 14 December 2026.)
   `wwwad-walk` has the same comparison in a place where it costs
   only a second thumb taking over from the first, to be put
   right. No test in any repository had made a touch with a
-  number below zero, and none runs on an iPhone.
+  number below zero, and none runs on an iPhone. **Cured and
+  tried the same evening**: Giles deployed it (`nerathis`
+  `1613b82`) and one of the two tried again on her iPhone:
+  "She confirms that it's fixed."
 
 ## Someday, maybe
 
@@ -4827,6 +4830,12 @@ milestone 9, the second as "The design".
      avatar chosen on an iPhone, a figure made by hand in
      Blender, the limits). With them, whether the microphone
      comes back on by itself when a visitor returns.
+  4. **Nerathis built out** (Giles, 31 December 2026, at the
+     party where two friends swam it: "We do need to bulk out
+     Nerathis a bit, it's quite empty"). Once the template's
+     update and avatars have settled, "let's spend some time
+     building it out". What goes in it is not yet talked
+     through.
   **Found by Giles on 31 December 2026, and to be decided**:
   the figure in "You, as others see you" is seen from below
   by someone looking up. In the palace, wearing the cat on a
