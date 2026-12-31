@@ -4075,6 +4075,25 @@ Moved here on 28 December 2026.
   before the pin with that core's code copied in; nobody has
   opened a tour since the agent's points went in. No site of
   Giles's own has a tour yet.
+  **A second reading**, the same day, Giles thinking it worth
+  another round (the site template `5cffd4d`, pushed). The agent
+  found it "very close to what I'd want a new agent to
+  inherit", and too long by a third. Taken: the section cut
+  from about 1,700 words to about 1,380, its examples kept, and
+  put in the order an agent meets the decisions, with the one
+  tree near the top since it decides what is built at all;
+  serving to a phone moved to the README; a view may be of
+  moving from one spot to another; "say what you make of it"
+  without a doubt invented to fill the space, and no request to
+  commit at the end of every round. It read in the courtyard's
+  geometry that the example message sent the owner to look at
+  the portal from a spot where a wall hides it: the tour has a
+  fourth stop for that, and the instructions say that a good
+  view can be the wrong link. Its last thought, which the
+  section now opens with: the views get owner and agent
+  standing in the same spot, and what is said there can go
+  anywhere, since much of Vaporum grew from an idea had while
+  looking at something else.
 
 ## Tried by people
 
