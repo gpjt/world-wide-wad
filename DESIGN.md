@@ -4094,6 +4094,23 @@ Moved here on 28 December 2026.
   standing in the same spot, and what is said there can go
   anywhere, since much of Vaporum grew from an idea had while
   looking at something else.
+  **A third reading, and done** (the site template `8ec527e`,
+  pushed). Asked to act as an agent that had read the section
+  once and never met Giles, and to answer "could the yellow
+  wall have a bench along it?", it built one bench and nothing
+  else, chose a view of the wall in the yard and one to walk
+  past, and wrote a message with two links and a judgement,
+  falling back on what it knew from Vaporum "surprisingly
+  little". It withdrew its word count, would drop no point, and
+  said further review would make the instructions more
+  elaborate and the work no better: "Ship it." One sentence was
+  added to the README at its suggestion. **What it names as
+  the test that counts, and nobody has run**: a new agent,
+  ideally another model, with a new owner and a new site, to
+  see whether it sets up the preview, proposes small trials,
+  brings back useful views and keeps what the owner liked, and
+  whether it finds a manner of its own with its owner and does
+  not copy Vaporum's.
 
 ## Tried by people
 
