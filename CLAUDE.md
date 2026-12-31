@@ -559,9 +559,11 @@ of any model, answer "give it a go" with links to views of the
 thing, as Vaporum's does, and bake it in only once he has
 looked. The site template has a working tour (`?tour=courtyard`
 in the page's address) and says so in its `AGENTS.md`, "Showing
-the owner" (`ac77468`, with core `0c841be`: committed as a
-baseline, not pushed, awaiting a word from Vaporum's agent; the
-design note, "Done outside any milestone", has the account).
+the owner" (`38cb9cc`, pinned to core `0c841be`, both pushed
+that day once Vaporum's agent had read a first version and its
+points were taken; the design note, "Done outside any
+milestone", has the account). None of his own sites has a tour
+yet.
 **Queued by him for
 discussion once avatars have settled**: a repository or
 template of its own for making an avatar, since someone who

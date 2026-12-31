@@ -4021,11 +4021,60 @@ Moved here on 28 December 2026.
   Not in any repository, being Giles's own machine's: how each
   agent's working copy is served to his phone.
   Giles opened the template's tour from a served working copy
-  that day: "That worked well." Committed as a baseline and not
-  pushed (core `0c841be`, the site template `ac77468`, whose pin
-  stays at core `407838b` until that core is on GitHub), for
-  Vaporum's agent to say whether it carries what made the way of
-  working good.
+  that day: "That worked well." It was committed as a baseline
+  and kept from GitHub while Vaporum's agent read it, at his
+  word. **What that agent said, and what was done with it** (the
+  same day; all of it taken, Giles wanting its suggestions in):
+  - It would start a site from it, and thought an agent with
+    only the template's instructions would fall into the rhythm.
+    The habit it most wanted passed on: **the review is designed
+    with the change**, since where the owner will stand to judge
+    a thing often changes what is built. Also: when answering a
+    criticism, keep all that was agreed, the view and the moment
+    included; build the smallest example that convinces; say
+    what you think when you send the links; and do not ask twice
+    for a go-ahead the owner has given. All are in the section
+    now, with an example of the message that carries the links.
+  - **Against box-ticking**: "usually three stops" is gone. A
+    stop is there because it helps the owner judge something;
+    one may be enough, and a small change is one link and a
+    sentence.
+  - **Two faults in the first version, both cured.** The tour
+    replaced the whole of the address at each stop, losing any
+    setting beside it (a switch for comparing two ways); it now
+    changes its own part only. And a shot that named a stop took
+    the stop's view but left the bar and the address at the stop
+    before, so the picture could carry the wrong caption; a
+    named shot in an open tour now goes there as a visitor does.
+  - **Added at its word**: a stop may bring the view nearer
+    (`zoom`), for what nobody can walk close to; a shot may be
+    some seconds `after` a stop's own time; and a paragraph on
+    things that go by the world's clock, which need a clock a
+    tour can set. Left out, as it agreed: a chooser of tours,
+    and views that are not walked.
+  - **On what Claude had added**: keep the first-day talk about
+    a preview, prefer one private address to every network, and
+    check the preview serves the newest build before a link is
+    sent; what visitors see and hear of each other needs a short
+    script for two devices, a tour being walked alone; and the
+    links that show what was agreed belong in a site's
+    `docs/DESIGN.md`, not its `AGENTS.md`, which Vaporum's has
+    outgrown.
+  - "That is right" is not "commit it": the section now says
+    so, the rule that a commit is the owner's to ask for being
+    untouched.
+  - The steps for an earlier copy tell a site with a way of its
+    own to open alone at a view to keep it, and to add to its
+    `view` and not replace it.
+  Found in passing: the example stop's caption called the
+  portal's glow "dim" at a moment when it is all pink (it goes
+  from pink to blue and back). The caption was wrong, and so
+  was what Giles was told to look for.
+  Pushed that day: core `0c841be`, and the site template
+  `38cb9cc`, pinned to it. The template's whole suite passed
+  before the pin with that core's code copied in; nobody has
+  opened a tour since the agent's points went in. No site of
+  Giles's own has a tour yet.
 
 ## Tried by people
 
