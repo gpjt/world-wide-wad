@@ -4909,8 +4909,8 @@ milestone 9, the second as "The design".
   before), with no backups. His post points at the page and
   no longer carries the detail. **Deployed by Giles that
   evening and live.**
-  **Agreed that day, and built that evening** (core `149a785`;
-  the site template `95b570c`; the street, the palace and
+  **Agreed that day, and built that night** (core `0ff39b7`;
+  the site template `80ed4d2`; the street, the palace and
   Nerathis pinned to it with the address, each passing its
   whole suite and looked at in pictures; none deployed yet,
   and the other four sites are their keepers' to move):
@@ -4918,12 +4918,17 @@ milestone 9, the second as "The design".
     page, as an option beside the words on its buttons. No
     change to the server or the protocol. With none given, no
     link is shown.
-  - The link is in the bottom row, beside "Sign in with
-    Google", where a watcher sees it before any data moves;
-    someone who has joined in sees Chat, the count of watchers
-    and You, as now. As built, it stands beside "Join in" too,
-    for someone signed in who has not yet joined in; and only
-    an `http` or `https` address makes a link.
+  - The link is last in the bottom row. A watcher sees it
+    beside "Sign in with Google" (or "Join in"), before any
+    data moves. **Someone who has joined in sees it too**,
+    after Chat, the count of watchers and You. It was first
+    agreed and built to go when a visitor joined in (core
+    `149a785`); Giles changed that the same night: it is their
+    data the site holds, and "people expect to see things in
+    the same place", so it is not moved into the You panel
+    either. It makes way, as the buttons do, while that panel
+    or the box for typing chat is open. Only an `http` or
+    `https` address makes a link.
   - A short document in core of what the server keeps and
     sends, kept in step with the code, for his page and anyone
     else's to be written from (`docs/PRIVACY.md` there).
