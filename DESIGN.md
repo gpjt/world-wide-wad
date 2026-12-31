@@ -4131,6 +4131,37 @@ Moved here on 28 December 2026.
   take, what it would not and why, and what would change in how
   it works with him. Tallowwick after it, the first trial of
   the steps on a site with no tour, by another session.
+- **Who keeps what, to be made tidier.** Talked through with
+  Giles on the evening of 31 December 2026, to be started on 1
+  January 2027 and not before. As it stands, "messy and
+  historically contingent" in his words: this session keeps
+  core, the walking library, the templates, the privacy page,
+  the street, the palace and Nerathis; a second Claude Code
+  session keeps Hainmoor and the Interstice; one Codex session
+  keeps Tallowwick and another Vaporum. Agreed:
+  - This session keeps what is shared, and **the palace**, to
+    have a real site to try shared changes on, and **Nerathis**,
+    the one site that does not walk, as its check that core
+    stays free of walking.
+  - **The street goes to a new agent.** A fresh session and not
+    a fork of this one, to learn whether a site's notes are
+    enough to take a grown site over, which nobody has tried.
+    Before it starts, this session reads the street's notes
+    against the project's and moves into the street's whatever
+    of it lives only here. Its first job is the tours, by the
+    template's steps. Ivo goes with the street, as Bert is with
+    Tallowwick; Flavio stays with the palace. Which model is
+    Giles's to choose.
+  - The Hainmoor and Interstice session is likely to be forked
+    by him, one site each. Whichever keeps the Interstice keeps
+    the hub's job of a doorway for each new site.
+  - **A second site that does not walk, if one is made, goes to
+    a new agent** (Giles): every site begun from the template
+    so far has walked, and how a start goes without the walking
+    library is not known.
+  - The cost is Giles's: each shared change is a message more
+    to relay for each keeper added.
+
 ## Tried by people
 
 What real people have tried on real devices, as far as it was recorded.
@@ -4426,6 +4457,21 @@ was removed on 14 December 2026.)
   deployed and tried by him the same day (`amagasa` `e024b00`),
   passed both its checks, and showed him that nobody's gaze up
   or down can be seen there either.
+- 31 December 2026, at a New Year's Eve party: **two friends of
+  Giles's, each on an iPhone, could not swim in Nerathis.** The
+  right thumb looked around; the left brought up the stick and
+  moving it did nothing. Giles saw it on one of the phones. The
+  place's own swimming code read a touch whose number is below
+  zero as no touch at all, and an iPhone's numbers are reported
+  to be large and sometimes negative (not checked on one). A
+  made-up touch of that kind does the same in headless Chromium,
+  and swims once cured (Nerathis's `docs/DESIGN.md`, "On an
+  iPhone the stick showed and nobody swam"). The walking sites
+  move by the stick's position and never asked that question;
+  `wwwad-walk` has the same comparison in a place where it costs
+  only a second thumb taking over from the first, to be put
+  right. No test in any repository had made a touch with a
+  number below zero, and none runs on an iPhone.
 
 ## Someday, maybe
 
