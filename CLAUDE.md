@@ -551,9 +551,9 @@ figure in the You panel's frame was seen from below by
 someone looking up, as a cat's wearer mostly is. Cured the
 same day for an avatar, which core turns to be seen level
 (core `407838b`, the site template `411897b`, `palazzo`
-`874db36`; not yet deployed); a site's own figure in the
-frame is not turned yet, and waits for the frame in every
-site. **Queued by him for
+`874db36`, which he deployed and tried that day: all right);
+a site's own figure in the frame is not turned yet, and is
+queued with the frame in every site. **Queued by him for
 discussion once avatars have settled**: a repository or
 template of its own for making an avatar, since someone who
 wants to make one may have no wish to build a site.

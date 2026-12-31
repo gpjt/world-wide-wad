@@ -4612,8 +4612,12 @@ milestone 9, the second as "The design".
   2. **Nerathis**: where a swimmer sees from, which is the
      middle of a dolphin, and its long body.
   3. **Avatars, and the panel they are chosen in**: "take it
-     off"; "You, as others see you" in every site; avatars in
-     the other six sites, the Interstice first; whether a small
+     off"; "You, as others see you" in every site, and with
+     it a site's own figure in that frame turned to be seen
+     level, as an avatar is since 31 December (below), and
+     the sheet behind it keeping up with the frame (below);
+     avatars in the other six sites, the Interstice first;
+     whether a small
      figure's body should be small too; a parasol for an
      avatar's wearer in the palace; and what is untried (an
      avatar chosen on an iPhone, a figure made by hand in
@@ -4651,13 +4655,25 @@ milestone 9, the second as "The design".
   seen from the side. **A site's own figure in the frame is
   not turned yet**: that turn is the site's to make where
   it draws, and belongs with the frame in every site (3,
-  above). Not yet deployed or tried by a person. Found on
+  above). **Deployed in the palace by Giles that day and
+  tried**: "All works well!" Found on
   the way, in core's tests: the check added that morning
   that a look reaches a figure passed or failed by timing,
   and was put right; and the test of walls and voices
   failed once in a whole run, by a thousandth of a second
   on a wait of thirty, and passed when run again alone. No
   voice code had been touched, and it was left as it is.
+  **Logged by Giles on 31 December 2026, to be fixed soon**:
+  the washed-out sheet behind the framed figure lags and
+  judders behind the frame when the view is panned, up and
+  down or left and right. Seen in the palace, the one
+  deployed site with the frame. Not looked into. Only
+  plausible, from how it is made: the frame is an element
+  of the page, put in its place as each frame is drawn,
+  and the sheet is drawn in the scene at four corners
+  worked out from the camera, which may be the camera as
+  it stood a frame before. With the frame in every site
+  (3, above), and sooner if it can be.
   **Queued by Giles for discussion** (31 December 2026), for
   when avatars have settled: a repository or a template of
   its own for making an avatar. His reason: "building an
