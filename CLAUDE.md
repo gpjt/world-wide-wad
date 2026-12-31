@@ -553,7 +553,16 @@ same day for an avatar, which core turns to be seen level
 (core `407838b`, the site template `411897b`, `palazzo`
 `874db36`, which he deployed and tried that day: all right);
 a site's own figure in the frame is not turned yet, and is
-queued with the frame in every site. **Queued by him for
+queued with the frame in every site. **Tours for the owner to
+look at**, the same day: Giles would have every site's agent,
+of any model, answer "give it a go" with links to views of the
+thing, as Vaporum's does, and bake it in only once he has
+looked. The site template has a working tour (`?tour=courtyard`
+in the page's address) and says so in its `AGENTS.md`, "Showing
+the owner" (`ac77468`, with core `0c841be`: committed as a
+baseline, not pushed, awaiting a word from Vaporum's agent; the
+design note, "Done outside any milestone", has the account).
+**Queued by him for
 discussion once avatars have settled**: a repository or
 template of its own for making an avatar, since someone who
 wants to make one may have no wish to build a site.

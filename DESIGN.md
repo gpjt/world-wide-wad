@@ -3975,6 +3975,58 @@ Moved here on 28 December 2026.
   and they will be changed from what he hears. Neither is to be
   built until he asks.
 
+- **Tours for the owner to look at, and the way of working behind
+  them.** 31 December 2026. Vaporum Base is the most built-out of
+  the sites, and Giles puts that down to a rhythm he and its agent
+  fell into, begun while he was away from home with only a phone:
+  he suggests something, the agent says what it would do, he gives
+  a provisional yes, and what comes back is a carousel of views of
+  it, opened by links on his phone; after some back and forth they
+  agree it is right, and only then is it baked in, committed and
+  pushed. "This has been extraordinarily effective", and he would
+  have any agent, of any model, pushed toward it when building a
+  site, "inasmuch as it is possible"; for work on what is shared it
+  applies less. Its agent wrote up what made it quick (five
+  suggestions, and its `TEMPLATE-NOTES.md`), and all of it went into
+  the site template that day, at his word:
+  - **A rule and a section in `AGENTS.md`**, "Showing the owner":
+    the loop above; settling on the first day how the owner will
+    see work in progress; what goes in a tour; a switch or a slider
+    for a choice the owner can make with their own hands; one
+    question at a time. Three things Claude added to what was
+    asked, and told him: the tour is half of it and a preview the
+    owner's phone can reach is the other half, which no template
+    can supply; it is for what can be seen or heard, and not for
+    sign-in or a deploy; and old tours pile up, so those that show
+    something agreed are kept and written down, and the rest go.
+  - **A working tour in the template** (`src/70-tour.js`): three
+    stops in the courtyard, each a row of a list, opened by the
+    page's address (`?tour=courtyard`, or `?tour=courtyard.portal`
+    for one stop), walked alone with the page connected to nothing,
+    with arrows, the stop's name (pressed, it comes back to the
+    view from its start) and a way out. A stop may have a second
+    framing for an upright screen, a time for the page's clock, and
+    a floor. It works wherever the page is served, the deployed
+    site too, as Vaporum's does. It is not a place.
+  - **One list for the owner's tour and the agent's pictures**: a
+    shot may name a stop, and any shot may give a time, which only
+    a free camera's could.
+  - **Three faults in the tools**, each read in the source before
+    it was cured: `npm run leftovers` took a file named in the
+    middle of a web address for one of the site's own, and exited
+    as if all were well when it could not run git; and core's shot
+    tool printed an error from the page's console and did not
+    count it, so that a shader that would not compile, and the
+    hole it left in the picture, passed.
+  Not in any repository, being Giles's own machine's: how each
+  agent's working copy is served to his phone.
+  Giles opened the template's tour from a served working copy
+  that day: "That worked well." Committed as a baseline and not
+  pushed (core `0c841be`, the site template `ac77468`, whose pin
+  stays at core `407838b` until that core is on GitHub), for
+  Vaporum's agent to say whether it carries what made the way of
+  working good.
+
 ## Tried by people
 
 What real people have tried on real devices, as far as it was recorded.
