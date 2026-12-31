@@ -543,9 +543,13 @@ nobody). Hainmoor and the Interstice are on their agent's
 list. **An avatar's head tips too, as a trial he agreed to
 that day**: built in core (`be1f55b`), where the head is
 the bone a file's `eyes` hang from, with the site template
-(`85a986f`) and the palace (`palazzo` `ac5b8de`) pinned to it,
-and deployed nowhere yet (the design note, milestone 9, "A
-head that tips"). **Queued by him for
+(`85a986f`) and the palace (`palazzo` `ac5b8de`) pinned to it;
+he deployed the palace that day and tried it with the cat on
+a desktop and a phone: right (the design note, milestone 9,
+"A head that tips"). Found beside it, and his to decide: the
+figure in the You panel's frame is seen from below by someone
+looking up, as a cat's wearer mostly is, and from above by
+someone looking down. **Queued by him for
 discussion once avatars have settled**: a repository or
 template of its own for making an avatar, since someone who
 wants to make one may have no wish to build a site.

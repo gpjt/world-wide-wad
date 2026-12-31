@@ -3808,8 +3808,12 @@ below on what each milestone was checked with are from when it was built.
      level, up and down all read at once. Known against it
      (core's `docs/AVATARS.md`): only one bone tips, so a long
      neck bends at its end; and a head that a movement has
-     turned far aside would lean, not nod. **No person has yet
-     seen it.**
+     turned far aside would lean, not nod. **Deployed in the
+     palace by Giles that day and tried with the cat**, on a
+     desktop and a phone: all right ("modulo that a cat
+     actually looking at you is un-catty in various ways"),
+     with one thing found beside it, the cat in the frame
+     seen from below ("Open questions for Giles").
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -4615,6 +4619,23 @@ milestone 9, the second as "The design".
      avatar chosen on an iPhone, a figure made by hand in
      Blender, the limits). With them, whether the microphone
      comes back on by itself when a visitor returns.
+  **Found by Giles on 31 December 2026, and to be decided**:
+  the figure in "You, as others see you" is seen from below
+  by someone looking up. In the palace, wearing the cat on a
+  desktop, he opened the You panel and "was looking at the
+  cat's belly (from the side, of course)", and wondered
+  whether it depended on what he had done before. It does,
+  on which way he was looking. Read in core and shown in a
+  picture: the figure is stood along the line of the
+  visitor's view, far enough off to fit the frame, and
+  upright, so with the view tipped up thirty degrees it
+  hangs above them and its underside shows; tipped down, its
+  back. Looking level it is seen level, at any eye height.
+  Any figure does it, a site's own too; a cat's wearer is
+  mostly looking up at people, which is why it was the cat
+  that showed it. (Claude first took his report to mean the
+  view from a cat's height, which he said it was not.)
+  Belongs with the frame in every site (3, above).
   **Queued by Giles for discussion** (31 December 2026), for
   when avatars have settled: a repository or a template of
   its own for making an avatar. His reason: "building an
