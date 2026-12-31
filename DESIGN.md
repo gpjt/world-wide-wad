@@ -4527,9 +4527,28 @@ milestone 9, the second as "The design".
   with the privacy link live on all seven sites. Each item is
   written up where it was first noted, below or under "Tried by
   people".
-  1. **Gaze**: which way a figure looks up or down. Under way
-     in Vaporum with its agent; to be brought into step with
-     the rest first.
+  1. **Gaze**: which way a figure looks up or down. What was
+     under way in Vaporum turned out to be that site's own: its
+     figures' resting pose tipped the head 2.3 degrees down and
+     set the eyes nearly 6 cm to one side of the view, and the
+     painted pupils added to it. Its agent put those right and
+     has the head follow the whole of a look, within a neck's
+     reach, with a test of two browsers that measures the drawn
+     eyes to a centimetre; core's eye height was right, and
+     nothing shared changed. Giles tried it and found it good,
+     and would put nothing of it in the template or core, the
+     fault being "*very* specific". **Showing the look in every
+     site stands**: he would have it everywhere. The street
+     (`amagasa` `1f28475`) and the palace (`palazzo` `6e6c54f`)
+     were built that day: each sends the look, which the
+     protocol always carried, and tips its figure's head with
+     it up to 34 degrees, the street's by its visor and the
+     palace's by dark glasses on a head of its own ("loving the
+     mafia vibe"). He deployed both that day and found them
+     working. Hainmoor and the
+     Interstice are on their agent's list. Still to do: the
+     site template, which sends the look and draws nothing of
+     it; and an avatar's head, which does not tip.
   2. **Nerathis**: where a swimmer sees from, which is the
      middle of a dolphin, and its long body.
   3. **Avatars, and the panel they are chosen in**: "take it
