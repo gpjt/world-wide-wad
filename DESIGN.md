@@ -4121,11 +4121,16 @@ Moved here on 28 December 2026.
   the far shore brought near, for the flicker queued there. Its
   suite passes on core `0c841be`. Giles was sent the links and
   looked from his phone. Pushed (`palazzo` `32593a9`, the site
-  template `493cc12`); not deployed. The other six sites are
-  as they were: each takes it when its keeper next has
-  something to show, Tallowwick being the next trial of the
-  steps by another model.
-
+  template `493cc12`), and deployed by him that day: the tour
+  works on the live site. The other six sites are as they were:
+  each takes it when its keeper next has something to show.
+  **Vaporum is to take the update next** (Giles, that day), not
+  for the tour, which it has, but to see what the update would
+  do to a way of working that already serves, and to stop
+  anything harmful: its agent is to say first what it would
+  take, what it would not and why, and what would change in how
+  it works with him. Tallowwick after it, the first trial of
+  the steps on a site with no tour, by another session.
 ## Tried by people
 
 What real people have tried on real devices, as far as it was recorded.

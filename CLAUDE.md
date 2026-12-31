@@ -564,8 +564,8 @@ that day once Vaporum's agent had read it three times, its
 points were taken, and it called it done; the design note,
 "Done outside any milestone", has the account). The palace
 has a tour since that day, as a trial of the steps on an older
-site (`?tour=palace`; not deployed); the other six sites have
-none yet.
+site (`?tour=palace`, deployed and working there by his
+report); the other six sites have none yet.
 **Queued by him for
 discussion once avatars have settled**: a repository or
 template of its own for making an avatar, since someone who
