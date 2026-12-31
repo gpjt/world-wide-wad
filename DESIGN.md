@@ -4635,7 +4635,29 @@ milestone 9, the second as "The design".
   mostly looking up at people, which is why it was the cat
   that showed it. (Claude first took his report to mean the
   view from a cat's height, which he said it was not.)
-  Belongs with the frame in every site (3, above).
+  **Cured for a figure from a file, the same day.** Two ways
+  were put to him: turn the figure so that it is always seen
+  level, or level the visitor's view while the panel is
+  open. He took the first, having checked that it touches
+  the frame alone: nobody in the place itself is turned, and
+  nobody else is told of it. Core works out the turn each
+  frame, to stand the figure square to the line from the
+  visitor's eye to its middle with its top up the view, and
+  applies it to the points it hands a site, so a site only
+  moves its pin (core `407838b`; the site template `411897b`
+  and `palazzo` `874db36`, their whole suites passing). The
+  sites' avatar test checks it and leaves a picture, looked
+  at in both: the view tipped up thirty degrees and the cat
+  seen from the side. **A site's own figure in the frame is
+  not turned yet**: that turn is the site's to make where
+  it draws, and belongs with the frame in every site (3,
+  above). Not yet deployed or tried by a person. Found on
+  the way, in core's tests: the check added that morning
+  that a look reaches a figure passed or failed by timing,
+  and was put right; and the test of walls and voices
+  failed once in a whole run, by a thousandth of a second
+  on a wait of thirty, and passed when run again alone. No
+  voice code had been touched, and it was left as it is.
   **Queued by Giles for discussion** (31 December 2026), for
   when avatars have settled: a repository or a template of
   its own for making an avatar. His reason: "building an
