@@ -3760,6 +3760,56 @@ below on what each milestone was checked with are from when it was built.
      the cat's wearer, with one fault, a pilaster's base cut
      open by the view from a cat's height, which was the
      palace's camera and not the walking library.
+     **A head that tips** (31 December 2026). From the palace's
+     trial of the 30th: the cat's head did not tilt, so nobody
+     could see where its wearer looked. Once the sites' own
+     figures showed a look ("Open questions for Giles"), six
+     points were put to Giles for an avatar's, and he took
+     them as a trial: "certainly sounds worth trying, so let's
+     give it a go." Under decision 33, and no message changed.
+     1. **Which bone is the head**: the one the file's `eyes`
+        hang from. Nothing new is marked in a file, and a maker
+        who followed the guide for the eyes has said it
+        already. The server's reader notes it when it checks
+        the file.
+     2. **How it moves**: that one bone, by the wearer's look,
+        34 degrees at most either way as with the sites' own
+        figures, about the bone's own joint and round the
+        figure's left-to-right line, after the movements have
+        had their say.
+     3. **A figure with no such bone does not tip**: eyes that
+        hang from nothing, or from the root. The checker says
+        so in a note.
+     4. **A site does nothing.** Core's visitors code hands each
+        wearer's look to their figure. A site needs only the
+        newer core.
+     5. **The plain form's header gains `head`**, the version
+        left at 1, as for `eyes` and `reach` on the 30th. The
+        server sends nothing new: the look was always sent.
+     6. **A browser keeps a figure for a year**, so one fetched
+        before this does not tip in that browser until its
+        cached files are cleared.
+     **Built in core that day** (`be1f55b`), with the site
+     template (`85a986f`) and the palace (`palazzo` `ac5b8de`)
+     pinned to it and their whole suites passing; the palace is
+     not yet deployed with it. What it rests on: the reader's
+     tests and the page's (which bone;
+     the head's points all turning about one joint and the
+     body's not moving; the stop at 34 degrees; a form without
+     `head`, or naming the root, standing as before; what is
+     not a node refused), core's whole suite passing, and
+     pictures. The test cat and the figure from Blender
+     already hung their eyes from a head bone, so neither file
+     was made again; the other three test figures mark no eyes
+     and do not tip. Looked at in core's own flat pictures
+     (the cat's nose and the Blender figure's whole head, up
+     and down) and in the palace with this core copied in by
+     hand, a second visitor watching the cat from the side:
+     level, up and down all read at once. Known against it
+     (core's `docs/AVATARS.md`): only one bone tips, so a long
+     neck bends at its end; and a head that a movement has
+     turned far aside would lean, not nod. **No person has yet
+     seen it.**
 10. **A better chat box.** Set as a milestone by Giles on 15 December
     2026: "The UI needs work." In particular, the chat box goes away
     once a message is sent, which makes it hard to keep a conversation
@@ -4546,9 +4596,15 @@ milestone 9, the second as "The design".
      palace's by dark glasses on a head of its own ("loving the
      mafia vibe"). He deployed both that day and found them
      working. Hainmoor and the
-     Interstice are on their agent's list. Still to do: the
-     site template, which sends the look and draws nothing of
-     it; and an avatar's head, which does not tip.
+     Interstice are on their agent's list. **The site template
+     has it too** (`wwwad-site-template` `e3eb52f`, the same
+     day, at his word: "so that future sites know that it's a
+     sensible behaviour to have baked in by default"): its
+     figure's head and visor tip the same way, with a test of
+     two visitors and four steps in `CHANGES.md` for a site
+     made from an earlier copy. Nobody has tried the
+     template's. **An avatar's head** is milestone 9's "A head
+     that tips".
   2. **Nerathis**: where a swimmer sees from, which is the
      middle of a dolphin, and its long body.
   3. **Avatars, and the panel they are chosen in**: "take it
@@ -4559,6 +4615,15 @@ milestone 9, the second as "The design".
      avatar chosen on an iPhone, a figure made by hand in
      Blender, the limits). With them, whether the microphone
      comes back on by itself when a visitor returns.
+  **Queued by Giles for discussion** (31 December 2026), for
+  when avatars have settled: a repository or a template of
+  its own for making an avatar. His reason: "building an
+  avatar is a separate process to building a site: an
+  individual who wants to create the former might have no
+  interest in the latter." Nothing of it has been designed.
+  What a maker has now is in core: `docs/AVATARS.md`, the
+  checker (`python -m wwwad_server.avatar`), and the script
+  that made a figure in Blender (`test/avatars/blender.py`).
   To be decided later: a movement when someone talks; crowd
   babble; chosen people heard further; the iPhone's sound
   faults; walls that muffle voices, which nobody has heard;

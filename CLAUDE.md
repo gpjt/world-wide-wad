@@ -532,10 +532,23 @@ day. Vaporum last (`vaporum` `a7381bc`, read there: the same
 pin and the eyes), deployed and tested by him too. **All
 seven sites are open to anyone with a Google account, on core
 `55b4e5f`** (30 December 2026), ahead of his post about the
-project. **Gaze is being worked on in Vaporum first**, by
-Giles with its agent, as the best place to try it; he will
-bring back what is of use, and nothing of it is to be
-designed elsewhere before then.
+project. **Gaze**, which way a figure looks up or down: what
+was worked on in Vaporum first turned out to be that site's
+own fault, cured there (31 December 2026). Giles would have
+the look shown in every site. The street (`amagasa`
+`1f28475`) and the palace (`palazzo` `6e6c54f`) tip their
+figures' heads with it, deployed and tried by him that day,
+and the site template does the same (`e3eb52f`, tried by
+nobody). Hainmoor and the Interstice are on their agent's
+list. **An avatar's head tips too, as a trial he agreed to
+that day**: built in core (`be1f55b`), where the head is
+the bone a file's `eyes` hang from, with the site template
+(`85a986f`) and the palace (`palazzo` `ac5b8de`) pinned to it,
+and deployed nowhere yet (the design note, milestone 9, "A
+head that tips"). **Queued by him for
+discussion once avatars have settled**: a repository or
+template of its own for making an avatar, since someone who
+wants to make one may have no wish to build a site.
 **The order Giles set that day**: the palace, the street and
 Nerathis deployed; then Tallowwick and Vaporum Base ported by
 their agents from the template's entry of 30 December in
