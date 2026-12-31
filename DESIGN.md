@@ -4458,6 +4458,50 @@ milestone 9, the second as "The design".
   signed up (decision 21). Until then, taking someone off the list keeps
   them out from their next visit. Worth doing when the people let in are
   no longer all friends of Giles's.
+- **An email address kept only as a keyed hash.** Giles's
+  thought of 30 December 2026, while the privacy page was being
+  written: the server never stores an address. It keeps a keyed
+  hash of it, made as soon as Google gives the address: in the
+  log, in the list of those kept out, and in the cookie. First
+  meant for the same release of core as the privacy link, then
+  queued apart from it, then put here by him on 31 December:
+  the privacy page says what is kept now, so nothing presses.
+  A design decision under 21 when it is taken up. Nothing of
+  it is built. Seven points were put to him and not answered,
+  each with what was suggested:
+  1. The hash: HMAC-SHA256 of the lower-cased address, shown
+     as 16 hex characters.
+  2. The key: a new setting, `WWWAD_EMAIL_KEY`, without which
+     a server with sign-in does not start; one key for all
+     his sites, so that one list still serves them. (The
+     other way, falling back on the session secret, breaks a
+     list without a word when that secret is changed.)
+  3. A line of a list with an `@` in it is an address, hashed
+     as the file is read; any other line is a hash. Both
+     kinds of list take both.
+  4. A note may follow a hash on its line.
+  5. The cookie holds the hash and the first name, and no
+     longer the address or Google's number for the account,
+     which nothing uses. Everyone signs in once more.
+  6. Every log line that has an address has the hash instead.
+  7. A command that turns an address into its hash, asked for
+     at a prompt so that it is in no shell history.
+  It does not help against someone with both the log and the
+  key, who can try addresses; and the web server's log still
+  has IP addresses. The privacy page changes when it is done,
+  and he has it in mind as the subject of a second post. Worth
+  doing when what the log holds starts to matter: a request
+  about someone's data, a machine shared with anyone else, or
+  that post.
+- **Each site carrying its own three.js and fonts**, perhaps
+  served once from `wwwad.gpjt.dev` for all of them (Giles, 30
+  December 2026: "It's good security anyway"; put here by him
+  the next day with the hash above). Every page fetches
+  three.js from jsDelivr now, and four fetch fonts from Google,
+  so both are told each visitor's address, and the privacy
+  page says so. Not talked through. Worth doing when that
+  sentence of the page is wanted gone, or when a site should
+  not depend on someone else's server staying up.
 - **The server on an ASGI framework**, measured against the plain
   `websockets` one (decision 22).
 
@@ -4479,6 +4523,33 @@ milestone 9, the second as "The design".
 
 ## Open questions for Giles
 
+- **The order of work, as Giles set it on 31 December 2026**,
+  with the privacy link live on all seven sites. Each item is
+  written up where it was first noted, below or under "Tried by
+  people".
+  1. **Gaze**: which way a figure looks up or down. Under way
+     in Vaporum with its agent; to be brought into step with
+     the rest first.
+  2. **Nerathis**: where a swimmer sees from, which is the
+     middle of a dolphin, and its long body.
+  3. **Avatars, and the panel they are chosen in**: "take it
+     off"; "You, as others see you" in every site; avatars in
+     the other six sites, the Interstice first; whether a small
+     figure's body should be small too; a parasol for an
+     avatar's wearer in the palace; and what is untried (an
+     avatar chosen on an iPhone, a figure made by hand in
+     Blender, the limits). With them, whether the microphone
+     comes back on by itself when a visitor returns.
+  To be decided later: a movement when someone talks; crowd
+  babble; chosen people heard further; the iPhone's sound
+  faults; walls that muffle voices, which nobody has heard;
+  Nerathis's background sound and reverb; phones locking;
+  milestone 10; the palace's shoreline flicker; Dowland and
+  koi; and whether Google limits how many may sign in.
+  **Off this list**: the view from a figure's own eyes in
+  Hainmoor and the Interstice, and Hainmoor's near limit of
+  0.2 m, which are on those sites' own lists (Giles, having
+  asked their agent that day).
 - **Closed, 17 December 2026: files beside the page** (pictures,
   models, sound). A site built on core could serve one file, its page.
   Found by the trial of the site template (milestone 7), and settled
@@ -4912,8 +4983,13 @@ milestone 9, the second as "The design".
   **Agreed that day, and built that night** (core `0ff39b7`;
   the site template `80ed4d2`; the street, the palace and
   Nerathis pinned to it with the address, each passing its
-  whole suite and looked at in pictures; none deployed yet,
-  and the other four sites are their keepers' to move):
+  whole suite and looked at in pictures, and deployed by
+  Giles on 31 December 2026, who found all three right on a
+  desktop and a phone. The other four were moved by their
+  keepers that day (`hainmoor` `6823bc5`, `interstice`
+  `e9d5717`, `tallowwick` `bb6d88c`, `vaporum` `f6399b3`,
+  read there: each pins that core), and Giles reports the
+  link live on all seven sites):
   - A site gives core's page code the address of its privacy
     page, as an option beside the words on its buttons. No
     change to the server or the protocol. With none given, no
@@ -4936,41 +5012,10 @@ milestone 9, the second as "The design".
     may give an address, at the step where a site is opened to
     everyone, and does not insist: a site for a few friends
     needs none.
-  **Queued, apart from the link** (Giles, that evening: "Let's
-  put the hashing on the queue"; first meant for the same
-  release of core): an email address is never stored. The
-  server keeps a keyed hash of it, made as soon as Google
-  gives the address: in the log, in the list of those kept
-  out, and in the cookie. A design decision under 21. Nothing
-  of it is built. Seven points were put to him and are not
-  yet answered, each with what was suggested:
-  1. The hash: HMAC-SHA256 of the lower-cased address, shown
-     as 16 hex characters.
-  2. The key: a new setting, `WWWAD_EMAIL_KEY`, without which
-     a server with sign-in does not start; one key for all
-     his sites, so that one list still serves them. (The
-     other way, falling back on the session secret, breaks a
-     list without a word when that secret is changed.)
-  3. A line of a list with an `@` in it is an address, hashed
-     as the file is read; any other line is a hash. Both
-     kinds of list take both.
-  4. A note may follow a hash on its line.
-  5. The cookie holds the hash and the first name, and no
-     longer the address or Google's number for the account,
-     which nothing uses. Everyone signs in once more.
-  6. Every log line that has an address has the hash instead.
-  7. A command that turns an address into its hash, asked for
-     at a prompt so that it is in no shell history.
-  It does not help against someone with both the log and the
-  key, who can try addresses; and the web server's log still
-  has IP addresses. The privacy page changes when it is done.
-  **Queued too, to be talked through** (Giles: with
-  everything else on the queue): each site
-  carrying its own copy of three.js and its fonts, perhaps
-  served once from `wwwad.gpjt.dev` for all of them. Every
-  page fetches three.js from jsDelivr now, and four fetch
-  fonts from Google, so both are told each visitor's address;
-  the privacy page says so until this is done.
+  **Put off on 31 December 2026**, both to "Someday, maybe":
+  an email address kept only as a keyed hash, and each site
+  carrying its own three.js and fonts. Giles: "Our privacy
+  policy discloses the current setup, so it's non urgent."
 - **Who you are across sites.** With no shared identity, the palace cannot
   know that "Giles" is the same Giles who was in the street. Accepting that
   for now is the cheap answer; a verified email from the same sign-in

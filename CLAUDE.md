@@ -102,11 +102,14 @@ Where things are, each beside this one under `~/Dev`:
   a "Privacy" link, last in the row of buttons at the foot of
   the page, for a watcher and for someone who has joined in
   alike (core `0ff39b7`, the site template `80ed4d2`; the
-  street, the palace and Nerathis have it, not yet deployed, and
-  the other four are their keepers' to move). Queued: an email
-  address kept only as a keyed hash, and each site carrying its
-  own three.js and fonts (the design note, "Open questions for
-  Giles", "A privacy page").
+  street, the palace and Nerathis have it, deployed and tried by
+  Giles on 31 December 2026, and the other four were moved by
+  their keepers that day: he reports the link live on all
+  seven). Put off to "Someday, maybe" in the design note: an
+  email address kept only as a keyed hash, and each site
+  carrying its own three.js and fonts. **What is next, in the
+  order Giles set on 31 December 2026, heads the design note's
+  "Open questions for Giles".**
 - `wwwad-voice-trials` (`gpjt/wwwad-voice-trials`, on GitHub only):
   three throwaway pages and a small server, written on 19 December
   2026 to try voice on real devices before any design (echo, a
