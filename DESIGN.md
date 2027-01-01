@@ -4163,8 +4163,13 @@ Moved here on 28 December 2026.
   a stop's zoom too (the street's rain), and a place in the
   Places menu is often no view of the thing (three of Nerathis's
   first six stops were wrong, and only their pictures showed
-  it). Neither is deployed yet. The Interstice is next, by its
-  own agent, then Hainmoor and Tallowwick.
+  it). Giles deployed both that day, and the palace's newer
+  pins with them. **No site needs a tour of itself** (Giles,
+  that day, asking whether the three were made "as some kind of
+  ritual"): the template's steps had said to make the tour's
+  list "your own place's", and now ask for two stops, for the
+  tests (`42723fe`). The three that exist stay. The Interstice
+  is next, by its own agent, then Hainmoor and Tallowwick.
 - **Who keeps what, to be made tidier.** Talked through with
   Giles on the evening of 31 December 2026, to be started on 1
   January 2027 and not before. As it stands, "messy and
