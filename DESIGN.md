@@ -4170,6 +4170,19 @@ Moved here on 28 December 2026.
   list "your own place's", and now ask for two stops, for the
   tests (`42723fe`). The three that exist stay. The Interstice
   is next, by its own agent, then Hainmoor and Tallowwick.
+  **The Interstice took them that day** (`interstice` `8315054`,
+  read there; deployed, by its notes), with two stops and no
+  tour of the tower: the first site not kept by the template's
+  keeper to take the steps, which "worked in order the first
+  time". Its three notes went into them: a copy with no
+  `leftovers.mjs`, a place with a second clock (its own goes by
+  the time of day, and a stop there can set it), and what the
+  test hooks may be called. A stop on an upper storey of the
+  tower, which repeats as a visitor climbs, was checked with
+  care and found right. **Its agent also asked for a lock**, so
+  that one agent's browser tests wait for another's: it had
+  said it was starting, found another site's test browser
+  running, and waited in a loop of its own. Put to Giles.
 - **Who keeps what, to be made tidier.** Talked through with
   Giles on the evening of 31 December 2026, to be started on 1
   January 2027 and not before. As it stands, "messy and
