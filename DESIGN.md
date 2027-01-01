@@ -4306,6 +4306,22 @@ Moved here on 28 December 2026.
     library is not known.
   - The cost is Giles's: each shared change is a message more
     to relay for each keeper added.
+- **An agent may load only part of its instructions, and not
+  say so twice** (1 January 2027). Codex warned Giles, in
+  Vaporum, that it had loaded 32,768 of that site's 48,363
+  bytes of `AGENTS.md`; its agent cut its own file down and
+  pointed out that the template's was 65,000. Read in the
+  template's history: past that limit since 22 December, when
+  voice went in, so Vaporum, begun on the 23rd, never had the
+  whole of what it was started from; the rules about
+  microphones and the guide to putting a site on the web were
+  in the half not loaded. Tallowwick's own file is 26,405
+  bytes. Cured in the template that day: a root file of
+  20,000 bytes, seven guides under `docs/`, the hard rules
+  lifted out of the guides, and a check that fails past the
+  limit. Whether Claude Code cuts a long `CLAUDE.md` was not
+  looked up. This repository's own is 40,000 bytes, most of
+  it history that this note already has: to be cut down next.
 
 ## Tried by people
 
