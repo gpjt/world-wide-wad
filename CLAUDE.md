@@ -36,6 +36,12 @@ Where things are, each beside this one under `~/Dev`:
   `docs/DESIGN.md` (the place, how it is built, what was checked) and
   `docs/DEPLOY.md`. Each pins core, and the three that walk pin
   `wwwad-walk`, by commit.
+  **Amagasa Street is kept by a Claude Code session of its own since
+  1 January 2027, and Ivo (`gpjt/ivo-bot`) with it** (the design
+  note, "Who keeps what, to be made tidier"). Read both, change
+  neither, unless Giles asks. The session that keeps this
+  repository keeps core, the walking library, the two templates,
+  the privacy page, the palace (with Flavio) and Nerathis.
   **Hainmoor is kept by another Claude Code session** (Giles, 22
   December 2026, when it had work of its own in hand there). It
   kept the Interstice too until 1 January 2027, when Giles

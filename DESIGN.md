@@ -4270,6 +4270,32 @@ Moved here on 28 December 2026.
     the trial of the handover; then to move Ivo to the newest
     core. He has more for it after, on its own list. The "kept
     by" lines here change once it has started.
+    **It started that day, and the notes were enough**: "I
+    found my way through both repositories, ran everything, and
+    about forty names I checked against the source... are where
+    the notes say." Both suites passed (the street's in eleven
+    minutes, with one wait for another site's tests, which
+    named it). What it found wanting was of three kinds. Notes
+    that had stopped being kept: a readme that ended at 19
+    December, a page's size and a count of shaders long out of
+    date, a section naming files since moved to core, a service
+    file's comment about a list of allowed emails. Things about
+    Ivo: his notes did not know he had a keeper, and nothing
+    said how a bot older than the bot template takes a newer
+    core. And one gap in what was said: `--host` with no
+    address. The street's are its keeper's to put right. The
+    same faults were looked for in what this session keeps and
+    found in most of it: the readmes of the palace and Nerathis,
+    the same comment in four service files (core's and the site
+    template's among them), the same `--host`, and the same
+    page sizes. The bot template was moved to the newest core,
+    its tests passing unchanged, with an entry in its
+    `CHANGES.md` that an older bot can follow.
+    **What it shows**: a design note kept by adding to it stays
+    true at its end and goes stale in its middle, and a readme
+    is the first thing to be forgotten. A new keeper checking
+    names against the source found in an hour what the old one
+    had stopped seeing.
   - The Hainmoor and Interstice session is likely to be forked
     by him, one site each. Whichever keeps the Interstice keeps
     the hub's job of a doorway for each new site. **Done by him
