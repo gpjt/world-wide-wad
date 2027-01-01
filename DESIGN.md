@@ -4194,7 +4194,20 @@ Moved here on 28 December 2026.
   their own: tests on two machines never wait for each other.
   It never stops a test from running. A site has it once it
   pins that core; the template, the palace, the street and
-  Nerathis do.
+  Nerathis do, and Vaporum since the same day (`vaporum`
+  `4fa1a65`, read there, with the walking library's cure for a
+  touch numbered below zero at `58f10fc`), and the Interstice
+  after it (`interstice` `a7ee58a`, read there; its notes for
+  the template, all taken, are gone from it with that commit).
+  **Hainmoor took the tours and the lock together** (`hainmoor`
+  `057781f`, read there), finding nothing wrong in the steps and
+  two things missing, both now in the template: sound that goes
+  by a clock a stop can set has to be told that the clock
+  jumped (its horn would have blown and its drums kept silent),
+  and a site sent for named entries may have others unread
+  between those and where it stands. Hainmoor has one such, a
+  head that tips with its visitor's view, "on its list awaiting
+  the owner". Tallowwick is last, by Codex.
 - **Who keeps what, to be made tidier.** Talked through with
   Giles on the evening of 31 December 2026, to be started on 1
   January 2027 and not before. As it stands, "messy and
