@@ -4350,7 +4350,13 @@ Moved here on 28 December 2026.
   only if the server's program is there; and the build refuses
   when `node_modules` does not hold the pinned commits and says
   so when there is no `.venv`, a guard the street's keeper built
-  and the site template, the palace and Nerathis took. **What it
+  and the site template, the palace and Nerathis took (on the
+  machine in those two since that night). **The other four
+  sites take it with their next update and not before** (Giles,
+  that night): their `.venv`s were there in his listing, their
+  keepers had been giving the whole update rightly, and the
+  guard's entry heads the template's `CHANGES.md`, where the
+  next update will meet it. **What it
   shows**: a rule written in a guide was broken by the one who
   wrote it, several times, and a keeper one day old found it by
   checking a record against the machine.
