@@ -4249,6 +4249,27 @@ Moved here on 28 December 2026.
     handover, with every other site's. Ivo goes with the street,
     as Bert is with Tallowwick; Flavio stays with the palace.
     Which model is Giles's to choose.
+    **The street's notes were read against these on 1 January
+    2027**, at his word, with the tours done in every site. Put
+    right there, each checked in the other site's source: its
+    notes still had the Interstice's door asking for "The
+    street" (it asks for the gate's own place since 19
+    December), Tallowwick with a portal to it (it has none), and
+    the template's doorway showing it (it shows the Interstice).
+    Added there, being nowhere but here or in this session's
+    memory: who keeps what and how a shared change reaches a
+    site that is not a copy of the template; Giles's ways of
+    working (numbered points, command blocks, nothing of his
+    machines or of private people in a repository, no file with
+    a key read); the privacy page's rule; and what he has
+    queued that bears on the street. Found and left: Ivo is
+    pinned to a core of 15 December 2026 (Giles saw him at the
+    counter on the night of the 31st). **The new keeper's first
+    jobs** (Giles, 1 January 2027): to read the notes, run the
+    suite and say what it could not find out from them, which is
+    the trial of the handover; then to move Ivo to the newest
+    core. He has more for it after, on its own list. The "kept
+    by" lines here change once it has started.
   - The Hainmoor and Interstice session is likely to be forked
     by him, one site each. Whichever keeps the Interstice keeps
     the hub's job of a doorway for each new site. **Done by him
