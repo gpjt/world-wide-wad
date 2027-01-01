@@ -943,9 +943,12 @@ and they find each other on the other side.
         evening: every site's pages came whole and a WebSocket's first
         message came at once, asked from outside, and Giles
         confirmed that signing out and in works. Not reported with it
-        on: chat between two signed-in visitors. Not measured: a big
-        file and a slow visitor. Giles agreed that core's own file
-        for nginx should stop turning it off, and it has
+        on, then: chat between two signed-in visitors. **Answered
+        on 1 January 2027**: Giles and a friend had chatted on the
+        street for some time a few evenings before, with it on.
+        Not measured: a big file and a slow visitor. Giles agreed
+        that core's own file for nginx should stop turning it off,
+        and it has
         (`d974173`): nginx's default, which is on, now stands. The
         same commit has what the trial showed in core's guides, and
         the site template is pinned to it, its whole suite passing.
@@ -4300,6 +4303,22 @@ Moved here on 28 December 2026.
     by him, one site each. Whichever keeps the Interstice keeps
     the hub's job of a doorway for each new site. **Done by him
     on 1 January 2027**: the two sites have an agent each.
+  - **What is queued for every site is kept here, and in no
+    site's notes** (Giles and the street's keeper, 1 January
+    2027). At the handover this session wrote into the street's
+    notes five things from the order of work, as they bear on
+    the street: the "You, as others see you" frame, avatars,
+    the microphone on return, an iPhone's sound in the rain,
+    and Dowland and koi. Its keeper pointed out that each needs
+    the shared code first, or is a question across sites, and
+    is already in "Open questions for Giles": a site that
+    carries a copy has a second list to go stale. So a site's
+    "Open" holds what is that site's own (what nobody has tried
+    there, what was found there), and one line saying where the
+    rest is. A site's part of a shared change reaches its keeper
+    as an entry in the site template's `CHANGES.md`. The palace
+    and Nerathis carry no such copy (their notes were looked
+    through for one that day).
   - **A second site that does not walk, if one is made, goes to
     a new agent** (Giles): every site begun from the template
     so far has walked, and how a start goes without the walking
