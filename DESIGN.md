@@ -4208,6 +4208,25 @@ Moved here on 28 December 2026.
   between those and where it stands. Hainmoor has one such, a
   head that tips with its visitor's view, "on its list awaiting
   the owner". Tallowwick is last, by Codex.
+  **Tallowwick took them that day too** (`tallowwick` `f1e802c`,
+  read there: both pins the newest, two stops, its own nod kept
+  for the two entries about heads). **Every one of the seven
+  sites has the means to show its owner a view, and every one's
+  browser tests take turns** (1 January 2027). Giles caught in
+  Tallowwick what no step had said: a stop with no time puts
+  the view back while its hens and lutes carry on. That and its
+  agent's three other points are in the template. **The lock's
+  first real trial** was by accident that day: Giles set
+  Hainmoor to work while Tallowwick's tests ran, and it "worked
+  as advertised". Seen since by this session: a test of the
+  template's waited 252 seconds while four of Hainmoor's test
+  processes ran one after another, so a suite in progress
+  mostly keeps its turn from one command to the next, and
+  whoever waits may wait for the whole of it.
+  **The round ends here** (Giles, that day): what the template
+  gained from the last sites' notes is words, and the sites
+  take it when a change next gives them reason to, "as
+  otherwise we'll just loop endlessly".
 - **Who keeps what, to be made tidier.** Talked through with
   Giles on the evening of 31 December 2026, to be started on 1
   January 2027 and not before. As it stands, "messy and
