@@ -4326,6 +4326,34 @@ Moved here on 28 December 2026.
   them, the rules and his preferences, several of which had
   been only in the keeping session's memory. The account is
   the last section of this note, word for word, as a record.
+- **Three deployed sites left with no server on disk** (found
+  on 1 January 2027). The street's new keeper, on its first day,
+  found the street's server running from memory: `npm ci` had
+  been run in an update, which empties `node_modules` and takes
+  the server's `.venv` with it, and neither `uv sync` nor a
+  restart after. A restart, a crash or a reboot would have left
+  the site down. Giles's listing of the machine showed the same
+  of the palace and Nerathis, and not of the four sites other
+  agents keep. **The fault was this session's**: from 30 December
+  it wrote, of one update after another that moved a pin, that
+  "the page alone changed", and gave Giles a line with `npm ci`
+  in it and nothing after. Each site's own "Updating" had the
+  rule all along (the short update is for when `package.json` is
+  untouched), and the template's short update never had `npm ci`
+  in it. The street was put right that evening by its keeper's
+  commands; the palace's and Nerathis's cure was given to Giles
+  then, and **he ran it that night for both: "All looks
+  good."** What was changed for it: which update to use now goes
+  by one test alone (are `package.json` or `place.json`
+  touched?), in the rules of this repository, the palace and
+  Nerathis; each site's whole update is one line that restarts
+  only if the server's program is there; and the build refuses
+  when `node_modules` does not hold the pinned commits and says
+  so when there is no `.venv`, a guard the street's keeper built
+  and the site template, the palace and Nerathis took. **What it
+  shows**: a rule written in a guide was broken by the one who
+  wrote it, several times, and a keeper one day old found it by
+  checking a record against the machine.
 
 ## Tried by people
 
