@@ -4131,6 +4131,40 @@ Moved here on 28 December 2026.
   take, what it would not and why, and what would change in how
   it works with him. Tallowwick after it, the first trial of
   the steps on a site with no tour, by another session.
+  **Vaporum took it on 1 January 2027** (its `ad6a7d8`, read
+  there), keeping its own tours, and Giles confirmed on his
+  phone that a stop survives a reload and replays from its
+  start. Its agent called the migration a success, "the workflow
+  itself has survived intact", and reported three things. Two
+  are warnings for a site with tours of its own, now in the
+  template's steps: the line that sets the camera's zoom would
+  have undone a zoom its own stops had set, and a site must keep
+  the link its tours are entered by, since its stop names were
+  only their own within one list. The third was a hole in the
+  template: its tests opened a tour by a test setting that
+  stood in for the page's address, so a broken address would
+  have passed. Core's shot tool now opens a page at an address
+  and loads it again (`e7389ac`), the setting is gone from the
+  template, and its tests walk away from a stop, load the page
+  again and find themselves back at it (the site template
+  `311a0de`; with the address written wrongly on purpose, twelve
+  of eighteen checks fail). **Giles then had the whole of it
+  closed out in every site**, the street by this session before
+  it is handed over. The palace took the newer tests that day
+  (`palazzo` `618e059`). With it went a cure in the walking
+  library (`wwwad-walk` `6ef3ccb`; "Tried by people", 31
+  December 2026): a touch numbered below zero is a touch like
+  any other. **The street and Nerathis have tours since that
+  day** (`amagasa` `e7af219`, six stops; `nerathis` `0105624`,
+  eight, each with a height), their whole suites passing, and
+  Giles looked at both from served working copies: "they look
+  good". What each found went into the template's steps
+  (`caa9eba`): what a page sizes from the camera's view must take
+  a stop's zoom too (the street's rain), and a place in the
+  Places menu is often no view of the thing (three of Nerathis's
+  first six stops were wrong, and only their pictures showed
+  it). Neither is deployed yet. The Interstice is next, by its
+  own agent, then Hainmoor and Tallowwick.
 - **Who keeps what, to be made tidier.** Talked through with
   Giles on the evening of 31 December 2026, to be started on 1
   January 2027 and not before. As it stands, "messy and
@@ -4148,13 +4182,15 @@ Moved here on 28 December 2026.
     enough to take a grown site over, which nobody has tried.
     Before it starts, this session reads the street's notes
     against the project's and moves into the street's whatever
-    of it lives only here. Its first job is the tours, by the
-    template's steps. Ivo goes with the street, as Bert is with
-    Tallowwick; Flavio stays with the palace. Which model is
-    Giles's to choose.
+    of it lives only here. Its first job was to be the tours;
+    on 1 January 2027 Giles had this session do them before the
+    handover, with every other site's. Ivo goes with the street,
+    as Bert is with Tallowwick; Flavio stays with the palace.
+    Which model is Giles's to choose.
   - The Hainmoor and Interstice session is likely to be forked
     by him, one site each. Whichever keeps the Interstice keeps
-    the hub's job of a doorway for each new site.
+    the hub's job of a doorway for each new site. **Done by him
+    on 1 January 2027**: the two sites have an agent each.
   - **A second site that does not walk, if one is made, goes to
     a new agent** (Giles): every site begun from the template
     so far has walked, and how a start goes without the walking
@@ -4469,9 +4505,10 @@ was removed on 14 December 2026.)
   iPhone the stick showed and nobody swam"). The walking sites
   move by the stick's position and never asked that question;
   `wwwad-walk` has the same comparison in a place where it costs
-  only a second thumb taking over from the first, to be put
-  right. No test in any repository had made a touch with a
-  number below zero, and none runs on an iPhone. **Cured and
+  only a second thumb taking over from the first, put right on
+  1 January 2027 (`wwwad-walk` `6ef3ccb`). No test in any
+  repository had made a touch with a number below zero, and none
+  runs on an iPhone. **Cured and
   tried the same evening**: Giles deployed it (`nerathis`
   `1613b82`) and one of the two tried again on her iPhone:
   "She confirms that it's fixed."

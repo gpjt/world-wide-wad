@@ -37,9 +37,10 @@ Where things are, each beside this one under `~/Dev`:
   `docs/DEPLOY.md`. Each pins core, and the three that walk pin
   `wwwad-walk`, by commit.
   **Hainmoor is kept by another Claude Code session** (Giles, 22
-  December 2026, when it had work of its own in hand there), the
-  same one that keeps the Interstice: read it, do not change it,
-  unless he asks.
+  December 2026, when it had work of its own in hand there). It
+  kept the Interstice too until 1 January 2027, when Giles
+  forked it: the two sites have an agent each. Read it, do not
+  change it, unless he asks.
 - `tallowwick` (`gpjt/tallowwick`): a fifth site, a market town, built
   from the site template by Giles with another coding agent, Codex, on
   16 and 17 December 2026, and deployed at `tallowwick.gpjt.dev`. It
@@ -565,7 +566,18 @@ points were taken, and it called it done; the design note,
 "Done outside any milestone", has the account). The palace
 has a tour since that day, as a trial of the steps on an older
 site (`?tour=palace`, deployed and working there by his
-report); the other six sites have none yet.
+report). Vaporum took the update on 1 January 2027, keeping
+its own tours, and what its agent found went into the template
+and core (the template's tour tests now open a real address:
+core `e7389ac`). Giles then had it closed out in every site:
+the street (`?tour=street`) and Nerathis (`?tour=city`) have
+tours, built by this session that day; Hainmoor, the
+Interstice and Tallowwick are their keepers' to do. **A touch
+numbered below zero** stopped two iPhones swimming in Nerathis
+on 31 December 2026 (cured and confirmed there that night),
+and the same comparison is cured in the walking library
+(`wwwad-walk` `6ef3ccb`), which each walking site has once it
+moves its pin.
 **Queued by him for
 discussion once avatars have settled**: a repository or
 template of its own for making an avatar, since someone who
