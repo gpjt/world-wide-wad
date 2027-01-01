@@ -4182,7 +4182,19 @@ Moved here on 28 December 2026.
   care and found right. **Its agent also asked for a lock**, so
   that one agent's browser tests wait for another's: it had
   said it was starting, found another site's test browser
-  running, and waited in a loop of its own. Put to Giles.
+  running, and waited in a loop of its own. Put to Giles, who
+  had thought of keeping order himself and agreed that it is
+  better built in. **Built that day in core** (`47b8c79`): the
+  first browser a test process starts waits for its turn, and
+  keeps it until the process ends. The turn is a port on the
+  machine itself, which the system takes back however the
+  process ends, so nothing is left behind by a test that was
+  killed; whoever has it says whose tests they are. It is per
+  machine, which suits his plan to move agents to machines of
+  their own: tests on two machines never wait for each other.
+  It never stops a test from running. A site has it once it
+  pins that core; the template, the palace, the street and
+  Nerathis do.
 - **Who keeps what, to be made tidier.** Talked through with
   Giles on the evening of 31 December 2026, to be started on 1
   January 2027 and not before. As it stands, "messy and
