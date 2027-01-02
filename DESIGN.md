@@ -5267,14 +5267,48 @@ milestone 9, the second as "The design".
   What a maker has now is in core: `docs/AVATARS.md`, the
   checker (`python -m wwwad_server.avatar`), and the script
   that made a figure in Blender (`test/avatars/blender.py`).
-  **Found by Giles on 2 January 2027, to be looked at, not
-  urgently**: after loading the page again, the visitor he had
-  been before was still in the place, so that he stood
-  "inside" its figure. Seen while he tried the sound menu on
-  the deployed sites that day; which site, and how long the
-  old figure stayed, were not said. Not looked into: a page
-  that is loaded again should close its connection, and the
-  server takes a visitor out when theirs closes.
+  **A visitor left behind when their page is loaded again**
+  (found by Giles on 2 January 2027, and looked into that
+  day). After loading the page again, the visitor he had been
+  before was still in the place, so that he stood "inside"
+  its figure. Seen in the Interstice and in Tallowwick. What
+  he then tried in the Interstice, alone there, with no other
+  tab open: a plain reload (F5) left nobody behind; changing
+  the address (adding `?sound=tune`) did; a reload that skips
+  the browser's cache (Shift) left a second. Both were still
+  there minutes later. Some fifteen minutes on, with the page
+  left as it was, the first had gone and the second had not.
+  (A page kept whole for the Back button is let go of by the
+  browser after some minutes, which would fit the first; that
+  is from memory of Chrome and was not checked. Nothing yet
+  fits the second.) What was found in core:
+  - Nothing in the server or the page keeps a visitor whose
+    connection has closed (read in the source). The page did
+    nothing of its own on being left: the closing was left to
+    the browser.
+  - A reload in the tests' browser, straight to the server,
+    leaves nobody behind: the old visitor is gone 5 to 20 ms
+    after the reload begins, before the new one is in (tried,
+    five times, and with a changed address).
+  - The server drops a visitor whose program has gone silent
+    with its connection left open after 50 seconds (tried:
+    the library's ping every 20 seconds, 20 to wait for the
+    answer, 10 to close). So a visitor who stands for minutes
+    is one whose connection something still answers, and that
+    can only be the browser.
+  - Why the browser keeps it was not found. The tests'
+    browser neither keeps a page whole for the Back button
+    nor loads one ahead of being asked for, so neither could
+    be tried; and neither explains a reload.
+  What was built, in core's `wwwad.js` (not yet in any site):
+  a page closes its connection itself when it is left
+  (`pagehide`), and opens it again if the browser kept the
+  page and shows it again; and a page that the browser loads
+  ahead of being asked for (Chrome does so with an address
+  being typed) opens no connection until it is shown, since
+  nobody should be in a place for having begun to type its
+  address. Whether that is the cure is not known until it is
+  tried on a deployed site where the fault shows.
   **Queued by Giles on 2 January 2027: expressions on
   avatars.** He is talking it through with another agent:
   there are models that can read a face's expression, and the
