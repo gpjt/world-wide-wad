@@ -4379,6 +4379,45 @@ Moved here on 28 December 2026.
   shows**: a rule written in a guide was broken by the one who
   wrote it, several times, and a keeper one day old found it by
   checking a record against the machine.
+- **The voice numbers are the owner's "Tuning", and a visitor
+  is not shown them** (Giles, 2 January 2027). The sound menu had
+  a section, "Advanced", for every denizen: nine controls for how
+  far round a voice is heard and for the place's echo, a button to
+  copy every setting as JSON, and a line about the nearest voice.
+  They are how an owner sets a site up by ear, and no preference
+  of a visitor's. Decided the same day as it was raised:
+  - The section is called "Tuning" and is **shown only when the
+    page's address asks: `?sound=tune`**. Giles's first thought
+    was a switch in a site's code that its agent turns on for the
+    setting up and off after. The address was chosen instead,
+    because voice can only be tuned by two people signed in on
+    the deployed site: a switch in the code is two deploys for
+    each sitting, with every visitor shown the controls between
+    them. ("Extra deploys are an unnecessary hassle.") Anyone
+    may open the address; it changes what they themselves hear,
+    for that visit.
+  - **No browser remembers those numbers any more.** One that
+    had changed them kept them, and they went before the site's
+    own from then on: with the controls out of sight it would
+    have gone on hearing a place differently with nothing to say
+    why. What a browser held is dropped when it next loads a
+    page. The loudspeaker and the two sliders are remembered as
+    before. The privacy page's words ("your sound settings")
+    still hold; core's own note says which settings.
+  - Signing in comes back to a site's plain address, so an owner
+    signs in and joins in first and then opens the address.
+  - **Sliders for a site's own sounds stay the site's**, made
+    for a while when there is something to set (its gulls, its
+    horns), as decided before: core has none.
+  It is in core's `client/wwwad-sound.js` alone (`c8f8e23`);
+  the site template's part is words.
+  **An idea of Giles's, held back for now** (the same day):
+  where the guide tells an agent to make sliders for a while
+  for a site's own sounds, it could tell them to put those in
+  the "Tuning" section, so that "a sound designer" could
+  "design it all in one place". Not built: core gives a site no
+  way into that section yet, and what it copies is core's own
+  numbers.
 
 ## Tried by people
 
