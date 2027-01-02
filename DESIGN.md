@@ -5035,8 +5035,23 @@ milestone 9, the second as "The design".
      made from an earlier copy. Nobody has tried the
      template's. **An avatar's head** is milestone 9's "A head
      that tips".
-  2. **Nerathis**: where a swimmer sees from, which is the
-     middle of a dolphin, and its long body.
+  2. **Nerathis**: where a swimmer sees from, which was the
+     middle of a dolphin, and its long body. **Decided and
+     built on 2 January 2027**: each dolphin is drawn with its
+     eyes where its visitor is, and the body behind. Nothing
+     else moves: the view, the colliding and what is sent are
+     as they were. Giles chose it from a trial that set the
+     two ways side by side ("Yes, the eyes way"). A nose no
+     longer goes through what its visitor swims up to, and two
+     people talking are a body's length less in each other's
+     faces. The Arches place moved 2.5 m north for it. Nerathis's
+     own note has the rest. **Queued from it, low on the list**
+     (Giles: "I'd like to work out a way around that, but yes,
+     it's OK for now"): a dolphin that turns right round hard
+     against a wall has 2 m of its body in the stone until it
+     swims off. Keeping the whole body out by collision would
+     stop anyone turning in the aqueduct's channel, so the way
+     round is still to be found.
   3. **Avatars, and the panel they are chosen in**: "take it
      off"; "You, as others see you" in every site, and with
      it a site's own figure in that frame turned to be seen
@@ -5124,6 +5139,15 @@ milestone 9, the second as "The design".
   (queued by him on 31 December 2026; the other sites not looked
   at for it); Dowland and
   koi; and whether Google limits how many may sign in.
+  **Done by their keepers on 1 January 2027, and off this
+  list** (Giles, that night; each read in its repository): Ivo
+  is on core `47b8c79` and kept by the street's rules
+  (`ivo-bot` `f522dca`, deployed); Hainmoor's figures show a
+  look up or down (`hainmoor` `f1a8d0e`, deployed and tried by
+  him); Tallowwick's instructions are split and checked for
+  size (`tallowwick` `7f165ba`, 17,184 bytes). The build's
+  guard reaches the four sites that lack it with their next
+  update, and is not tracked here.
   **Off this list**: the view from a figure's own eyes in
   Hainmoor and the Interstice, and Hainmoor's near limit of
   0.2 m, which are on those sites' own lists (Giles, having
