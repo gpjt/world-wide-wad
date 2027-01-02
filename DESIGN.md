@@ -5051,7 +5051,12 @@ milestone 9, the second as "The design".
      against a wall has 2 m of its body in the stone until it
      swims off. Keeping the whole body out by collision would
      stop anyone turning in the aqueduct's channel, so the way
-     round is still to be found.
+     round is still to be found. **Deployed and tried by Giles
+     that day**, two devices signed in: the nose, two face to
+     face and the Arches all as meant. Turning on the spot is
+     "not quite right, but not jarring. If we had a good
+     turning animation it would work fine": it is on the list
+     below.
   3. **Avatars, and the panel they are chosen in**: "take it
      off"; "You, as others see you" in every site, and with
      it a site's own figure in that frame turned to be seen
@@ -5133,7 +5138,13 @@ milestone 9, the second as "The design".
   To be decided later: a movement when someone talks; crowd
   babble; chosen people heard further; the iPhone's sound
   faults; walls that muffle voices, which nobody has heard;
-  Nerathis's background sound and reverb; phones locking;
+  Nerathis's background sound and reverb; how a dolphin moves
+  in Nerathis, a turn first (2 January 2027: its body is stiff
+  but for the tail, and it now turns about its head; a body
+  that bends into a turn would sweep less, and Giles: "We
+  could work something out that made it turn inside its
+  current bounding box", which may answer the body in a wall
+  after a turn as well); phones locking;
   milestone 10; the palace's shoreline flicker; in the palace,
   a door's label lying over the palace's name on a narrow phone
   (queued by him on 31 December 2026; the other sites not looked
