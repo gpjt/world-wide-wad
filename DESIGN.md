@@ -4412,8 +4412,10 @@ Moved here on 28 December 2026.
   It is in core's `client/wwwad-sound.js` alone (`c8f8e23`);
   the site template's part is words. **The palace took it
   first, and Giles tried it there, deployed, the same day**:
-  "confirmed working". The other sites show "Advanced" until
-  each takes the pin.
+  "confirmed working". **Nerathis took it next, deployed and
+  tried by him the same day.** The other five sites show
+  "Advanced" until each takes the template's entry of 2 January
+  2027.
   **An idea of Giles's, held back for now** (the same day):
   where the guide tells an agent to make sliders for a while
   for a site's own sounds, it could tell them to put those in

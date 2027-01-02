@@ -95,7 +95,7 @@ at `<name>.gpjt.dev`.
 
 ## Where the project stands
 
-In brief, on 1 January 2027; the design note has all of it.
+In brief, on 2 January 2027; the design note has all of it.
 
 - Milestones 1 to 8 are done: presence and chat, portals, sign-in, a
   core others can build on, bots, the two templates, voice chat.
@@ -106,9 +106,12 @@ In brief, on 1 January 2027; the design note has all of it.
   the privacy page, have voice, and have tours: links that open the
   page alone at a view, by which a site's agent shows Giles work
   before it is built in for good.
-- All seven pin core `47b8c79` and (those that walk) `wwwad-walk`
-  `6ef3ccb`. In that core the browser tests of different sites take
-  turns on a machine by themselves.
+- The palace, Nerathis and the site template pin core `c8f8e23`,
+  in which the voice numbers are the owner's "Tuning", shown only
+  at `?sound=tune`. The other five sites pin `47b8c79` until each
+  takes the template's entry of 2 January 2027. Those that walk
+  pin `wwwad-walk` `6ef3ccb`. The browser tests of different
+  sites take turns on a machine by themselves.
 - Tried so far by Giles and a handful of friends, on desktops and
   phones, iPhones among them. The tests in every repository run in
   headless Chromium only.
