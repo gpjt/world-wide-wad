@@ -4410,7 +4410,10 @@ Moved here on 28 December 2026.
     for a while when there is something to set (its gulls, its
     horns), as decided before: core has none.
   It is in core's `client/wwwad-sound.js` alone (`c8f8e23`);
-  the site template's part is words.
+  the site template's part is words. **The palace took it
+  first, and Giles tried it there, deployed, the same day**:
+  "confirmed working". The other sites show "Advanced" until
+  each takes the pin.
   **An idea of Giles's, held back for now** (the same day):
   where the guide tells an agent to make sliders for a while
   for a site's own sounds, it could tell them to put those in

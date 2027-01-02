@@ -213,6 +213,12 @@ applies to it.
 - Commit or push only when asked. Commit directly to `main`. Stage
   files by name. A commit message ends with one `Co-Authored-By:`
   line for the model that wrote the change, and nothing after it.
+- **Deploy commands, and what to try after them, are given only
+  once what they deploy is pushed.** Ask whether to commit and push
+  in a message with no deploy command in it, and give the commands
+  in the message that reports the push. A command that stands above
+  a closing question is easily run before the question is read
+  (Giles, 2 January 2027).
 - When he says to hold off, or to talk something through first, do
   not start on it.
 - Number the points put to him, so that he can answer one by one.
