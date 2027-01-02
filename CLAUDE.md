@@ -106,11 +106,12 @@ In brief, on 2 January 2027; the design note has all of it.
   the privacy page, have voice, and have tours: links that open the
   page alone at a view, by which a site's agent shows Giles work
   before it is built in for good.
-- All seven, and the site template, pin core `c8f8e23`, in which
-  the voice numbers are the owner's "Tuning", shown only at
-  `?sound=tune`. Those that walk pin `wwwad-walk` `6ef3ccb`. The
-  browser tests of different sites take turns on a machine by
-  themselves, in no fair order yet.
+- All seven pin core `c8f8e23`, in which the voice numbers are
+  the owner's "Tuning", shown only at `?sound=tune`. Those that
+  walk pin `wwwad-walk` `6ef3ccb`. The browser tests of different
+  sites take turns on a machine by themselves. The site template
+  pins core `3b745ca`, in which the turn goes to whoever has
+  waited longest; each site takes that with its next update.
 - Tried so far by Giles and a handful of friends, on desktops and
   phones, iPhones among them. The tests in every repository run in
   headless Chromium only.

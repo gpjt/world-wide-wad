@@ -4309,7 +4309,8 @@ Moved here on 28 December 2026.
     notes five things from the order of work, as they bear on
     the street: the "You, as others see you" frame, avatars,
     the microphone on return, an iPhone's sound in the rain,
-    and Dowland and koi. Its keeper pointed out that each needs
+    and an idea of his for his own sites (since 2 January 2027
+    each site's own: below). Its keeper pointed out that each needs
     the shared code first, or is a question across sites, and
     is already in "Open questions for Giles": a site that
     carries a copy has a second list to go stale. So a site's
@@ -5306,8 +5307,17 @@ milestone 9, the second as "The design".
   milestone 10; the palace's shoreline flicker; in the palace,
   a door's label lying over the palace's name on a narrow phone
   (queued by him on 31 December 2026; the other sites not looked
-  at for it); Dowland and
-  koi; and whether Google limits how many may sign in.
+  at for it); and whether Google limits how many may sign in.
+  **Koi carp and Dowland's "Flow my tears", in each of
+  Giles's sites** (queued by him on 2 January 2027, in place
+  of what was noted before; nothing to do yet). Each of his
+  sites is to have the two, and neither prominent. He has
+  told every site's agent, so each keeps its own: here that
+  is the palace and Nerathis. His thoughts for them: the koi
+  "are easy", in the lake or a fountain at the palace, and
+  "just swimming around along with other fish" in Nerathis;
+  the music is "less obvious", and nothing is settled for
+  it. It is his own sites' and no rule of the templates'.
   **Done by their keepers on 1 January 2027, and off this
   list** (Giles, that night; each read in its repository): Ivo
   is on core `47b8c79` and kept by the street's rules
