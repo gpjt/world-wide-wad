@@ -4473,6 +4473,36 @@ Moved here on 28 December 2026.
   oldest first, by small files in the temporary folder; or at
   least a line in the guide that a suite may wait far longer
   than its own length, so that no agent takes it for a hang.
+  **Turns made fair in core that day** (Giles: "build the
+  fair turns"), by a queue that keeps nothing on disk. A
+  waiting test stays connected to the one with the turn and
+  says when it began to wait; that one tells each how many
+  are ahead. When it ends, every waiting test knows at once:
+  the one with nobody ahead takes the port, and each other
+  holds back 0.3 s for every one ahead, in case those are
+  gone. The Interstice's way, a file for each waiting test,
+  was not taken: a killed test would leave its file, and the
+  turn was made a port so that nothing is left. Shown by
+  core's `test/lock.test.cjs`, nine checks, three times over:
+  the order kept across three turns; a site that starts its
+  next command as the last ends does not keep the turn; a
+  waiting test that is killed holds up nobody; a copy of the
+  tools from before the queue still takes turns with this
+  one, in no order. The first two fail on the code as it
+  was. Seen with real browsers too: a page test started
+  beside core's running suite waited for the command then
+  running and went when it ended, and the suite's next
+  command waited behind it. Core's whole suite passes (exit
+  0). Core's testing guide says that a suite may take many
+  times its own length and that a wait is not a hang. It is
+  core `3b745ca`, and the site template pins it (its suite
+  passes on it) and has an entry for it in `CHANGES.md`. **No
+  site pins it yet, and none is asked to for its own sake**
+  (Giles asked whether it wanted another round of every site
+  at once; it does not). It is the test tools alone: it
+  reaches a site when the site next moves its pin, and a
+  rollout to every site is itself the first to gain by it,
+  since each site pins before it tests.
   **An idea of Giles's, held back for now** (the same day):
   where the guide tells an agent to make sliders for a while
   for a site's own sounds, it could tell them to put those in
@@ -5236,6 +5266,14 @@ milestone 9, the second as "The design".
   What a maker has now is in core: `docs/AVATARS.md`, the
   checker (`python -m wwwad_server.avatar`), and the script
   that made a figure in Blender (`test/avatars/blender.py`).
+  **Found by Giles on 2 January 2027, to be looked at, not
+  urgently**: after loading the page again, the visitor he had
+  been before was still in the place, so that he stood
+  "inside" its figure. Seen while he tried the sound menu on
+  the deployed sites that day; which site, and how long the
+  old figure stayed, were not said. Not looked into: a page
+  that is loaded again should close its connection, and the
+  server takes a visitor out when theirs closes.
   **Queued by Giles on 2 January 2027: expressions on
   avatars.** He is talking it through with another agent:
   there are models that can read a face's expression, and the
