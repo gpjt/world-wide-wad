@@ -106,12 +106,11 @@ In brief, on 2 January 2027; the design note has all of it.
   the privacy page, have voice, and have tours: links that open the
   page alone at a view, by which a site's agent shows Giles work
   before it is built in for good.
-- The palace, Nerathis and the site template pin core `c8f8e23`,
-  in which the voice numbers are the owner's "Tuning", shown only
-  at `?sound=tune`. The other five sites pin `47b8c79` until each
-  takes the template's entry of 2 January 2027. Those that walk
-  pin `wwwad-walk` `6ef3ccb`. The browser tests of different
-  sites take turns on a machine by themselves.
+- All seven, and the site template, pin core `c8f8e23`, in which
+  the voice numbers are the owner's "Tuning", shown only at
+  `?sound=tune`. Those that walk pin `wwwad-walk` `6ef3ccb`. The
+  browser tests of different sites take turns on a machine by
+  themselves, in no fair order yet.
 - Tried so far by Giles and a handful of friends, on desktops and
   phones, iPhones among them. The tests in every repository run in
   headless Chromium only.
@@ -229,6 +228,10 @@ applies to it.
   `sudo -u wwwad -H bash -c "..."`.
 - Keep the code as simple as will do, and add nothing for a need
   that has not come.
+- **The code's words follow the words a visitor is given.** When
+  a thing gets a new name (a site's own figure is a "default
+  avatar" since 2 January 2027), the code, the page and the notes
+  take it as each is next touched, and not all at once.
 - No site needs a tour of itself: a tour is made when there is
   something to show him.
 - Stop only the servers you started yourself.

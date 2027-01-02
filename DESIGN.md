@@ -4415,7 +4415,64 @@ Moved here on 28 December 2026.
   "confirmed working". **Nerathis took it next, deployed and
   tried by him the same day.** The other five sites show
   "Advanced" until each takes the template's entry of 2 January
-  2027.
+  2027, which Giles sent round that day so that it would carry
+  the build's guard and the entries before it as well. Taken
+  and deployed so far: **Amagasa** (`amagasa` `cb2ef5f`, read
+  there; its agent, on its first update from the template:
+  "the entries were right as written"), and **Tallowwick**
+  (`tallowwick` `a39affe`, read there; Giles tried all three
+  checks). Tallowwick's keeper found two things on the way,
+  both read and found true here:
+  - *The build's check did not run where nothing was
+    installed*: the shared code was loaded by an `import` at
+    the top of `build.mjs`, which runs first, so Node's own
+    error came in place of the check's words. Put right that
+    day in the template, the palace and Nerathis (the line is
+    now under the check; the page is the same byte for byte),
+    and the template's `CHANGES.md` has it for the rest.
+  - *The tests' turns are not fair.* With five sites updating
+    at once, its voice test waited 1,780 seconds and was cut
+    off, and then fifteen minutes more, while tests begun
+    after it went first. Read in core's `test/tools/browser.cjs`:
+    a waiting test asks again every two seconds or so, and a
+    test just begun asks at once, so whoever asks first after
+    a turn ends has it. Nothing keeps an order. **Not yet
+    changed**: a way to keep one is put to Giles.
+  **Vaporum** next (`vaporum` `61fffb3`, read there; all three
+  checks passed, deployed). Its keeper found the same two
+  things by itself (one of its checks waited 35 minutes), and
+  a third: the notes said the address "ends" `?sound=tune`,
+  and it need not. Vaporum's own
+  `?sound=tune&radio=1#arrive=lunar-surface` shows "Tuning".
+  Read in core: the page looks for `sound=tune` anywhere in
+  the address's query. The words are put right in core's
+  voice guide, the template's sound guide and its
+  `CHANGES.md`.
+  **Hainmoor** next (`hainmoor` `2fbdad6`, notes `aa8b5b0`,
+  read there; deployed, and Giles found all three checks
+  good). Its keeper took every entry up to the template's
+  `0912cbf`, and found one thing lacking: the entry that cut
+  `AGENTS.md` to a third gives a check of that file's size
+  which reads it by that name, and had no word for a copy
+  whose instructions are in `CLAUDE.md`. The entry now says
+  what such a copy does. Of the turns: a fifteen-second test
+  waited about five minutes, and a suite stopped part way
+  left nothing that held up the next run.
+  **The Interstice** last (`interstice` `16cf9d0`, notes
+  `59b715f`, read there: deployed and checked by Giles). **So
+  all seven sites have "Tuning" and the build's check, and
+  pin core `c8f8e23`**, on 2 January 2027. Its keeper measured
+  the turns: its suite takes nine minutes alone and took 84,
+  waiting 71; its first browser waited 48 minutes 31 seconds,
+  behind 35 processes of other sites, nearly all begun after
+  it. And it saw why it is worse than chance: a site's `npm
+  test` is a chain of about twenty commands, each next one
+  starting a moment after the last lets go, so the site that
+  has the turn nearly always keeps it through its whole
+  chain. Nothing failed for it. Its suggestion: a queue,
+  oldest first, by small files in the temporary folder; or at
+  least a line in the guide that a suite may wait far longer
+  than its own length, so that no agent takes it for a hang.
   **An idea of Giles's, held back for now** (the same day):
   where the guide tells an agent to make sliders for a while
   for a site's own sounds, it could tell them to put those in
@@ -5179,6 +5236,25 @@ milestone 9, the second as "The design".
   What a maker has now is in core: `docs/AVATARS.md`, the
   checker (`python -m wwwad_server.avatar`), and the script
   that made a figure in Blender (`test/avatars/blender.py`).
+  **Queued by Giles on 2 January 2027: expressions on
+  avatars.** He is talking it through with another agent:
+  there are models that can read a face's expression, and the
+  thought is that a visitor's could be sent to move their
+  figure, one of their own or a site's. "It's all very much up
+  in the air": nothing is designed or decided, and nothing is
+  to be looked into here until he brings a first
+  specification over to work on. Whatever it becomes, it sends
+  something new about a visitor, so it is a change to the
+  protocol (a design decision) and to the privacy page.
+  **A word of his from the same day**: a site's own figure is
+  to be called a "default avatar" from now on. The notes and
+  the code still say "the site's own figure" and "site
+  default". His rule for it, and for any such word: "the
+  code's terminology should evolve to match the user
+  terminology, as it leads to less confusion", in the code,
+  what a visitor reads and the notes alike, and with "no need
+  for a big bang change": each is put right as it is next
+  touched.
   To be decided later: a movement when someone talks; crowd
   babble; chosen people heard further; the iPhone's sound
   faults; walls that muffle voices, which nobody has heard;
